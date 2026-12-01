@@ -1,0 +1,140 @@
+{%- doc -%}
+  The groups inside the header's Surfaces panel, built from the Surfaces menu (theme setting,
+  "Floorseal" group; otherwise the menu with the handle "surfaces"). Top-level menu items are
+  the groups and the items under them their sub-surfaces. Titles and links are the menu's.
+  Markup and classes are from the static header (source/assets/static, "Surfaces"); the
+  comment in sections/fs-header.liquid explains how one list serves mobile and desktop.
+
+  Desktop columns, worked out from the menu so the panel follows it without layout settings:
+  - Each group with sub-surfaces starts a column.
+  - A group with more than 8 sub-surfaces lists them in two columns and is 4 grid columns
+    wide. Otherwise it is 3 wide when its title is longer than 12 characters, and 2 when not.
+    (As drawn: Patio & paving 3, Driveways 2, Interior floors & tiles 4, Brick, render &
+    masonry 3.) NOTE: nothing stops a longer menu adding up to more than 12 and wrapping.
+  - A group with no sub-surfaces (Roofs, Wood & decking) is a plain link under one of the
+    columns: they go under the shortest columns, left to right in menu order. On mobile
+    they come at the end of the list (order-1).
+
+  @param {string} [all_url] - Where "All surfaces" goes (the first row on mobile). "#" without one.
+{%- enddoc -%}
+{%- liquid
+  assign surfaces_menu = settings.fs_surfaces_menu | default: linklists.surfaces
+
+  # Columns (groups with sub-surfaces) and their heights in rows; the plain groups
+  assign heights = ''
+  assign plain_count = 0
+  for group in surfaces_menu.links
+    if group.links.size > 0
+      assign rows = group.links.size
+      if rows > 8
+        assign rows = rows | plus: 1 | divided_by: 2
+      endif
+      assign heights = heights | append: rows | append: ','
+    else
+      assign plain_count = plain_count | plus: 1
+    endif
+  endfor
+  assign heights = heights | split: ','
+  assign column_count = heights.size
+
+  # Which columns take a plain group: the shortest ones, as "|2||4|"
+  assign chosen = ''
+  for i in (1..plain_count)
+    assign best = 0
+    assign best_rows = 9999
+    for height in heights
+      assign marker = '|' | append: forloop.index | append: '|'
+      assign rows = height | plus: 0
+      if rows < best_rows
+        unless chosen contains marker
+          assign best = forloop.index
+          assign best_rows = rows
+        endunless
+      endif
+    endfor
+    if best == 0
+      break
+    endif
+    assign chosen = chosen | append: '|' | append: best | append: '|'
+  endfor
+-%}
+
+{%- comment -%} The plain groups' markup, one per "§" {%- endcomment -%}
+{%- capture plain_items -%}
+  {%- for group in surfaces_menu.links -%}
+    {%- if group.links.size == 0 -%}
+      <li class="nav-submenu__group order-1">
+        <a class="mobile-menu__item mobile-menu__item--lg" href="{{ group.url }}"{% if group.current %} aria-current="page"{% endif %}>
+          {{ group.title | escape }}
+          <svg class="icon d-lg-none" aria-hidden="true"><use href="#icon-chevron"></use></svg>
+        </a>
+      </li>§
+    {%- endif -%}
+  {%- endfor -%}
+{%- endcapture -%}
+{%- assign plain_items = plain_items | split: '§' -%}
+{%- assign plain_used = 0 -%}
+
+<li class="d-lg-none">
+  <a class="mobile-menu__item mobile-menu__item--lg" href="{{ all_url | default: '#' }}">
+    All surfaces
+    <svg class="icon d-lg-none" aria-hidden="true"><use href="#icon-chevron"></use></svg>
+  </a>
+</li>
+
+{%- assign column = 0 -%}
+{%- for group in surfaces_menu.links -%}
+  {%- if group.links.size == 0 -%}{%- continue -%}{%- endif -%}
+  {%- liquid
+    assign column = column | plus: 1
+    assign group_id = 'surfacesGroup' | append: forloop.index
+    assign two_col = false
+    assign width = 2
+    if group.links.size > 8
+      assign two_col = true
+      assign width = 4
+    elsif group.title.size > 12
+      assign width = 3
+    endif
+    assign marker = '|' | append: column | append: '|'
+  -%}
+  <li class="col-lg-{{ width }} nav-submenu__col">
+    <ul class="mobile-menu__list">
+      <li class="nav-submenu__group">
+        <a class="mobile-menu__item d-none d-lg-flex" href="{{ group.url }}"{% if group.current %} aria-current="page"{% endif %}>{{ group.title | escape }}</a>
+        <button class="mobile-menu__item mobile-menu__item--lg d-lg-none collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#{{ group_id }}" aria-controls="{{ group_id }}" aria-expanded="false">
+          {{ group.title | escape }}
+          <svg class="icon icon--plus" aria-hidden="true"><use href="#icon-plus"></use></svg>
+          <svg class="icon icon--minus" aria-hidden="true"><use href="#icon-minus"></use></svg>
+        </button>
+        <div class="collapse" id="{{ group_id }}" data-bs-parent="#menuSurfacesGroups">
+          <ul class="mobile-menu__sublist{% if two_col %} mobile-menu__sublist--two-col{% endif %}">
+            <li class="d-lg-none"><a class="mobile-menu__sublink mobile-menu__sublink--all" href="{{ group.url }}">All {{ group.title | downcase | escape }}</a></li>
+            {%- for link in group.links -%}
+              <li><a class="mobile-menu__sublink" href="{{ link.url }}"{% if link.current %} aria-current="page"{% endif %}>{{ link.title | escape }}</a></li>
+            {%- endfor -%}
+          </ul>
+        </div>
+      </li>
+      {%- if chosen contains marker -%}
+        {{ plain_items[plain_used] }}
+        {%- assign plain_used = plain_used | plus: 1 -%}
+      {%- endif -%}
+      {%- comment -%} More plain groups than columns: the rest go under the last column {%- endcomment -%}
+      {%- if column == column_count -%}
+        {%- for item in plain_items offset: plain_used -%}
+          {{ item }}
+        {%- endfor -%}
+      {%- endif -%}
+    </ul>
+  </li>
+{%- endfor -%}
+
+{%- comment -%} A menu of plain groups only: one column of links {%- endcomment -%}
+{%- if column_count == 0 and plain_count > 0 -%}
+  <li class="col-lg-3 nav-submenu__col">
+    <ul class="mobile-menu__list">
+      {%- for item in plain_items -%}{{ item }}{%- endfor -%}
+    </ul>
+  </li>
+{%- endif -%}

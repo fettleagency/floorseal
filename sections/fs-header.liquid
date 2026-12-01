@@ -5,8 +5,11 @@
   Wired to Shopify so far: the utility message (section setting), the logo, the account link,
   the basket link and count, the Cleaners / Sealers / Accessories links and the search form.
 
-  STILL STATIC (links are "#"): the Surfaces panel, which will be built from the Surfaces menu
-  (parents with their sub-surfaces), the Help & advice panel, the trade sign-in link and the
+  The Surfaces panel is built from the Surfaces menu (snippets/fs-surfaces-menu.liquid). Its
+  "All surfaces" and "Upload a photo" links are section settings. NOTE: "All surfaces" is "#"
+  until the Surfaces page exists and is chosen in the setting.
+
+  STILL STATIC (links are "#"): the Help & advice panel, the trade sign-in link and the
   mobile "Your account" and "More" blocks.
 {%- endcomment -%}
 <header class="site-header">
@@ -88,7 +91,7 @@
                             - Each group title is written twice: a link for desktop, a button for mobile.
                         {%- endcomment -%}
                         <li class="nav-item dropdown position-static">
-                            <a class="nav-link mobile-menu__item mobile-menu__item--lg" href="#" role="button" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false">
+                            <a class="nav-link mobile-menu__item mobile-menu__item--lg{% if template.suffix == 'surface' %} active{% endif %}" href="#" role="button" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false">
                                 Surfaces
                                 <svg class="icon d-lg-none" aria-hidden="true"><use href="#icon-chevron"></use></svg>
                             </a>
@@ -102,131 +105,22 @@
                                 </div>
                                 <div class="nav-submenu__body container-fluid">
                                     <ul class="row mobile-menu__list nav-submenu__groups" id="menuSurfacesGroups">
-                                        <li class="d-lg-none">
-                                            <a class="mobile-menu__item mobile-menu__item--lg" href="#">
-                                                All surfaces
-                                                <svg class="icon d-lg-none" aria-hidden="true"><use href="#icon-chevron"></use></svg>
-                                            </a>
-                                        </li>
-                                        <li class="col-lg-3 nav-submenu__col">
-                                            <ul class="mobile-menu__list">
-                                                <li class="nav-submenu__group">
-                                                    <a class="mobile-menu__item d-none d-lg-flex" href="#">Patio &amp; paving</a>
-                                                    <button class="mobile-menu__item mobile-menu__item--lg d-lg-none collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#surfacesPatio" aria-controls="surfacesPatio" aria-expanded="false">
-                                                        Patio &amp; paving
-                                                        <svg class="icon icon--plus" aria-hidden="true"><use href="#icon-plus"></use></svg>
-                                                        <svg class="icon icon--minus" aria-hidden="true"><use href="#icon-minus"></use></svg>
-                                                    </button>
-                                                    <div class="collapse" id="surfacesPatio" data-bs-parent="#menuSurfacesGroups">
-                                                        <ul class="mobile-menu__sublist">
-                                                            <li class="d-lg-none"><a class="mobile-menu__sublink mobile-menu__sublink--all" href="#">All patio &amp; paving</a></li>
-                                                            <li><a class="mobile-menu__sublink" href="#">Indian sandstone</a></li>
-                                                            <li><a class="mobile-menu__sublink" href="#">Limestone paving</a></li>
-                                                            <li><a class="mobile-menu__sublink" href="#">Black limestone</a></li>
-                                                            <li><a class="mobile-menu__sublink" href="#">Slate paving</a></li>
-                                                            <li><a class="mobile-menu__sublink" href="#">Yorkstone &amp; flagstone</a></li>
-                                                            <li><a class="mobile-menu__sublink" href="#">Granite pavers</a></li>
-                                                            <li><a class="mobile-menu__sublink" href="#">Outdoor porcelain</a></li>
-                                                        </ul>
-                                                    </div>
-                                                </li>
-                                            </ul>
-                                        </li>
-                                        <li class="col-lg-2 nav-submenu__col">
-                                            <ul class="mobile-menu__list">
-                                                <li class="nav-submenu__group">
-                                                    <a class="mobile-menu__item d-none d-lg-flex" href="#">Driveways</a>
-                                                    <button class="mobile-menu__item mobile-menu__item--lg d-lg-none collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#surfacesDriveways" aria-controls="surfacesDriveways" aria-expanded="false">
-                                                        Driveways
-                                                        <svg class="icon icon--plus" aria-hidden="true"><use href="#icon-plus"></use></svg>
-                                                        <svg class="icon icon--minus" aria-hidden="true"><use href="#icon-minus"></use></svg>
-                                                    </button>
-                                                    <div class="collapse" id="surfacesDriveways" data-bs-parent="#menuSurfacesGroups">
-                                                        <ul class="mobile-menu__sublist">
-                                                            <li class="d-lg-none"><a class="mobile-menu__sublink mobile-menu__sublink--all" href="#">All driveways</a></li>
-                                                            <li><a class="mobile-menu__sublink" href="#">Block paving</a></li>
-                                                            <li><a class="mobile-menu__sublink" href="#">Tarmac</a></li>
-                                                            <li><a class="mobile-menu__sublink" href="#">Resin bound</a></li>
-                                                            <li><a class="mobile-menu__sublink" href="#">Concrete</a></li>
-                                                        </ul>
-                                                    </div>
-                                                </li>
-                                                <li class="nav-submenu__group order-1">
-                                                    <a class="mobile-menu__item mobile-menu__item--lg" href="#">
-                                                        Roofs
-                                                        <svg class="icon d-lg-none" aria-hidden="true"><use href="#icon-chevron"></use></svg>
-                                                    </a>
-                                                </li>
-                                            </ul>
-                                        </li>
-                                        <li class="col-lg-4 nav-submenu__col">
-                                            <ul class="mobile-menu__list">
-                                                <li class="nav-submenu__group">
-                                                    <a class="mobile-menu__item d-none d-lg-flex" href="#">Interior floors &amp; tiles</a>
-                                                    <button class="mobile-menu__item mobile-menu__item--lg d-lg-none collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#surfacesInterior" aria-controls="surfacesInterior" aria-expanded="false">
-                                                        Interior floors &amp; tiles
-                                                        <svg class="icon icon--plus" aria-hidden="true"><use href="#icon-plus"></use></svg>
-                                                        <svg class="icon icon--minus" aria-hidden="true"><use href="#icon-minus"></use></svg>
-                                                    </button>
-                                                    <div class="collapse" id="surfacesInterior" data-bs-parent="#menuSurfacesGroups">
-                                                        <ul class="mobile-menu__sublist mobile-menu__sublist--two-col">
-                                                            <li class="d-lg-none"><a class="mobile-menu__sublink mobile-menu__sublink--all" href="#">All interior floors &amp; tiles</a></li>
-                                                            <li><a class="mobile-menu__sublink" href="#">Natural stone floors</a></li>
-                                                            <li><a class="mobile-menu__sublink" href="#">Travertine tiles</a></li>
-                                                            <li><a class="mobile-menu__sublink" href="#">Limestone tiles</a></li>
-                                                            <li><a class="mobile-menu__sublink" href="#">Slate tiles</a></li>
-                                                            <li><a class="mobile-menu__sublink" href="#">Victorian tiles</a></li>
-                                                            <li><a class="mobile-menu__sublink" href="#">Quarry tiles</a></li>
-                                                            <li><a class="mobile-menu__sublink" href="#">Terracotta</a></li>
-                                                            <li><a class="mobile-menu__sublink" href="#">Ceramic</a></li>
-                                                            <li><a class="mobile-menu__sublink" href="#">Marble</a></li>
-                                                            <li><a class="mobile-menu__sublink" href="#">Terrazzo</a></li>
-                                                            <li><a class="mobile-menu__sublink" href="#">Vinyl</a></li>
-                                                            <li><a class="mobile-menu__sublink" href="#">Indoor porcelain</a></li>
-                                                        </ul>
-                                                    </div>
-                                                </li>
-                                            </ul>
-                                        </li>
-                                        <li class="col-lg-3 nav-submenu__col">
-                                            <ul class="mobile-menu__list">
-                                                <li class="nav-submenu__group">
-                                                    <a class="mobile-menu__item d-none d-lg-flex" href="#">Brick, render &amp; masonry</a>
-                                                    <button class="mobile-menu__item mobile-menu__item--lg d-lg-none collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#surfacesBrick" aria-controls="surfacesBrick" aria-expanded="false">
-                                                        Brick, render &amp; masonry
-                                                        <svg class="icon icon--plus" aria-hidden="true"><use href="#icon-plus"></use></svg>
-                                                        <svg class="icon icon--minus" aria-hidden="true"><use href="#icon-minus"></use></svg>
-                                                    </button>
-                                                    <div class="collapse" id="surfacesBrick" data-bs-parent="#menuSurfacesGroups">
-                                                        <ul class="mobile-menu__sublist">
-                                                            <li class="d-lg-none"><a class="mobile-menu__sublink mobile-menu__sublink--all" href="#">All brick, render &amp; masonry</a></li>
-                                                            <li><a class="mobile-menu__sublink" href="#">Exterior brick</a></li>
-                                                            <li><a class="mobile-menu__sublink" href="#">Interior exposed brick</a></li>
-                                                            <li><a class="mobile-menu__sublink" href="#">Render &amp; masonry</a></li>
-                                                        </ul>
-                                                    </div>
-                                                </li>
-                                                <li class="nav-submenu__group order-1">
-                                                    <a class="mobile-menu__item mobile-menu__item--lg" href="#">
-                                                        Wood &amp; decking
-                                                        <svg class="icon d-lg-none" aria-hidden="true"><use href="#icon-chevron"></use></svg>
-                                                    </a>
-                                                </li>
-                                            </ul>
-                                        </li>
+                                        {%- render 'fs-surfaces-menu', all_url: section.settings.surfaces_link -%}
                                     </ul>
                                 </div>
                                 {%- comment -%} Desktop only: footer strip {%- endcomment -%}
                                 <div class="nav-submenu__footer d-none d-lg-flex">
-                                    <a class="nav-submenu__footer-link" href="#">
+                                    <a class="nav-submenu__footer-link" href="{{ section.settings.surfaces_link | default: '#' }}">
                                         All surfaces
                                         <svg class="icon icon--14" aria-hidden="true"><use href="#icon-arrow"></use></svg>
                                     </a>
-                                    <a class="nav-submenu__footer-link nav-submenu__footer-link--dark" href="#">
+                                    {%- if section.settings.photo_label != blank -%}
+                                    <a class="nav-submenu__footer-link nav-submenu__footer-link--dark" href="{{ section.settings.photo_link | default: '#' }}">
                                         <svg class="icon icon--28" aria-hidden="true"><use href="#icon-photo"></use></svg>
-                                        Not sure what surface you have? Upload a photo
+                                        {{ section.settings.photo_label }}
                                         <svg class="icon icon--14" aria-hidden="true"><use href="#icon-arrow"></use></svg>
                                     </a>
+                                    {%- endif -%}
                                 </div>
                             </div>
                         </li>
@@ -442,6 +336,30 @@
       "id": "utility_message",
       "label": "Utility bar message",
       "default": "Free UK mainland delivery"
+    },
+    {
+      "type": "header",
+      "content": "Surfaces panel"
+    },
+    {
+      "type": "paragraph",
+      "content": "The surfaces listed come from the Surfaces menu (Theme settings, Floorseal)."
+    },
+    {
+      "type": "url",
+      "id": "surfaces_link",
+      "label": "\"All surfaces\" link"
+    },
+    {
+      "type": "text",
+      "id": "photo_label",
+      "label": "Photo link label",
+      "default": "Not sure what surface you have? Upload a photo"
+    },
+    {
+      "type": "url",
+      "id": "photo_link",
+      "label": "Photo link"
     }
   ]
 }
