@@ -1,0 +1,76 @@
+{%- doc -%}
+  Outputs the handles of the "Complete the job" products for what is in the basket, separated
+  by commas (nothing else, so it can be captured). Used by the basket drawer and the basket
+  page, so both suggest the same products.
+
+  Which products, in order, up to the limit:
+  1. first, the products chosen on any product in the basket (its override: the product's
+     complementary products, set in the Search & Discovery app);
+  2. then, if there is room, the default for each remaining line's primary collection
+     (collection metafield custom.complete_the_job).
+  A product with an override does not also bring in its collection's default, so an override
+  always wins, whichever order things were added in.
+  Left out: anything already in the basket, and anything with no size to buy (a size counts
+  when it is in stock and is not a sample).
+
+  @param {number} limit - The most products to output
+
+  @example
+  {%- capture handles -%}{%- render 'fs-basket-suggestions', limit: 4 -%}{%- endcapture -%}
+  {%- assign handles = handles | strip | split: ',' -%}
+  {%- for handle in handles -%}{%- assign suggestion = all_products[handle] -%}...{%- endfor -%}
+{%- enddoc -%}
+{%- liquid
+  assign in_basket = cart.items | map: 'product_id'
+  assign shown_ids = ''
+  assign shown = 0
+  assign passes = 'override,default' | split: ','
+
+  for pass in passes
+    for item in cart.items
+      assign own = item.product.metafields['shopify--discovery--product_recommendation'].complementary_products.value
+      if pass == 'override'
+        assign suggestions = own
+      elsif own != blank
+        continue
+      else
+        capture primary_handle
+          render 'fs-primary-collection-handle', product: item.product
+        endcapture
+        assign primary_handle = primary_handle | strip
+        assign suggestions = collections[primary_handle].metafields.custom.complete_the_job.value
+      endif
+
+      for suggestion in suggestions
+        if shown >= limit
+          break
+        endif
+        assign marker = '|' | append: suggestion.id | append: '|'
+        if in_basket contains suggestion.id or shown_ids contains marker
+          continue
+        endif
+
+        assign can_buy = false
+        for variant in suggestion.variants
+          assign variant_title = variant.title | downcase
+          if variant.available == false
+            continue
+          endif
+          if variant_title contains 'sample' and suggestion.variants.size > 1
+            continue
+          endif
+          assign can_buy = true
+          break
+        endfor
+        if can_buy == false
+          continue
+        endif
+
+        assign shown_ids = shown_ids | append: marker
+        assign shown = shown | plus: 1
+        echo suggestion.handle
+        echo ','
+      endfor
+    endfor
+  endfor
+-%}

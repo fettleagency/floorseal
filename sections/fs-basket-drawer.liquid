@@ -19,12 +19,8 @@
   Checkout button is that form's name="checkout", and "Remove" is the line's own remove link.
 
   "Complete the job" lists up to two products that go with what is in the basket and are not
-  already in it:
-  1. first, the products chosen on any product in the basket (its override: the product's
-     complementary products, set in the Search & Discovery app);
-  2. then, if there is room, the default for each remaining line's primary collection
-     (collection metafield custom.complete_the_job).
-  A product with an override does not also bring in its collection's default.
+  already in it. Which products is decided in snippets/fs-basket-suggestions.liquid (shared
+  with the basket page): a product's own choices first, then its collection's default.
   The plus button adds the first size that is in stock and is not a sample.
 
   Not designed: an error message (shown as plain text when Shopify refuses a change, for
@@ -76,80 +72,41 @@
           {%- endfor -%}
         </ul>
 
-        {%- liquid
-          # Products to suggest: collected from each line, skipping anything already in the basket
-          assign in_basket = cart.items | map: 'product_id'
-          assign shown_ids = ''
-          assign shown = 0
-          assign limit = section.settings.accessories
-        -%}
+        {%- capture suggestion_handles -%}{%- render 'fs-basket-suggestions', limit: section.settings.accessories -%}{%- endcapture -%}
+        {%- assign suggestion_handles = suggestion_handles | strip | split: ',' -%}
         {%- capture accessories -%}
-          {%- comment -%}
-            Two passes over the basket. First the products chosen on a product itself (its
-            override), for every line. Then, in any slots still free, the collection defaults
-            of the lines that have no override. So an override always wins, whichever order
-            things were added in.
-          {%- endcomment -%}
-          {%- assign passes = 'override,default' | split: ',' -%}
-          {%- for pass in passes -%}
-          {%- for item in cart.items -%}
+          {%- for handle in suggestion_handles -%}
             {%- liquid
-              assign own = item.product.metafields['shopify--discovery--product_recommendation'].complementary_products.value
-              if pass == 'override'
-                assign suggestions = own
-              elsif own != blank
+              assign accessory = all_products[handle]
+              # The size the plus button adds: the first in stock that is not a sample
+              assign add_variant = nil
+              for variant in accessory.variants
+                assign variant_title = variant.title | downcase
+                if variant.available == false
+                  continue
+                endif
+                if variant_title contains 'sample' and accessory.variants.size > 1
+                  continue
+                endif
+                assign add_variant = variant
+                break
+              endfor
+              if add_variant == nil
                 continue
-              else
-                capture primary_handle
-                  render 'fs-primary-collection-handle', product: item.product
-                endcapture
-                assign primary_handle = primary_handle | strip
-                assign suggestions = collections[primary_handle].metafields.custom.complete_the_job.value
               endif
             -%}
-            {%- for accessory in suggestions -%}
-              {%- liquid
-                if shown >= limit
-                  break
-                endif
-                assign marker = '|' | append: accessory.id | append: '|'
-                if in_basket contains accessory.id or shown_ids contains marker
-                  continue
-                endif
-
-                assign add_variant = nil
-                for variant in accessory.variants
-                  assign variant_title = variant.title | downcase
-                  if variant.available == false
-                    continue
-                  endif
-                  if variant_title contains 'sample' and accessory.variants.size > 1
-                    continue
-                  endif
-                  assign add_variant = variant
-                  break
-                endfor
-                if add_variant == nil
-                  continue
-                endif
-
-                assign shown_ids = shown_ids | append: marker
-                assign shown = shown | plus: 1
-              -%}
-              <li class="basket-accessory">
-                {%- if accessory.featured_image != blank -%}
-                  {{ accessory.featured_image | image_url: width: 128, height: 128, crop: 'center' | image_tag: class: 'basket-accessory__image', alt: '', loading: 'lazy' }}
-                {%- endif -%}
-                <div class="basket-accessory__info">
-                  <h4 class="basket-accessory__title"><a href="{{ accessory.url }}">{{ accessory.title }}</a></h4>
-                  <p class="basket-accessory__price">{{ add_variant.price | money }}</p>
-                </div>
-                <button class="basket-accessory__add" type="button" data-basket-add="{{ add_variant.id }}" aria-label="Add {{ accessory.title | escape }} to basket">
-                  <svg class="icon" aria-hidden="true"><use href="#icon-plus"></use></svg>
-                </button>
-              </li>
-            {%- endfor -%}
-          {%- endfor -%}
+            <li class="basket-accessory">
+              {%- if accessory.featured_image != blank -%}
+                {{ accessory.featured_image | image_url: width: 128, height: 128, crop: 'center' | image_tag: class: 'basket-accessory__image', alt: '', loading: 'lazy' }}
+              {%- endif -%}
+              <div class="basket-accessory__info">
+                <h4 class="basket-accessory__title"><a href="{{ accessory.url }}">{{ accessory.title }}</a></h4>
+                <p class="basket-accessory__price">{{ add_variant.price | money }}</p>
+              </div>
+              <button class="basket-accessory__add" type="button" data-basket-add="{{ add_variant.id }}" aria-label="Add {{ accessory.title | escape }} to basket">
+                <svg class="icon" aria-hidden="true"><use href="#icon-plus"></use></svg>
+              </button>
+            </li>
           {%- endfor -%}
         {%- endcapture -%}
         {%- assign accessories = accessories | strip -%}

@@ -1,0 +1,327 @@
+{%- comment -%}
+  Basket page. With something in the basket: the heading, the items beside the order summary,
+  then "Complete the job". With nothing in it: the empty state instead.
+  Markup and classes are from source/assets/static/basket.html; styles are _basket.scss.
+
+  How it works (assets/fs-cart.js)
+  - Everything inside [data-basket-page-content] is redrawn whenever the basket changes: the
+    script asks Shopify for this section again and swaps that part in. So the line totals,
+    the summary, the item count, "Complete the job" and the empty state are always drawn by
+    Liquid. The breadcrumb row is outside it and stays put.
+  - Changing a quantity or pressing "Remove" updates that line (hooks: data-basket-key on the
+    line, data-basket-remove on the link), as in the basket drawer.
+  Without JavaScript it still works as a form: the quantities post to /cart as updates[], the
+  Checkout button is that form's name="checkout", and "Remove" is the line's own remove link.
+
+  - Subtotal is the items before any basket-level discount; Total is cart.total_price.
+    Delivery is a fixed line (section settings): codes and delivery options come at checkout.
+  - The two notes under the items are the theme settings shared with the product page
+    ("Floorseal" group).
+  - "Complete the job": up to four product cards, chosen by
+    snippets/fs-basket-suggestions.liquid (shared with the drawer).
+  - The rating badge beside the breadcrumb is the reviews.io app's widget: add it as an app
+    block in the theme editor. Until then that side is empty.
+
+  Not designed: an error message (shown as plain text above the items when Shopify refuses a
+  change, for example when there is not enough stock), and discounts on a line or the basket
+  (the totals are right, but nothing says a discount was applied).
+{%- endcomment -%}
+
+<div class="product-breadcrumb d-none d-md-block">
+  <div class="container-fluid">
+    <div class="row align-items-center product-breadcrumb__row">
+      <div class="col-12 col-lg">
+        <nav aria-label="Breadcrumb">
+          <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="{{ routes.root_url }}">Home</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Basket</li>
+          </ol>
+        </nav>
+      </div>
+      {%- if section.blocks.size > 0 -%}
+        <div class="col-12 col-lg-auto">
+          {%- for block in section.blocks -%}
+            {%- if block.type == '@app' -%}
+              {% render block %}
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</div>
+
+<div data-basket-page data-section-id="{{ section.id }}">
+  <div data-basket-page-content data-item-count="{{ cart.item_count }}">
+    {%- if cart.item_count > 0 -%}
+      <section class="page-hero page-hero--compact">
+        <div class="container-fluid">
+          <div class="row">
+            <div class="col-lg-8">
+              <h1 class="page-hero__title">{{ section.settings.heading }}</h1>
+              <p class="page-hero__text">{{ cart.item_count }} {% if cart.item_count == 1 %}item{% else %}items{% endif %}</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="basket">
+        <div class="container-fluid">
+          <div class="row basket__row">
+            <div class="col-lg-8">
+              <form class="basket-items" id="basketForm" action="{{ routes.cart_url }}" method="post">
+                <p class="basket-drawer__empty" role="alert" data-basket-error hidden></p>
+                <div class="basket-items__head d-none d-md-grid" aria-hidden="true">
+                  <span>Product</span>
+                  <span>Quantity</span>
+                  <span>Total</span>
+                </div>
+                <ul class="basket-items__list">
+                  {%- for item in cart.items -%}
+                    <li class="basket-item" data-basket-key="{{ item.key }}">
+                      <a class="basket-item__image" href="{{ item.url }}" tabindex="-1" aria-hidden="true">
+                        {%- if item.image != blank -%}
+                          {{ item.image | image_url: width: 240, height: 240, crop: 'center' | image_tag: alt: '', loading: 'lazy' }}
+                        {%- endif -%}
+                      </a>
+                      <div class="basket-item__info">
+                        <h2 class="basket-item__title"><a href="{{ item.url }}">{{ item.product.title }}</a></h2>
+                        {%- unless item.product.has_only_default_variant -%}
+                          <p class="basket-item__option">{{ item.variant.title }}</p>
+                        {%- endunless -%}
+                        <p class="basket-item__price">{{ item.final_price | money }} each</p>
+                      </div>
+                      <div class="quantity-selector quantity-selector--basket">
+                        <button type="button" name="minus" aria-label="Decrease quantity of {{ item.product.title | escape }}">–</button>
+                        <input type="number" name="updates[]" value="{{ item.quantity }}" min="1" step="1" inputmode="numeric" aria-label="Quantity of {{ item.product.title | escape }}">
+                        <button type="button" name="plus" aria-label="Increase quantity of {{ item.product.title | escape }}">+</button>
+                      </div>
+                      <p class="basket-item__total"><span class="visually-hidden">Total </span><span>{{ item.final_line_price | money }}</span></p>
+                      <a class="basket-item__remove" href="{{ item.url_to_remove }}" data-basket-remove aria-label="Remove {{ item.product.title | escape }}">Remove</a>
+                    </li>
+                  {%- endfor -%}
+                </ul>
+                <div class="basket-items__after">
+                  {%- if section.settings.continue_label != blank -%}
+                    <a class="section-header__link" href="{{ section.settings.continue_link | default: routes.all_products_collection_url }}">{{ section.settings.continue_label }} <svg class="icon icon--14" aria-hidden="true"><use href="#icon-arrow"></use></svg></a>
+                  {%- endif -%}
+                  {%- if settings.fs_delivery_note != blank or settings.fs_despatch_note != blank -%}
+                    <ul class="row product-notes">
+                      {%- if settings.fs_delivery_note != blank -%}
+                        <li class="col-6">
+                          <svg class="icon" viewBox="0 0 33.7 26.2" aria-hidden="true"><use href="#icon-delivery"></use></svg>
+                          <p>
+                            {{ settings.fs_delivery_note }}
+                            {%- if settings.fs_delivery_note_detail != blank -%}
+                              <span class="d-none d-md-inline"><br>{{ settings.fs_delivery_note_detail }}</span>
+                            {%- endif -%}
+                          </p>
+                        </li>
+                      {%- endif -%}
+                      {%- if settings.fs_despatch_note != blank -%}
+                        <li class="col-6">
+                          <svg class="icon" viewBox="0 0 29.4 26.6" aria-hidden="true"><use href="#icon-despatch"></use></svg>
+                          <p>
+                            {{ settings.fs_despatch_note }}
+                            {%- if settings.fs_despatch_note_detail != blank -%}
+                              <br>{{ settings.fs_despatch_note_detail }}
+                            {%- endif -%}
+                          </p>
+                        </li>
+                      {%- endif -%}
+                    </ul>
+                  {%- endif -%}
+                </div>
+              </form>
+            </div>
+            <div class="col-lg-4">
+              <aside class="order-summary" aria-labelledby="orderSummaryTitle">
+                <h2 class="order-summary__title" id="orderSummaryTitle">{{ section.settings.summary_heading }}</h2>
+                <dl class="order-summary__lines">
+                  <div>
+                    <dt>Subtotal</dt>
+                    <dd>{{ cart.items_subtotal_price | money }}</dd>
+                  </div>
+                  {%- if section.settings.delivery_label != blank -%}
+                    <div>
+                      <dt>{{ section.settings.delivery_label }}</dt>
+                      <dd>{{ section.settings.delivery_value }}</dd>
+                    </div>
+                  {%- endif -%}
+                </dl>
+                <p class="order-summary__total">
+                  <span class="order-summary__total-label">Total</span>
+                  <span class="order-summary__amount">{{ cart.total_price | money }}</span>
+                  {%- if section.settings.vat_note != blank -%}
+                    <span class="order-summary__vat">{{ section.settings.vat_note }}</span>
+                  {%- endif -%}
+                </p>
+                <button class="btn btn-yellow order-summary__checkout" type="submit" name="checkout" form="basketForm">Checkout</button>
+                {%- if section.settings.summary_note != blank -%}
+                  <p class="order-summary__note">{{ section.settings.summary_note }}</p>
+                {%- endif -%}
+              </aside>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {%- capture suggestion_handles -%}{%- render 'fs-basket-suggestions', limit: 4 -%}{%- endcapture -%}
+      {%- assign suggestion_handles = suggestion_handles | strip | split: ',' -%}
+      {%- if suggestion_handles.size > 0 -%}
+        <section class="complete-job">
+          <div class="container-fluid">
+            <div class="row align-items-start section-header">
+              <div class="col-12">
+                <h2 class="section-header__title">{{ section.settings.suggestions_heading }}</h2>
+              </div>
+            </div>
+            <ul class="row product-grid">
+              {%- for handle in suggestion_handles -%}
+                <li class="col-6 col-lg-3">
+                  {%- render 'fs-product-card', product: all_products[handle], heading_tag: 'h3' -%}
+                </li>
+              {%- endfor -%}
+            </ul>
+          </div>
+        </section>
+      {%- endif -%}
+    {%- else -%}
+      <section class="page-hero page-hero--end">
+        <div class="container-fluid">
+          <div class="row">
+            <div class="col-lg-8">
+              <h1 class="page-hero__title">{{ section.settings.empty_heading }}</h1>
+              {%- if section.settings.empty_text != blank -%}
+                <p class="page-hero__text">{{ section.settings.empty_text }}</p>
+              {%- endif -%}
+              <div class="page-hero__actions">
+                {%- if section.settings.empty_button_1_label != blank -%}
+                  <a class="btn btn-yellow" href="{{ section.settings.empty_button_1_link | default: '#' }}">{{ section.settings.empty_button_1_label }} <svg class="icon icon--14" aria-hidden="true"><use href="#icon-arrow"></use></svg></a>
+                {%- endif -%}
+                {%- if section.settings.empty_button_2_label != blank -%}
+                  <a class="btn btn-yellow" href="{{ section.settings.empty_button_2_link | default: '#' }}">{{ section.settings.empty_button_2_label }} <svg class="icon icon--14" aria-hidden="true"><use href="#icon-arrow"></use></svg></a>
+                {%- endif -%}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Basket",
+  "enabled_on": {
+    "templates": ["cart"]
+  },
+  "blocks": [
+    {
+      "type": "@app"
+    }
+  ],
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Your basket"
+    },
+    {
+      "type": "text",
+      "id": "continue_label",
+      "label": "Continue shopping label",
+      "default": "Continue shopping"
+    },
+    {
+      "type": "url",
+      "id": "continue_link",
+      "label": "Continue shopping link"
+    },
+    {
+      "type": "header",
+      "content": "Order summary"
+    },
+    {
+      "type": "text",
+      "id": "summary_heading",
+      "label": "Heading",
+      "default": "Order summary"
+    },
+    {
+      "type": "text",
+      "id": "delivery_label",
+      "label": "Delivery line",
+      "default": "Delivery to UK mainland"
+    },
+    {
+      "type": "text",
+      "id": "delivery_value",
+      "label": "Delivery line value",
+      "default": "Free"
+    },
+    {
+      "type": "text",
+      "id": "vat_note",
+      "label": "Note beside the total",
+      "default": "inc. VAT"
+    },
+    {
+      "type": "text",
+      "id": "summary_note",
+      "label": "Note under the button",
+      "default": "Discount codes and delivery options are added at checkout."
+    },
+    {
+      "type": "header",
+      "content": "Suggested products"
+    },
+    {
+      "type": "text",
+      "id": "suggestions_heading",
+      "label": "Heading",
+      "default": "Complete the job"
+    },
+    {
+      "type": "header",
+      "content": "Empty basket"
+    },
+    {
+      "type": "text",
+      "id": "empty_heading",
+      "label": "Heading",
+      "default": "Your basket is empty"
+    },
+    {
+      "type": "textarea",
+      "id": "empty_text",
+      "label": "Text",
+      "default": "Start with our cleaners and sealers, or tell us your surface and we’ll show you the products that fit."
+    },
+    {
+      "type": "text",
+      "id": "empty_button_1_label",
+      "label": "First button label",
+      "default": "Shop cleaners"
+    },
+    {
+      "type": "url",
+      "id": "empty_button_1_link",
+      "label": "First button link"
+    },
+    {
+      "type": "text",
+      "id": "empty_button_2_label",
+      "label": "Second button label",
+      "default": "Shop sealers"
+    },
+    {
+      "type": "url",
+      "id": "empty_button_2_link",
+      "label": "Second button link"
+    }
+  ]
+}
+{% endschema %}

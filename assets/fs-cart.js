@@ -1,20 +1,29 @@
-// Floorseal basket: the count in the header and the basket drawer.
+// Floorseal basket: the count in the header, the basket drawer and the basket page.
 //
-// Markup and hooks: sections/fs-header.liquid ([data-basket-button], [data-basket-badge]) and
-// sections/fs-basket-drawer.liquid ([data-basket-drawer] and the hooks listed in its comment).
+// Markup and hooks: sections/fs-header.liquid ([data-basket-button], [data-basket-badge]),
+// sections/fs-basket-drawer.liquid ([data-basket-drawer]) and sections/fs-basket.liquid
+// ([data-basket-page]); the hooks inside them are listed in each section's comment.
 //
 // Horizon's product form adds to the cart without a page load and announces it with Shopify's
 // standard "cart lines update" event. This listens for that, redraws the drawer and opens it.
-// Changes made inside the drawer (quantity, remove, add a suggested product) go to Shopify's
-// cart endpoints from here. Every request asks Shopify to send the drawer's section back
-// already rendered, so the drawer is always drawn by Liquid, never by this script.
+// Changes made inside the drawer or the basket page (quantity, remove, add a suggested
+// product) go to Shopify's cart endpoints from here. Every request asks Shopify to send the
+// sections back already rendered, so both are always drawn by Liquid, never by this script.
+// On the basket page the drawer is there too, so a change in one redraws the other.
 //
 // Horizon's own cart drawer and cart items components are not used: they are built around
 // Horizon's dialog and row markup.
 import { StandardEvents } from '@shopify/events';
 
 const drawer = /** @type {HTMLElement | null} */ (document.querySelector('[data-basket-drawer]'));
-const sectionId = drawer?.dataset.sectionId ?? '';
+const page = /** @type {HTMLElement | null} */ (document.querySelector('[data-basket-page]'));
+
+// Each part that is redrawn: its container, and the element inside it that is swapped
+const parts = [
+  { container: drawer, content: '[data-basket-drawer-content]' },
+  { container: page, content: '[data-basket-page-content]' },
+].filter((part) => part.container?.dataset.sectionId);
+const sectionIds = parts.map((part) => part.container?.dataset.sectionId ?? '');
 
 /** @param {number} quantity */
 function setBadge(quantity) {
@@ -30,44 +39,71 @@ function setBadge(quantity) {
 }
 
 /**
- * Swaps the drawer's contents for the section HTML Shopify sent back, and updates the count.
- * @param {string | undefined} html - The rendered section (the whole section wrapper).
+ * Swaps each part's contents for the section HTML Shopify sent back, and updates the count.
+ * @param {Record<string, string | undefined> | undefined} sections - Rendered sections by id.
+ * @returns {boolean} Whether every part was redrawn.
  */
-function draw(html) {
-  if (!drawer || !html) return;
+function draw(sections) {
+  let complete = true;
 
-  const fresh = new DOMParser().parseFromString(html, 'text/html').querySelector('[data-basket-drawer-content]');
-  const current = drawer.querySelector('[data-basket-drawer-content]');
+  for (const { container, content } of parts) {
+    const html = sections?.[container?.dataset.sectionId ?? ''];
+    const fresh = html ? new DOMParser().parseFromString(html, 'text/html').querySelector(content) : null;
+    const current = container?.querySelector(content);
 
-  if (!(fresh instanceof HTMLElement) || !current) return;
+    if (!(fresh instanceof HTMLElement) || !current) {
+      complete = false;
+      continue;
+    }
 
-  current.replaceWith(fresh);
-  setBadge(Number(fresh.dataset.itemCount) || 0);
+    // Keep the keyboard where it was when the part it was in is replaced
+    const active = document.activeElement;
+    const key = active instanceof HTMLElement ? active.closest('[data-basket-key]')?.getAttribute('data-basket-key') : null;
+    const name = active instanceof HTMLElement ? active.getAttribute('name') : null;
+    const hadFocus = current.contains(active);
+
+    current.replaceWith(fresh);
+    setBadge(Number(fresh.dataset.itemCount) || 0);
+
+    if (hadFocus && key && name) {
+      for (const line of fresh.querySelectorAll('[data-basket-key]')) {
+        if (line.getAttribute('data-basket-key') !== key) continue;
+
+        const again = line.querySelector(`[name="${name}"]`);
+
+        if (again instanceof HTMLElement) again.focus({ preventScroll: true });
+      }
+    }
+  }
+
+  return complete;
 }
 
-/** Asks Shopify for the drawer as it is now. Used after something else changed the cart. */
+/** Asks Shopify for the basket as it is now. Used after something else changed the cart. */
 async function refresh() {
   try {
-    if (!sectionId) {
+    if (!sectionIds.length) {
       const cart = await (await fetch(`${Theme.routes.cart_url}.js`)).json();
 
       setBadge(Number(cart.item_count) || 0);
       return;
     }
 
-    const response = await fetch(`${window.location.pathname}?sections=${encodeURIComponent(sectionId)}`);
-    const sections = await response.json();
+    const response = await fetch(`${window.location.pathname}?sections=${encodeURIComponent(sectionIds.join(','))}`);
 
-    draw(sections[sectionId]);
+    draw(await response.json());
   } catch (error) {
-    // The drawer is a convenience: if it can't be redrawn, the basket page still works
+    // Redrawing is a convenience: if it fails, the basket page still works as a form
     console.warn('[fs-cart] Could not refresh the basket', error);
   }
 }
 
-/** @param {string} message */
-function showError(message) {
-  const element = drawer?.querySelector('[data-basket-error]');
+/**
+ * @param {Element | null} container - The drawer or the page the change was made in.
+ * @param {string} message
+ */
+function showError(container, message) {
+  const element = container?.querySelector('[data-basket-error]');
 
   if (!(element instanceof HTMLElement)) return;
 
@@ -76,39 +112,36 @@ function showError(message) {
 }
 
 /**
- * Sends a change to one of Shopify's cart endpoints and redraws the drawer from the reply.
+ * Sends a change to one of Shopify's cart endpoints and redraws from the reply.
+ * @param {HTMLElement} container - The drawer or the page the change was made in.
  * @param {string} url
  * @param {Record<string, unknown>} body
  */
-async function send(url, body) {
-  drawer?.setAttribute('aria-busy', 'true');
+async function send(container, url, body) {
+  container.setAttribute('aria-busy', 'true');
 
   try {
     const response = await fetch(url, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-      body: JSON.stringify({ ...body, sections: sectionId, sections_url: window.location.pathname }),
+      body: JSON.stringify({ ...body, sections: sectionIds.join(','), sections_url: window.location.pathname }),
     });
     const result = await response.json();
 
     if (!response.ok) {
-      // Shopify explains why (for example, not enough stock). Show the drawer as the cart
-      // really is, then the reason.
+      // Shopify explains why (for example, not enough stock). Show the basket as it really
+      // is, then the reason.
       await refresh();
-      showError(result.description || result.message || 'Sorry, that could not be updated.');
+      showError(container, result.description || result.message || 'Sorry, that could not be updated.');
       return;
     }
 
-    if (result.sections?.[sectionId]) {
-      draw(result.sections[sectionId]);
-    } else {
-      await refresh();
-    }
+    if (!draw(result.sections)) await refresh();
   } catch (error) {
     console.warn('[fs-cart] Basket request failed', error);
     await refresh();
   } finally {
-    drawer?.removeAttribute('aria-busy');
+    container.removeAttribute('aria-busy');
   }
 }
 
@@ -135,10 +168,12 @@ document.addEventListener(StandardEvents.cartLinesUpdate, (event) => {
   }
 });
 
-if (drawer) {
+for (const { container } of parts) {
+  if (!container) continue;
+
   // A quantity was changed (typed, or stepped by the minus and plus buttons, which
   // js/custom/product.js handles and reports as a change)
-  drawer.addEventListener('change', (event) => {
+  container.addEventListener('change', (event) => {
     const input = event.target;
 
     if (!(input instanceof HTMLInputElement) || input.name !== 'updates[]') return;
@@ -149,10 +184,10 @@ if (drawer) {
 
     const quantity = Math.max(1, Math.floor(Number(input.value)) || 1);
 
-    send(`${Theme.routes.cart_change_url}.js`, { id: line.dataset.basketKey, quantity });
+    send(container, `${Theme.routes.cart_change_url}.js`, { id: line.dataset.basketKey, quantity });
   });
 
-  drawer.addEventListener('click', (event) => {
+  container.addEventListener('click', (event) => {
     if (!(event.target instanceof Element)) return;
 
     // "Remove": the link works on its own (it is the line's remove URL); here it is done
@@ -165,7 +200,7 @@ if (drawer) {
       if (!line) return;
 
       event.preventDefault();
-      send(`${Theme.routes.cart_change_url}.js`, { id: line.dataset.basketKey, quantity: 0 });
+      send(container, `${Theme.routes.cart_change_url}.js`, { id: line.dataset.basketKey, quantity: 0 });
       return;
     }
 
@@ -173,7 +208,7 @@ if (drawer) {
     const add = /** @type {HTMLElement | null} */ (event.target.closest('[data-basket-add]'));
 
     if (add) {
-      send(Theme.routes.cart_add_url, { items: [{ id: Number(add.dataset.basketAdd), quantity: 1 }] });
+      send(container, Theme.routes.cart_add_url, { items: [{ id: Number(add.dataset.basketAdd), quantity: 1 }] });
     }
   });
 }
