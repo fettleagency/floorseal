@@ -1,0 +1,221 @@
+{%- comment -%}
+  Basket drawer: slides in from the right over the dimmed page after "Add to basket".
+  A Bootstrap offcanvas. The header and footer stay put while the items scroll; the cross, the
+  dimmed page and Escape close it. Markup and classes are from source/assets/static/product.html
+  ("Basket drawer"); styles are _basket.scss.
+
+  It is in the layout (layout/floorseal.liquid), so it is on every page.
+
+  How it works (assets/fs-cart.js)
+  - Everything inside [data-basket-drawer-content] is redrawn whenever the basket changes: the
+    script asks Shopify for this section again and swaps that part in. The offcanvas element
+    itself and its title are never replaced, so the drawer stays open while it updates.
+  - Adding from a product page opens the drawer.
+  - Changing a quantity or pressing "Remove" updates that line (hooks: data-basket-key on the
+    line, data-basket-remove on the link).
+  - The plus button on a "Complete the job" product adds one of it (data-basket-add holds the
+    variant id).
+  Without JavaScript it still works as a form: the quantities post to /cart as updates[], the
+  Checkout button is that form's name="checkout", and "Remove" is the line's own remove link.
+
+  "Complete the job" lists up to two products that go with what is in the basket and are not
+  already in it:
+  1. first, the products chosen on any product in the basket (its override: the product's
+     complementary products, set in the Search & Discovery app);
+  2. then, if there is room, the default for each remaining line's primary collection
+     (collection metafield custom.complete_the_job).
+  A product with an override does not also bring in its collection's default.
+  The plus button adds the first size that is in stock and is not a sample.
+
+  Not designed: an error message (shown as plain text when Shopify refuses a change, for
+  example when there is not enough stock).
+{%- endcomment -%}
+
+<div
+  class="offcanvas offcanvas-end basket-drawer"
+  id="basketDrawer"
+  tabindex="-1"
+  aria-labelledby="basketDrawerTitle"
+  data-basket-drawer
+  data-section-id="{{ section.id }}"
+>
+  <div class="offcanvas-header basket-drawer__header">
+    <h2 class="offcanvas-title collection-filters__title" id="basketDrawerTitle">{{ section.settings.heading }}</h2>
+    <button class="collection-filters__close" type="button" data-bs-dismiss="offcanvas" aria-label="Close basket">
+      <svg class="icon icon--24" aria-hidden="true"><use href="#icon-close"></use></svg>
+    </button>
+  </div>
+
+  <div class="basket-drawer__content" data-basket-drawer-content data-item-count="{{ cart.item_count }}">
+    <form class="offcanvas-body basket-drawer__body" id="basketDrawerForm" action="{{ routes.cart_url }}" method="post">
+      <p class="basket-drawer__empty" role="alert" data-basket-error hidden></p>
+
+      {%- if cart.item_count > 0 -%}
+        <ul class="basket-items__list basket-drawer__items">
+          {%- for item in cart.items -%}
+            <li class="basket-item basket-item--drawer" data-basket-key="{{ item.key }}">
+              <a class="basket-item__image" href="{{ item.url }}" tabindex="-1" aria-hidden="true">
+                {%- if item.image != blank -%}
+                  {{ item.image | image_url: width: 160, height: 160, crop: 'center' | image_tag: alt: '', loading: 'lazy' }}
+                {%- endif -%}
+              </a>
+              <div class="basket-item__info">
+                <h3 class="basket-item__title"><a href="{{ item.url }}">{{ item.product.title }}</a></h3>
+                {%- unless item.product.has_only_default_variant -%}
+                  <p class="basket-item__option">{{ item.variant.title }}</p>
+                {%- endunless -%}
+              </div>
+              <div class="quantity-selector quantity-selector--basket">
+                <button type="button" name="minus" aria-label="Decrease quantity of {{ item.product.title | escape }}">–</button>
+                <input type="number" name="updates[]" value="{{ item.quantity }}" min="1" step="1" inputmode="numeric" aria-label="Quantity of {{ item.product.title | escape }}">
+                <button type="button" name="plus" aria-label="Increase quantity of {{ item.product.title | escape }}">+</button>
+              </div>
+              <a class="basket-item__remove" href="{{ item.url_to_remove }}" data-basket-remove aria-label="Remove {{ item.product.title | escape }}">Remove</a>
+              <p class="basket-item__total"><span class="visually-hidden">Total </span><span>{{ item.final_line_price | money }}</span></p>
+            </li>
+          {%- endfor -%}
+        </ul>
+
+        {%- liquid
+          # Products to suggest: collected from each line, skipping anything already in the basket
+          assign in_basket = cart.items | map: 'product_id'
+          assign shown_ids = ''
+          assign shown = 0
+          assign limit = section.settings.accessories
+        -%}
+        {%- capture accessories -%}
+          {%- comment -%}
+            Two passes over the basket. First the products chosen on a product itself (its
+            override), for every line. Then, in any slots still free, the collection defaults
+            of the lines that have no override. So an override always wins, whichever order
+            things were added in.
+          {%- endcomment -%}
+          {%- assign passes = 'override,default' | split: ',' -%}
+          {%- for pass in passes -%}
+          {%- for item in cart.items -%}
+            {%- liquid
+              assign own = item.product.metafields['shopify--discovery--product_recommendation'].complementary_products.value
+              if pass == 'override'
+                assign suggestions = own
+              elsif own != blank
+                continue
+              else
+                capture primary_handle
+                  render 'fs-primary-collection-handle', product: item.product
+                endcapture
+                assign primary_handle = primary_handle | strip
+                assign suggestions = collections[primary_handle].metafields.custom.complete_the_job.value
+              endif
+            -%}
+            {%- for accessory in suggestions -%}
+              {%- liquid
+                if shown >= limit
+                  break
+                endif
+                assign marker = '|' | append: accessory.id | append: '|'
+                if in_basket contains accessory.id or shown_ids contains marker
+                  continue
+                endif
+
+                assign add_variant = nil
+                for variant in accessory.variants
+                  assign variant_title = variant.title | downcase
+                  if variant.available == false
+                    continue
+                  endif
+                  if variant_title contains 'sample' and accessory.variants.size > 1
+                    continue
+                  endif
+                  assign add_variant = variant
+                  break
+                endfor
+                if add_variant == nil
+                  continue
+                endif
+
+                assign shown_ids = shown_ids | append: marker
+                assign shown = shown | plus: 1
+              -%}
+              <li class="basket-accessory">
+                {%- if accessory.featured_image != blank -%}
+                  {{ accessory.featured_image | image_url: width: 128, height: 128, crop: 'center' | image_tag: class: 'basket-accessory__image', alt: '', loading: 'lazy' }}
+                {%- endif -%}
+                <div class="basket-accessory__info">
+                  <h4 class="basket-accessory__title"><a href="{{ accessory.url }}">{{ accessory.title }}</a></h4>
+                  <p class="basket-accessory__price">{{ add_variant.price | money }}</p>
+                </div>
+                <button class="basket-accessory__add" type="button" data-basket-add="{{ add_variant.id }}" aria-label="Add {{ accessory.title | escape }} to basket">
+                  <svg class="icon" aria-hidden="true"><use href="#icon-plus"></use></svg>
+                </button>
+              </li>
+            {%- endfor -%}
+          {%- endfor -%}
+          {%- endfor -%}
+        {%- endcapture -%}
+        {%- assign accessories = accessories | strip -%}
+        {%- if accessories != blank -%}
+          <div class="basket-drawer__more">
+            <h3 class="basket-drawer__heading">{{ section.settings.accessories_heading }}</h3>
+            <ul class="basket-drawer__accessories">
+              {{ accessories }}
+            </ul>
+          </div>
+        {%- endif -%}
+      {%- else -%}
+        <p class="basket-drawer__empty">{{ section.settings.empty_text }}</p>
+      {%- endif -%}
+    </form>
+
+    {%- if cart.item_count > 0 -%}
+      <div class="basket-drawer__footer">
+        <p class="basket-drawer__subtotal"><span>Subtotal</span> <span>{{ cart.total_price | money }}</span></p>
+        {%- if section.settings.note != blank -%}
+          <p class="basket-drawer__note">{{ section.settings.note }}</p>
+        {%- endif -%}
+        <button class="btn btn-yellow" type="submit" name="checkout" form="basketDrawerForm">Checkout</button>
+        <a class="btn btn-outline-yellow" href="{{ routes.cart_url }}">View basket</a>
+      </div>
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Basket drawer",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Added to your basket"
+    },
+    {
+      "type": "text",
+      "id": "note",
+      "label": "Note under the subtotal",
+      "default": "Free UK mainland delivery. Prices include VAT."
+    },
+    {
+      "type": "text",
+      "id": "empty_text",
+      "label": "Empty basket text",
+      "default": "Your basket is empty."
+    },
+    {
+      "type": "text",
+      "id": "accessories_heading",
+      "label": "Suggested products heading",
+      "default": "Complete the job"
+    },
+    {
+      "type": "range",
+      "id": "accessories",
+      "label": "Suggested products to show",
+      "min": 0,
+      "max": 4,
+      "step": 1,
+      "default": 2
+    }
+  ]
+}
+{% endschema %}

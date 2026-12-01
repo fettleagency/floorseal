@@ -6,6 +6,8 @@
   - The stylesheet is the Floorseal build (assets/fs-main.css, compiled from source/ with
     `npm run build:theme`). Horizon's base.css and its theme style variables are NOT loaded.
   - The header and footer are the Floorseal sections, not Horizon's section groups.
+  - The basket drawer is the Floorseal section (sections/fs-basket-drawer.liquid), run by
+    assets/fs-cart.js. Horizon's cart drawer is not used: its scripts are tied to its own markup.
   - Bootstrap and the Floorseal scripts (fs-lib.js, fs-script.js) load at the end of the body.
 
   What is kept from Horizon: snippets/scripts.liquid. It sets up the import map, the Theme
@@ -44,6 +46,8 @@
     </main>
 
     {% section 'fs-footer' %}
+
+    {% section 'fs-basket-drawer' %}
 
     <script src="{{ 'fs-lib.js' | asset_url }}" defer></script>
     <script src="{{ 'fs-script.js' | asset_url }}" defer></script>

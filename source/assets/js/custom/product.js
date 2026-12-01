@@ -32,19 +32,22 @@
             slider.mount();
         });
 
-        // 2. Quantity: the minus and plus buttons step the number, never below its minimum
-        document.querySelectorAll('.quantity-selector').forEach(function (selector) {
-            var input = selector.querySelector('input');
+        // 2. Quantity: the minus and plus buttons step the number, never below its minimum.
+        //    Handled from the document, so it also works for quantity boxes added to the page
+        //    later (the basket drawer's rows are redrawn each time the basket changes).
+        document.addEventListener('click', function (event) {
+            var button = event.target.closest('.quantity-selector button');
 
-            selector.querySelectorAll('button').forEach(function (button) {
-                button.addEventListener('click', function () {
-                    var min = Number(input.min) || 1;
-                    var value = (Number(input.value) || min) + (button.name === 'plus' ? 1 : -1);
+            if (!button) {
+                return;
+            }
 
-                    input.value = Math.max(min, value);
-                    input.dispatchEvent(new Event('change', { bubbles: true }));
-                });
-            });
+            var input = button.closest('.quantity-selector').querySelector('input');
+            var min = Number(input.min) || 1;
+            var value = (Number(input.value) || min) + (button.name === 'plus' ? 1 : -1);
+
+            input.value = Math.max(min, value);
+            input.dispatchEvent(new Event('change', { bubbles: true }));
         });
 
         // 3. Size: the price under the options follows the chosen size.

@@ -71,3 +71,11 @@ product-price {
 .faq__answer.rte > * + * {
   margin-top: 8px;
 }
+
+// ----- Basket drawer -----
+// Everything in the drawer below its title is redrawn when the basket changes, so it sits in
+// one wrapper that the script can replace. The wrapper must not be a box of its own: the
+// scrolling body and the footer have to stay items of the drawer's column.
+.basket-drawer__content {
+  display: contents;
+}

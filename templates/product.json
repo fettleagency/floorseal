@@ -20,7 +20,7 @@
     "aftercare": { "type": "fs-product-aftercare", "settings": {} },
     "faqs": { "type": "fs-product-faqs", "settings": {} },
     "guides": { "type": "fs-product-guides", "settings": {} },
-    "complete-job": { "type": "fs-product-complete-job", "settings": {} },
+    "complete-job": { "type": "fs-product-complete-job", "settings": { "collection": "accessories" } },
     "site-reviews": { "type": "fs-reviews", "settings": {} }
   },
   "order": [
