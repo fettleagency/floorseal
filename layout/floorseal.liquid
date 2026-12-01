@@ -1,0 +1,51 @@
+{%- comment -%}
+  The Floorseal layout. A template opts in with "layout": "floorseal" in its JSON, so templates
+  move over from Horizon one at a time; anything still on layout/theme.liquid is untouched.
+
+  What is different from Horizon's layout (layout/theme.liquid):
+  - The stylesheet is the Floorseal build (assets/fs-main.css, compiled from source/ with
+    `npm run build:theme`). Horizon's base.css and its theme style variables are NOT loaded.
+  - The header and footer are the Floorseal sections, not Horizon's section groups.
+  - Bootstrap and the Floorseal scripts (fs-lib.js, fs-script.js) load at the end of the body.
+
+  What is kept from Horizon: snippets/scripts.liquid. It sets up the import map, the Theme
+  global (routes and translations) and the component scripts that Shopify-driven parts use
+  (product form, variant picker, cart). Those find their elements by `ref` attributes and
+  custom element names, not by Horizon's CSS classes, so they run on the Floorseal markup.
+{%- endcomment -%}
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}" dir="{{ request.locale.direction | default: 'ltr' }}">
+  <head>
+    {%- if settings.favicon != blank -%}
+      <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 32, height: 32 }}">
+    {%- endif -%}
+
+    {%- render 'meta-tags' -%}
+
+    <link rel="preload" href="{{ 'rubik-latin-400-normal.woff2' | asset_url }}" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="{{ 'rubik-latin-600-normal.woff2' | asset_url }}" as="font" type="font/woff2" crossorigin>
+    {{ 'fs-main.css' | asset_url | stylesheet_tag: preload: true }}
+
+    {%- render 'scripts' -%}
+    <script src="{{ 'fs-cart.js' | asset_url }}" type="module"></script>
+
+    {{ content_for_header }}
+  </head>
+
+  <body>
+    {%- render 'fs-icons' -%}
+
+    <a class="visually-hidden-focusable" href="#MainContent">Skip to content</a>
+
+    {% section 'fs-header' %}
+
+    <main id="MainContent" data-template="{{ template }}">
+      {{ content_for_layout }}
+    </main>
+
+    {% section 'fs-footer' %}
+
+    <script src="{{ 'fs-lib.js' | asset_url }}" defer></script>
+    <script src="{{ 'fs-script.js' | asset_url }}" defer></script>
+  </body>
+</html>

@@ -1,0 +1,10 @@
+// Theme-only styles: things that only exist once the pages run inside Shopify.
+// Imported by theme.scss (the theme build), not by screen.scss (the static pages).
+
+// Shopify wraps every section in its own element. A section whose content is missing
+// (a product with no FAQs, no video, no aftercare...) outputs nothing, and its wrapper must
+// then take no space. This matters most for the sections whose wrapper is the styled
+// element itself (.how-to-use, .aftercare, .product-reviews: see their schema).
+.shopify-section:not(:has(*)) {
+  display: none;
+}

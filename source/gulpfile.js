@@ -7,24 +7,45 @@ const browserSync = require('browser-sync').create();
 const { ESLint } = require('eslint');
 const { dest } = require('gulp');
 
-// Static build: everything compiles into source/dist and Browsersync serves it.
-// When the templates move into the theme, set bases.dist to '../assets/' and
-// every entry in out to '' (Shopify's assets folder is flat, no subfolders),
-// and set maps to false so .map files don't end up in the theme.
-const maps = true;
+// Two targets.
+// Static (default): everything compiles into source/dist and Browsersync serves it.
+// Theme (`npm run build:theme`, which sets FS_TARGET=theme): compiles straight into the
+// Shopify theme's assets folder. That folder is flat (no subfolders), so every output
+// folder is '', the files are prefixed fs- to keep them apart from Horizon's own assets,
+// and no .map files are written. basket.js is left out: it only fakes the cart on the
+// static pages, and the theme's own cart scripts do that job.
+const theme = process.env.FS_TARGET === 'theme';
+const maps = !theme;
 
 let bases = {
         app: 'assets/',
-        dist: 'dist/'
+        dist: theme ? '../assets/' : 'dist/'
     },
-    out = {
+    out = theme ? {
+        styles: '',
+        scripts: '',
+        images: '',
+        fonts: ''
+    } : {
         styles: 'styles/',
         scripts: 'scripts/',
         images: 'images/',
         fonts: 'fonts/'
     },
+    names = theme ? {
+        styles: 'fs-main.css',
+        scripts: 'fs-script.js',
+        libs: 'fs-lib.js'
+    } : {
+        styles: 'main.css',
+        scripts: 'script.js',
+        libs: 'lib.js'
+    },
     paths = {
-        scripts: [
+        scripts: theme ? [
+            'js/custom/*.js',
+            '!js/custom/basket.js'
+        ] : [
             'js/custom/*.js'
         ],
         // Order matters. A library listed here must be installed (npm i <name>),
@@ -35,8 +56,9 @@ let bases = {
             'node_modules/@splidejs/splide-extension-auto-scroll/dist/js/splide-extension-auto-scroll.js',
             // 'node_modules/numeral/min/numeral.min.js'
         ],
+        // theme.scss is screen.scss with the font path set for the flat assets folder
         styles: [
-            'scss/screen.scss'
+            theme ? 'scss/theme.scss' : 'scss/screen.scss'
         ],
         // Font files: anything in assets/fonts, plus the weights we use from npm packages.
         // If you add a weight here, add it to scss/_configs/_fonts.scss too.
@@ -53,7 +75,9 @@ let bases = {
 // Custom js lint (rules in eslint.config.js). Reports problems, never stops the build.
 gulp.task('lint', async function() {
     const eslint = new ESLint({ errorOnUnmatchedPattern: false });
-    const results = await eslint.lintFiles(paths.scripts.map(function(glob) {
+    const results = await eslint.lintFiles(paths.scripts.filter(function(glob) {
+        return glob.charAt(0) !== '!';
+    }).map(function(glob) {
         return bases.app + glob;
     }));
     const formatter = await eslint.loadFormatter('stylish');
@@ -70,7 +94,7 @@ gulp.task('scripts', function() {
             console.error('[scripts] ' + e.toString());
             this.emit('end');
         }))
-        .pipe(concat('script.js'))
+        .pipe(concat(names.scripts))
         .pipe(dest(bases.dist + out.scripts, { sourcemaps: maps ? '.' : false }));
 });
 
@@ -78,7 +102,7 @@ gulp.task('scripts', function() {
 gulp.task('scripts_lib', function() {
     return gulp.src(paths.libs)
         .pipe(uglify({ output: { max_line_len: 120000 } }))
-        .pipe(concat('lib.js'))
+        .pipe(concat(names.libs))
         .pipe(dest(bases.dist + out.scripts));
 });
 
@@ -86,7 +110,7 @@ gulp.task('scripts_lib', function() {
 gulp.task('styles', function() {
     return gulp.src(paths.styles, { cwd: bases.app, allowEmpty: true, sourcemaps: maps })
         .pipe(sass().on('error', sass.logError))
-        .pipe(concat('main.css'))
+        .pipe(concat(names.styles))
         .pipe(cleanCSS({ level: { 1: { specialComments: 0 } } }))
         .pipe(dest(bases.dist + out.styles, { sourcemaps: maps ? '.' : false }));
 });

@@ -10,7 +10,19 @@ Thumbs.db
 .env
 .env.*
 
+# Database dumps (raw or sanitised) never go in the repo
+/data/
+*.sql
+*.sql.gz
+
 # Node / front-end build (source/)
 node_modules/
 npm-debug.log*
 source/dist/
+
+# Claude Code local config
+.claude/
+
+# Python
+__pycache__/
+*.pyc

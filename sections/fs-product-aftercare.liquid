@@ -1,0 +1,86 @@
+{%- comment -%}
+  Product page: aftercare. A white card over a full-width in-use photo, with a link.
+  Below md it is the last accordion row.
+  Markup and classes are from source/assets/static/product.html ("Aftercare"); styles are
+  _product-details.scss.
+
+  Source: an Aftercare entry (Content > Metaobjects > Aftercare: heading, text, link label,
+  link, photo, product cut-out image). Which entry is used:
+  1. the product's own, product metafield custom.aftercare, when it is filled in;
+  2. otherwise the default on the product's primary collection, collection metafield
+     custom.aftercare.
+  The section is left out when neither is set.
+
+  The wrapper is the <section class="aftercare"> itself (see the schema) so the mobile
+  ordering in _product-details.scss applies to it.
+{%- endcomment -%}
+
+{%- liquid
+  assign aftercare = product.metafields.custom.aftercare.value
+  if aftercare == blank
+    capture primary_handle
+      render 'fs-primary-collection-handle', product: product
+    endcapture
+    assign primary_handle = primary_handle | strip
+    assign aftercare = collections[primary_handle].metafields.custom.aftercare.value
+  endif
+  assign collapse_id = 'detailAftercare-' | append: section.id
+-%}
+
+{%- if aftercare != blank -%}
+  <div class="container-fluid">
+    <div class="details-row details-row--last">
+      <button class="details-toggle d-md-none" type="button" data-bs-toggle="collapse" data-bs-target="#{{ collapse_id }}" aria-expanded="false" aria-controls="{{ collapse_id }}">
+        {{ section.settings.label }}
+        <svg class="icon icon--plus" aria-hidden="true"><use href="#icon-plus"></use></svg>
+        <svg class="icon icon--minus" aria-hidden="true"><use href="#icon-minus"></use></svg>
+      </button>
+      <div class="collapse" id="{{ collapse_id }}">
+        {%- if aftercare.photo.value != blank -%}
+          {{ aftercare.photo.value | image_url: width: 2880 | image_tag: class: 'aftercare__photo', widths: '800, 1440, 2160, 2880', sizes: '100vw', alt: '', loading: 'lazy' }}
+        {%- endif -%}
+        <div class="row">
+          <div class="col-md-8 col-lg-7 col-xl-6 offset-lg-1">
+            <div class="aftercare__card">
+              <p class="overline aftercare__label">{{ section.settings.label }}</p>
+              {%- if aftercare.heading.value != blank -%}
+                <h2 class="display aftercare__title">{{ aftercare.heading.value | escape }}</h2>
+              {%- endif -%}
+              {%- if aftercare.text.value != blank -%}
+                <p class="aftercare__text">{{ aftercare.text.value | escape | newline_to_br }}</p>
+              {%- endif -%}
+              {%- if aftercare.link.value != blank and aftercare.link_label.value != blank -%}
+                <a class="btn btn-outline-yellow aftercare__link" href="{{ aftercare.link.value }}">
+                  {{ aftercare.link_label.value | escape }}
+                  <svg class="icon icon--14" aria-hidden="true"><use href="#icon-arrow"></use></svg>
+                </a>
+              {%- endif -%}
+              {%- if aftercare.cutout_image.value != blank -%}
+                {{ aftercare.cutout_image.value | image_url: width: 560 | image_tag: class: 'aftercare__products d-none d-md-block', alt: '', loading: 'lazy' }}
+              {%- endif -%}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Product: aftercare",
+  "tag": "section",
+  "class": "aftercare",
+  "enabled_on": {
+    "templates": ["product"]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Label",
+      "default": "Aftercare"
+    }
+  ]
+}
+{% endschema %}

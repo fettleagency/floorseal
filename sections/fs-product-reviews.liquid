@@ -1,0 +1,65 @@
+{%- comment -%}
+  Product page: this product's reviews. The title row, then the reviews.io widget.
+  Markup and classes are from source/assets/static/product.html ("Product reviews"); styles are
+  _product-details.scss.
+
+  The widget is the reviews.io app's block: add it to this section in the theme editor.
+  Until then only the title row shows.
+
+  This section's wrapper is the <section class="product-reviews"> itself (see "tag" and
+  "class" in the schema), because _product-details.scss moves it below "How to use" and
+  "Aftercare" on mobile, and that works on the direct children of <main>.
+{%- endcomment -%}
+
+<div class="container-fluid" id="reviews">
+  <div class="row justify-content-center">
+    <div class="col-lg-8">
+      <div class="product-reviews__header">
+        <h2 class="h3 product-reviews__title">{{ section.settings.heading }}</h2>
+        {%- if section.settings.write_link != blank -%}
+          <a class="product-reviews__write" href="{{ section.settings.write_link }}">{{ section.settings.write_label }} <svg class="icon icon--14" aria-hidden="true"><use href="#icon-arrow"></use></svg></a>
+        {%- endif -%}
+      </div>
+      {%- for block in section.blocks -%}
+        {%- if block.type == '@app' -%}
+          {% render block %}
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Product: reviews",
+  "tag": "section",
+  "class": "product-reviews",
+  "enabled_on": {
+    "templates": ["product"]
+  },
+  "blocks": [
+    {
+      "type": "@app"
+    }
+  ],
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Reviews"
+    },
+    {
+      "type": "text",
+      "id": "write_label",
+      "label": "Write a review label",
+      "default": "Write a review"
+    },
+    {
+      "type": "url",
+      "id": "write_link",
+      "label": "Write a review link"
+    }
+  ]
+}
+{% endschema %}

@@ -2117,5 +2117,43 @@
         "default": "equal-width-buttons"
       }
     ]
+  },
+  {
+    "name": "Floorseal",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Delivery notes"
+      },
+      {
+        "type": "paragraph",
+        "content": "Shown under Add to basket on product pages and in the basket."
+      },
+      {
+        "type": "text",
+        "id": "fs_delivery_note",
+        "label": "Delivery note",
+        "default": "Free UK mainland delivery"
+      },
+      {
+        "type": "text",
+        "id": "fs_delivery_note_detail",
+        "label": "Delivery note, second line",
+        "default": "1–2 working days",
+        "info": "Shown on wide screens only."
+      },
+      {
+        "type": "text",
+        "id": "fs_despatch_note",
+        "label": "Despatch note",
+        "default": "Same-day despatch"
+      },
+      {
+        "type": "text",
+        "id": "fs_despatch_note_detail",
+        "label": "Despatch note, second line",
+        "default": "Order by 1pm Mon–Fri"
+      }
+    ]
   }
 ]

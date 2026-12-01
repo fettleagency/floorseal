@@ -1,0 +1,134 @@
+{%- comment -%}
+  Product page: product details. Up to two blocks of text beside an image, on alternating sides.
+  Below md each block is an accordion row (the label is the button); from md both are open.
+  Markup and classes are from source/assets/static/product.html ("Product details"); styles are
+  _product-details.scss and the before and after slider is js/custom/product.js.
+
+  The two blocks are fixed: "What it does" and "Where to use it" (the labels are section
+  settings, the same on every product). Each block is three product metafields:
+    custom.what_it_does          rich text: a heading, then a paragraph, then bullet points
+    custom.what_it_does_image    the photo, or the "after" photo
+    custom.what_it_does_before   optional; with it the image becomes a before and after slider
+  and the same again as custom.where_to_use...
+
+  A block with no text is left out, and the section is left out when both are empty.
+  A block with text but no image of its own borrows one from the product gallery (the second
+  image for the first block, the third for the second, falling back to the main image).
+
+  The text is the product's own rich text, so it is styled by tag with the shared .rte styles
+  (_rte.scss), not with the per-element classes in the static page. TODO (Matt): the design's
+  larger lead paragraph for these blocks.
+{%- endcomment -%}
+
+{%- liquid
+  assign keys = 'what_it_does,where_to_use' | split: ','
+  assign images = product.media | where: 'media_type', 'image'
+  assign has_any = false
+  for key in keys
+    if product.metafields.custom[key] != blank
+      assign has_any = true
+    endif
+  endfor
+-%}
+
+{%- if has_any -%}
+  <section class="product-details">
+    <div class="container-fluid">
+      {%- assign shown = 0 -%}
+      {%- for key in keys -%}
+        {%- liquid
+          assign text = product.metafields.custom[key]
+          if text == blank
+            continue
+          endif
+
+          assign label = section.settings.label_1
+          if forloop.index == 2
+            assign label = section.settings.label_2
+          endif
+
+          assign image_key = key | append: '_image'
+          assign before_key = key | append: '_before'
+          assign image = product.metafields.custom[image_key].value
+          assign before = product.metafields.custom[before_key].value
+          if image == blank
+            assign before = nil
+            assign image = images[forloop.index].preview_image | default: product.featured_image
+          endif
+
+          assign copy_id = 'detailCopy-' | append: section.id | append: '-' | append: forloop.index
+          assign media_id = 'detailMedia-' | append: section.id | append: '-' | append: forloop.index
+          assign shown = shown | plus: 1
+          assign image_first = false
+          assign shown_is_even = shown | modulo: 2
+          if shown_is_even == 0
+            assign image_first = true
+          endif
+        -%}
+        <div class="product-detail details-row">
+          <button class="details-toggle d-md-none" type="button" data-bs-toggle="collapse" data-bs-target="#{{ copy_id }}, #{{ media_id }}" aria-expanded="false" aria-controls="{{ copy_id }} {{ media_id }}">
+            {{ label }}
+            <svg class="icon icon--plus" aria-hidden="true"><use href="#icon-plus"></use></svg>
+            <svg class="icon icon--minus" aria-hidden="true"><use href="#icon-minus"></use></svg>
+          </button>
+          <div class="row align-items-center product-detail__row">
+            <div class="col-md-6 col-lg-5{% if image_first %} offset-lg-1{% endif %} collapse" id="{{ copy_id }}">
+              <div class="product-detail__copy">
+                <p class="overline product-detail__label d-none d-md-block">{{ label }}</p>
+                <div class="rte">
+                  {{ text | metafield_tag }}
+                </div>
+              </div>
+            </div>
+            <div class="col-md-6{% if image_first %} order-md-first{% else %} offset-lg-1{% endif %} collapse" id="{{ media_id }}">
+              <div class="product-detail__media">
+                {%- if image != blank and before != blank -%}
+                  <div class="compare" data-compare>
+                    {{ image | image_url: width: 1500 | image_tag: class: 'compare__image', widths: '500, 800, 1100, 1500', sizes: '(min-width: 768px) 50vw, 100vw', alt: 'After treatment', loading: 'lazy' }}
+                    <div class="compare__before">
+                      {{ before | image_url: width: 1500 | image_tag: class: 'compare__image', widths: '500, 800, 1100, 1500', sizes: '(min-width: 768px) 50vw, 100vw', alt: 'Before treatment', loading: 'lazy' }}
+                    </div>
+                    <span class="overline compare__label compare__label--before">Before</span>
+                    <span class="overline compare__label compare__label--after">After</span>
+                    <input class="compare__range" type="range" min="0" max="100" value="50" aria-label="Slide to compare the before and after photos">
+                    <span class="compare__divider" aria-hidden="true">
+                      <span class="compare__handle">
+                        <svg class="icon" aria-hidden="true"><use href="#icon-chevron-down"></use></svg>
+                        <svg class="icon" aria-hidden="true"><use href="#icon-chevron-down"></use></svg>
+                      </span>
+                    </span>
+                  </div>
+                {%- elsif image != blank -%}
+                  {{ image | image_url: width: 1500 | image_tag: class: 'product-detail__image', widths: '500, 800, 1100, 1500', sizes: '(min-width: 768px) 50vw, 100vw', alt: '', loading: 'lazy' }}
+                {%- endif -%}
+              </div>
+            </div>
+          </div>
+        </div>
+      {%- endfor -%}
+    </div>
+  </section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Product: details",
+  "enabled_on": {
+    "templates": ["product"]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "label_1",
+      "label": "First block label",
+      "default": "What it does"
+    },
+    {
+      "type": "text",
+      "id": "label_2",
+      "label": "Second block label",
+      "default": "Where to use it"
+    }
+  ]
+}
+{% endschema %}

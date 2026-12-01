@@ -1,0 +1,6 @@
+// Entry point for the Shopify theme build (`npm run build:theme`).
+// The theme's assets folder is flat, so the fonts sit beside the stylesheet.
+$font-path: "";
+
+@import "screen";
+@import "_layout/theme";

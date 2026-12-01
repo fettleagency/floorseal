@@ -54,7 +54,11 @@
 
             form.querySelectorAll('.size-option__input').forEach(function (input) {
                 input.addEventListener('change', function () {
-                    amount.textContent = input.dataset.price;
+                    // Static pages only: in the theme the sizes carry no data-price and
+                    // Shopify's variant script updates the amount.
+                    if (input.dataset.price) {
+                        amount.textContent = input.dataset.price;
+                    }
                 });
             });
         });

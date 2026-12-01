@@ -1,0 +1,80 @@
+{%- comment -%}
+  Product page: "The complete job". What to buy with this product: up to four product cards.
+  Markup and classes are from source/assets/static/product.html ("The complete job"); the card
+  is snippets/fs-product-card.liquid.
+
+  Which products show:
+  1. the product's complementary products, set per product in Shopify's Search & Discovery
+     app (stored in the shopify--discovery--product_recommendation.complementary_products
+     metafield), when there are any;
+  2. otherwise the default on the product's primary collection, collection metafield
+     custom.complete_the_job.
+  The section is left out when there are none.
+{%- endcomment -%}
+
+{%- liquid
+  assign items = product.metafields['shopify--discovery--product_recommendation'].complementary_products.value
+  capture primary_handle
+    render 'fs-primary-collection-handle', product: product
+  endcapture
+  assign primary_handle = primary_handle | strip
+  if items == blank
+    assign items = collections[primary_handle].metafields.custom.complete_the_job.value
+  endif
+-%}
+
+{%- if items != blank -%}
+  <section class="complete-job">
+    <div class="container-fluid">
+      <div class="row align-items-start section-header">
+        <div class="col-lg">
+          <h2 class="section-header__title">{{ section.settings.heading }}</h2>
+        </div>
+        {%- if section.settings.collection != blank -%}
+          <div class="col-lg-auto">
+            <a class="section-header__link" href="{{ section.settings.collection.url }}">{{ section.settings.link_label }} <svg class="icon icon--14" aria-hidden="true"><use href="#icon-arrow"></use></svg></a>
+          </div>
+        {%- endif -%}
+      </div>
+      <ul class="row product-grid">
+        {%- assign shown = 0 -%}
+        {%- for item in items -%}
+          {%- if item.id == product.id or shown >= 4 -%}{%- continue -%}{%- endif -%}
+          {%- assign shown = shown | plus: 1 -%}
+          <li class="col-6 col-lg-3">
+            {%- render 'fs-product-card', product: item, heading_tag: 'h3' -%}
+          </li>
+        {%- endfor -%}
+      </ul>
+    </div>
+  </section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Product: the complete job",
+  "enabled_on": {
+    "templates": ["product"]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "The complete job"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "\"Shop all\" link collection",
+      "info": "Usually Accessories."
+    },
+    {
+      "type": "text",
+      "id": "link_label",
+      "label": "Link label",
+      "default": "Shop all accessories"
+    }
+  ]
+}
+{% endschema %}

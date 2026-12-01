@@ -1,0 +1,131 @@
+{%- comment -%}
+  Product page: FAQs. Questions that open to show their answer. The first six show;
+  "Expand to show all" opens the rest.
+  Markup and classes are from source/assets/static/product.html ("FAQs"); styles are _faqs.scss.
+
+  Source: product metafield custom.faqs (rich text), written as a heading for each question
+  with its answer as normal text underneath. The text is split at each heading: the heading
+  becomes the question button and everything up to the next heading is the answer.
+  Any text before the first heading is ignored. The section is left out when there are no FAQs.
+
+  The questions and answers are also output as FAQPage structured data for search engines.
+{%- endcomment -%}
+
+{%- if product.metafields.custom.faqs != blank -%}
+  {%- liquid
+    capture html
+      echo product.metafields.custom.faqs | metafield_tag
+    endcapture
+    # Any heading level starts a question
+    assign html = html | replace: '<h1>', '<h3>' | replace: '</h1>', '</h3>' | replace: '<h2>', '<h3>' | replace: '</h2>', '</h3>'
+    assign chunks = html | split: '<h3>'
+    assign visible = section.settings.visible
+    assign more_id = 'faqMore-' | append: section.id
+    assign question_count = chunks.size | minus: 1
+  -%}
+
+  {%- if question_count > 0 -%}
+    <section class="faqs">
+      <div class="container-fluid">
+        <div class="row justify-content-center">
+          <div class="col-lg-10">
+            <h2 class="faqs__title">{{ section.settings.heading }}</h2>
+            <div class="faqs__list">
+              {%- for chunk in chunks offset: 1 -%}
+                {%- liquid
+                  assign parts = chunk | split: '</h3>'
+                  assign question = parts.first | strip_html | strip
+                  assign answer = chunk | remove_first: parts.first | remove_first: '</h3>'
+                  if forloop.last
+                    # the rich text wrapper's closing tag
+                    assign answer = answer | strip
+                    assign answer_size = answer.size | minus: 6
+                    assign answer_end = answer | slice: answer_size, 6
+                    if answer_end == '</div>'
+                      assign answer = answer | slice: 0, answer_size
+                    endif
+                  endif
+                  assign faq_id = 'faq-' | append: section.id | append: '-' | append: forloop.index
+                -%}
+                {%- if forloop.index0 == visible -%}
+                  <div class="collapse" id="{{ more_id }}">
+                {%- endif -%}
+                <div class="faq">
+                  <h3 class="faq__heading">
+                    <button class="faq__toggle" type="button" data-bs-toggle="collapse" data-bs-target="#{{ faq_id }}" aria-expanded="false" aria-controls="{{ faq_id }}">
+                      {{ question }}
+                      <svg class="icon icon--plus" aria-hidden="true"><use href="#icon-plus"></use></svg>
+                      <svg class="icon icon--minus" aria-hidden="true"><use href="#icon-minus"></use></svg>
+                    </button>
+                  </h3>
+                  <div class="collapse" id="{{ faq_id }}">
+                    <div class="faq__answer rte">
+                      {{ answer }}
+                    </div>
+                  </div>
+                </div>
+                {%- if forloop.last and question_count > visible -%}
+                  </div>
+                {%- endif -%}
+              {%- endfor -%}
+            </div>
+            {%- if question_count > visible -%}
+              <button class="btn btn-navy faqs__more" type="button" data-bs-toggle="collapse" data-bs-target="#{{ more_id }}" aria-expanded="false" aria-controls="{{ more_id }}">
+                <span class="faqs__more-open">Expand to show all</span>
+                <span class="faqs__more-close">Show fewer</span>
+                <svg class="icon icon--14" aria-hidden="true"><use href="#icon-arrow"></use></svg>
+              </button>
+            {%- endif -%}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {%- for chunk in chunks offset: 1 -%}
+            {%- liquid
+              assign parts = chunk | split: '</h3>'
+              assign question = parts.first | strip_html | strip
+              assign answer = chunk | remove_first: parts.first | strip_html | strip
+            -%}
+            {
+              "@type": "Question",
+              "name": {{ question | json }},
+              "acceptedAnswer": { "@type": "Answer", "text": {{ answer | json }} }
+            }{% unless forloop.last %},{% endunless %}
+          {%- endfor -%}
+        ]
+      }
+    </script>
+  {%- endif -%}
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Product: FAQs",
+  "enabled_on": {
+    "templates": ["product"]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "FAQs"
+    },
+    {
+      "type": "range",
+      "id": "visible",
+      "label": "Questions shown before \"Expand to show all\"",
+      "min": 3,
+      "max": 12,
+      "step": 1,
+      "default": 6
+    }
+  ]
+}
+{% endschema %}

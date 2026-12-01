@@ -1,0 +1,61 @@
+{%- comment -%}
+  Site-wide reviews ("What customers say"): the heading row, then the reviews.io widget.
+  Used on the product, collection, surface and Help & advice pages.
+  Markup and classes are from source/assets/static/product.html ("Site-wide reviews"); styles
+  are _reviews.scss and _section-header.scss.
+
+  The widget is the reviews.io app's block: add it to this section in the theme editor.
+  The section is left out until a block has been added, so an empty heading never shows.
+{%- endcomment -%}
+
+{%- if section.blocks.size > 0 -%}
+  <section class="reviews">
+    <div class="container-fluid">
+      <div class="row align-items-start section-header">
+        <div class="col-lg">
+          <h2 class="section-header__title">{{ section.settings.heading }}</h2>
+        </div>
+        {%- if section.settings.link != blank -%}
+          <div class="col-lg-auto">
+            <a class="section-header__link" href="{{ section.settings.link }}">{{ section.settings.link_label }} <svg class="icon icon--14" aria-hidden="true"><use href="#icon-arrow"></use></svg></a>
+          </div>
+        {%- endif -%}
+      </div>
+      {%- for block in section.blocks -%}
+        {%- if block.type == '@app' -%}
+          {% render block %}
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+  </section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Reviews",
+  "blocks": [
+    {
+      "type": "@app"
+    }
+  ],
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "What customers say"
+    },
+    {
+      "type": "text",
+      "id": "link_label",
+      "label": "Link label",
+      "default": "Read all reviews"
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "Link"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,448 @@
+{%- comment -%}
+  Site header: utility bar, logo, basket button, main menu with its two sub-menu panels, and search.
+  Ported from source/assets/static (the header is the same markup on every static page).
+
+  Wired to Shopify so far: the utility message (section setting), the logo, the account link,
+  the basket link and count, the Cleaners / Sealers / Accessories links and the search form.
+
+  STILL STATIC (links are "#"): the Surfaces panel, which will be built from the Surfaces menu
+  (parents with their sub-surfaces), the Help & advice panel, the trade sign-in link and the
+  mobile "Your account" and "More" blocks.
+{%- endcomment -%}
+<header class="site-header">
+    {%- comment -%} Utility bar: the message on its own on mobile; account and trade sign-in join it from lg up
+         (on mobile those two are in the menu, under "Your account") {%- endcomment -%}
+    <div class="site-header__utility">
+        <div class="container-fluid">
+            {%- if section.settings.utility_message != blank -%}
+        <p class="site-header__utility-message">{{ section.settings.utility_message }}</p>
+      {%- endif -%}
+            <div class="site-header__utility-links d-none d-lg-flex">
+                <a class="site-header__account" href="{{ routes.account_url }}">
+                    <svg class="icon" aria-hidden="true"><use href="#icon-account"></use></svg>
+                    Account
+                </a>
+                <a class="site-header__trade" href="#">Trade sign-in</a>
+            </div>
+        </div>
+    </div>
+    <nav class="navbar navbar-expand-lg site-header__nav" aria-label="Main">
+        <div class="container-fluid">
+            <div class="site-header__bar">
+                <button class="menu-toggle d-lg-none collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#mainMenu" aria-controls="mainMenu" aria-expanded="false" aria-label="Menu">
+                    <span class="menu-toggle__bar"></span>
+                    <span class="menu-toggle__bar"></span>
+                    <span class="menu-toggle__bar"></span>
+                </button>
+                <a class="site-header__logo" href="{{ routes.root_url }}">
+                    <img src="{{ 'floorseal-logo.svg' | asset_url }}" width="208" height="36" alt="{{ shop.name | escape }}">
+                </a>
+                {%- comment -%}
+                  The count sits inside the bag and only shows when there is something in the basket.
+                  assets/fs-cart.js keeps it in step when the cart changes without a page load.
+                {%- endcomment -%}
+                {%- liquid
+                  assign basket_label = 'Basket'
+                  if cart.item_count == 1
+                    assign basket_label = 'Basket, 1 item'
+                  elsif cart.item_count > 1
+                    assign basket_label = 'Basket, ' | append: cart.item_count | append: ' items'
+                  endif
+                -%}
+                <a class="basket-button" href="{{ routes.cart_url }}" aria-label="{{ basket_label }}" data-basket-button>
+                  <svg class="icon" aria-hidden="true"><use href="#icon-basket"></use></svg>
+                  <span class="basket-button__count" aria-hidden="true" data-basket-badge{% if cart.item_count == 0 %} hidden{% endif %}>{{ cart.item_count | at_most: 99 }}</span>
+                </a>
+            </div>
+            <div class="collapse navbar-collapse" id="mainMenu">
+                <div class="mobile-menu">
+                    <ul class="navbar-nav mobile-menu__list mobile-menu__list--main">
+                        <li class="nav-item">
+                            <a class="nav-link mobile-menu__item mobile-menu__item--lg{% if collection.handle == 'cleaners' %} active{% endif %}" href="{{ routes.collections_url }}/cleaners"{% if collection.handle == 'cleaners' %} aria-current="page"{% endif %}>
+                                Cleaners
+                                <svg class="icon d-lg-none" aria-hidden="true"><use href="#icon-chevron"></use></svg>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link mobile-menu__item mobile-menu__item--lg{% if collection.handle == 'sealers' %} active{% endif %}" href="{{ routes.collections_url }}/sealers"{% if collection.handle == 'sealers' %} aria-current="page"{% endif %}>
+                                Sealers
+                                <svg class="icon d-lg-none" aria-hidden="true"><use href="#icon-chevron"></use></svg>
+                            </a>
+                        </li>
+                        {%- comment -%} Accessories is in the mobile menu only {%- endcomment -%}
+                        <li class="nav-item d-lg-none">
+                            <a class="nav-link mobile-menu__item mobile-menu__item--lg{% if collection.handle == 'accessories' %} active{% endif %}" href="{{ routes.collections_url }}/accessories"{% if collection.handle == 'accessories' %} aria-current="page"{% endif %}>
+                                Accessories
+                                <svg class="icon d-lg-none" aria-hidden="true"><use href="#icon-chevron"></use></svg>
+                            </a>
+                        </li>
+                        {%- comment -%}
+                            Surfaces and Help & advice: one Bootstrap dropdown each, shared by mobile and desktop.
+                            - Mobile: the .dropdown-menu is the panel that slides in over the main menu, with a back row
+                              and plus/minus groups (Bootstrap Collapse; data-bs-parent keeps one group open at a time).
+                            - Desktop: the same .dropdown-menu is the full-width panel under the header. The groups are
+                              always open, in a Bootstrap .row: each li.nav-submenu__col is a .col-lg-* holding the groups
+                              stacked in it. On mobile the columns disappear (display: contents) and the groups form
+                              one list; order-1 puts Roofs and Wood & decking at the end of it.
+                            - data-bs-auto-close="outside" stops a tap on a group closing the whole panel.
+                            - Each group title is written twice: a link for desktop, a button for mobile.
+                        {%- endcomment -%}
+                        <li class="nav-item dropdown position-static">
+                            <a class="nav-link mobile-menu__item mobile-menu__item--lg" href="#" role="button" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false">
+                                Surfaces
+                                <svg class="icon d-lg-none" aria-hidden="true"><use href="#icon-chevron"></use></svg>
+                            </a>
+                            <div class="dropdown-menu nav-submenu">
+                                <div class="nav-submenu__back-row d-lg-none">
+                                    <button class="nav-submenu__back" type="button" data-submenu-back>
+                                        <svg class="icon" aria-hidden="true"><use href="#icon-back"></use></svg>
+                                        Menu
+                                    </button>
+                                    <p class="nav-submenu__title">Surfaces</p>
+                                </div>
+                                <div class="nav-submenu__body container-fluid">
+                                    <ul class="row mobile-menu__list nav-submenu__groups" id="menuSurfacesGroups">
+                                        <li class="d-lg-none">
+                                            <a class="mobile-menu__item mobile-menu__item--lg" href="#">
+                                                All surfaces
+                                                <svg class="icon d-lg-none" aria-hidden="true"><use href="#icon-chevron"></use></svg>
+                                            </a>
+                                        </li>
+                                        <li class="col-lg-3 nav-submenu__col">
+                                            <ul class="mobile-menu__list">
+                                                <li class="nav-submenu__group">
+                                                    <a class="mobile-menu__item d-none d-lg-flex" href="#">Patio &amp; paving</a>
+                                                    <button class="mobile-menu__item mobile-menu__item--lg d-lg-none collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#surfacesPatio" aria-controls="surfacesPatio" aria-expanded="false">
+                                                        Patio &amp; paving
+                                                        <svg class="icon icon--plus" aria-hidden="true"><use href="#icon-plus"></use></svg>
+                                                        <svg class="icon icon--minus" aria-hidden="true"><use href="#icon-minus"></use></svg>
+                                                    </button>
+                                                    <div class="collapse" id="surfacesPatio" data-bs-parent="#menuSurfacesGroups">
+                                                        <ul class="mobile-menu__sublist">
+                                                            <li class="d-lg-none"><a class="mobile-menu__sublink mobile-menu__sublink--all" href="#">All patio &amp; paving</a></li>
+                                                            <li><a class="mobile-menu__sublink" href="#">Indian sandstone</a></li>
+                                                            <li><a class="mobile-menu__sublink" href="#">Limestone paving</a></li>
+                                                            <li><a class="mobile-menu__sublink" href="#">Black limestone</a></li>
+                                                            <li><a class="mobile-menu__sublink" href="#">Slate paving</a></li>
+                                                            <li><a class="mobile-menu__sublink" href="#">Yorkstone &amp; flagstone</a></li>
+                                                            <li><a class="mobile-menu__sublink" href="#">Granite pavers</a></li>
+                                                            <li><a class="mobile-menu__sublink" href="#">Outdoor porcelain</a></li>
+                                                        </ul>
+                                                    </div>
+                                                </li>
+                                            </ul>
+                                        </li>
+                                        <li class="col-lg-2 nav-submenu__col">
+                                            <ul class="mobile-menu__list">
+                                                <li class="nav-submenu__group">
+                                                    <a class="mobile-menu__item d-none d-lg-flex" href="#">Driveways</a>
+                                                    <button class="mobile-menu__item mobile-menu__item--lg d-lg-none collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#surfacesDriveways" aria-controls="surfacesDriveways" aria-expanded="false">
+                                                        Driveways
+                                                        <svg class="icon icon--plus" aria-hidden="true"><use href="#icon-plus"></use></svg>
+                                                        <svg class="icon icon--minus" aria-hidden="true"><use href="#icon-minus"></use></svg>
+                                                    </button>
+                                                    <div class="collapse" id="surfacesDriveways" data-bs-parent="#menuSurfacesGroups">
+                                                        <ul class="mobile-menu__sublist">
+                                                            <li class="d-lg-none"><a class="mobile-menu__sublink mobile-menu__sublink--all" href="#">All driveways</a></li>
+                                                            <li><a class="mobile-menu__sublink" href="#">Block paving</a></li>
+                                                            <li><a class="mobile-menu__sublink" href="#">Tarmac</a></li>
+                                                            <li><a class="mobile-menu__sublink" href="#">Resin bound</a></li>
+                                                            <li><a class="mobile-menu__sublink" href="#">Concrete</a></li>
+                                                        </ul>
+                                                    </div>
+                                                </li>
+                                                <li class="nav-submenu__group order-1">
+                                                    <a class="mobile-menu__item mobile-menu__item--lg" href="#">
+                                                        Roofs
+                                                        <svg class="icon d-lg-none" aria-hidden="true"><use href="#icon-chevron"></use></svg>
+                                                    </a>
+                                                </li>
+                                            </ul>
+                                        </li>
+                                        <li class="col-lg-4 nav-submenu__col">
+                                            <ul class="mobile-menu__list">
+                                                <li class="nav-submenu__group">
+                                                    <a class="mobile-menu__item d-none d-lg-flex" href="#">Interior floors &amp; tiles</a>
+                                                    <button class="mobile-menu__item mobile-menu__item--lg d-lg-none collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#surfacesInterior" aria-controls="surfacesInterior" aria-expanded="false">
+                                                        Interior floors &amp; tiles
+                                                        <svg class="icon icon--plus" aria-hidden="true"><use href="#icon-plus"></use></svg>
+                                                        <svg class="icon icon--minus" aria-hidden="true"><use href="#icon-minus"></use></svg>
+                                                    </button>
+                                                    <div class="collapse" id="surfacesInterior" data-bs-parent="#menuSurfacesGroups">
+                                                        <ul class="mobile-menu__sublist mobile-menu__sublist--two-col">
+                                                            <li class="d-lg-none"><a class="mobile-menu__sublink mobile-menu__sublink--all" href="#">All interior floors &amp; tiles</a></li>
+                                                            <li><a class="mobile-menu__sublink" href="#">Natural stone floors</a></li>
+                                                            <li><a class="mobile-menu__sublink" href="#">Travertine tiles</a></li>
+                                                            <li><a class="mobile-menu__sublink" href="#">Limestone tiles</a></li>
+                                                            <li><a class="mobile-menu__sublink" href="#">Slate tiles</a></li>
+                                                            <li><a class="mobile-menu__sublink" href="#">Victorian tiles</a></li>
+                                                            <li><a class="mobile-menu__sublink" href="#">Quarry tiles</a></li>
+                                                            <li><a class="mobile-menu__sublink" href="#">Terracotta</a></li>
+                                                            <li><a class="mobile-menu__sublink" href="#">Ceramic</a></li>
+                                                            <li><a class="mobile-menu__sublink" href="#">Marble</a></li>
+                                                            <li><a class="mobile-menu__sublink" href="#">Terrazzo</a></li>
+                                                            <li><a class="mobile-menu__sublink" href="#">Vinyl</a></li>
+                                                            <li><a class="mobile-menu__sublink" href="#">Indoor porcelain</a></li>
+                                                        </ul>
+                                                    </div>
+                                                </li>
+                                            </ul>
+                                        </li>
+                                        <li class="col-lg-3 nav-submenu__col">
+                                            <ul class="mobile-menu__list">
+                                                <li class="nav-submenu__group">
+                                                    <a class="mobile-menu__item d-none d-lg-flex" href="#">Brick, render &amp; masonry</a>
+                                                    <button class="mobile-menu__item mobile-menu__item--lg d-lg-none collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#surfacesBrick" aria-controls="surfacesBrick" aria-expanded="false">
+                                                        Brick, render &amp; masonry
+                                                        <svg class="icon icon--plus" aria-hidden="true"><use href="#icon-plus"></use></svg>
+                                                        <svg class="icon icon--minus" aria-hidden="true"><use href="#icon-minus"></use></svg>
+                                                    </button>
+                                                    <div class="collapse" id="surfacesBrick" data-bs-parent="#menuSurfacesGroups">
+                                                        <ul class="mobile-menu__sublist">
+                                                            <li class="d-lg-none"><a class="mobile-menu__sublink mobile-menu__sublink--all" href="#">All brick, render &amp; masonry</a></li>
+                                                            <li><a class="mobile-menu__sublink" href="#">Exterior brick</a></li>
+                                                            <li><a class="mobile-menu__sublink" href="#">Interior exposed brick</a></li>
+                                                            <li><a class="mobile-menu__sublink" href="#">Render &amp; masonry</a></li>
+                                                        </ul>
+                                                    </div>
+                                                </li>
+                                                <li class="nav-submenu__group order-1">
+                                                    <a class="mobile-menu__item mobile-menu__item--lg" href="#">
+                                                        Wood &amp; decking
+                                                        <svg class="icon d-lg-none" aria-hidden="true"><use href="#icon-chevron"></use></svg>
+                                                    </a>
+                                                </li>
+                                            </ul>
+                                        </li>
+                                    </ul>
+                                </div>
+                                {%- comment -%} Desktop only: footer strip {%- endcomment -%}
+                                <div class="nav-submenu__footer d-none d-lg-flex">
+                                    <a class="nav-submenu__footer-link" href="#">
+                                        All surfaces
+                                        <svg class="icon icon--14" aria-hidden="true"><use href="#icon-arrow"></use></svg>
+                                    </a>
+                                    <a class="nav-submenu__footer-link nav-submenu__footer-link--dark" href="#">
+                                        <svg class="icon icon--28" aria-hidden="true"><use href="#icon-photo"></use></svg>
+                                        Not sure what surface you have? Upload a photo
+                                        <svg class="icon icon--14" aria-hidden="true"><use href="#icon-arrow"></use></svg>
+                                    </a>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="nav-item dropdown position-static">
+                            <a class="nav-link mobile-menu__item mobile-menu__item--lg" href="#" role="button" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false">
+                                Help &amp; advice
+                                <svg class="icon d-lg-none" aria-hidden="true"><use href="#icon-chevron"></use></svg>
+                            </a>
+                            <div class="dropdown-menu nav-submenu">
+                                <div class="nav-submenu__back-row d-lg-none">
+                                    <button class="nav-submenu__back" type="button" data-submenu-back>
+                                        <svg class="icon" aria-hidden="true"><use href="#icon-back"></use></svg>
+                                        Menu
+                                    </button>
+                                    <p class="nav-submenu__title">Help &amp; advice</p>
+                                </div>
+                                <div class="nav-submenu__body container-fluid">
+                                    <ul class="row mobile-menu__list nav-submenu__groups" id="menuHelpGroups">
+                                        <li class="order-first d-lg-none">
+                                            <a class="mobile-menu__item mobile-menu__item--lg" href="#">
+                                                All help &amp; advice
+                                                <svg class="icon d-lg-none" aria-hidden="true"><use href="#icon-chevron"></use></svg>
+                                            </a>
+                                        </li>
+                                        <li class="col-lg-4 col-xl-3 nav-submenu__col">
+                                            <ul class="mobile-menu__list">
+                                                <li class="nav-submenu__group">
+                                                    <a class="mobile-menu__item d-none d-lg-flex" href="#">Solve a problem</a>
+                                                    <button class="mobile-menu__item mobile-menu__item--lg d-lg-none collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#helpProblems" aria-controls="helpProblems" aria-expanded="false">
+                                                        Solve a problem
+                                                        <svg class="icon icon--plus" aria-hidden="true"><use href="#icon-plus"></use></svg>
+                                                        <svg class="icon icon--minus" aria-hidden="true"><use href="#icon-minus"></use></svg>
+                                                    </button>
+                                                    <div class="collapse" id="helpProblems" data-bs-parent="#menuHelpGroups">
+                                                        <ul class="mobile-menu__sublist">
+                                                            <li><a class="mobile-menu__sublink" href="#">Black spot</a></li>
+                                                            <li><a class="mobile-menu__sublink" href="#">Green growth, moss &amp; algae</a></li>
+                                                            <li><a class="mobile-menu__sublink" href="#">Rust marks</a></li>
+                                                            <li><a class="mobile-menu__sublink" href="#">Cement &amp; grout haze</a></li>
+                                                            <li><a class="mobile-menu__sublink" href="#">Efflorescence</a></li>
+                                                            <li><a class="mobile-menu__sublink" href="#">Tyre marks &amp; oil</a></li>
+                                                            <li><a class="mobile-menu__sublink" href="#">Faded colour</a></li>
+                                                            <li><a class="mobile-menu__sublink" href="#">Dusty concrete floors</a></li>
+                                                            <li>
+                                                                <a class="mobile-menu__sublink mobile-menu__sublink--all" href="#">
+                                                                    All problems
+                                                                    <svg class="icon icon--14" aria-hidden="true"><use href="#icon-arrow"></use></svg>
+                                                                </a>
+                                                            </li>
+                                                        </ul>
+                                                    </div>
+                                                </li>
+                                            </ul>
+                                        </li>
+                                        {%- comment -%} How-to guides: a plain link on mobile; on desktop the same link is the column title, with its guides listed under it {%- endcomment -%}
+                                        <li class="col-lg-4 col-xl-2 nav-submenu__col">
+                                            <ul class="mobile-menu__list">
+                                                <li class="nav-submenu__group">
+                                                    <a class="mobile-menu__item mobile-menu__item--lg" href="#">
+                                                        How-to guides
+                                                        <svg class="icon d-lg-none" aria-hidden="true"><use href="#icon-chevron"></use></svg>
+                                                    </a>
+                                                    <ul class="mobile-menu__sublist d-none d-lg-block">
+                                                        <li><a class="mobile-menu__sublink" href="#">Cleaning guides</a></li>
+                                                        <li><a class="mobile-menu__sublink" href="#">Sealing guides</a></li>
+                                                        <li>
+                                                            <a class="mobile-menu__sublink mobile-menu__sublink--all" href="#">
+                                                                All how-to guides
+                                                                <svg class="icon icon--14" aria-hidden="true"><use href="#icon-arrow"></use></svg>
+                                                            </a>
+                                                        </li>
+                                                    </ul>
+                                                </li>
+                                            </ul>
+                                        </li>
+                                        {%- comment -%} Get help: a titled column of links on desktop, four plain rows on mobile {%- endcomment -%}
+                                        <li class="col-lg-4 col-xl-3 nav-submenu__col">
+                                            <ul class="mobile-menu__list">
+                                                <li class="nav-submenu__group">
+                                                    <p class="mobile-menu__item d-none d-lg-flex">Get help</p>
+                                                    <ul class="mobile-menu__list mobile-menu__list--rows">
+                                                        <li>
+                                                            <a class="mobile-menu__item mobile-menu__item--lg" href="#">
+                                                                Upload a photo
+                                                                <svg class="icon d-lg-none" aria-hidden="true"><use href="#icon-chevron"></use></svg>
+                                                            </a>
+                                                        </li>
+                                                        <li>
+                                                            <a class="mobile-menu__item mobile-menu__item--lg" href="#">
+                                                                Technical Datasheets
+                                                                <svg class="icon d-lg-none" aria-hidden="true"><use href="#icon-chevron"></use></svg>
+                                                            </a>
+                                                        </li>
+                                                        <li>
+                                                            <a class="mobile-menu__item mobile-menu__item--lg" href="#">
+                                                                Frequently asked questions
+                                                                <svg class="icon d-lg-none" aria-hidden="true"><use href="#icon-chevron"></use></svg>
+                                                            </a>
+                                                        </li>
+                                                        <li>
+                                                            <a class="mobile-menu__item mobile-menu__item--lg" href="#">
+                                                                Contact us
+                                                                <svg class="icon d-lg-none" aria-hidden="true"><use href="#icon-chevron"></use></svg>
+                                                            </a>
+                                                        </li>
+                                                    </ul>
+                                                </li>
+                                            </ul>
+                                        </li>
+                                        {%- comment -%} Product selector card: last column on desktop, straight after the first link on mobile (order-first) {%- endcomment -%}
+                                        <li class="col-lg-12 col-xl-4 nav-submenu__col nav-submenu__col--fill">
+                                            <ul class="mobile-menu__list">
+                                                <li class="nav-submenu__group mobile-menu__promo-wrap order-first">
+                                                    <div class="mobile-menu__promo">
+                                                        <div class="mobile-menu__promo-content">
+                                                            {%- comment -%} Icon placeholder in the design {%- endcomment -%}
+                                                            <div class="mobile-menu__promo-icon"></div>
+                                                            <div class="mobile-menu__promo-copy">
+                                                                <p class="mobile-menu__promo-title">Find the right product</p>
+                                                                <p class="mobile-menu__promo-text">Answer a few questions about your surface and the result you want.</p>
+                                                            </div>
+                                                        </div>
+                                                        <a class="mobile-menu__button" href="#">
+                                                            Start the product selector
+                                                            <svg class="icon icon--14" aria-hidden="true"><use href="#icon-arrow"></use></svg>
+                                                        </a>
+                                                    </div>
+                                                </li>
+                                            </ul>
+                                        </li>
+                                    </ul>
+                                </div>
+                                {%- comment -%} Desktop only: footer strip {%- endcomment -%}
+                                <div class="nav-submenu__footer d-none d-lg-flex">
+                                    <a class="nav-submenu__footer-link" href="#">
+                                        All help &amp; advice
+                                        <svg class="icon icon--14" aria-hidden="true"><use href="#icon-arrow"></use></svg>
+                                    </a>
+                                    <a class="nav-submenu__footer-link nav-submenu__footer-link--dark" href="#">
+                                        <svg class="icon icon--28" aria-hidden="true"><use href="#icon-photo"></use></svg>
+                                        Not sure what surface you have? Upload a photo
+                                        <svg class="icon icon--14" aria-hidden="true"><use href="#icon-arrow"></use></svg>
+                                    </a>
+                                </div>
+                            </div>
+                        </li>
+                    </ul>
+
+                    {%- comment -%}
+                        Site search. The form is used on mobile (moved to the top of the menu with order-first)
+                        and on wide desktops (xxl up, right of the links). Between lg and xxl there isn't room
+                        for the field, so a button links to the search page instead.
+                        Shopify: the form action and the link href both become {{ routes.search_url }}.
+                        name="q" and the hidden options[prefix]=last field are what Shopify search expects,
+                        as in Horizon's own form. The outer .site-search is only layout, so it can become
+                        Horizon's <predictive-search-component> (with the results panel inside it) without restyling.
+                    {%- endcomment -%}
+                    <div class="site-search order-first order-lg-0">
+                        <form class="site-search__form d-lg-none d-xxl-flex" action="{{ routes.search_url }}" method="get" role="search">
+                            <label class="visually-hidden" for="siteSearchInput">Search products and guides</label>
+                            <input class="site-search__input" id="siteSearchInput" type="search" name="q" placeholder="Search products &amp; guides" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+                            <input type="hidden" name="options[prefix]" value="last">
+                            <button class="site-search__submit" type="submit" aria-label="Search">
+                                <svg class="icon icon--24" aria-hidden="true"><use href="#icon-search"></use></svg>
+                            </button>
+                        </form>
+                        <a class="site-search__link d-none d-lg-flex d-xxl-none" href="{{ routes.search_url }}" aria-label="Search">
+                            <svg class="icon icon--24" aria-hidden="true"><use href="#icon-search"></use></svg>
+                        </a>
+                    </div>
+
+                    <div class="mobile-menu__account d-lg-none">
+                        <p class="mobile-menu__label">Your account</p>
+                        <a class="mobile-menu__card" href="#">
+                            <svg class="icon icon--24" aria-hidden="true"><use href="#icon-account"></use></svg>
+                            <span class="mobile-menu__card-text">
+                                <span class="mobile-menu__card-title">Account</span>
+                                <span class="mobile-menu__card-desc">Sign in, orders and reorder</span>
+                            </span>
+                            <svg class="icon" aria-hidden="true"><use href="#icon-chevron"></use></svg>
+                        </a>
+                        <a class="mobile-menu__card mobile-menu__card--trade" href="#">
+                            <svg class="icon icon--24" aria-hidden="true"><use href="#icon-trade"></use></svg>
+                            <span class="mobile-menu__card-text">
+                                <span class="mobile-menu__card-title">Trade account</span>
+                                <span class="mobile-menu__card-desc">Trade sign-in and applications</span>
+                            </span>
+                            <svg class="icon" aria-hidden="true"><use href="#icon-chevron"></use></svg>
+                        </a>
+                    </div>
+
+                    <div class="mobile-menu__more d-lg-none">
+                        <p class="mobile-menu__label">More</p>
+                        <ul class="mobile-menu__more-links">
+                            <li><a href="#">Delivery</a></li>
+                            <li><a href="#">Returns</a></li>
+                            <li><a href="#">About Floorseal</a></li>
+                            <li><a href="#">Contact</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+</header>
+
+{% schema %}
+{
+  "name": "Floorseal header",
+  "settings": [
+    {
+      "type": "text",
+      "id": "utility_message",
+      "label": "Utility bar message",
+      "default": "Free UK mainland delivery"
+    }
+  ]
+}
+{% endschema %}

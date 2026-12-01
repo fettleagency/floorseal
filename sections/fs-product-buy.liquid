@@ -1,0 +1,313 @@
+{%- comment -%}
+  Product page: buy section (gallery and purchase panel).
+  Markup and classes are from source/assets/static/product.html ("Buy section"); the styles are
+  _product.scss and the gallery and quantity scripts are js/custom/product.js.
+
+  Where the content comes from
+  - Gallery: the product's images (product.media). An image whose alt text starts with
+    "Caption:" shows the rest of that text as a caption over the image (and has an empty alt,
+    because the caption already says it). Videos are left out: the video has its own section.
+  - Title: product.title.
+  - Rating line: Shopify's standard review metafields (reviews.rating, reviews.rating_count),
+    when a reviews app has filled them in.
+  - Summary: product metafield custom.summary (multi-line text).
+  - Points: product metafield custom.key_points (list of text).
+  - User guide button: product metafield custom.user_guide (article).
+  - Sizes: the product's options. With one option (Size) each choice also shows that variant's
+    price and its coverage (variant metafield custom.coverage).
+  - Delivery notes: theme settings ("Floorseal" group), shared with the basket.
+
+  How the buying part works (Horizon's scripts on Floorseal markup)
+  - <variant-picker> (assets/variant-picker.js): when a size is chosen it fetches the page for
+    that variant and swaps in the new size options, price and button from it.
+  - <product-price> (assets/product-price.js): swaps the element marked ref="priceContainer".
+  - <product-form-component> and <add-to-cart-component> (assets/product-form.js): keep the
+    hidden variant id up to date and add to the cart without a page load. assets/fs-cart.js
+    then updates the basket count in the header.
+  The sizes are outside the <form> on purpose (as in Horizon): only the hidden variant id and
+  the quantity are sent.
+
+  Not designed yet: sold-out sizes (the size says "Sold out" in place of its coverage, and the
+  button is disabled and says "Sold out").
+{%- endcomment -%}
+
+{%- liquid
+  assign current_variant = product.selected_or_first_available_variant
+  assign images = product.media | where: 'media_type', 'image'
+  assign single_option = false
+  if product.options.size == 1
+    assign single_option = true
+  endif
+
+  assign rating = product.metafields.reviews.rating.value.rating
+  assign rating_count = product.metafields.reviews.rating_count.value
+
+  assign add_text = 'Add to basket'
+  assign can_add = true
+  unless current_variant.available
+    assign add_text = 'Sold out'
+    assign can_add = false
+  endunless
+-%}
+
+<section class="product-buy">
+  <div class="container-fluid">
+    <div class="row product-buy__row">
+      <div class="col-md-6">
+        {%- if images.size > 0 -%}
+          <div class="product-gallery">
+            <div class="splide" role="group" aria-label="Product images">
+              <div class="splide__track">
+                <ul class="splide__list">
+                  {%- for media in images -%}
+                    {%- liquid
+                      assign alt = media.alt | default: '' | strip
+                      assign caption = ''
+                      assign alt_start = alt | slice: 0, 8 | downcase
+                      if alt_start == 'caption:'
+                        assign caption = alt | slice: 8, alt.size | strip
+                        assign alt = ''
+                      endif
+                      assign loading = 'lazy'
+                      if forloop.first
+                        assign loading = 'eager'
+                      endif
+                    -%}
+                    <li class="splide__slide">
+                      {%- if caption != blank -%}
+                        <figure class="product-gallery__image">
+                          {{ media.preview_image | image_url: width: 1500 | image_tag: widths: '400, 600, 800, 1100, 1500', sizes: '(min-width: 1568px) 704px, (min-width: 768px) 50vw, 100vw', alt: alt, loading: loading }}
+                          <figcaption class="product-gallery__caption">{{ caption | escape }}</figcaption>
+                        </figure>
+                      {%- else -%}
+                        <div class="product-gallery__image">
+                          {{ media.preview_image | image_url: width: 1500 | image_tag: widths: '400, 600, 800, 1100, 1500', sizes: '(min-width: 1568px) 704px, (min-width: 768px) 50vw, 100vw', alt: alt, loading: loading }}
+                        </div>
+                      {%- endif -%}
+                    </li>
+                  {%- endfor -%}
+                </ul>
+              </div>
+            </div>
+            {%- if images.size > 1 -%}
+              <div class="product-gallery__thumbs d-none d-md-block">
+                <ul class="row row-cols-5 g-3">
+                  {%- for media in images -%}
+                    <li class="col">
+                      <button class="product-gallery__thumb" type="button" aria-label="Show image {{ forloop.index }} of {{ images.size }}">
+                        {{ media.preview_image | image_url: width: 256, height: 256, crop: 'center' | image_tag: alt: '', loading: 'lazy' }}
+                      </button>
+                    </li>
+                  {%- endfor -%}
+                </ul>
+              </div>
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+      </div>
+
+      <div class="col-md-6">
+        <div class="product-info">
+          <h1 class="h2 product-info__title">{{ product.title }}</h1>
+
+          {%- if rating -%}
+            <a class="product-info__rating" href="#reviews">
+              <span class="product-info__stars" aria-hidden="true">★★★★★</span>
+              <span>
+                <span class="visually-hidden">Rated</span> {{ rating | round: 1 }}
+                {%- if rating_count > 0 %} &nbsp;·&nbsp; Read {{ rating_count }} {% if rating_count == 1 %}review{% else %}reviews{% endif %}{% endif -%}
+              </span>
+            </a>
+          {%- endif -%}
+
+          {%- if product.metafields.custom.summary != blank -%}
+            <p class="product-info__summary">{{ product.metafields.custom.summary.value | escape | newline_to_br }}</p>
+          {%- endif -%}
+
+          {%- assign key_points = product.metafields.custom.key_points.value -%}
+          {%- if key_points != blank -%}
+            <ul class="product-info__points">
+              {%- for point in key_points -%}
+                <li>
+                  <svg class="icon" aria-hidden="true"><use href="#icon-chevron"></use></svg>
+                  {{ point | escape }}
+                </li>
+              {%- endfor -%}
+            </ul>
+          {%- endif -%}
+
+          {%- assign user_guide = product.metafields.custom.user_guide.value -%}
+          {%- if user_guide != blank -%}
+            <a class="btn btn-outline-yellow product-info__guide" href="{{ user_guide.url }}">
+              {{ section.settings.guide_label }}
+              <svg class="icon icon--14" aria-hidden="true"><use href="#icon-arrow"></use></svg>
+            </a>
+          {%- endif -%}
+
+          <div class="product-form">
+            {%- unless product.has_only_default_variant -%}
+              <variant-picker
+                data-section-id="{{ section.id }}"
+                data-product-id="{{ product.id }}"
+                data-product-handle="{{ product.handle }}"
+                data-product-title="{{ product.title | escape }}"
+                data-block-id="{{ section.id }}"
+                data-product-url="{{ product.url }}"
+                data-template-product-match="true"
+              >
+                {%- for product_option in product.options_with_values -%}
+                  {%- assign fieldset_index = forloop.index0 -%}
+                  <fieldset class="product-form__sizes" data-fieldset-index="{{ fieldset_index }}" ref="fieldsets[]">
+                    <legend class="product-form__legend">Choose {{ product_option.name | downcase | escape }}</legend>
+                    <div class="row product-form__size-row">
+                      {%- for value in product_option.values -%}
+                        {%- liquid
+                          assign input_id = 'Option-' | append: section.id | append: '-' | append: product_option.position | append: '-' | append: forloop.index0
+                          assign value_variant = value.variant
+                        -%}
+                        <div class="col-12 col-xl-4">
+                          <input
+                            class="size-option__input visually-hidden"
+                            type="radio"
+                            name="{{ product_option.name | escape }}-{{ section.id }}-{{ product.id }}"
+                            id="{{ input_id }}"
+                            value="{{ value | escape }}"
+                            data-fieldset-index="{{ fieldset_index }}"
+                            data-input-index="{{ forloop.index0 }}"
+                            data-input-id="{{ product_option.position }}-{{ forloop.index0 }}"
+                            data-option-name="{{ product_option.name | escape }}"
+                            data-option-value-id="{{ value.id }}"
+                            data-option-available="{{ value.available }}"
+                            data-connected-product-url="{{ value.product_url }}"
+                            data-previous-checked="false"
+                            {%- if value_variant.id %}
+                              data-variant-id="{{ value_variant.id }}"
+                            {%- endif %}
+                            {%- if value.selected %}
+                              data-current-checked="true"
+                              checked
+                            {%- else %}
+                              data-current-checked="false"
+                            {%- endif %}
+                          >
+                          <label class="size-option" for="{{ input_id }}">
+                            <span class="size-option__name">{{ value | escape }}</span>
+                            {%- if single_option and value_variant -%}
+                              <span class="size-option__price">{{ value_variant.price | money }}</span>
+                              {%- if value.available == false -%}
+                                <span class="size-option__coverage">Sold out</span>
+                              {%- elsif value_variant.metafields.custom.coverage != blank -%}
+                                <span class="size-option__coverage">{{ value_variant.metafields.custom.coverage.value | escape }}</span>
+                              {%- endif -%}
+                            {%- endif -%}
+                          </label>
+                        </div>
+                      {%- endfor -%}
+                    </div>
+                  </fieldset>
+                {%- endfor -%}
+                <script type="application/json">
+                  {{ current_variant | json }}
+                </script>
+              </variant-picker>
+            {%- endunless -%}
+
+            <p class="product-form__price">
+              <product-price data-block-id="{{ section.id }}" data-product-id="{{ product.id }}">
+                <span class="product-form__amount" ref="priceContainer">{{ current_variant.price | money }}</span>
+              </product-price>
+              {%- if section.settings.price_note != blank -%}
+                <span class="product-form__vat">{{ section.settings.price_note }}</span>
+              {%- endif -%}
+            </p>
+
+            <product-form-component
+              data-section-id="{{ section.id }}"
+              data-product-id="{{ product.id }}"
+              data-product-url="{{ product.url }}"
+              data-quantity-default="1"
+              on:submit="/handleSubmit"
+            >
+              <div class="visually-hidden" aria-live="assertive" role="status" aria-atomic="true" ref="liveRegion"></div>
+              {%- assign product_form_id = 'ProductForm-' | append: section.id -%}
+              {%- form 'product', product, id: product_form_id, data-type: 'add-to-cart-form' -%}
+                <input type="hidden" name="id" ref="variantId" value="{{ current_variant.id }}">
+                <div class="product-form__actions product-form-buttons" ref="productFormButtons">
+                  <div class="quantity-selector">
+                    <button type="button" name="minus" aria-label="Decrease quantity">–</button>
+                    <input type="number" name="quantity" value="1" min="1" step="1" inputmode="numeric" aria-label="Quantity">
+                    <button type="button" name="plus" aria-label="Increase quantity">+</button>
+                  </div>
+                  <add-to-cart-component class="d-flex flex-fill" ref="addToCartButtonContainer" data-add-to-cart-animation="false">
+                    <button
+                      class="btn btn-yellow product-form__add"
+                      type="submit"
+                      name="add"
+                      ref="addToCartButton"
+                      on:click="/handleClick"
+                      {%- unless can_add %}
+                        disabled
+                      {%- endunless %}
+                    >
+                      {{- add_text -}}
+                    </button>
+                  </add-to-cart-component>
+                </div>
+              {%- endform -%}
+            </product-form-component>
+          </div>
+
+          {%- if settings.fs_delivery_note != blank or settings.fs_despatch_note != blank -%}
+            <ul class="row product-notes">
+              {%- if settings.fs_delivery_note != blank -%}
+                <li class="col-6">
+                  <svg class="icon" viewBox="0 0 33.7 26.2" aria-hidden="true"><use href="#icon-delivery"></use></svg>
+                  <p>
+                    {{ settings.fs_delivery_note }}
+                    {%- if settings.fs_delivery_note_detail != blank -%}
+                      <span class="d-none d-xl-inline"><br>{{ settings.fs_delivery_note_detail }}</span>
+                    {%- endif -%}
+                  </p>
+                </li>
+              {%- endif -%}
+              {%- if settings.fs_despatch_note != blank -%}
+                <li class="col-6">
+                  <svg class="icon" viewBox="0 0 29.4 26.6" aria-hidden="true"><use href="#icon-despatch"></use></svg>
+                  <p>
+                    {{ settings.fs_despatch_note }}
+                    {%- if settings.fs_despatch_note_detail != blank -%}
+                      <br>{{ settings.fs_despatch_note_detail }}
+                    {%- endif -%}
+                  </p>
+                </li>
+              {%- endif -%}
+            </ul>
+          {%- endif -%}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Product: buy",
+  "enabled_on": {
+    "templates": ["product"]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "guide_label",
+      "label": "User guide button label",
+      "default": "View the user guide"
+    },
+    {
+      "type": "text",
+      "id": "price_note",
+      "label": "Note beside the price",
+      "default": "inc. VAT"
+    }
+  ]
+}
+{% endschema %}

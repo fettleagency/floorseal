@@ -1,0 +1,56 @@
+{%- comment -%}
+  Product page: breadcrumb row (from md), with the reviews rating badge on the right from lg.
+  Markup and classes are from source/assets/static/product.html ("Breadcrumb row").
+
+  The middle step is the product's primary collection (the rule is in
+  snippets/fs-primary-collection-handle.liquid).
+
+  The badge is the reviews.io app's widget: add it as an app block in the theme editor.
+  Until then the right-hand side is empty.
+{%- endcomment -%}
+
+{%- capture primary_handle -%}{%- render 'fs-primary-collection-handle', product: product -%}{%- endcapture -%}
+{%- assign primary_handle = primary_handle | strip -%}
+{%- assign primary = collections[primary_handle] -%}
+
+<div class="product-breadcrumb d-none d-md-block">
+  <div class="container-fluid">
+    <div class="row align-items-center product-breadcrumb__row">
+      <div class="col-12 col-lg">
+        <nav aria-label="Breadcrumb">
+          <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="{{ routes.root_url }}">Home</a></li>
+            {%- if primary != blank -%}
+              <li class="breadcrumb-item"><a href="{{ primary.url }}">{{ primary.title }}</a></li>
+            {%- endif -%}
+            <li class="breadcrumb-item active" aria-current="page">{{ product.title }}</li>
+          </ol>
+        </nav>
+      </div>
+      {%- if section.blocks.size > 0 -%}
+        <div class="col-12 col-lg-auto">
+          {%- for block in section.blocks -%}
+            {%- if block.type == '@app' -%}
+              {% render block %}
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Product: breadcrumb",
+  "enabled_on": {
+    "templates": ["product"]
+  },
+  "blocks": [
+    {
+      "type": "@app"
+    }
+  ],
+  "settings": []
+}
+{% endschema %}

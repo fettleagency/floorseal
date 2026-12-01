@@ -1,0 +1,61 @@
+{%- comment -%}
+  Product page: quick facts. Up to three facts, each an icon, a label and a value.
+  Markup and classes are from source/assets/static/product.html ("Quick facts"); styles are _product.scss.
+
+  Source: product metafield custom.quick_facts (list of text), one fact per entry, written
+  "Label: value" (e.g. "Coverage: ~4 m² per litre"). Everything before the first colon is the
+  label. An entry with no colon is shown as a value on its own.
+
+  The icon is chosen from the label: "coverage" and "application" have their own icons and
+  anything else gets the clock. The section is left out when the product has no facts.
+{%- endcomment -%}
+
+{%- assign facts = product.metafields.custom.quick_facts.value -%}
+
+{%- if facts != blank -%}
+  <section class="quick-facts">
+    <div class="container-fluid">
+      <div class="quick-facts__panel">
+        <ul class="row quick-facts__list">
+          {%- for fact in facts limit: 3 -%}
+            {%- liquid
+              assign parts = fact | split: ':'
+              assign label = ''
+              assign value = fact
+              if parts.size > 1
+                assign label = parts.first | strip
+                assign value = fact | remove_first: parts.first | remove_first: ':' | strip
+              endif
+              assign label_key = label | downcase
+              assign icon = 'icon-fact-time'
+              if label_key contains 'coverage'
+                assign icon = 'icon-fact-coverage'
+              elsif label_key contains 'appl'
+                assign icon = 'icon-fact-application'
+              endif
+            -%}
+            <li class="col-md-4 quick-facts__fact">
+              <span class="quick-facts__icon"><svg aria-hidden="true"><use href="#{{ icon }}"></use></svg></span>
+              <p class="quick-facts__text">
+                {%- if label != blank -%}
+                  <span class="quick-facts__label">{{ label | escape }}</span>
+                {%- endif -%}
+                <span class="quick-facts__value">{{ value | escape }}</span>
+              </p>
+            </li>
+          {%- endfor -%}
+        </ul>
+      </div>
+    </div>
+  </section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Product: quick facts",
+  "enabled_on": {
+    "templates": ["product"]
+  },
+  "settings": []
+}
+{% endschema %}

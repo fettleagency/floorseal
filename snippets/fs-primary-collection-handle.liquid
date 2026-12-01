@@ -1,0 +1,29 @@
+{%- doc -%}
+  Outputs the handle of a product's primary collection (nothing else, so it can be captured):
+  1. product metafield custom.primary_collection, when it is filled in;
+  2. otherwise whichever of Cleaners, Sealers or Accessories the product is in.
+  Surface collections are never the primary collection.
+
+  The primary collection is the middle step of the breadcrumb, and it supplies the defaults
+  for a product's aftercare panel, guides and "The complete job" products.
+
+  @param {product} product - The product
+
+  @example
+  {%- capture primary_handle -%}{%- render 'fs-primary-collection-handle', product: product -%}{%- endcapture -%}
+  {%- assign primary = collections[primary_handle] -%}
+{%- enddoc -%}
+{%- liquid
+  assign primary = product.metafields.custom.primary_collection.value
+  if primary != blank
+    echo primary.handle
+  else
+    assign main_handles = 'cleaners,sealers,accessories' | split: ','
+    for product_collection in product.collections
+      if main_handles contains product_collection.handle
+        echo product_collection.handle
+        break
+      endif
+    endfor
+  endif
+-%}

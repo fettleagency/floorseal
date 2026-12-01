@@ -1,0 +1,99 @@
+{%- comment -%}
+  Product page: intro. A centred heading and the opening paragraph of the description, a
+  "Read more" link that opens the rest, and the two document links.
+  Markup and classes are from source/assets/static/product.html ("Intro"); styles are _product.scss.
+
+  - Heading: product metafield custom.intro_heading.
+  - Text: the standard product description. The first paragraph always shows; anything after
+    it sits in the collapse behind "Read more". A one-paragraph description has no "Read more".
+  - User guide link: product metafield custom.user_guide (article).
+  - Data sheet link: product metafield custom.technical_data_sheet (file).
+  The section is left out when there is no heading, description or document.
+{%- endcomment -%}
+
+{%- liquid
+  assign intro_heading = product.metafields.custom.intro_heading.value
+  assign user_guide = product.metafields.custom.user_guide.value
+  assign data_sheet = product.metafields.custom.technical_data_sheet.value
+
+  assign first_paragraph = product.description
+  assign rest = ''
+  assign paragraphs = product.description | split: '</p>'
+  if paragraphs.size > 1
+    assign first_paragraph = paragraphs.first | append: '</p>'
+    assign rest = product.description | remove_first: first_paragraph | strip
+  endif
+  assign collapse_id = 'productIntroMore-' | append: section.id
+-%}
+
+{%- if intro_heading != blank or product.description != blank or user_guide != blank or data_sheet != blank -%}
+  <section class="product-intro">
+    <div class="container-fluid">
+      <div class="row justify-content-center">
+        <div class="col-lg-10 col-xl-9 product-intro__inner">
+          {%- if intro_heading != blank -%}
+            <h2 class="product-intro__title">{{ intro_heading | escape }}</h2>
+          {%- endif -%}
+
+          {%- if product.description != blank -%}
+            <div class="product-intro__text">
+              {{ first_paragraph }}
+              {%- if rest != blank -%}
+                <div class="collapse" id="{{ collapse_id }}">
+                  {{ rest }}
+                </div>
+              {%- endif -%}
+            </div>
+            {%- if rest != blank -%}
+              <button class="product-intro__more" type="button" data-bs-toggle="collapse" data-bs-target="#{{ collapse_id }}" aria-expanded="false" aria-controls="{{ collapse_id }}">
+                <span class="product-intro__more-open">Read more</span>
+                <span class="product-intro__more-close">Read less</span>
+                <svg class="icon" aria-hidden="true"><use href="#icon-chevron-down"></use></svg>
+              </button>
+            {%- endif -%}
+          {%- endif -%}
+
+          {%- if user_guide != blank or data_sheet != blank -%}
+            <div class="product-intro__actions">
+              {%- if user_guide != blank -%}
+                <a class="btn btn-outline-yellow" href="{{ user_guide.url }}">
+                  {{ section.settings.guide_label }}
+                  <svg class="icon icon--14" aria-hidden="true"><use href="#icon-arrow"></use></svg>
+                </a>
+              {%- endif -%}
+              {%- if data_sheet != blank -%}
+                <a class="btn btn-outline-yellow" href="{{ data_sheet.url }}" target="_blank" rel="noopener">
+                  {{ section.settings.data_sheet_label }}
+                  <svg class="icon icon--20" aria-hidden="true"><use href="#icon-download"></use></svg>
+                </a>
+              {%- endif -%}
+            </div>
+          {%- endif -%}
+        </div>
+      </div>
+    </div>
+  </section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Product: intro",
+  "enabled_on": {
+    "templates": ["product"]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "guide_label",
+      "label": "User guide button label",
+      "default": "View user guide"
+    },
+    {
+      "type": "text",
+      "id": "data_sheet_label",
+      "label": "Data sheet button label",
+      "default": "Download technical data sheet"
+    }
+  ]
+}
+{% endschema %}

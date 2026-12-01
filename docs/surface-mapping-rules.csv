@@ -1,0 +1,27 @@
+﻿Current material tag,If the product is exterior,If the product is interior,Note
+Sandstone,Indian sandstone,Natural stone floors,Split by location
+Yorkstone,Yorkstone & flagstone,Natural stone floors,Split by location
+Limestone,Limestone paving,Limestone tiles,Split by location
+Slate,Slate paving,Slate tiles,Split by location
+Granite,Granite pavers,Natural stone floors,Split by location
+Porcelain,Outdoor porcelain,Indoor porcelain,Split by location
+Natural Stone,(none),Natural stone floors,General term: only maps indoors
+Brick,Exterior brick,Interior exposed brick,Split by location
+Black Limestone,Black limestone,Black limestone,Same surface either way
+Concrete,Concrete,Concrete,Same surface either way
+Block Paving,Block paving,Block paving,Same surface either way
+Tarmac,Tarmac,Tarmac,Same surface either way
+Render & Masonry,Render & masonry,Render & masonry,Same surface either way
+Roofs,Roofs,Roofs,Same surface either way
+Wood,Wood & decking,Wood & decking,Same surface either way
+Terracotta,Terracotta,Terracotta,Interior surface; flagged when the product is exterior only
+Marble,Marble,Marble,Interior surface; flagged when the product is exterior only
+Travertine,Travertine tiles,Travertine tiles,Interior surface; flagged when the product is exterior only
+Quarry Tile,Quarry tiles,Quarry tiles,Interior surface; flagged when the product is exterior only
+Victorian Tile,Victorian tiles,Victorian tiles,Interior surface; flagged when the product is exterior only
+Ceramic,Ceramic,Ceramic,Interior surface; flagged when the product is exterior only
+Terrazzo,Terrazzo,Terrazzo,Interior surface; flagged when the product is exterior only
+Vinyl,Vinyl,Vinyl,Interior surface; flagged when the product is exterior only
+Patio,(none),(none),General term: flagged only if no patio surface was found
+"(product name contains ""Resin"")",Resin bound,Resin bound,No material tag exists for resin
+Accessories,(none),(none),"A label, not a material. Accessories follow the same rules as other products"

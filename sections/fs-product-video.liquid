@@ -1,0 +1,42 @@
+{%- comment -%}
+  Product page: video (optional). The product's YouTube video at 16:9.
+  Markup and classes are from source/assets/static/product.html ("Video"); styles are _product.scss.
+
+  Source: the first YouTube video in the product's media (added in the Shopify admin with
+  "Add from URL"). It is shown here and left out of the gallery. The section is left out
+  when the product has no video. Uses YouTube's privacy-enhanced domain.
+{%- endcomment -%}
+
+{%- liquid
+  assign video = nil
+  for media in product.media
+    if media.media_type == 'external_video' and media.host == 'youtube'
+      assign video = media
+      break
+    endif
+  endfor
+-%}
+
+{%- if video -%}
+  <section class="product-video">
+    <div class="container-fluid">
+      <div class="row justify-content-center">
+        <div class="col-lg-10">
+          <div class="product-video__frame">
+            <iframe src="https://www.youtube-nocookie.com/embed/{{ video.external_id }}?rel=0" title="{{ video.alt | default: product.title | escape }}" width="1088" height="612" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Product: video",
+  "enabled_on": {
+    "templates": ["product"]
+  },
+  "settings": []
+}
+{% endschema %}

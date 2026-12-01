@@ -1,0 +1,134 @@
+{%- comment -%}
+  Product page: how to use. Below md it is an accordion row; from md a navy band.
+  Markup and classes are from source/assets/static/product.html ("How to use"); styles are
+  _product-details.scss.
+
+  Source: product metafield custom.how_to_use (rich text). It is shown one of two ways:
+
+  1. Numbered steps (the designed layout). When the text contains a numbered list:
+     the paragraphs before the list are the introduction, each list item is a step
+     ("01", "02"...), and the paragraphs after the list are the closing note.
+  2. As written. When there is no numbered list (the directions imported from the old site
+     are plain bullet lists), the text is shown as rich text on a white panel.
+     TODO (Matt): this second form is not designed; it reuses the shared .rte styles.
+
+  The two buttons use custom.user_guide (article) and custom.technical_data_sheet (file).
+  The section is left out when the product has no directions.
+
+  The wrapper is the <section class="how-to-use"> itself (see the schema) so the mobile
+  ordering in _product-details.scss applies to it.
+{%- endcomment -%}
+
+{%- liquid
+  assign directions = product.metafields.custom.how_to_use
+  assign user_guide = product.metafields.custom.user_guide.value
+  assign data_sheet = product.metafields.custom.technical_data_sheet.value
+  assign collapse_id = 'detailHow-' | append: section.id
+-%}
+
+{%- if directions != blank -%}
+  {%- capture html -%}{{ directions | metafield_tag }}{%- endcapture -%}
+  <div class="container-fluid">
+    <div class="details-row">
+      <button class="details-toggle d-md-none" type="button" data-bs-toggle="collapse" data-bs-target="#{{ collapse_id }}" aria-expanded="false" aria-controls="{{ collapse_id }}">
+        {{ section.settings.label }}
+        <svg class="icon icon--plus" aria-hidden="true"><use href="#icon-plus"></use></svg>
+        <svg class="icon icon--minus" aria-hidden="true"><use href="#icon-minus"></use></svg>
+      </button>
+      <div class="collapse" id="{{ collapse_id }}">
+        <div class="row justify-content-center">
+          <div class="col-lg-10">
+            <div class="how-to-use__inner">
+              <h2 class="how-to-use__title d-none d-md-block">{{ section.settings.heading }}</h2>
+
+              {%- if html contains '<ol>' -%}
+                {%- liquid
+                  assign before_list = html | split: '<ol>' | first | strip_html | strip
+                  assign after_split = html | split: '</ol>'
+                  assign after_list = after_split.last | replace: '</p>', ' ' | remove: '<p>' | remove: '</div>' | strip
+                  assign steps = html | split: '<ol>' | last | split: '</ol>' | first | split: '<li>'
+                -%}
+                {%- if before_list != blank -%}
+                  <p class="how-to-use__intro">{{ before_list }}</p>
+                {%- endif -%}
+                <ol class="how-to-use__steps">
+                  {%- assign step_number = 0 -%}
+                  {%- for step in steps -%}
+                    {%- assign step_text = step | remove: '</li>' | strip -%}
+                    {%- if step_text == blank -%}{%- continue -%}{%- endif -%}
+                    {%- assign step_number = step_number | plus: 1 -%}
+                    <li class="how-to-use__step">
+                      <span class="how-to-use__number" aria-hidden="true">{% if step_number < 10 %}0{% endif %}{{ step_number }}</span>
+                      <p>{{ step_text }}</p>
+                    </li>
+                  {%- endfor -%}
+                </ol>
+                {%- if after_list != blank -%}
+                  <p class="how-to-use__notes">{{ after_list }}</p>
+                {%- endif -%}
+              {%- else -%}
+                <div class="rte bg-white rounded-1 p-4 p-lg-5 w-100 text-start">
+                  {{ html }}
+                </div>
+              {%- endif -%}
+
+              {%- if user_guide != blank or data_sheet != blank -%}
+                <div class="how-to-use__actions">
+                  {%- if user_guide != blank -%}
+                    <a class="btn btn-yellow" href="{{ user_guide.url }}">
+                      {{ section.settings.guide_label }}
+                      <svg class="icon icon--14" aria-hidden="true"><use href="#icon-arrow"></use></svg>
+                    </a>
+                  {%- endif -%}
+                  {%- if data_sheet != blank -%}
+                    <a class="btn btn-outline-yellow how-to-use__download" href="{{ data_sheet.url }}" target="_blank" rel="noopener">
+                      {{ section.settings.data_sheet_label }}
+                      <svg class="icon icon--20" aria-hidden="true"><use href="#icon-download"></use></svg>
+                    </a>
+                  {%- endif -%}
+                </div>
+              {%- endif -%}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Product: how to use",
+  "tag": "section",
+  "class": "how-to-use",
+  "enabled_on": {
+    "templates": ["product"]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "How to use"
+    },
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Mobile accordion label",
+      "default": "How to use it"
+    },
+    {
+      "type": "text",
+      "id": "guide_label",
+      "label": "User guide button label",
+      "default": "Read full user guide"
+    },
+    {
+      "type": "text",
+      "id": "data_sheet_label",
+      "label": "Data sheet button label",
+      "default": "Download technical data sheet"
+    }
+  ]
+}
+{% endschema %}

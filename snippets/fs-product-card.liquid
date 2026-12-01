@@ -1,0 +1,58 @@
+{%- doc -%}
+  The Floorseal product card (collection grid, "The complete job", "Products used in this guide").
+  Markup and classes are from source/assets/static/collection.html; styles are _collection.scss.
+
+  - Strapline: product metafield custom.strapline (hidden on mobile by the markup).
+  - Rating: Shopify's standard review metafield (reviews.rating), when a reviews app fills it in.
+  - Price: starts at the smallest full-size container, so any size with "Sample" in its name is
+    left out. It says "From" when the remaining sizes differ in price.
+
+  @param {product} product - The product to show
+  @param {string} [heading_tag] - The tag for the product name: h2 (default), h3 or h4
+{%- enddoc -%}
+
+{%- liquid
+  assign heading_tag = heading_tag | default: 'h2'
+
+  assign price_min = nil
+  assign price_max = nil
+  for variant in product.variants
+    assign variant_title = variant.title | downcase
+    if variant_title contains 'sample' and product.variants.size > 1
+      continue
+    endif
+    if price_min == nil or variant.price < price_min
+      assign price_min = variant.price
+    endif
+    if price_max == nil or variant.price > price_max
+      assign price_max = variant.price
+    endif
+  endfor
+  if price_min == nil
+    assign price_min = product.price_min
+    assign price_max = product.price_min
+  endif
+
+  assign rating = product.metafields.reviews.rating.value.rating
+-%}
+
+<article class="product-card">
+  <div class="product-card__image">
+    {%- if product.featured_image -%}
+      {{ product.featured_image | image_url: width: 800 | image_tag: widths: '300, 400, 600, 800', sizes: '(min-width: 1200px) 25vw, (min-width: 768px) 33vw, 50vw', alt: '', loading: 'lazy' }}
+    {%- endif -%}
+  </div>
+  <div class="product-card__body">
+    {%- if product.metafields.custom.strapline != blank -%}
+      <p class="product-card__strapline d-none d-lg-block">{{ product.metafields.custom.strapline.value | escape }}</p>
+    {%- endif -%}
+    <{{ heading_tag }} class="product-card__title"><a class="product-card__link" href="{{ product.url }}">{{ product.title }}</a></{{ heading_tag }}>
+    {%- if rating -%}
+      <p class="product-card__rating"><span class="product-card__stars" aria-hidden="true">★★★★★</span> <span class="visually-hidden">Rated</span> {{ rating | round: 1 }} <span class="visually-hidden">out of 5</span></p>
+    {%- endif -%}
+    <div class="product-card__footer">
+      <p class="product-card__price">{% if price_max > price_min %}From {% endif %}{{ price_min | money }}</p>
+      <span class="product-card__arrow" aria-hidden="true"><svg class="icon"><use href="#icon-arrow"></use></svg></span>
+    </div>
+  </div>
+</article>

@@ -1,0 +1,101 @@
+{%- comment -%}
+  Site footer. Ported from source/assets/static (the footer is the same markup on every static page).
+
+  Wired to Shopify so far: the logo, the three shop links and the email sign-up (the customer
+  form, tagged "newsletter" as Horizon's sign-up does).
+
+  STILL STATIC (links are "#"): the three link columns and the policy links (these become
+  menus) and the social links. Not designed: the sign-up success and error messages.
+{%- endcomment -%}
+<footer class="site-footer">
+    <div class="container-fluid site-footer__inner">
+        <div class="row site-footer__top">
+            <div class="col-12 col-xl-4">
+                <a class="site-footer__logo" href="{{ routes.root_url }}">
+                    <img src="{{ 'floorseal-logo-white.svg' | asset_url }}" width="208" height="36" alt="{{ shop.name | escape }}" loading="lazy">
+                </a>
+            </div>
+            <div class="col-12 col-xl-7 offset-xl-1">
+                <ul class="site-footer__shop">
+                    <li><a href="{{ routes.collections_url }}/cleaners">Cleaners</a></li>
+                    <li><a href="{{ routes.collections_url }}/sealers">Sealers</a></li>
+                    <li><a href="{{ routes.collections_url }}/accessories">Accessories</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="row site-footer__main">
+            <div class="col-12 col-xl-4">
+                <div class="site-footer__signup">
+                    <h2 class="site-footer__heading">Advice and offers by email</h2>
+                    {%- form 'customer', class: 'site-footer__form' -%}
+                      <input type="hidden" name="contact[tags]" value="newsletter">
+                      <label class="visually-hidden" for="footerEmail">Email address</label>
+                      <input class="site-footer__input" id="footerEmail" type="email" name="contact[email]" placeholder="Enter your email address" autocomplete="email" autocorrect="off" autocapitalize="off" required>
+                      <button class="site-footer__submit" type="submit" aria-label="Sign up">
+                        <svg class="icon icon--20" aria-hidden="true"><use href="#icon-arrow-20"></use></svg>
+                      </button>
+                    {%- endform -%}
+                    <ul class="site-footer__social">
+                        <li><a href="#" aria-label="Facebook"><svg class="icon" aria-hidden="true"><use href="#icon-facebook"></use></svg></a></li>
+                        <li><a href="#" aria-label="Instagram"><svg class="icon" aria-hidden="true"><use href="#icon-instagram"></use></svg></a></li>
+                        <li><a href="#" aria-label="YouTube"><svg class="icon" aria-hidden="true"><use href="#icon-youtube"></use></svg></a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="col-12 col-xl-7 offset-xl-1">
+                <nav class="row site-footer__columns" aria-label="Footer">
+                    <div class="col-12 col-md-4 site-footer__column">
+                        <h2 class="site-footer__heading">Surfaces</h2>
+                        <ul class="site-footer__links">
+                            <li><a href="#">Patio &amp; paving</a></li>
+                            <li><a href="#">Driveways</a></li>
+                            <li><a href="#">Interior floors &amp; tiles</a></li>
+                            <li><a href="#">Brick, render &amp; masonry</a></li>
+                            <li><a href="#">Roofs</a></li>
+                            <li><a href="#">Wood &amp; decking</a></li>
+                        </ul>
+                    </div>
+                    <div class="col-12 col-md-4 site-footer__column">
+                        <h2 class="site-footer__heading">Help &amp; advice</h2>
+                        <ul class="site-footer__links">
+                            <li><a href="#">How-to guides</a></li>
+                            <li><a href="#">Upload a photo</a></li>
+                            <li><a href="#">Technical Datasheets</a></li>
+                            <li><a href="#">Request SDS</a></li>
+                            <li><a href="#">FAQs</a></li>
+                            <li><a href="#">Contact</a></li>
+                        </ul>
+                    </div>
+                    <div class="col-12 col-md-4 site-footer__column">
+                        <h2 class="site-footer__heading">Company</h2>
+                        <ul class="site-footer__links">
+                            <li><a href="#">About Floorseal</a></li>
+                            <li><a href="#">Trade accounts</a></li>
+                            <li><a href="#">Delivery</a></li>
+                            <li><a href="#">Returns</a></li>
+                            <li><a href="#">Complaints</a></li>
+                        </ul>
+                    </div>
+                </nav>
+            </div>
+        </div>
+
+        <div class="site-footer__legal">
+            <p class="site-footer__copyright">© Floorseal Ltd</p>
+            <ul class="site-footer__policies">
+                <li><a href="#">Privacy policy</a></li>
+                <li><a href="#">Cookie policy</a></li>
+                <li><a href="#">Terms &amp; conditions</a></li>
+            </ul>
+            <p class="site-footer__credit">Website by <a href="https://fettle.agency">fettle.agency</a></p>
+        </div>
+    </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Floorseal footer",
+  "settings": []
+}
+{% endschema %}
