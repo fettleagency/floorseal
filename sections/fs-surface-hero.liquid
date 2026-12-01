@@ -1,0 +1,73 @@
+{%- comment -%}
+  Surface page: hero. One template serves a group (Patio & paving) and a sub-surface
+  (Indian sandstone).
+  Desktop (lg up): two halves. Left, on the surface's own colour: title, description and up to
+  three points with ticks. Right: the photo, on a tint of the same colour.
+  Mobile: the colour panel only, with the title and description; no points, no photo.
+  Markup and classes are from source/assets/static/surface.html ("Surface hero"); styles are
+  _surface.scss.
+
+  - Title: collection.title. Description: collection.description. Photo: collection.image.
+  - Colours: collection metafields custom.surface_colour and custom.surface_tint, put on the
+    section as --surface-colour and --surface-tint. With neither set the hero is navy.
+  - Points: collection metafield custom.hero_points (list of text, up to three).
+  A sub-surface with a colour, tint, points or photo left empty uses its group's.
+  No breadcrumb for now: the design has none.
+{%- endcomment -%}
+
+{%- liquid
+  capture parent_handle
+    render 'fs-surface-parent-handle', collection: collection
+  endcapture
+  assign parent_handle = parent_handle | strip
+  assign parent = collections[parent_handle]
+
+  assign colour = collection.metafields.custom.surface_colour.value | default: parent.metafields.custom.surface_colour.value
+  assign tint = collection.metafields.custom.surface_tint.value | default: parent.metafields.custom.surface_tint.value
+  assign points = collection.metafields.custom.hero_points.value | default: parent.metafields.custom.hero_points.value
+  assign photo = collection.image
+  if photo == blank
+    assign photo = parent.image
+  endif
+-%}
+
+<section class="surface-hero"{% if colour != blank or tint != blank %} style="{% if colour != blank %}--surface-colour: {{ colour }};{% endif %}{% if tint != blank %} --surface-tint: {{ tint }}{% endif %}"{% endif %}>
+  <div class="container-fluid">
+    <div class="row">
+      <div class="col-lg-5">
+        <div class="surface-hero__panel">
+          <h1 class="surface-hero__title">{{ collection.title }}</h1>
+          {%- if collection.description != blank -%}
+            <div class="surface-hero__description">
+              {{ collection.description }}
+            </div>
+          {%- endif -%}
+          {%- if points != blank -%}
+            <ul class="surface-hero__points d-none d-lg-flex">
+              {%- for point in points limit: 3 -%}
+                <li><svg class="icon surface-hero__tick" aria-hidden="true"><use href="#icon-tick-box"></use></svg> {{ point | escape }}</li>
+              {%- endfor -%}
+            </ul>
+          {%- endif -%}
+        </div>
+      </div>
+      <div class="col-lg-5 offset-lg-2 d-none d-lg-block">
+        <div class="surface-hero__media">
+          {%- if photo != blank -%}
+            {{ photo | image_url: width: 1040 | image_tag: widths: '520, 780, 1040', sizes: '(min-width: 1568px) 528px, 36vw', alt: '', loading: 'eager' }}
+          {%- endif -%}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Surface: hero",
+  "enabled_on": {
+    "templates": ["collection"]
+  },
+  "settings": []
+}
+{% endschema %}

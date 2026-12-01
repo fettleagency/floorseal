@@ -15,8 +15,8 @@
     Shopify filters a collection. It works without JavaScript. assets/fs-collection.js adds
     the live "Show 27 products" count.
   - The Surface filter (custom.surface) is grouped: Patio & paving > Indian sandstone.
-    Shopify's filters are a flat list, so the grouping comes from the Surfaces menu (a section
-    setting): each top-level menu item is a group and the items under it are its surfaces,
+    Shopify's filters are a flat list, so the grouping comes from the Surfaces menu (a theme
+    setting, "Floorseal" group): each top-level menu item is a group and the items under it are its surfaces,
     matched to the filter's options by name. A top-level item with nothing under it (Roofs)
     is an option in its own right. Options that are not in the menu are listed after the
     groups, so nothing is ever hidden by a menu mistake.
@@ -30,7 +30,7 @@
 
 {%- liquid
   assign surface_param = 'filter.p.m.custom.surface'
-  assign surfaces_menu = section.settings.surfaces_menu
+  assign surfaces_menu = settings.fs_surfaces_menu | default: linklists.surfaces
 
   # Tick-box filters only, and how many values are applied in total
   assign has_filters = false
@@ -232,12 +232,6 @@
       "max": 48,
       "step": 4,
       "default": 12
-    },
-    {
-      "type": "link_list",
-      "id": "surfaces_menu",
-      "label": "Surfaces menu",
-      "info": "Groups the Surface filter: top-level items are the groups, the items under them are the surfaces."
     },
     {
       "type": "text",

@@ -82,6 +82,27 @@ COLLECTION_FIELDS = [
     ('complete_the_job', 'The complete job (default)', 'list.product_reference',
      'Products shown under "The complete job" on products in this collection that have no '
      'complementary products of their own.', {}),
+    # Surface pages (the 32 surface collections). A sub-surface with a field left empty uses
+    # its group's, so most of these only need filling in on the six groups.
+    ('short_name', 'Surface: short name', 'single_line_text_field',
+     'How the surface is named inside headings, e.g. "patio" gives "Clean your patio". '
+     'Left empty, the collection title is used.', {'pin': False}),
+    ('surface_colour', 'Surface: hero colour', 'color',
+     'The colour behind the title on the surface page.', {'pin': False}),
+    ('surface_tint', 'Surface: hero tint', 'color',
+     'The lighter colour behind the photo on the surface page.', {'pin': False}),
+    ('hero_points', 'Surface: hero points', 'list.single_line_text_field',
+     'Up to three short points with ticks, shown under the description on desktop.', {'pin': False}),
+    ('clean_text', 'Surface: step 1 text (clean)', 'multi_line_text_field',
+     'The line of advice above the cleaners.', {'pin': False}),
+    ('seal_text', 'Surface: step 2 text (seal)', 'multi_line_text_field',
+     'The line of advice above the sealers.', {'pin': False}),
+    ('problems', 'Surface: common problems', 'list.article_reference',
+     'Up to four guides shown as "Common problems" tiles.', {'pin': False}),
+    ('more_about_cleaning', 'Surface: more about (left column)', 'rich_text_field',
+     'Start with a heading, then paragraphs.', {'pin': False}),
+    ('more_about_sealing', 'Surface: more about (right column)', 'rich_text_field',
+     'Start with a heading, then paragraphs.', {'pin': False}),
 ]
 
 VARIANT_FIELDS = [

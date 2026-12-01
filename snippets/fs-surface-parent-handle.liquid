@@ -1,0 +1,27 @@
+{%- doc -%}
+  Outputs the handle of a sub-surface collection's group (nothing else, so it can be captured).
+  Indian sandstone gives "patio-paving". A group, or a collection that is not in the Surfaces
+  menu, gives nothing.
+
+  The hierarchy comes from the Surfaces menu (theme setting; otherwise the menu with the handle
+  "surfaces"): top-level items are the groups, the items under them their sub-surfaces.
+
+  Surface pages use this for fallback: a sub-surface with a field left empty shows its group's.
+
+  @param {collection} collection - The surface collection
+
+  @example
+  {%- capture parent_handle -%}{%- render 'fs-surface-parent-handle', collection: collection -%}{%- endcapture -%}
+  {%- assign parent = collections[parent_handle] -%}
+{%- enddoc -%}
+{%- liquid
+  assign surfaces_menu = settings.fs_surfaces_menu | default: linklists.surfaces
+  for group in surfaces_menu.links
+    for link in group.links
+      if link.object.handle == collection.handle
+        echo group.object.handle
+        break
+      endif
+    endfor
+  endfor
+-%}

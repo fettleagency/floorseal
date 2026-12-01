@@ -1,0 +1,154 @@
+{%- comment -%}
+  Surface page: a step ("Step 1: Clean your patio", "Step 2: Seal and protect your patio").
+  A label, heading and a line of advice, then the products for the job. "View all" sits on the
+  right of the heading on desktop and under the products on mobile, so the link is in the
+  markup twice (one is hidden at each size).
+  Used twice on the template: cleaners on grey, sealers on navy.
+  Markup and classes are from source/assets/static/surface.html ("Step 1, clean"); styles are
+  _surface.scss.
+
+  - Products: this surface collection's own products whose product type is the one chosen in
+    the section ("Cleaners" or "Sealers"), in the collection's order. So the surface's
+    collection decides which products show and which come first.
+  - Text: collection metafield custom.clean_text or custom.seal_text. A sub-surface with none
+    uses its group's.
+  - "View all" goes to the Cleaners or Sealers collection, filtered to this surface: for a
+    group, every surface under it in the Surfaces menu.
+  - [surface] in the heading and link label is the collection's short name (custom.short_name,
+    e.g. "patio"); without one, the collection's title.
+  The section is left out when the surface has no products of that type.
+{%- endcomment -%}
+
+{%- liquid
+  assign kind = section.settings.kind
+  assign product_type = kind | capitalize
+  assign target = collections[kind]
+
+  capture parent_handle
+    render 'fs-surface-parent-handle', collection: collection
+  endcapture
+  assign parent_handle = parent_handle | strip
+  assign parent = collections[parent_handle]
+
+  assign short_name = collection.metafields.custom.short_name.value | default: collection.title
+  if kind == 'sealers'
+    assign text = collection.metafields.custom.seal_text.value | default: parent.metafields.custom.seal_text.value
+  else
+    assign text = collection.metafields.custom.clean_text.value | default: parent.metafields.custom.clean_text.value
+  endif
+
+  # The filtered "View all" address: one surface value per sub-surface, or the surface itself
+  assign surfaces_menu = settings.fs_surfaces_menu | default: linklists.surfaces
+  assign query = ''
+  for group in surfaces_menu.links
+    if group.object.handle == collection.handle
+      for link in group.links
+        assign value = link.title | url_encode
+        assign query = query | append: '&filter.p.m.custom.surface=' | append: value
+      endfor
+      break
+    endif
+  endfor
+  if query == ''
+    assign value = collection.title | url_encode
+    assign query = '&filter.p.m.custom.surface=' | append: value
+  endif
+  assign query = query | remove_first: '&'
+  assign view_all_url = target.url | append: '?' | append: query
+  assign link_label = section.settings.link_label | replace: '[surface]', short_name
+-%}
+
+{%- paginate collection.products by 250 -%}
+  {%- assign products = collection.products | where: 'type', product_type -%}
+  {%- if products.size > 0 -%}
+    <section class="surface-step{% if section.settings.navy %} surface-step--navy{% endif %}">
+      <div class="container-fluid">
+        <div class="row align-items-end section-header">
+          <div class="col-lg-8">
+            {%- if section.settings.label != blank -%}
+              <p class="surface-step__label">{{ section.settings.label }}</p>
+            {%- endif -%}
+            <h2 class="section-header__title">{{ section.settings.heading | replace: '[surface]', short_name }}</h2>
+            {%- if text != blank -%}
+              <p class="section-header__text">{{ text | escape }}</p>
+            {%- endif -%}
+          </div>
+          {%- if link_label != blank and target != blank -%}
+            <div class="col-lg-4 d-none d-lg-flex justify-content-end">
+              <a class="section-header__link" href="{{ view_all_url }}">{{ link_label }} <svg class="icon icon--14" aria-hidden="true"><use href="#icon-arrow"></use></svg></a>
+            </div>
+          {%- endif -%}
+        </div>
+        <ul class="row product-grid">
+          {%- for product in products limit: section.settings.limit -%}
+            <li class="col-6 col-md-4 col-xl-3">
+              {%- render 'fs-product-card', product: product, heading_tag: 'h3' -%}
+            </li>
+          {%- endfor -%}
+        </ul>
+        {%- if link_label != blank and target != blank -%}
+          <div class="row surface-step__more d-lg-none">
+            <div class="col-12">
+              <a class="section-header__link" href="{{ view_all_url }}">{{ link_label }} <svg class="icon icon--14" aria-hidden="true"><use href="#icon-arrow"></use></svg></a>
+            </div>
+          </div>
+        {%- endif -%}
+      </div>
+    </section>
+  {%- endif -%}
+{%- endpaginate -%}
+
+{% schema %}
+{
+  "name": "Surface: step",
+  "enabled_on": {
+    "templates": ["collection"]
+  },
+  "settings": [
+    {
+      "type": "select",
+      "id": "kind",
+      "label": "Products",
+      "options": [
+        { "value": "cleaners", "label": "Cleaners" },
+        { "value": "sealers", "label": "Sealers" }
+      ],
+      "default": "cleaners"
+    },
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Step label",
+      "default": "Step 1"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Clean your [surface]",
+      "info": "[surface] is replaced with the surface's short name."
+    },
+    {
+      "type": "text",
+      "id": "link_label",
+      "label": "Link label",
+      "default": "View all [surface] cleaners"
+    },
+    {
+      "type": "range",
+      "id": "limit",
+      "label": "Products to show",
+      "min": 4,
+      "max": 12,
+      "step": 4,
+      "default": 8
+    },
+    {
+      "type": "checkbox",
+      "id": "navy",
+      "label": "Navy background",
+      "default": false
+    }
+  ]
+}
+{% endschema %}

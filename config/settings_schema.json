@@ -2153,6 +2153,16 @@
         "id": "fs_despatch_note_detail",
         "label": "Despatch note, second line",
         "default": "Order by 1pm Mon–Fri"
+      },
+      {
+        "type": "header",
+        "content": "Surfaces"
+      },
+      {
+        "type": "link_list",
+        "id": "fs_surfaces_menu",
+        "label": "Surfaces menu",
+        "info": "The surface groups with their sub-surfaces underneath. Groups the Surface filter and drives the surface pages. Left empty, the menu with the handle \"surfaces\" is used."
       }
     ]
   }

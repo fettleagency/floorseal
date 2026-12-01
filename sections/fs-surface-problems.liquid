@@ -1,0 +1,103 @@
+{%- comment -%}
+  Surface page: "Common patio problems". A centred heading, problem tiles two across from md,
+  and a button to the product selector.
+  Markup and classes are from source/assets/static/surface.html ("Common problems"); styles
+  are _problems.scss.
+
+  Each tile is a guide: collection metafield custom.problems (a list of articles). The tile
+  shows the article's image, title and excerpt and links to it. A sub-surface with none uses
+  its group's. The section is left out when there are none.
+  [surface] in the heading is the collection's short name (custom.short_name).
+{%- endcomment -%}
+
+{%- liquid
+  capture parent_handle
+    render 'fs-surface-parent-handle', collection: collection
+  endcapture
+  assign parent_handle = parent_handle | strip
+  assign parent = collections[parent_handle]
+
+  assign problems = collection.metafields.custom.problems.value | default: parent.metafields.custom.problems.value
+  assign short_name = collection.metafields.custom.short_name.value | default: collection.title
+-%}
+
+{%- if problems != blank and problems.size > 0 -%}
+  <section class="problems problems--centred">
+    <div class="container-fluid">
+      <div class="row section-header">
+        <div class="col-12">
+          <h2 class="section-header__title">{{ section.settings.heading | replace: '[surface]', short_name }}</h2>
+        </div>
+      </div>
+      <div class="row justify-content-center">
+        <div class="col-xl-10">
+          <ul class="row problems__grid">
+            {%- for article in problems -%}
+              <li class="col-12 col-md-6">
+                <a class="problem-tile" href="{{ article.url }}">
+                  <div class="problem-tile__image">
+                    {%- if article.image != blank -%}
+                      {{ article.image | image_url: width: 640, height: 480, crop: 'center' | image_tag: widths: '320, 640', sizes: '(min-width: 768px) 20vw, 40vw', alt: '', loading: 'lazy' }}
+                    {%- endif -%}
+                  </div>
+                  <div class="problem-tile__body">
+                    <h3 class="problem-tile__title">{{ article.title | escape }}</h3>
+                    {%- if article.excerpt != blank -%}
+                      <p class="problem-tile__text">{{ article.excerpt | strip_html | strip }}</p>
+                    {%- endif -%}
+                    <p class="problem-tile__more" aria-hidden="true">{{ section.settings.tile_label }} <svg class="icon icon--12"><use href="#icon-arrow"></use></svg></p>
+                  </div>
+                </a>
+              </li>
+            {%- endfor -%}
+          </ul>
+        </div>
+      </div>
+      {%- if section.settings.button_label != blank -%}
+        <div class="row">
+          <div class="col-12 problems__action">
+            <a class="btn btn-navy" href="{{ section.settings.button_link | default: '#' }}">
+              {{ section.settings.button_label }}
+              <svg class="icon icon--14" aria-hidden="true"><use href="#icon-arrow"></use></svg>
+            </a>
+          </div>
+        </div>
+      {%- endif -%}
+    </div>
+  </section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Surface: common problems",
+  "enabled_on": {
+    "templates": ["collection"]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Common [surface] problems",
+      "info": "[surface] is replaced with the surface's short name."
+    },
+    {
+      "type": "text",
+      "id": "tile_label",
+      "label": "Tile link label",
+      "default": "How to fix it"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "Start the product selector"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link"
+    }
+  ]
+}
+{% endschema %}

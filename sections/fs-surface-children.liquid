@@ -1,0 +1,114 @@
+{%- comment -%}
+  Surface page: "Choose your surface". One tile per sub-surface (photo, name, product count),
+  then a "Not sure what you have?" tile from xl. Groups only: a sub-surface page, or a group
+  with nothing under it (Roofs), leaves this section out.
+  Markup and classes are from source/assets/static/surface.html ("Choose your surface");
+  styles are _surface.scss.
+
+  The sub-surfaces are the items under this group in the Surfaces menu, in menu order. Each
+  tile is that collection: its image, title and number of products.
+  NOTE: the count is everything in the collection, accessories included.
+  Not designed yet: the tile's hover state.
+{%- endcomment -%}
+
+{%- liquid
+  assign surfaces_menu = settings.fs_surfaces_menu | default: linklists.surfaces
+  assign children = nil
+  for group in surfaces_menu.links
+    if group.object.handle == collection.handle
+      assign children = group.links
+      break
+    endif
+  endfor
+  assign short_name = collection.metafields.custom.short_name.value | default: collection.title
+-%}
+
+{%- if children != blank and children.size > 0 -%}
+  <section class="sub-surfaces">
+    <div class="container-fluid">
+      <div class="row section-header">
+        <div class="col-12">
+          <h2 class="section-header__title">{{ section.settings.heading | replace: '[surface]', short_name }}</h2>
+        </div>
+      </div>
+      <ul class="row surface-grid">
+        {%- for link in children -%}
+          {%- assign child = link.object -%}
+          <li class="col-6 col-md-4 col-xl-3">
+            <a class="surface-card" href="{{ link.url }}">
+              <div class="surface-card__image">
+                {%- if child.image != blank -%}
+                  {{ child.image | image_url: width: 800, height: 948, crop: 'center' | image_tag: widths: '300, 400, 600, 800', sizes: '(min-width: 1200px) 25vw, (min-width: 768px) 33vw, 50vw', alt: '', loading: 'lazy' }}
+                {%- endif -%}
+              </div>
+              <div class="surface-card__body">
+                <h3 class="surface-card__title">{{ link.title | escape }}</h3>
+                <p class="surface-card__count">{{ child.all_products_count }} {% if child.all_products_count == 1 %}product{% else %}products{% endif %}</p>
+              </div>
+            </a>
+          </li>
+        {%- endfor -%}
+        {%- if section.settings.help_heading != blank -%}
+          <li class="col-xl-3 d-none d-xl-block">
+            <div class="surface-card surface-card--help">
+              {%- if section.settings.help_image != blank -%}
+                {{ section.settings.help_image | image_url: width: 800 | image_tag: class: 'surface-card__photo', alt: '', loading: 'lazy' }}
+              {%- endif -%}
+              <h3 class="surface-card__heading">{{ section.settings.help_heading }}</h3>
+              {%- if section.settings.help_button_label != blank -%}
+                <a class="btn btn-yellow" href="{{ section.settings.help_button_link | default: '#' }}">
+                  {{ section.settings.help_button_label }}
+                  <svg class="icon icon--14" aria-hidden="true"><use href="#icon-arrow"></use></svg>
+                </a>
+              {%- endif -%}
+            </div>
+          </li>
+        {%- endif -%}
+      </ul>
+    </div>
+  </section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Surface: sub-surfaces",
+  "enabled_on": {
+    "templates": ["collection"]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Choose your [surface] surface",
+      "info": "[surface] is replaced with the surface's short name."
+    },
+    {
+      "type": "header",
+      "content": "Help tile"
+    },
+    {
+      "type": "text",
+      "id": "help_heading",
+      "label": "Heading",
+      "default": "Not sure what you have?"
+    },
+    {
+      "type": "text",
+      "id": "help_button_label",
+      "label": "Button label",
+      "default": "Upload a photo"
+    },
+    {
+      "type": "url",
+      "id": "help_button_link",
+      "label": "Button link"
+    },
+    {
+      "type": "image_picker",
+      "id": "help_image",
+      "label": "Photo"
+    }
+  ]
+}
+{% endschema %}

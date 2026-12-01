@@ -1,0 +1,37 @@
+/*
+ * Surface page (Patio & paving, Indian sandstone and the other surface collections), on the
+ * Floorseal layout. One template for groups and sub-surfaces: "Choose your surface" only shows
+ * on a group. Section settings here are shared by every surface.
+ */
+{
+  "layout": "floorseal",
+  "sections": {
+    "hero": { "type": "fs-surface-hero", "settings": {} },
+    "children": { "type": "fs-surface-children", "settings": {} },
+    "clean": {
+      "type": "fs-surface-step",
+      "settings": {
+        "kind": "cleaners",
+        "label": "Step 1",
+        "heading": "Clean your [surface]",
+        "link_label": "View all [surface] cleaners"
+      }
+    },
+    "seal": {
+      "type": "fs-surface-step",
+      "settings": {
+        "kind": "sealers",
+        "label": "Step 2",
+        "heading": "Seal and protect your [surface]",
+        "link_label": "View all [surface] sealers",
+        "navy": true
+      }
+    },
+    "problems": { "type": "fs-surface-problems", "settings": {} },
+    "guides": { "type": "fs-guides", "settings": {} },
+    "more-info": { "type": "fs-surface-more-info", "settings": {} },
+    "help-choosing": { "type": "fs-help-choosing", "settings": {} },
+    "reviews": { "type": "fs-reviews", "settings": {} }
+  },
+  "order": ["hero", "children", "clean", "seal", "problems", "guides", "more-info", "help-choosing", "reviews"]
+}

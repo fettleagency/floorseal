@@ -7,7 +7,7 @@
   "layout": "floorseal",
   "sections": {
     "hero": { "type": "fs-collection-hero", "settings": {} },
-    "listing": { "type": "fs-collection-listing", "settings": { "surfaces_menu": "surfaces" } },
+    "listing": { "type": "fs-collection-listing", "settings": {} },
     "help-choosing": { "type": "fs-help-choosing", "settings": {} },
     "guides": { "type": "fs-guides", "settings": {} },
     "reviews": { "type": "fs-reviews", "settings": {} }
