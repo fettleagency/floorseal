@@ -29,7 +29,7 @@
                   <li class="splide__slide col-5 col-sm-4 col-md-3">
                     <figure class="surface-tile">
                       <div class="surface-tile__image">
-                        {%- if surface_collection.image -%}
+                        {%- if surface_collection.image != blank -%}
                           {{ surface_collection.image | image_url: width: 672, height: 840, crop: 'center' | image_tag: alt: '', loading: 'lazy' }}
                         {%- endif -%}
                       </div>

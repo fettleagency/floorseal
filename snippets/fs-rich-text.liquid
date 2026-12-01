@@ -1,0 +1,25 @@
+{%- doc -%}
+  Outputs a rich text metafield as plain HTML (h2-h6, p, ul, ol, a, strong, em), without the
+  <div class="metafield-rich_text_field"> wrapper that Shopify's metafield_tag adds.
+
+  The wrapper matters because the Floorseal rich text styles (.rte, _rte.scss) and the styles
+  for product text target the direct children of their container.
+
+  @param {metafield} field - The rich text metafield, e.g. product.metafields.custom.how_to_use
+
+  @example
+  <div class="rte">{%- render 'fs-rich-text', field: product.metafields.custom.how_to_use -%}</div>
+{%- enddoc -%}
+{%- liquid
+  capture html
+    echo field | metafield_tag
+  endcapture
+  assign html = html | strip
+  assign open_tag = '<div class="metafield-rich_text_field">'
+  assign start = html | slice: 0, open_tag.size
+  if start == open_tag
+    assign inner_size = html.size | minus: open_tag.size | minus: 6
+    assign html = html | slice: open_tag.size, inner_size
+  endif
+  echo html
+-%}

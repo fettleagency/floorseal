@@ -38,7 +38,7 @@
 
 <article class="product-card">
   <div class="product-card__image">
-    {%- if product.featured_image -%}
+    {%- if product.featured_image != blank -%}
       {{ product.featured_image | image_url: width: 800 | image_tag: widths: '300, 400, 600, 800', sizes: '(min-width: 1200px) 25vw, (min-width: 768px) 33vw, 50vw', alt: '', loading: 'lazy' }}
     {%- endif -%}
   </div>

@@ -68,7 +68,7 @@
                 {%- endif -%}
               {%- else -%}
                 <div class="rte bg-white rounded-1 p-4 p-lg-5 w-100 text-start">
-                  {{ html }}
+                  {%- render 'fs-rich-text', field: directions -%}
                 </div>
               {%- endif -%}
 

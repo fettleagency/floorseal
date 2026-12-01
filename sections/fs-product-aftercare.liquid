@@ -5,7 +5,9 @@
   _product-details.scss.
 
   Source: an Aftercare entry (Content > Metaobjects > Aftercare: heading, text, link label,
-  link, photo, product cut-out image). Which entry is used:
+  the collection the link goes to, photo, product cut-out image). The link is a collection
+  picker, not a typed address, so it keeps working when the store's domain changes.
+  Which entry is used:
   1. the product's own, product metafield custom.aftercare, when it is filled in;
   2. otherwise the default on the product's primary collection, collection metafield
      custom.aftercare.
@@ -49,8 +51,8 @@
               {%- if aftercare.text.value != blank -%}
                 <p class="aftercare__text">{{ aftercare.text.value | escape | newline_to_br }}</p>
               {%- endif -%}
-              {%- if aftercare.link.value != blank and aftercare.link_label.value != blank -%}
-                <a class="btn btn-outline-yellow aftercare__link" href="{{ aftercare.link.value }}">
+              {%- if aftercare.collection.value != blank and aftercare.link_label.value != blank -%}
+                <a class="btn btn-outline-yellow aftercare__link" href="{{ aftercare.collection.value.url }}">
                   {{ aftercare.link_label.value | escape }}
                   <svg class="icon icon--14" aria-hidden="true"><use href="#icon-arrow"></use></svg>
                 </a>

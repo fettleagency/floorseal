@@ -107,7 +107,7 @@ AFTERCARE = {
         {'key': 'heading', 'name': 'Heading', 'type': 'single_line_text_field'},
         {'key': 'text', 'name': 'Text', 'type': 'multi_line_text_field'},
         {'key': 'link_label', 'name': 'Link label', 'type': 'single_line_text_field'},
-        {'key': 'link', 'name': 'Link', 'type': 'url'},
+        {'key': 'collection', 'name': 'Link to collection', 'type': 'collection_reference'},
         {'key': 'photo', 'name': 'Photo', 'type': 'file_reference', 'validations': IMAGE_ONLY},
         {'key': 'cutout_image', 'name': 'Product cut-out image', 'type': 'file_reference', 'validations': IMAGE_ONLY},
     ],

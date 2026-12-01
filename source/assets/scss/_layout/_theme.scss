@@ -8,3 +8,66 @@
 .shopify-section:not(:has(*)) {
   display: none;
 }
+
+// Horizon's <product-price> element wraps the amount so its script can swap it when a size is
+// chosen. It must not become a box of its own, or the amount stops being an item of the
+// price row (.product-form__price is a flex row).
+product-price {
+  display: contents;
+}
+
+// ----- Product detail text -----
+// In the static page each detail block's heading, lead paragraph and points have their own
+// classes. In the theme that text is one rich text field, which outputs plain tags, so the
+// same styles are given by tag to the direct children of .product-detail__copy.
+.product-detail__copy {
+  > h2,
+  > h3,
+  > h4,
+  > h5,
+  > h6 {
+    @extend .h3;
+    @extend .product-detail__title;
+  }
+
+  > p:not(.product-detail__label) {
+    @extend .product-detail__lead;
+  }
+
+  // The points have no <svg> chevron here, so it is drawn the way .rte draws it
+  > ul {
+    @extend .product-detail__points;
+
+    > li {
+      display: block;
+      position: relative;
+      padding-left: 29px;
+
+      &::before {
+        position: absolute;
+        top: 3px;
+        left: 6px;
+        width: 8px;
+        height: 14px;
+        background-color: $brand-yellow;
+        mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 14'%3E%3Cpath d='M1.28 14 0 12.72 5.44 7 0 1.28 1.28 0 8 7 1.28 14Z'/%3E%3C/svg%3E") center / contain no-repeat;
+        content: "";
+
+        @include media-breakpoint-up(md) {
+          top: 5px;
+        }
+      }
+    }
+  }
+
+  a {
+    color: inherit;
+  }
+}
+
+// ----- FAQ answers -----
+// The static answers are one paragraph each. Answers from the rich text field can have
+// several paragraphs and lists, which need a gap between them.
+.faq__answer.rte > * + * {
+  margin-top: 8px;
+}

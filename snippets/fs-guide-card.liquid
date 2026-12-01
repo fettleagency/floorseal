@@ -14,7 +14,7 @@
 
 <a class="guide-card{% if wide %} guide-card--wide{% endif %}" href="{{ article.url }}">
   <div class="guide-card__image">
-    {%- if article.image -%}
+    {%- if article.image != blank -%}
       {{ article.image | image_url: width: 1400 | image_tag: widths: '400, 700, 1000, 1400', sizes: '(min-width: 1200px) 50vw, 85vw', alt: '', loading: 'lazy' }}
     {%- endif -%}
     {%- if article.metafields.custom.category != blank -%}

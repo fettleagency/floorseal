@@ -15,9 +15,9 @@
   A block with text but no image of its own borrows one from the product gallery (the second
   image for the first block, the third for the second, falling back to the main image).
 
-  The text is the product's own rich text, so it is styled by tag with the shared .rte styles
-  (_rte.scss), not with the per-element classes in the static page. TODO (Matt): the design's
-  larger lead paragraph for these blocks.
+  The text is the product's own rich text, so it has no classes: the heading, paragraphs and
+  bullet list are styled by tag, to match the title, lead and points in the static page
+  (see "Product detail text" in _theme.scss).
 {%- endcomment -%}
 
 {%- liquid
@@ -75,9 +75,7 @@
             <div class="col-md-6 col-lg-5{% if image_first %} offset-lg-1{% endif %} collapse" id="{{ copy_id }}">
               <div class="product-detail__copy">
                 <p class="overline product-detail__label d-none d-md-block">{{ label }}</p>
-                <div class="rte">
-                  {{ text | metafield_tag }}
-                </div>
+                {%- render 'fs-rich-text', field: text -%}
               </div>
             </div>
             <div class="col-md-6{% if image_first %} order-md-first{% else %} offset-lg-1{% endif %} collapse" id="{{ media_id }}">
