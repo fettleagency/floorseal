@@ -16,16 +16,7 @@ import json
 import sys
 
 from shopify_admin import graphql
-
-SURFACES = [
-    'Indian sandstone', 'Limestone paving', 'Black limestone', 'Slate paving', 'Yorkstone & flagstone',
-    'Granite pavers', 'Outdoor porcelain',
-    'Block paving', 'Tarmac', 'Resin bound', 'Concrete',
-    'Natural stone floors', 'Travertine tiles', 'Limestone tiles', 'Slate tiles', 'Victorian tiles', 'Quarry tiles',
-    'Terracotta', 'Ceramic', 'Marble', 'Terrazzo', 'Vinyl', 'Indoor porcelain',
-    'Exterior brick', 'Interior exposed brick', 'Render & masonry',
-    'Roofs', 'Wood & decking',
-]
+from surfaces import SURFACES
 
 IMAGE_ONLY = [{'name': 'file_type_options', 'value': json.dumps(['Image'])}]
 

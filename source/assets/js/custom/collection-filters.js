@@ -123,7 +123,15 @@
         // press "Show products" and the page reloads with the filter in the URL.
         var params = new URLSearchParams(window.location.search);
         var applied = document.querySelector('[data-filters-applied]');
-        var chipTemplate = applied.querySelector('[data-filter-chip]');
+        var chipTemplate = applied && applied.querySelector('[data-filter-chip]');
+
+        // In the Shopify theme there is no chip template: Liquid draws the ticked boxes and
+        // the chips itself, so only the counts on the buttons need setting.
+        if (!chipTemplate) {
+            update();
+            return;
+        }
+
         var clearAll = applied.querySelector('.filter-clear');
 
         form.querySelectorAll('input[name]').forEach(function (box) {

@@ -1,0 +1,30 @@
+{%- doc -%}
+  One tick-box in a collection filter: the checkbox, its label and the number of products.
+  Markup and classes are from source/assets/static/collection.html ("Filters").
+
+  The checkbox is named and valued the way Shopify's storefront filtering expects
+  (value.param_name and value.value), so sending the form filters the collection.
+
+  @param {object} value - A value of one of collection.filters (filter.values[n])
+  @param {string} id - A unique id for the checkbox
+  @param {boolean} [top_level] - A first-level option of a grouped filter (e.g. Roofs)
+{%- enddoc -%}
+
+<li class="filter-option{% if top_level %} filter-option--parent{% endif %}">
+  <div class="filter-option__row">
+    <div class="checkbox">
+      <input
+        class="checkbox__input"
+        type="checkbox"
+        id="{{ id }}"
+        name="{{ value.param_name }}"
+        value="{{ value.value }}"
+        {%- if value.active %}
+          checked
+        {%- endif %}
+      >
+      <label class="checkbox__label" for="{{ id }}">{{ value.label | escape }}</label>
+    </div>
+    <span class="filter-option__count">{{ value.count }}</span>
+  </div>
+</li>

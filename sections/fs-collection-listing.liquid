@@ -1,0 +1,262 @@
+{%- comment -%}
+  Collection page: the listing. Filters and the product count, the applied-filter chips, the
+  product grid, then "show more".
+  Markup and classes are from source/assets/static/collection.html ("Collection listing" and
+  "Filters"); styles are _collection.scss and _filters.scss; the dropdown and panel behaviour
+  is js/custom/collection-filters.js.
+
+  Filters
+  - One form. On desktop each filter is a dropdown in the toolbar; below lg the same markup is
+    a panel that slides in from the right.
+  - The filters are whatever is switched on for the store in Shopify's Search & Discovery app
+    (collection.filters). Tick-box filters are shown; price ranges are not designed, so they
+    are left out.
+  - Sending the form reloads the page with the ticked boxes in the address, which is how
+    Shopify filters a collection. It works without JavaScript. assets/fs-collection.js adds
+    the live "Show 27 products" count.
+  - The Surface filter (custom.surface) is grouped: Patio & paving > Indian sandstone.
+    Shopify's filters are a flat list, so the grouping comes from the Surfaces menu (a section
+    setting): each top-level menu item is a group and the items under it are its surfaces,
+    matched to the filter's options by name. A top-level item with nothing under it (Roofs)
+    is an option in its own right. Options that are not in the menu are listed after the
+    groups, so nothing is ever hidden by a menu mistake.
+    The group's own tick-box has no name: it ticks or unticks the surfaces under it.
+
+  Products
+  - collection.products, paginated. Each is snippets/fs-product-card.liquid.
+  - "Show more products" is a link to the next page, so it works without JavaScript;
+    assets/fs-collection.js loads the next page in place.
+{%- endcomment -%}
+
+{%- liquid
+  assign surface_param = 'filter.p.m.custom.surface'
+  assign surfaces_menu = section.settings.surfaces_menu
+
+  # Tick-box filters only, and how many values are applied in total
+  assign has_filters = false
+  assign active_count = 0
+  for filter in collection.filters
+    if filter.type == 'list' and filter.values.size > 0
+      assign has_filters = true
+      assign active_count = active_count | plus: filter.active_values.size
+    endif
+  endfor
+
+  assign noun_one = section.settings.noun_one
+  assign noun_many = section.settings.noun_many
+  assign count_noun = noun_many
+  if collection.products_count == 1
+    assign count_noun = noun_one
+  endif
+-%}
+
+{%- paginate collection.products by section.settings.per_page -%}
+  <section class="collection-listing" data-collection-listing data-section-id="{{ section.id }}">
+    <div class="container-fluid">
+      <hr class="collection-listing__rule d-none d-lg-block">
+
+      <form class="collection-listing__toolbar collection-filters" method="get" action="{{ collection.url }}"{% if has_filters %} data-collection-filters{% endif %}>
+        {%- if has_filters -%}
+          <button class="btn btn-navy collection-filters__open d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#collectionFilters" aria-controls="collectionFilters">
+            <span>Filter<span data-filter-count></span></span>
+            <svg class="icon icon--down" aria-hidden="true"><use href="#icon-chevron"></use></svg>
+          </button>
+
+          <div class="offcanvas-lg offcanvas-end collection-filters__panel" id="collectionFilters" tabindex="-1" aria-labelledby="collectionFiltersTitle">
+            <div class="offcanvas-header collection-filters__header">
+              <h2 class="offcanvas-title collection-filters__title" id="collectionFiltersTitle">Filter</h2>
+              <button class="collection-filters__close" type="button" data-bs-dismiss="offcanvas" data-bs-target="#collectionFilters" aria-label="Close filters">
+                <svg class="icon icon--24" aria-hidden="true"><use href="#icon-close"></use></svg>
+              </button>
+            </div>
+            <div class="offcanvas-body collection-filters__body">
+              {%- for filter in collection.filters -%}
+                {%- if filter.type != 'list' or filter.values.size == 0 -%}{%- continue -%}{%- endif -%}
+                {%- liquid
+                  assign list_id = 'filter-' | append: forloop.index
+                  assign grouped = false
+                  if filter.param_name == surface_param and surfaces_menu.links.size > 0
+                    assign grouped = true
+                  endif
+                -%}
+                <div class="dropdown filter-group" data-filter-group>
+                  <button class="btn btn-navy filter-group__toggle" type="button" data-bs-toggle="dropdown" data-bs-display="static" data-bs-auto-close="false" aria-expanded="false">
+                    <span>{{ filter.label | escape }}<span data-filter-count></span></span>
+                    <svg class="icon icon--down d-none d-lg-block" aria-hidden="true"><use href="#icon-chevron"></use></svg>
+                    <svg class="icon icon--plus d-lg-none" aria-hidden="true"><use href="#icon-plus"></use></svg>
+                    <svg class="icon icon--minus d-lg-none" aria-hidden="true"><use href="#icon-minus"></use></svg>
+                  </button>
+                  <div class="dropdown-menu filter-group__menu">
+                    <ul class="filter-group__options" id="{{ list_id }}">
+                      {%- if grouped -%}
+                        {%- assign used = '' -%}
+                        {%- for group in surfaces_menu.links -%}
+                          {%- assign group_id = list_id | append: '-' | append: forloop.index -%}
+                          {%- if group.links.size > 0 -%}
+                            {%- capture children -%}
+                              {%- for link in group.links -%}
+                                {%- assign value = filter.values | where: 'label', link.title | first -%}
+                                {%- if value -%}
+                                  {%- assign used = used | append: '|' | append: value.label | append: '|' -%}
+                                  {%- assign option_id = group_id | append: '-' | append: forloop.index -%}
+                                  {%- render 'fs-filter-option', value: value, id: option_id -%}
+                                {%- endif -%}
+                              {%- endfor -%}
+                            {%- endcapture -%}
+                            {%- assign children = children | strip -%}
+                            {%- if children != blank -%}
+                              <li class="filter-option filter-option--parent">
+                                <div class="filter-option__row">
+                                  <div class="checkbox">
+                                    <input class="checkbox__input" type="checkbox" id="{{ group_id }}" data-filter-parent>
+                                    <label class="checkbox__label" for="{{ group_id }}">{{ group.title | escape }}</label>
+                                  </div>
+                                  <button class="filter-option__toggle collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#{{ group_id }}-options" aria-expanded="false" aria-controls="{{ group_id }}-options" aria-label="{{ group.title | escape }} surfaces">
+                                    <svg class="icon icon--plus" aria-hidden="true"><use href="#icon-plus"></use></svg>
+                                    <svg class="icon icon--minus" aria-hidden="true"><use href="#icon-minus"></use></svg>
+                                  </button>
+                                </div>
+                                <ul class="collapse filter-option__children" id="{{ group_id }}-options" data-bs-parent="#{{ list_id }}">
+                                  {{ children }}
+                                </ul>
+                              </li>
+                            {%- endif -%}
+                          {%- else -%}
+                            {%- assign value = filter.values | where: 'label', group.title | first -%}
+                            {%- if value -%}
+                              {%- assign used = used | append: '|' | append: value.label | append: '|' -%}
+                              {%- render 'fs-filter-option', value: value, id: group_id, top_level: true -%}
+                            {%- endif -%}
+                          {%- endif -%}
+                        {%- endfor -%}
+                        {%- comment -%} Anything the menu does not mention {%- endcomment -%}
+                        {%- for value in filter.values -%}
+                          {%- assign marker = '|' | append: value.label | append: '|' -%}
+                          {%- unless used contains marker -%}
+                            {%- assign option_id = list_id | append: '-other-' | append: forloop.index -%}
+                            {%- render 'fs-filter-option', value: value, id: option_id, top_level: true -%}
+                          {%- endunless -%}
+                        {%- endfor -%}
+                      {%- else -%}
+                        {%- for value in filter.values -%}
+                          {%- assign option_id = list_id | append: '-' | append: forloop.index -%}
+                          {%- render 'fs-filter-option', value: value, id: option_id -%}
+                        {%- endfor -%}
+                      {%- endif -%}
+                    </ul>
+                    <hr class="filter-group__rule d-none d-lg-block">
+                    <div class="filter-group__footer d-none d-lg-flex">
+                      <button class="filter-clear" type="button" data-filter-clear>Clear</button>
+                      <button class="btn btn-yellow" type="submit">Show <span data-filter-results>{{ collection.products_count }}</span> <span data-filter-results-noun>{{ count_noun }}</span></button>
+                    </div>
+                  </div>
+                </div>
+              {%- endfor -%}
+            </div>
+            <div class="collection-filters__footer d-lg-none">
+              <button class="btn btn-yellow" type="submit">
+                <span>Show <span data-filter-results>{{ collection.products_count }}</span> <span data-filter-results-noun>{{ count_noun }}</span></span>
+                <svg class="icon icon--14" aria-hidden="true"><use href="#icon-arrow"></use></svg>
+              </button>
+              <button class="filter-clear" type="reset">Clear all</button>
+            </div>
+          </div>
+        {%- endif -%}
+
+        <p class="collection-listing__count" data-collection-count="{{ collection.products_count }}" data-noun-one="{{ noun_one | escape }}" data-noun-many="{{ noun_many | escape }}">{{ collection.products_count }} {{ count_noun }}</p>
+      </form>
+
+      {%- if active_count > 0 -%}
+        <div class="collection-listing__applied">
+          {%- for filter in collection.filters -%}
+            {%- for value in filter.active_values -%}
+              <a class="filter-chip" href="{{ value.url_to_remove }}" aria-label="Remove filter: {{ value.label | escape }}">
+                <span>{{ value.label | escape }}</span>
+                <svg class="icon icon--12" aria-hidden="true"><use href="#icon-close-small"></use></svg>
+              </a>
+            {%- endfor -%}
+          {%- endfor -%}
+          <a class="filter-clear" href="{{ collection.url }}">Clear all</a>
+        </div>
+      {%- endif -%}
+
+      {%- if collection.products.size > 0 -%}
+        <ul class="row product-grid" data-product-grid>
+          {%- for product in collection.products -%}
+            <li class="col-6 col-md-4 col-xl-3">
+              {%- render 'fs-product-card', product: product, heading_tag: 'h2' -%}
+            </li>
+          {%- endfor -%}
+        </ul>
+      {%- else -%}
+        <p class="collection-listing__showing">{{ section.settings.empty_text }}</p>
+      {%- endif -%}
+
+      {%- liquid
+        assign shown = paginate.current_offset | plus: collection.products.size
+        assign total = collection.products_count
+        assign percent = 100
+        if total > 0
+          assign percent = shown | times: 100.0 | divided_by: total | round: 2
+        endif
+      -%}
+      {%- if total > 0 -%}
+        <div class="collection-listing__more" data-collection-more>
+          <p class="collection-listing__showing">Showing {{ shown }} of {{ total }} {{ count_noun }}</p>
+          <div class="progress collection-listing__progress" role="progressbar" aria-label="{{ noun_many | capitalize | escape }} shown" aria-valuenow="{{ shown }}" aria-valuemin="0" aria-valuemax="{{ total }}">
+            <div class="progress-bar" style="width: {{ percent }}%"></div>
+          </div>
+          {%- if paginate.next -%}
+            <a class="btn btn-outline-yellow" href="{{ paginate.next.url }}" data-show-more>Show more {{ noun_many }}</a>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+    </div>
+  </section>
+{%- endpaginate -%}
+
+<script src="{{ 'fs-collection.js' | asset_url }}" type="module"></script>
+
+{% schema %}
+{
+  "name": "Collection: listing",
+  "enabled_on": {
+    "templates": ["collection"]
+  },
+  "settings": [
+    {
+      "type": "range",
+      "id": "per_page",
+      "label": "Products per page",
+      "min": 8,
+      "max": 48,
+      "step": 4,
+      "default": 12
+    },
+    {
+      "type": "link_list",
+      "id": "surfaces_menu",
+      "label": "Surfaces menu",
+      "info": "Groups the Surface filter: top-level items are the groups, the items under them are the surfaces."
+    },
+    {
+      "type": "text",
+      "id": "noun_one",
+      "label": "Word for one item",
+      "default": "product"
+    },
+    {
+      "type": "text",
+      "id": "noun_many",
+      "label": "Word for several items",
+      "default": "products"
+    },
+    {
+      "type": "text",
+      "id": "empty_text",
+      "label": "Text when no products match",
+      "default": "No products match those filters."
+    }
+  ]
+}
+{% endschema %}

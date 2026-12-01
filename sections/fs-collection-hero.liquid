@@ -1,0 +1,47 @@
+{%- comment -%}
+  Collection page: hero. Title and description, with the breadcrumb and the collection image
+  on desktop (lg up). On mobile the hero is solid navy.
+  Markup and classes are from source/assets/static/collection.html ("Collection hero");
+  styles are _collection.scss.
+
+  - Title: collection.title.
+  - Description: collection.description (rich text from the Shopify editor).
+  - Image: collection.image.
+  - Breadcrumb: Home / collection.
+{%- endcomment -%}
+
+<section class="collection-hero">
+  {%- if collection.image != blank -%}
+    <div class="collection-hero__media d-none d-lg-block">
+      {{ collection.image | image_url: width: 2880 | image_tag: widths: '1200, 1600, 2200, 2880', sizes: '100vw', alt: '', loading: 'eager', fetchpriority: 'high' }}
+    </div>
+  {%- endif -%}
+  <div class="container-fluid">
+    <div class="row">
+      <div class="col-lg-8 col-xl-6">
+        <nav class="d-none d-lg-block" aria-label="Breadcrumb">
+          <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="{{ routes.root_url }}">Home</a></li>
+            <li class="breadcrumb-item active" aria-current="page">{{ collection.title }}</li>
+          </ol>
+        </nav>
+        <h1 class="collection-hero__title">{{ collection.title }}</h1>
+        {%- if collection.description != blank -%}
+          <div class="collection-hero__description">
+            {{ collection.description }}
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Collection: hero",
+  "enabled_on": {
+    "templates": ["collection"]
+  },
+  "settings": []
+}
+{% endschema %}
