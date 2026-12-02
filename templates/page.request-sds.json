@@ -1,0 +1,13 @@
+/*
+ * Request SDS page, on the Floorseal layout. Assign this template to the page.
+ * The intro under the title is the page's own content from the Shopify editor.
+ */
+{
+  "layout": "floorseal",
+  "sections": {
+    "breadcrumb": { "type": "fs-page-breadcrumb", "settings": { "title": "Request SDS", "parent": "help-advice" } },
+    "hero": { "type": "fs-page-hero", "settings": { "use_content": true, "wide": true } },
+    "form": { "type": "fs-request-form", "settings": {} }
+  },
+  "order": ["breadcrumb", "hero", "form"]
+}

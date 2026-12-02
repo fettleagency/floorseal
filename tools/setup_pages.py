@@ -1,25 +1,50 @@
 #!/usr/bin/env python3
 """
-Creates the store pages the theme has its own templates for, and points each at its template.
+Creates the store pages the theme needs, and points each at its template.
 
     python3 tools/setup_pages.py            create any that are missing
     python3 tools/setup_pages.py --dry-run  list what would be done, change nothing
 
-So far: Help & advice (/pages/help-advice, template "help-advice"). The page's sections and
-their content live in the theme template (templates/page.help-advice.json), so the page
-itself is just a title.
+- Help & advice (/pages/help-advice, template "help-advice"). Its sections and their content
+  live in the theme template (templates/page.help-advice.json), so the page is just a title.
+- Request a safety data sheet (/pages/request-sds, template "request-sds"). The page's
+  content is the intro under the title.
+- Delivery information (/pages/delivery, the default page template). Its content is the
+  delivery page from the static build (source/assets/static/page.html), which is the current
+  site's copy: a first real text page, and the one the default template was checked against.
 
-Safe to run again: a page that exists is left alone, apart from being switched to its
-template if it is on another one.
+Safe to run again: a page that exists is left alone (its content is never overwritten),
+apart from being switched to its template if it is on another one.
 """
 
+import os
+import re
 import sys
 
-from shopify_admin import graphql
+from shopify_admin import ROOT, graphql
 
-# title, handle, template
+STATIC_PAGE = os.path.join(ROOT, 'source', 'assets', 'static', 'page.html')
+
+SDS_INTRO = ('<p>Safety Data Sheets (SDS) are available to customers who have purchased the product. To request a '
+             'copy, please provide the product name and your order number, and we’ll email the SDS to you as a '
+             'PDF.</p>')
+
+
+def static_page_body():
+    """The text of the static default page: what is inside its .rte."""
+    with open(STATIC_PAGE, encoding='utf-8') as handle:
+        html = handle.read()
+    start = html.index('>', html.index('<div class="rte"')) + 1
+    body = html[start:html.index('</section>', start)]
+    body = body[:body.rindex('</div>', 0, body.rindex('</div>', 0, body.rindex('</div>', 0, body.rindex('</div>'))))]
+    return re.sub(r'\n\s+', '\n', body).strip()
+
+
+# title, handle, template (None is the default page template), content
 PAGES = [
-    ('Help & advice', 'help-advice', 'help-advice'),
+    ('Help & advice', 'help-advice', 'help-advice', ''),
+    ('Request a safety data sheet', 'request-sds', 'request-sds', SDS_INTRO),
+    ('Delivery information', 'delivery', None, static_page_body),
 ]
 
 FIND = 'query($query: String!) { pages(first: 5, query: $query) { nodes { id handle templateSuffix } } }'
@@ -36,27 +61,30 @@ mutation($id: ID!, $page: PageUpdateInput!) {
 def main():
     dry_run = '--dry-run' in sys.argv
 
-    for title, handle, template in PAGES:
+    for title, handle, template, body in PAGES:
         nodes = graphql(FIND, {'query': 'handle:%s' % handle})['pages']['nodes']
         page = next((node for node in nodes if node['handle'] == handle), None)
 
-        if page and page['templateSuffix'] == template:
-            print('  exists    %-16s /pages/%s' % (title, handle))
+        if page and (page['templateSuffix'] or None) == template:
+            print('  exists    %-28s /pages/%s' % (title, handle))
         elif page:
             if dry_run:
-                print('  would set %-16s template "%s"' % (title, template))
+                print('  would set %-28s template "%s"' % (title, template))
                 continue
             errors = graphql(UPDATE, {'id': page['id'], 'page': {'templateSuffix': template}})['pageUpdate']['userErrors']
-            print('  %-9s %-16s template "%s"' % ('FAILED' if errors else 'set', title, template))
+            print('  %-9s %-28s template "%s"' % ('FAILED' if errors else 'set', title, template))
         elif dry_run:
-            print('  would add %-16s /pages/%s (template "%s")' % (title, handle, template))
+            print('  would add %-28s /pages/%s (template "%s")' % (title, handle, template or 'default'))
         else:
-            result = graphql(CREATE, {'page': {'title': title, 'handle': handle, 'templateSuffix': template,
-                                                'isPublished': True}})['pageCreate']
+            values = {'title': title, 'handle': handle, 'isPublished': True,
+                      'body': body() if callable(body) else body}
+            if template:
+                values['templateSuffix'] = template
+            result = graphql(CREATE, {'page': values})['pageCreate']
             if result['userErrors']:
-                print('  FAILED    %-16s %s' % (title, '; '.join(e['message'] for e in result['userErrors'])))
+                print('  FAILED    %-28s %s' % (title, '; '.join(e['message'] for e in result['userErrors'])))
             else:
-                print('  added     %-16s /pages/%s' % (title, result['page']['handle']))
+                print('  added     %-28s /pages/%s' % (title, result['page']['handle']))
 
 
 if __name__ == '__main__':

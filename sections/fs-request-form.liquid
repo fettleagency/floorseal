@@ -1,0 +1,168 @@
+{%- comment -%}
+  Request SDS: a form in eight columns with a note card in four from lg, stacked below.
+  Markup and classes are from source/assets/static/request-sds.html; styles are _forms.scss.
+
+  - The form is Shopify's contact form, so it emails the shop's sender address. Name, email
+    and message are the standard fields; Product and Order number are extra fields, which
+    Shopify adds to the email under those names, along with "Form: Request SDS" so the email
+    says which form it came from.
+  - Products: every product in the collection chosen in the section (left empty, every
+    product in the shop), by name. NOTE: up to 250.
+  - After sending, Shopify reloads the page and the "sent" message shows in place of the form.
+  Not designed: errors (shown as Shopify's own list above the fields) and the mobile layout
+  (the fields go one across below md and the note sits under the form).
+{%- endcomment -%}
+
+{%- liquid
+  assign source = section.settings.collection | default: collections.all
+-%}
+
+<section class="page-form">
+  <div class="container-fluid">
+    <div class="row page-form__row">
+      <div class="col-lg-8">
+        {%- form 'contact', id: 'contact_form' -%}
+          {%- if form.posted_successfully? -%}
+            <p class="page-form__sent" role="status">{{ section.settings.sent_text }}</p>
+          {%- else -%}
+            {%- if form.errors -%}
+              <div class="page-form__sent" role="alert">{{ form.errors | default_errors }}</div>
+            {%- endif -%}
+            <input type="hidden" name="contact[Form]" value="{{ section.settings.form_name | escape }}">
+            <div class="row page-form__fields">
+              <div class="col-12 col-md-6">
+                <div class="field">
+                  <label class="field__label" for="sdsProduct">Product</label>
+                  <select class="form-select" id="sdsProduct" name="contact[Product]" required>
+                    <option value="" selected disabled hidden>Select a product</option>
+                    {%- paginate source.products by 250 -%}
+                      {%- assign products = source.products | sort_natural: 'title' -%}
+                      {%- for product in products -%}
+                        <option value="{{ product.title | escape }}">{{ product.title | escape }}</option>
+                      {%- endfor -%}
+                    {%- endpaginate -%}
+                  </select>
+                </div>
+              </div>
+              <div class="col-12 col-md-6">
+                <div class="field">
+                  <label class="field__label" for="sdsOrder">Order number</label>
+                  <input class="form-control" id="sdsOrder" type="text" name="contact[Order number]" placeholder="e.g. 104392" inputmode="numeric" autocomplete="off" required>
+                </div>
+              </div>
+              <div class="col-12 col-md-6">
+                <div class="field">
+                  <label class="field__label" for="sdsName">Your name</label>
+                  <input class="form-control" id="sdsName" type="text" name="contact[name]" placeholder="Full name" autocomplete="name" value="{{ form.name | default: customer.name | escape }}" required>
+                </div>
+              </div>
+              <div class="col-12 col-md-6">
+                <div class="field">
+                  <label class="field__label" for="sdsEmail">Email address</label>
+                  <input class="form-control" id="sdsEmail" type="email" name="contact[email]" placeholder="name@example.com" autocomplete="email" autocorrect="off" autocapitalize="off" value="{{ form.email | default: customer.email | escape }}" required>
+                </div>
+              </div>
+              <div class="col-12">
+                <div class="field">
+                  <label class="field__label" for="sdsMessage">Anything else? (optional)</label>
+                  <textarea class="form-control" id="sdsMessage" name="contact[body]" placeholder="{{ section.settings.message_placeholder | escape }}">{{ form.body }}</textarea>
+                </div>
+              </div>
+            </div>
+            {%- if section.settings.note != blank -%}
+              <p class="page-form__note">{{ section.settings.note }}</p>
+            {%- endif -%}
+            <button class="btn btn-yellow page-form__submit" type="submit">{{ section.settings.button_label }}</button>
+          {%- endif -%}
+        {%- endform -%}
+      </div>
+      {%- if section.settings.card_title != blank -%}
+        <div class="col-lg-4">
+          <aside class="note-card" aria-labelledby="sdsNoteTitle">
+            <h2 class="note-card__title" id="sdsNoteTitle">{{ section.settings.card_title }}</h2>
+            {%- if section.settings.card_text != blank -%}
+              <p class="note-card__text">{{ section.settings.card_text }}</p>
+            {%- endif -%}
+            {%- if section.settings.card_link_label != blank -%}
+              <a class="section-header__link" href="{{ section.settings.card_link | default: '#' }}">{{ section.settings.card_link_label }} <svg class="icon icon--14" aria-hidden="true"><use href="#icon-arrow"></use></svg></a>
+            {%- endif -%}
+          </aside>
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Request SDS form",
+  "enabled_on": {
+    "templates": ["page"]
+  },
+  "settings": [
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Products to list",
+      "info": "Left empty, every product in the shop is listed."
+    },
+    {
+      "type": "text",
+      "id": "form_name",
+      "label": "Name of this form in the email",
+      "default": "Request SDS"
+    },
+    {
+      "type": "text",
+      "id": "message_placeholder",
+      "label": "Hint in the message box",
+      "default": "Let us know if you need the SDS for more than one product."
+    },
+    {
+      "type": "text",
+      "id": "note",
+      "label": "Note above the button",
+      "default": "We’ll email the safety data sheet as a PDF, usually within one working day."
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "Request SDS"
+    },
+    {
+      "type": "textarea",
+      "id": "sent_text",
+      "label": "Message after sending",
+      "default": "Thanks, your request has been sent. We’ll email the safety data sheet to you, usually within one working day."
+    },
+    {
+      "type": "header",
+      "content": "Note card"
+    },
+    {
+      "type": "text",
+      "id": "card_title",
+      "label": "Heading",
+      "default": "Looking for technical data?"
+    },
+    {
+      "type": "textarea",
+      "id": "card_text",
+      "label": "Text",
+      "default": "Technical data sheets are on every product page under How to use, and in the Technical Datasheets section."
+    },
+    {
+      "type": "text",
+      "id": "card_link_label",
+      "label": "Link label",
+      "default": "Technical Datasheets"
+    },
+    {
+      "type": "url",
+      "id": "card_link",
+      "label": "Link"
+    }
+  ]
+}
+{% endschema %}

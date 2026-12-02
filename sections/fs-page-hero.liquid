@@ -1,17 +1,22 @@
 {%- comment -%}
-  Page hero: title, intro and a row of buttons, on white.
-  Markup and classes are from source/assets/static/help-advice.html ("Page hero"); styles are
-  _help-advice.scss.
+  Page hero: title, an optional intro and an optional row of buttons, on white.
+  Used by the default text page (title only), Help & advice, Request SDS and the 404 page.
+  Markup and classes are from source/assets/static/help-advice.html and page.html ("Page
+  hero"); styles are _help-advice.scss.
 
-  - Title: the page's title (page.title).
-  - Intro: the section's text. Left empty, the page's own content from the Shopify editor is
-    used, as plain text.
-  - Buttons: one "Button" block each.
+  - Title: the page's title (page.title), unless the section gives one. The 404 page has no
+    page, so it needs one.
+  - Intro: the section's text, or, with "Use the page's content as the intro" ticked, the
+    page's own content from the Shopify editor as plain text. Leave both off on a page whose
+    content is shown underneath (the default text page).
+  - Buttons: one "Button" block each, yellow or outlined.
+  - Width: the text sits in eight columns from lg; "Wider below desktop" makes it ten from lg
+    and eight from xl, to line up with the page content under it (default page, Request SDS).
 {%- endcomment -%}
 
 {%- liquid
   assign intro = section.settings.text
-  if intro == blank
+  if intro == blank and section.settings.use_content
     assign intro = page.content | strip_html | strip
   endif
 -%}
@@ -19,8 +24,8 @@
 <section class="page-hero">
   <div class="container-fluid">
     <div class="row">
-      <div class="col-lg-8">
-        <h1 class="page-hero__title">{{ page.title }}</h1>
+      <div class="{% if section.settings.wide %}col-lg-10 col-xl-8{% else %}col-lg-8{% endif %}">
+        <h1 class="page-hero__title">{{ section.settings.title | default: page.title }}</h1>
         {%- if intro != blank -%}
           <p class="page-hero__text">{{ intro }}</p>
         {%- endif -%}
@@ -28,7 +33,7 @@
           <div class="page-hero__actions">
             {%- for block in section.blocks -%}
               {%- if block.settings.label != blank -%}
-                <a class="btn btn-yellow" href="{{ block.settings.link | default: '#' }}" {{ block.shopify_attributes }}>{{ block.settings.label }}</a>
+                <a class="btn {% if block.settings.outline %}btn-outline-yellow{% else %}btn-yellow{% endif %}" href="{{ block.settings.link | default: '#' }}" {{ block.shopify_attributes }}>{{ block.settings.label }}</a>
               {%- endif -%}
             {%- endfor -%}
           </div>
@@ -42,7 +47,7 @@
 {
   "name": "Page: hero",
   "enabled_on": {
-    "templates": ["page"]
+    "templates": ["page", "404"]
   },
   "max_blocks": 3,
   "blocks": [
@@ -60,16 +65,41 @@
           "type": "url",
           "id": "link",
           "label": "Link"
+        },
+        {
+          "type": "checkbox",
+          "id": "outline",
+          "label": "Outlined",
+          "default": false
         }
       ]
     }
   ],
   "settings": [
     {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "info": "Left empty, the page's title is used."
+    },
+    {
       "type": "textarea",
       "id": "text",
-      "label": "Intro",
-      "info": "Left empty, the page's own content is used."
+      "label": "Intro"
+    },
+    {
+      "type": "checkbox",
+      "id": "use_content",
+      "label": "Use the page's content as the intro",
+      "info": "When the intro above is empty. Not for pages that show their content underneath.",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "wide",
+      "label": "Wider below desktop",
+      "info": "Lines the hero up with page content or a form under it.",
+      "default": false
     }
   ]
 }

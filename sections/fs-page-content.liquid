@@ -1,0 +1,36 @@
+{%- comment -%}
+  Default page: the page's content, in the same columns as the title (ten from lg, eight from xl).
+  For simple text pages: delivery, returns, legal.
+  Markup and classes are from source/assets/static/page.html ("Page content"); styles are
+  _rte.scss.
+
+  The content is page.content, the HTML from the Shopify editor, so it has no classes.
+  Everything inside .rte is styled by tag: h2 to h4 headings, paragraphs, links, bulleted
+  lists (yellow chevrons), numbered lists (letters and roman numerals when nested, for legal
+  clauses), tables, images and a horizontal rule. Start headings at Heading 2.
+  The section is left out when the page has no content.
+{%- endcomment -%}
+
+{%- if page.content != blank -%}
+  <section class="page-content">
+    <div class="container-fluid">
+      <div class="row">
+        <div class="col-lg-10 col-xl-8">
+          <div class="rte">
+            {{ page.content }}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Page: content",
+  "enabled_on": {
+    "templates": ["page"]
+  },
+  "settings": []
+}
+{% endschema %}
