@@ -1,0 +1,140 @@
+{%- doc -%}
+  The groups inside the header's Help & advice panel, built from the Help & advice menu
+  (header section setting; otherwise the menu with the handle "help-advice").
+  Markup and classes are from the static header (source/assets/static, "Help & advice"); the
+  comment in sections/fs-header.liquid explains how one list serves mobile and desktop.
+
+  The menu's first three top-level items are the panel's three columns, each drawn its own
+  way, as designed. Their titles and links are the menu's; the items under them are the links.
+  1. "Solve a problem": a column of links, closed behind a plus on mobile. The link at the
+     end ("All problems") goes where the top-level item goes.
+  2. "How-to guides": one plain link on mobile; on desktop the column's title with its links
+     under it. The link at the end ("All how-to guides") goes where the top-level item goes.
+  3. "Get help": a titled column on desktop, plain rows on mobile. The title is not a link.
+  A fourth top-level item or more is ignored. The product selector card is the last column.
+
+  @param {string} [all_url] - Where "All help & advice" goes (the first row on mobile). "#" without one.
+  @param {string} [problems_all_label] - The link at the end of the first column
+  @param {string} [guides_all_label] - The link at the end of the second column
+  @param {string} [promo_title] - The product selector card's heading. The card is left out without one.
+  @param {string} [promo_text] - The card's text
+  @param {string} [promo_label] - The card's button label
+  @param {string} [promo_url] - Where the card's button goes
+  @param {object} [menu] - The menu chosen in the header's settings
+{%- enddoc -%}
+{%- liquid
+  assign help_menu = menu | default: linklists['help-advice']
+  assign problems = help_menu.links[0]
+  assign guides = help_menu.links[1]
+  assign help = help_menu.links[2]
+-%}
+
+<li class="order-first d-lg-none">
+  <a class="mobile-menu__item mobile-menu__item--lg" href="{{ all_url | default: '#' }}">
+    All help &amp; advice
+    <svg class="icon d-lg-none" aria-hidden="true"><use href="#icon-chevron"></use></svg>
+  </a>
+</li>
+
+{%- if problems -%}
+  <li class="col-lg-4 col-xl-3 nav-submenu__col">
+    <ul class="mobile-menu__list">
+      <li class="nav-submenu__group">
+        <a class="mobile-menu__item d-none d-lg-flex" href="{{ problems.url }}">{{ problems.title | escape }}</a>
+        <button class="mobile-menu__item mobile-menu__item--lg d-lg-none collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#helpProblems" aria-controls="helpProblems" aria-expanded="false">
+          {{ problems.title | escape }}
+          <svg class="icon icon--plus" aria-hidden="true"><use href="#icon-plus"></use></svg>
+          <svg class="icon icon--minus" aria-hidden="true"><use href="#icon-minus"></use></svg>
+        </button>
+        <div class="collapse" id="helpProblems" data-bs-parent="#menuHelpGroups">
+          <ul class="mobile-menu__sublist">
+            {%- for link in problems.links -%}
+              <li><a class="mobile-menu__sublink" href="{{ link.url }}"{% if link.current %} aria-current="page"{% endif %}>{{ link.title | escape }}</a></li>
+            {%- endfor -%}
+            {%- if problems_all_label != blank -%}
+              <li>
+                <a class="mobile-menu__sublink mobile-menu__sublink--all" href="{{ problems.url }}">
+                  {{ problems_all_label }}
+                  <svg class="icon icon--14" aria-hidden="true"><use href="#icon-arrow"></use></svg>
+                </a>
+              </li>
+            {%- endif -%}
+          </ul>
+        </div>
+      </li>
+    </ul>
+  </li>
+{%- endif -%}
+
+{%- if guides -%}
+  <li class="col-lg-4 col-xl-2 nav-submenu__col">
+    <ul class="mobile-menu__list">
+      <li class="nav-submenu__group">
+        <a class="mobile-menu__item mobile-menu__item--lg" href="{{ guides.url }}"{% if guides.current %} aria-current="page"{% endif %}>
+          {{ guides.title | escape }}
+          <svg class="icon d-lg-none" aria-hidden="true"><use href="#icon-chevron"></use></svg>
+        </a>
+        <ul class="mobile-menu__sublist d-none d-lg-block">
+          {%- for link in guides.links -%}
+            <li><a class="mobile-menu__sublink" href="{{ link.url }}">{{ link.title | escape }}</a></li>
+          {%- endfor -%}
+          {%- if guides_all_label != blank -%}
+            <li>
+              <a class="mobile-menu__sublink mobile-menu__sublink--all" href="{{ guides.url }}">
+                {{ guides_all_label }}
+                <svg class="icon icon--14" aria-hidden="true"><use href="#icon-arrow"></use></svg>
+              </a>
+            </li>
+          {%- endif -%}
+        </ul>
+      </li>
+    </ul>
+  </li>
+{%- endif -%}
+
+{%- if help -%}
+  <li class="col-lg-4 col-xl-3 nav-submenu__col">
+    <ul class="mobile-menu__list">
+      <li class="nav-submenu__group">
+        <p class="mobile-menu__item d-none d-lg-flex">{{ help.title | escape }}</p>
+        <ul class="mobile-menu__list mobile-menu__list--rows">
+          {%- for link in help.links -%}
+            <li>
+              <a class="mobile-menu__item mobile-menu__item--lg" href="{{ link.url }}"{% if link.current %} aria-current="page"{% endif %}>
+                {{ link.title | escape }}
+                <svg class="icon d-lg-none" aria-hidden="true"><use href="#icon-chevron"></use></svg>
+              </a>
+            </li>
+          {%- endfor -%}
+        </ul>
+      </li>
+    </ul>
+  </li>
+{%- endif -%}
+
+{%- if promo_title != blank -%}
+  <li class="col-lg-12 col-xl-4 nav-submenu__col nav-submenu__col--fill">
+    <ul class="mobile-menu__list">
+      <li class="nav-submenu__group mobile-menu__promo-wrap order-first">
+        <div class="mobile-menu__promo">
+          <div class="mobile-menu__promo-content">
+            {%- comment -%} Icon placeholder in the design {%- endcomment -%}
+            <div class="mobile-menu__promo-icon"></div>
+            <div class="mobile-menu__promo-copy">
+              <p class="mobile-menu__promo-title">{{ promo_title }}</p>
+              {%- if promo_text != blank -%}
+                <p class="mobile-menu__promo-text">{{ promo_text }}</p>
+              {%- endif -%}
+            </div>
+          </div>
+          {%- if promo_label != blank -%}
+            <a class="mobile-menu__button" href="{{ promo_url | default: '#' }}">
+              {{ promo_label }}
+              <svg class="icon icon--14" aria-hidden="true"><use href="#icon-arrow"></use></svg>
+            </a>
+          {%- endif -%}
+        </div>
+      </li>
+    </ul>
+  </li>
+{%- endif -%}

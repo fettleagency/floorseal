@@ -9,9 +9,29 @@
   "All surfaces" and "Upload a photo" links are section settings. NOTE: "All surfaces" is "#"
   until the Surfaces page exists and is chosen in the setting.
 
-  STILL STATIC (links are "#"): the Help & advice panel, the trade sign-in link and the
-  mobile "Your account" and "More" blocks.
+  The Help & advice panel is built from the Help & advice menu
+  (snippets/fs-help-menu.liquid); its product selector card and link labels are section
+  settings. The mobile "More" links are a menu too. The trade sign-in link (utility bar and
+  mobile card) is a theme setting ("Floorseal" group). NOTE: it is "#" until that is set.
+  Menus fall back to the handles "help-advice" and "header-more"; tools/setup_menus.py
+  creates them.
 {%- endcomment -%}
+{%- liquid
+  # The Help & advice page, the product selector on it, and whether this page is under it
+  assign help_page = section.settings.help_page | default: pages['help-advice']
+  assign help_url = help_page.url | default: '#'
+  assign selector_url = '#'
+  if help_page != blank
+    assign selector_url = help_page.url | append: '#product-selector'
+  endif
+  assign help_active = false
+  if request.page_type == 'blog' or request.page_type == 'article'
+    assign help_active = true
+  elsif request.page_type == 'page' and page.handle == help_page.handle
+    assign help_active = true
+  endif
+  assign more_menu = section.settings.more_menu | default: linklists['header-more']
+-%}
 <header class="site-header">
     {%- comment -%} Utility bar: the message on its own on mobile; account and trade sign-in join it from lg up
          (on mobile those two are in the menu, under "Your account") {%- endcomment -%}
@@ -25,7 +45,7 @@
                     <svg class="icon" aria-hidden="true"><use href="#icon-account"></use></svg>
                     Account
                 </a>
-                <a class="site-header__trade" href="#">Trade sign-in</a>
+                <a class="site-header__trade" href="{{ settings.fs_trade_link | default: '#' }}">Trade sign-in</a>
             </div>
         </div>
     </div>
@@ -125,7 +145,7 @@
                             </div>
                         </li>
                         <li class="nav-item dropdown position-static">
-                            <a class="nav-link mobile-menu__item mobile-menu__item--lg" href="#" role="button" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false">
+                            <a class="nav-link mobile-menu__item mobile-menu__item--lg{% if help_active %} active{% endif %}" href="#" role="button" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false">
                                 Help &amp; advice
                                 <svg class="icon d-lg-none" aria-hidden="true"><use href="#icon-chevron"></use></svg>
                             </a>
@@ -139,131 +159,31 @@
                                 </div>
                                 <div class="nav-submenu__body container-fluid">
                                     <ul class="row mobile-menu__list nav-submenu__groups" id="menuHelpGroups">
-                                        <li class="order-first d-lg-none">
-                                            <a class="mobile-menu__item mobile-menu__item--lg" href="#">
-                                                All help &amp; advice
-                                                <svg class="icon d-lg-none" aria-hidden="true"><use href="#icon-chevron"></use></svg>
-                                            </a>
-                                        </li>
-                                        <li class="col-lg-4 col-xl-3 nav-submenu__col">
-                                            <ul class="mobile-menu__list">
-                                                <li class="nav-submenu__group">
-                                                    <a class="mobile-menu__item d-none d-lg-flex" href="#">Solve a problem</a>
-                                                    <button class="mobile-menu__item mobile-menu__item--lg d-lg-none collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#helpProblems" aria-controls="helpProblems" aria-expanded="false">
-                                                        Solve a problem
-                                                        <svg class="icon icon--plus" aria-hidden="true"><use href="#icon-plus"></use></svg>
-                                                        <svg class="icon icon--minus" aria-hidden="true"><use href="#icon-minus"></use></svg>
-                                                    </button>
-                                                    <div class="collapse" id="helpProblems" data-bs-parent="#menuHelpGroups">
-                                                        <ul class="mobile-menu__sublist">
-                                                            <li><a class="mobile-menu__sublink" href="#">Black spot</a></li>
-                                                            <li><a class="mobile-menu__sublink" href="#">Green growth, moss &amp; algae</a></li>
-                                                            <li><a class="mobile-menu__sublink" href="#">Rust marks</a></li>
-                                                            <li><a class="mobile-menu__sublink" href="#">Cement &amp; grout haze</a></li>
-                                                            <li><a class="mobile-menu__sublink" href="#">Efflorescence</a></li>
-                                                            <li><a class="mobile-menu__sublink" href="#">Tyre marks &amp; oil</a></li>
-                                                            <li><a class="mobile-menu__sublink" href="#">Faded colour</a></li>
-                                                            <li><a class="mobile-menu__sublink" href="#">Dusty concrete floors</a></li>
-                                                            <li>
-                                                                <a class="mobile-menu__sublink mobile-menu__sublink--all" href="#">
-                                                                    All problems
-                                                                    <svg class="icon icon--14" aria-hidden="true"><use href="#icon-arrow"></use></svg>
-                                                                </a>
-                                                            </li>
-                                                        </ul>
-                                                    </div>
-                                                </li>
-                                            </ul>
-                                        </li>
-                                        {%- comment -%} How-to guides: a plain link on mobile; on desktop the same link is the column title, with its guides listed under it {%- endcomment -%}
-                                        <li class="col-lg-4 col-xl-2 nav-submenu__col">
-                                            <ul class="mobile-menu__list">
-                                                <li class="nav-submenu__group">
-                                                    <a class="mobile-menu__item mobile-menu__item--lg" href="#">
-                                                        How-to guides
-                                                        <svg class="icon d-lg-none" aria-hidden="true"><use href="#icon-chevron"></use></svg>
-                                                    </a>
-                                                    <ul class="mobile-menu__sublist d-none d-lg-block">
-                                                        <li><a class="mobile-menu__sublink" href="#">Cleaning guides</a></li>
-                                                        <li><a class="mobile-menu__sublink" href="#">Sealing guides</a></li>
-                                                        <li>
-                                                            <a class="mobile-menu__sublink mobile-menu__sublink--all" href="#">
-                                                                All how-to guides
-                                                                <svg class="icon icon--14" aria-hidden="true"><use href="#icon-arrow"></use></svg>
-                                                            </a>
-                                                        </li>
-                                                    </ul>
-                                                </li>
-                                            </ul>
-                                        </li>
-                                        {%- comment -%} Get help: a titled column of links on desktop, four plain rows on mobile {%- endcomment -%}
-                                        <li class="col-lg-4 col-xl-3 nav-submenu__col">
-                                            <ul class="mobile-menu__list">
-                                                <li class="nav-submenu__group">
-                                                    <p class="mobile-menu__item d-none d-lg-flex">Get help</p>
-                                                    <ul class="mobile-menu__list mobile-menu__list--rows">
-                                                        <li>
-                                                            <a class="mobile-menu__item mobile-menu__item--lg" href="#">
-                                                                Upload a photo
-                                                                <svg class="icon d-lg-none" aria-hidden="true"><use href="#icon-chevron"></use></svg>
-                                                            </a>
-                                                        </li>
-                                                        <li>
-                                                            <a class="mobile-menu__item mobile-menu__item--lg" href="#">
-                                                                Technical Datasheets
-                                                                <svg class="icon d-lg-none" aria-hidden="true"><use href="#icon-chevron"></use></svg>
-                                                            </a>
-                                                        </li>
-                                                        <li>
-                                                            <a class="mobile-menu__item mobile-menu__item--lg" href="#">
-                                                                Frequently asked questions
-                                                                <svg class="icon d-lg-none" aria-hidden="true"><use href="#icon-chevron"></use></svg>
-                                                            </a>
-                                                        </li>
-                                                        <li>
-                                                            <a class="mobile-menu__item mobile-menu__item--lg" href="#">
-                                                                Contact us
-                                                                <svg class="icon d-lg-none" aria-hidden="true"><use href="#icon-chevron"></use></svg>
-                                                            </a>
-                                                        </li>
-                                                    </ul>
-                                                </li>
-                                            </ul>
-                                        </li>
-                                        {%- comment -%} Product selector card: last column on desktop, straight after the first link on mobile (order-first) {%- endcomment -%}
-                                        <li class="col-lg-12 col-xl-4 nav-submenu__col nav-submenu__col--fill">
-                                            <ul class="mobile-menu__list">
-                                                <li class="nav-submenu__group mobile-menu__promo-wrap order-first">
-                                                    <div class="mobile-menu__promo">
-                                                        <div class="mobile-menu__promo-content">
-                                                            {%- comment -%} Icon placeholder in the design {%- endcomment -%}
-                                                            <div class="mobile-menu__promo-icon"></div>
-                                                            <div class="mobile-menu__promo-copy">
-                                                                <p class="mobile-menu__promo-title">Find the right product</p>
-                                                                <p class="mobile-menu__promo-text">Answer a few questions about your surface and the result you want.</p>
-                                                            </div>
-                                                        </div>
-                                                        <a class="mobile-menu__button" href="#">
-                                                            Start the product selector
-                                                            <svg class="icon icon--14" aria-hidden="true"><use href="#icon-arrow"></use></svg>
-                                                        </a>
-                                                    </div>
-                                                </li>
-                                            </ul>
-                                        </li>
+                                        {%- render 'fs-help-menu',
+                                          menu: section.settings.help_menu,
+                                          all_url: help_url,
+                                          problems_all_label: section.settings.problems_all_label,
+                                          guides_all_label: section.settings.guides_all_label,
+                                          promo_title: section.settings.promo_title,
+                                          promo_text: section.settings.promo_text,
+                                          promo_label: section.settings.promo_label,
+                                          promo_url: selector_url
+                                        -%}
                                     </ul>
                                 </div>
                                 {%- comment -%} Desktop only: footer strip {%- endcomment -%}
                                 <div class="nav-submenu__footer d-none d-lg-flex">
-                                    <a class="nav-submenu__footer-link" href="#">
+                                    <a class="nav-submenu__footer-link" href="{{ help_url }}">
                                         All help &amp; advice
                                         <svg class="icon icon--14" aria-hidden="true"><use href="#icon-arrow"></use></svg>
                                     </a>
-                                    <a class="nav-submenu__footer-link nav-submenu__footer-link--dark" href="#">
+                                    {%- if section.settings.photo_label != blank -%}
+                                    <a class="nav-submenu__footer-link nav-submenu__footer-link--dark" href="{{ section.settings.photo_link | default: '#' }}">
                                         <svg class="icon icon--28" aria-hidden="true"><use href="#icon-photo"></use></svg>
-                                        Not sure what surface you have? Upload a photo
+                                        {{ section.settings.photo_label }}
                                         <svg class="icon icon--14" aria-hidden="true"><use href="#icon-arrow"></use></svg>
                                     </a>
+                                    {%- endif -%}
                                 </div>
                             </div>
                         </li>
@@ -294,7 +214,7 @@
 
                     <div class="mobile-menu__account d-lg-none">
                         <p class="mobile-menu__label">Your account</p>
-                        <a class="mobile-menu__card" href="#">
+                        <a class="mobile-menu__card" href="{{ routes.account_url }}">
                             <svg class="icon icon--24" aria-hidden="true"><use href="#icon-account"></use></svg>
                             <span class="mobile-menu__card-text">
                                 <span class="mobile-menu__card-title">Account</span>
@@ -302,7 +222,7 @@
                             </span>
                             <svg class="icon" aria-hidden="true"><use href="#icon-chevron"></use></svg>
                         </a>
-                        <a class="mobile-menu__card mobile-menu__card--trade" href="#">
+                        <a class="mobile-menu__card mobile-menu__card--trade" href="{{ settings.fs_trade_link | default: '#' }}">
                             <svg class="icon icon--24" aria-hidden="true"><use href="#icon-trade"></use></svg>
                             <span class="mobile-menu__card-text">
                                 <span class="mobile-menu__card-title">Trade account</span>
@@ -312,15 +232,16 @@
                         </a>
                     </div>
 
+                    {%- if more_menu.links.size > 0 -%}
                     <div class="mobile-menu__more d-lg-none">
                         <p class="mobile-menu__label">More</p>
                         <ul class="mobile-menu__more-links">
-                            <li><a href="#">Delivery</a></li>
-                            <li><a href="#">Returns</a></li>
-                            <li><a href="#">About Floorseal</a></li>
-                            <li><a href="#">Contact</a></li>
+                            {%- for link in more_menu.links -%}
+                              <li><a href="{{ link.url }}">{{ link.title | escape }}</a></li>
+                            {%- endfor -%}
                         </ul>
                     </div>
+                    {%- endif -%}
                 </div>
             </div>
         </div>
@@ -360,6 +281,62 @@
       "type": "url",
       "id": "photo_link",
       "label": "Photo link"
+    },
+    {
+      "type": "header",
+      "content": "Help & advice panel"
+    },
+    {
+      "type": "link_list",
+      "id": "help_menu",
+      "label": "Menu",
+      "info": "Its first three top-level items are the panel's columns: problems, guides and get help. Left empty, the menu with the handle \"help-advice\" is used."
+    },
+    {
+      "type": "page",
+      "id": "help_page",
+      "label": "Help & advice page",
+      "info": "Where \"All help & advice\" goes, and the page the product selector is on. Left empty, the page with the handle \"help-advice\" is used."
+    },
+    {
+      "type": "text",
+      "id": "problems_all_label",
+      "label": "Link at the end of the first column",
+      "default": "All problems"
+    },
+    {
+      "type": "text",
+      "id": "guides_all_label",
+      "label": "Link at the end of the second column",
+      "default": "All how-to guides"
+    },
+    {
+      "type": "text",
+      "id": "promo_title",
+      "label": "Product selector card: heading",
+      "default": "Find the right product"
+    },
+    {
+      "type": "text",
+      "id": "promo_text",
+      "label": "Product selector card: text",
+      "default": "Answer a few questions about your surface and the result you want."
+    },
+    {
+      "type": "text",
+      "id": "promo_label",
+      "label": "Product selector card: button label",
+      "default": "Start the product selector"
+    },
+    {
+      "type": "header",
+      "content": "Mobile menu"
+    },
+    {
+      "type": "link_list",
+      "id": "more_menu",
+      "label": "\"More\" links",
+      "info": "Left empty, the menu with the handle \"header-more\" is used."
     }
   ]
 }

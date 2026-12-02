@@ -2169,6 +2169,30 @@
         "id": "fs_guides_blog",
         "label": "Guides blog",
         "info": "Where the product selector looks for a guide to suggest. Left empty, the blog with the handle \"guides\" is used."
+      },
+      {
+        "type": "header",
+        "content": "Links"
+      },
+      {
+        "type": "url",
+        "id": "fs_trade_link",
+        "label": "Trade sign-in"
+      },
+      {
+        "type": "url",
+        "id": "fs_facebook_link",
+        "label": "Facebook"
+      },
+      {
+        "type": "url",
+        "id": "fs_instagram_link",
+        "label": "Instagram"
+      },
+      {
+        "type": "url",
+        "id": "fs_youtube_link",
+        "label": "YouTube"
       }
     ]
   }

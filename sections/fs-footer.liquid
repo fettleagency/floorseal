@@ -1,12 +1,26 @@
 {%- comment -%}
   Site footer. Ported from source/assets/static (the footer is the same markup on every static page).
 
-  Wired to Shopify so far: the logo, the three shop links and the email sign-up (the customer
-  form, tagged "newsletter" as Horizon's sign-up does).
+  - Logo, the three shop links and the email sign-up (the customer form, tagged "newsletter"
+    as Horizon's sign-up does).
+  - Link columns:
+    1. Surfaces: the top-level items of the Surfaces menu (theme setting, "Floorseal" group).
+    2. onwards: the Footer columns menu (section setting; otherwise the menu with the handle
+       "footer-columns"). Each top-level item is a column heading and the items under it its
+       links. The design has two, Help & advice and Company; the grid fits three columns in
+       all, so a third would wrap.
+  - Policy links: the Footer policies menu (section setting; otherwise the handle
+    "footer-policies").
+  - Social links: theme settings ("Floorseal" group). Each icon is left out until its link is set.
+  tools/setup_menus.py creates the two menus.
 
-  STILL STATIC (links are "#"): the three link columns and the policy links (these become
-  menus) and the social links. Not designed: the sign-up success and error messages.
+  Not designed: the sign-up success and error messages.
 {%- endcomment -%}
+{%- liquid
+  assign surfaces_menu = settings.fs_surfaces_menu | default: linklists.surfaces
+  assign columns_menu = section.settings.columns_menu | default: linklists['footer-columns']
+  assign policies_menu = section.settings.policies_menu | default: linklists['footer-policies']
+-%}
 <footer class="site-footer">
     <div class="container-fluid site-footer__inner">
         <div class="row site-footer__top">
@@ -36,47 +50,43 @@
                         <svg class="icon icon--20" aria-hidden="true"><use href="#icon-arrow-20"></use></svg>
                       </button>
                     {%- endform -%}
+                    {%- if settings.fs_facebook_link != blank or settings.fs_instagram_link != blank or settings.fs_youtube_link != blank -%}
                     <ul class="site-footer__social">
-                        <li><a href="#" aria-label="Facebook"><svg class="icon" aria-hidden="true"><use href="#icon-facebook"></use></svg></a></li>
-                        <li><a href="#" aria-label="Instagram"><svg class="icon" aria-hidden="true"><use href="#icon-instagram"></use></svg></a></li>
-                        <li><a href="#" aria-label="YouTube"><svg class="icon" aria-hidden="true"><use href="#icon-youtube"></use></svg></a></li>
+                        {%- if settings.fs_facebook_link != blank -%}
+                          <li><a href="{{ settings.fs_facebook_link }}" aria-label="Facebook"><svg class="icon" aria-hidden="true"><use href="#icon-facebook"></use></svg></a></li>
+                        {%- endif -%}
+                        {%- if settings.fs_instagram_link != blank -%}
+                          <li><a href="{{ settings.fs_instagram_link }}" aria-label="Instagram"><svg class="icon" aria-hidden="true"><use href="#icon-instagram"></use></svg></a></li>
+                        {%- endif -%}
+                        {%- if settings.fs_youtube_link != blank -%}
+                          <li><a href="{{ settings.fs_youtube_link }}" aria-label="YouTube"><svg class="icon" aria-hidden="true"><use href="#icon-youtube"></use></svg></a></li>
+                        {%- endif -%}
                     </ul>
+                    {%- endif -%}
                 </div>
             </div>
             <div class="col-12 col-xl-7 offset-xl-1">
                 <nav class="row site-footer__columns" aria-label="Footer">
+                    {%- if surfaces_menu.links.size > 0 -%}
                     <div class="col-12 col-md-4 site-footer__column">
-                        <h2 class="site-footer__heading">Surfaces</h2>
+                        <h2 class="site-footer__heading">{{ section.settings.surfaces_heading }}</h2>
                         <ul class="site-footer__links">
-                            <li><a href="#">Patio &amp; paving</a></li>
-                            <li><a href="#">Driveways</a></li>
-                            <li><a href="#">Interior floors &amp; tiles</a></li>
-                            <li><a href="#">Brick, render &amp; masonry</a></li>
-                            <li><a href="#">Roofs</a></li>
-                            <li><a href="#">Wood &amp; decking</a></li>
+                            {%- for link in surfaces_menu.links -%}
+                              <li><a href="{{ link.url }}">{{ link.title | escape }}</a></li>
+                            {%- endfor -%}
                         </ul>
                     </div>
+                    {%- endif -%}
+                    {%- for column in columns_menu.links -%}
                     <div class="col-12 col-md-4 site-footer__column">
-                        <h2 class="site-footer__heading">Help &amp; advice</h2>
+                        <h2 class="site-footer__heading">{{ column.title | escape }}</h2>
                         <ul class="site-footer__links">
-                            <li><a href="#">How-to guides</a></li>
-                            <li><a href="#">Upload a photo</a></li>
-                            <li><a href="#">Technical Datasheets</a></li>
-                            <li><a href="#">Request SDS</a></li>
-                            <li><a href="#">FAQs</a></li>
-                            <li><a href="#">Contact</a></li>
+                            {%- for link in column.links -%}
+                              <li><a href="{{ link.url }}">{{ link.title | escape }}</a></li>
+                            {%- endfor -%}
                         </ul>
                     </div>
-                    <div class="col-12 col-md-4 site-footer__column">
-                        <h2 class="site-footer__heading">Company</h2>
-                        <ul class="site-footer__links">
-                            <li><a href="#">About Floorseal</a></li>
-                            <li><a href="#">Trade accounts</a></li>
-                            <li><a href="#">Delivery</a></li>
-                            <li><a href="#">Returns</a></li>
-                            <li><a href="#">Complaints</a></li>
-                        </ul>
-                    </div>
+                    {%- endfor -%}
                 </nav>
             </div>
         </div>
@@ -84,9 +94,9 @@
         <div class="site-footer__legal">
             <p class="site-footer__copyright">© Floorseal Ltd</p>
             <ul class="site-footer__policies">
-                <li><a href="#">Privacy policy</a></li>
-                <li><a href="#">Cookie policy</a></li>
-                <li><a href="#">Terms &amp; conditions</a></li>
+                {%- for link in policies_menu.links -%}
+                  <li><a href="{{ link.url }}">{{ link.title | escape }}</a></li>
+                {%- endfor -%}
             </ul>
             <p class="site-footer__credit">Website by <a href="https://fettle.agency">fettle.agency</a></p>
         </div>
@@ -96,6 +106,25 @@
 {% schema %}
 {
   "name": "Floorseal footer",
-  "settings": []
+  "settings": [
+    {
+      "type": "text",
+      "id": "surfaces_heading",
+      "label": "Surfaces column heading",
+      "default": "Surfaces"
+    },
+    {
+      "type": "link_list",
+      "id": "columns_menu",
+      "label": "Other columns",
+      "info": "Each top-level item is a column heading; the items under it are its links. Left empty, the menu with the handle \"footer-columns\" is used."
+    },
+    {
+      "type": "link_list",
+      "id": "policies_menu",
+      "label": "Policy links",
+      "info": "Left empty, the menu with the handle \"footer-policies\" is used."
+    }
+  ]
 }
 {% endschema %}
