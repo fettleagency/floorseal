@@ -1,0 +1,311 @@
+{%- comment -%}
+  Guides page (the blog): the listing. Filters and the guide count, the applied-filter chips,
+  the grid of guide cards, then "show more". The collection listing on white.
+  Markup and classes are from source/assets/static/guides.html ("Guides listing"); styles are
+  _collection.scss, _filters.scss and _guides.scss; the dropdown and panel behaviour is
+  js/custom/collection-filters.js.
+
+  Guides
+  - blog.articles, paginated. Each is snippets/fs-guide-card.liquid in its wide version.
+  - "Show more guides" is a link to the next page, so it works without JavaScript.
+
+  Filters
+  - Shopify has no storefront filters for blogs (only /tagged/a+b, which needs a guide to
+    have every tag). So the filtering is done in the browser by assets/fs-guides.js: it
+    fetches every guide once (sections/fs-blog-index.liquid), then shows the ones that match.
+    Within a filter any ticked box matches; across the two filters both must match.
+  - A guide is filtered by its tags:
+    * Surface: tag the guide with the surface's name exactly as it is in the Surfaces menu
+      ("Indian sandstone"). A guide tagged with a group ("Patio & paving") shows for every
+      surface in that group. The options are grouped by the Surfaces menu, and only surfaces
+      that at least one guide is tagged with are listed.
+    * The second filter: the tags listed in the section settings ("Cleaning, Sealing").
+  - Sending the form reloads the page with the ticked boxes in the address
+    (?tag=Indian+sandstone&tag=Cleaning), so a filtered list can be linked to. The script
+    reads them back; the ticked boxes and chips are drawn by collection-filters.js.
+  - Without JavaScript the filters are not shown and every guide is listed, page by page.
+{%- endcomment -%}
+
+{%- liquid
+  assign surfaces_menu = settings.fs_surfaces_menu | default: linklists.surfaces
+  assign type_tags = section.settings.type_tags | split: ','
+  assign noun_one = section.settings.noun_one
+  assign noun_many = section.settings.noun_many
+  assign count_noun = noun_many
+  if blog.articles_count == 1
+    assign count_noun = noun_one
+  endif
+-%}
+
+{%- comment -%} The Surface filter's options: the menu's surfaces that a guide is tagged with {%- endcomment -%}
+{%- capture surface_options -%}
+  {%- for group in surfaces_menu.links -%}
+    {%- assign group_id = 'guideSurface-' | append: forloop.index -%}
+    {%- if group.links.size > 0 -%}
+      {%- capture children -%}
+        {%- for link in group.links -%}
+          {%- if blog.all_tags contains link.title -%}
+            {%- assign option_id = group_id | append: '-' | append: forloop.index -%}
+            {%- render 'fs-guide-filter-option', tag: link.title, id: option_id, group: group.title -%}
+          {%- endif -%}
+        {%- endfor -%}
+      {%- endcapture -%}
+      {%- assign children = children | strip -%}
+      {%- if children != blank -%}
+        <li class="filter-option filter-option--parent">
+          <div class="filter-option__row">
+            <div class="checkbox">
+              <input class="checkbox__input" type="checkbox" id="{{ group_id }}" data-filter-parent>
+              <label class="checkbox__label" for="{{ group_id }}">{{ group.title | escape }}</label>
+            </div>
+            <button class="filter-option__toggle collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#{{ group_id }}-options" aria-expanded="false" aria-controls="{{ group_id }}-options" aria-label="{{ group.title | escape }} surfaces">
+              <svg class="icon icon--plus" aria-hidden="true"><use href="#icon-plus"></use></svg>
+              <svg class="icon icon--minus" aria-hidden="true"><use href="#icon-minus"></use></svg>
+            </button>
+          </div>
+          <ul class="collapse filter-option__children" id="{{ group_id }}-options" data-bs-parent="#guideFilterSurface">
+            {{ children }}
+          </ul>
+        </li>
+      {%- endif -%}
+    {%- elsif blog.all_tags contains group.title -%}
+      {%- render 'fs-guide-filter-option', tag: group.title, id: group_id, top_level: true -%}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endcapture -%}
+{%- assign surface_options = surface_options | strip -%}
+
+{%- capture type_options -%}
+  {%- for type_tag in type_tags -%}
+    {%- assign wanted = type_tag | strip -%}
+    {%- if wanted != blank and blog.all_tags contains wanted -%}
+      {%- assign option_id = 'guideType-' | append: forloop.index -%}
+      {%- render 'fs-guide-filter-option', tag: wanted, id: option_id -%}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endcapture -%}
+{%- assign type_options = type_options | strip -%}
+
+{%- liquid
+  assign has_filters = false
+  if surface_options != blank or type_options != blank
+    assign has_filters = true
+  endif
+-%}
+
+{%- capture show_button -%}
+  Show <span data-filter-results>{{ blog.articles_count }}</span> <span data-filter-results-noun>{{ count_noun }}</span>
+{%- endcapture -%}
+
+{%- paginate blog.articles by section.settings.per_page -%}
+  <section
+    class="collection-listing collection-listing--white"
+    data-guide-listing
+    data-index-url="{{ blog.url }}?section_id=fs-blog-index"
+    data-per-page="{{ section.settings.per_page }}"
+    data-noun-one="{{ noun_one | escape }}"
+    data-noun-many="{{ noun_many | escape }}"
+  >
+    <div class="container-fluid">
+      {%- comment -%} The filters need the script, so the form only shows once it is running (.js on <html>) {%- endcomment -%}
+      <form class="collection-listing__toolbar collection-filters" method="get" action="{{ blog.url }}"{% if has_filters %} data-collection-filters{% endif %}>
+        {%- if has_filters -%}
+          <button class="btn btn-navy collection-filters__open d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#collectionFilters" aria-controls="collectionFilters" data-guide-needs-script hidden>
+            <span>Filter<span data-filter-count></span></span>
+            <svg class="icon icon--down" aria-hidden="true"><use href="#icon-chevron"></use></svg>
+          </button>
+
+          <div class="offcanvas-lg offcanvas-end collection-filters__panel" id="collectionFilters" tabindex="-1" aria-labelledby="collectionFiltersTitle" data-guide-needs-script hidden>
+            <div class="offcanvas-header collection-filters__header">
+              <h2 class="offcanvas-title collection-filters__title" id="collectionFiltersTitle">Filter</h2>
+              <button class="collection-filters__close" type="button" data-bs-dismiss="offcanvas" data-bs-target="#collectionFilters" aria-label="Close filters">
+                <svg class="icon icon--24" aria-hidden="true"><use href="#icon-close"></use></svg>
+              </button>
+            </div>
+            <div class="offcanvas-body collection-filters__body">
+              {%- if surface_options != blank -%}
+                <div class="dropdown filter-group" data-filter-group>
+                  <button class="btn btn-navy filter-group__toggle" type="button" data-bs-toggle="dropdown" data-bs-display="static" data-bs-auto-close="false" aria-expanded="false">
+                    <span>{{ section.settings.surface_label }}<span data-filter-count></span></span>
+                    <svg class="icon icon--down d-none d-lg-block" aria-hidden="true"><use href="#icon-chevron"></use></svg>
+                    <svg class="icon icon--plus d-lg-none" aria-hidden="true"><use href="#icon-plus"></use></svg>
+                    <svg class="icon icon--minus d-lg-none" aria-hidden="true"><use href="#icon-minus"></use></svg>
+                  </button>
+                  <div class="dropdown-menu filter-group__menu">
+                    <ul class="filter-group__options" id="guideFilterSurface">
+                      {{ surface_options }}
+                    </ul>
+                    <hr class="filter-group__rule d-none d-lg-block">
+                    <div class="filter-group__footer d-none d-lg-flex">
+                      <button class="filter-clear" type="button" data-filter-clear>Clear</button>
+                      <button class="btn btn-yellow" type="submit">{{ show_button }}</button>
+                    </div>
+                  </div>
+                </div>
+              {%- endif -%}
+              {%- if type_options != blank -%}
+                <div class="dropdown filter-group" data-filter-group>
+                  <button class="btn btn-navy filter-group__toggle" type="button" data-bs-toggle="dropdown" data-bs-display="static" data-bs-auto-close="false" aria-expanded="false">
+                    <span>{{ section.settings.type_label }}<span data-filter-count></span></span>
+                    <svg class="icon icon--down d-none d-lg-block" aria-hidden="true"><use href="#icon-chevron"></use></svg>
+                    <svg class="icon icon--plus d-lg-none" aria-hidden="true"><use href="#icon-plus"></use></svg>
+                    <svg class="icon icon--minus d-lg-none" aria-hidden="true"><use href="#icon-minus"></use></svg>
+                  </button>
+                  <div class="dropdown-menu filter-group__menu">
+                    <ul class="filter-group__options" id="guideFilterType">
+                      {{ type_options }}
+                    </ul>
+                    <hr class="filter-group__rule d-none d-lg-block">
+                    <div class="filter-group__footer d-none d-lg-flex">
+                      <button class="filter-clear" type="button" data-filter-clear>Clear</button>
+                      <button class="btn btn-yellow" type="submit">{{ show_button }}</button>
+                    </div>
+                  </div>
+                </div>
+              {%- endif -%}
+            </div>
+            <div class="collection-filters__footer d-lg-none">
+              <button class="btn btn-yellow" type="submit">
+                <span>{{ show_button }}</span>
+                <svg class="icon icon--14" aria-hidden="true"><use href="#icon-arrow"></use></svg>
+              </button>
+              <button class="filter-clear" type="reset">Clear all</button>
+            </div>
+          </div>
+        {%- endif -%}
+
+        <p class="collection-listing__count" data-guide-count>{{ blog.articles_count }} {{ count_noun }}</p>
+      </form>
+
+      {%- comment -%} Applied filters: one chip per ticked box, each a link that removes it (drawn by collection-filters.js) {%- endcomment -%}
+      {%- if has_filters -%}
+        <div class="collection-listing__applied" data-filters-applied hidden>
+          <template data-filter-chip>
+            <a class="filter-chip" href="#">
+              <span></span>
+              <svg class="icon icon--12" aria-hidden="true"><use href="#icon-close-small"></use></svg>
+            </a>
+          </template>
+          <a class="filter-clear" href="{{ blog.url }}">Clear all</a>
+        </div>
+      {%- endif -%}
+
+      {%- if blog.articles.size > 0 -%}
+        <ul class="row guide-grid" data-guide-grid>
+          {%- for article in blog.articles -%}
+            <li class="col-12 col-md-6">
+              {%- render 'fs-guide-card', article: article, wide: true, heading_tag: 'h2' -%}
+            </li>
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+      <p class="collection-listing__showing" data-guide-empty hidden>{{ section.settings.empty_text }}</p>
+
+      {%- liquid
+        assign shown = paginate.current_offset | plus: blog.articles.size
+        assign total = blog.articles_count
+        assign percent = 100
+        if total > 0
+          assign percent = shown | times: 100.0 | divided_by: total | round: 2
+        endif
+      -%}
+      {%- if total > 0 -%}
+        <div class="collection-listing__more" data-guide-more>
+          <p class="collection-listing__showing" data-guide-showing>Showing {{ shown }} of {{ total }} {{ count_noun }}</p>
+          <div class="progress collection-listing__progress" role="progressbar" aria-label="{{ noun_many | capitalize | escape }} shown" aria-valuenow="{{ shown }}" aria-valuemin="0" aria-valuemax="{{ total }}">
+            <div class="progress-bar" style="width: {{ percent }}%"></div>
+          </div>
+          {%- if paginate.next -%}
+            <a class="btn btn-outline-yellow" href="{{ paginate.next.url }}" data-guide-show-more>Show more {{ noun_many }}</a>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+    </div>
+  </section>
+{%- endpaginate -%}
+
+{%- comment -%}
+  Runs before the page is shown: reveals the filters, and hides the unfiltered guides when
+  the address asks for a filter, so they don't flash up before the script has filtered them.
+{%- endcomment -%}
+<script>
+  (function () {
+    var listing = document.querySelector('[data-guide-listing]');
+
+    listing.querySelectorAll('[data-guide-needs-script]').forEach(function (element) {
+      element.hidden = false;
+    });
+
+    if (new URLSearchParams(window.location.search).has('tag')) listing.setAttribute('data-guide-pending', '');
+  })();
+</script>
+<script src="{{ 'fs-guides.js' | asset_url }}" type="module"></script>
+
+{% schema %}
+{
+  "name": "Guides: listing",
+  "enabled_on": {
+    "templates": ["blog"]
+  },
+  "settings": [
+    {
+      "type": "range",
+      "id": "per_page",
+      "label": "Guides per page",
+      "min": 4,
+      "max": 24,
+      "step": 2,
+      "default": 6
+    },
+    {
+      "type": "header",
+      "content": "Filters"
+    },
+    {
+      "type": "paragraph",
+      "content": "Guides are filtered by their tags. For a surface, tag the guide with the surface's name exactly as it is in the Surfaces menu."
+    },
+    {
+      "type": "text",
+      "id": "surface_label",
+      "label": "Surface filter label",
+      "default": "Surface"
+    },
+    {
+      "type": "text",
+      "id": "type_label",
+      "label": "Second filter label",
+      "default": "Cleaning or sealing"
+    },
+    {
+      "type": "text",
+      "id": "type_tags",
+      "label": "Second filter tags",
+      "default": "Cleaning, Sealing",
+      "info": "The tags to offer, separated by commas."
+    },
+    {
+      "type": "header",
+      "content": "Wording"
+    },
+    {
+      "type": "text",
+      "id": "noun_one",
+      "label": "Word for one item",
+      "default": "guide"
+    },
+    {
+      "type": "text",
+      "id": "noun_many",
+      "label": "Word for several items",
+      "default": "guides"
+    },
+    {
+      "type": "text",
+      "id": "empty_text",
+      "label": "Text when no guides match",
+      "default": "No guides match those filters."
+    }
+  ]
+}
+{% endschema %}

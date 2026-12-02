@@ -28,7 +28,7 @@
       }
     },
     "problems": { "type": "fs-surface-problems", "settings": {} },
-    "guides": { "type": "fs-guides", "settings": {} },
+    "guides": { "type": "fs-guides", "settings": { "blog": "guides" } },
     "more-info": { "type": "fs-surface-more-info", "settings": {} },
     "help-choosing": { "type": "fs-help-choosing", "settings": {} },
     "reviews": { "type": "fs-reviews", "settings": {} }

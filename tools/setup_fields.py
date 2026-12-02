@@ -125,6 +125,17 @@ AFTERCARE = {
     ],
 }
 
+# Guides are blog articles. A guide's surfaces and whether it is about cleaning or sealing are
+# article tags (see sections/fs-blog-listing.liquid), not fields.
+ARTICLE_FIELDS = [
+    ('category', 'Guide type', 'single_line_text_field',
+     'The label on the guide\'s photo, e.g. "Surface guide", "Cleaning guide" or "Product guide".', {}),
+    ('products', 'Products used in this guide', 'list.product_reference',
+     'Shown as product cards under the guide. Up to four.', {}),
+    ('related_guides', 'Related guides', 'list.article_reference',
+     'Optional. Left empty, other guides that share a tag with this one are shown.', {}),
+]
+
 CREATE_FIELD = '''
 mutation($definition: MetafieldDefinitionInput!) {
   metafieldDefinitionCreate(definition: $definition) {
@@ -226,6 +237,10 @@ def main():
     have = existing('PRODUCTVARIANT')
     for key, name, kind, description, extra in VARIANT_FIELDS:
         create_field('PRODUCTVARIANT', key, name, kind, description, extra, dry_run, have)
+
+    have = existing('ARTICLE')
+    for key, name, kind, description, extra in ARTICLE_FIELDS:
+        create_field('ARTICLE', key, name, kind, description, extra, dry_run, have)
 
 
 if __name__ == '__main__':

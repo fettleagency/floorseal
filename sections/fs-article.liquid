@@ -1,0 +1,106 @@
+{%- comment -%}
+  Guide (a blog article): the back link row, then the guide itself: header (type, title, date
+  and reading time), main image and body.
+  On the grid from lg: the header is nine columns, the image ten and the body eight, the last
+  two centred. Between lg and xl the body is ten columns too.
+  Markup and classes are from source/assets/static/guide.html ("Back link row" and "Guide
+  article"); styles are _guide-article.scss and _rte.scss.
+
+  - Back link: the blog (blog.url), labelled "Back to" and the blog's title in lower case.
+  - Type: article metafield custom.category ("Cleaning guide"), when set.
+  - Title: article.title. Date: article.published_at. Image: article.image.
+  - Reading time: the words in the body at the speed chosen in the section, rounded up.
+  - Body: article.content, the rich text from the Shopify editor. It is plain HTML with no
+    classes and is styled from its tags alone: a bullet list becomes the chevron points, a
+    numbered list the numbered steps, a horizontal line the yellow rule, and the first
+    paragraph the larger navy intro. Start the body's headings at Heading 2.
+  - The rating badge beside the back link is the reviews.io app's widget: add it as an app
+    block in the theme editor. Until then that side is empty.
+{%- endcomment -%}
+
+{%- liquid
+  assign words = article.content | strip_html | split: ' ' | size
+  assign minutes = words | plus: section.settings.words_per_minute | minus: 1 | divided_by: section.settings.words_per_minute | at_least: 1
+-%}
+
+<div class="guide-back">
+  <div class="container-fluid">
+    <div class="row align-items-center">
+      <div class="col">
+        <a class="guide-back__link" href="{{ blog.url }}">
+          <svg class="icon" aria-hidden="true"><use href="#icon-back"></use></svg>
+          Back to {{ blog.title | downcase }}
+        </a>
+      </div>
+      {%- if section.blocks.size > 0 -%}
+        <div class="col-auto d-none d-lg-block">
+          {%- for block in section.blocks -%}
+            {%- if block.type == '@app' -%}
+              {% render block %}
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</div>
+
+<article class="guide-article">
+  <div class="container-fluid">
+    <header class="row">
+      <div class="col-lg-9">
+        {%- if article.metafields.custom.category != blank -%}
+          <p class="overline guide-article__tag">{{ article.metafields.custom.category.value | escape }}</p>
+        {%- endif -%}
+        <h1 class="guide-article__title">{{ article.title }}</h1>
+        <p class="guide-article__meta">Published <time datetime="{{ article.published_at | date: '%Y-%m-%d' }}">{{ article.published_at | date: '%-d %B %Y' }}</time>{% if section.settings.show_reading_time %} <span aria-hidden="true">·</span> {{ minutes }} minute read{% endif %}</p>
+      </div>
+    </header>
+    {%- if article.image != blank -%}
+      <div class="row">
+        <div class="col-lg-10 offset-lg-1">
+          {{ article.image | image_url: width: 2176 | image_tag: class: 'guide-article__image', widths: '600, 900, 1200, 1600, 2176', sizes: '(min-width: 1568px) 1088px, (min-width: 992px) 80vw, 100vw', alt: article.image.alt, loading: 'eager', fetchpriority: 'high' }}
+        </div>
+      </div>
+    {%- endif -%}
+    <div class="row">
+      <div class="col-lg-10 offset-lg-1 col-xl-8 offset-xl-2">
+        <div class="guide-article__body rte">
+          {{ article.content }}
+        </div>
+      </div>
+    </div>
+  </div>
+</article>
+
+{% schema %}
+{
+  "name": "Guide",
+  "enabled_on": {
+    "templates": ["article"]
+  },
+  "blocks": [
+    {
+      "type": "@app"
+    }
+  ],
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_reading_time",
+      "label": "Show the reading time",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "words_per_minute",
+      "label": "Reading speed",
+      "min": 150,
+      "max": 300,
+      "step": 10,
+      "unit": "wpm",
+      "default": 250
+    }
+  ]
+}
+{% endschema %}

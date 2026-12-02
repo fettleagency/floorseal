@@ -79,3 +79,10 @@ product-price {
 .basket-drawer__content {
   display: contents;
 }
+
+// Guides page: the address asks for a filter, and the script has not filtered the guides
+// yet (sections/fs-blog-listing.liquid). Hidden rather than removed, so the page keeps its height.
+[data-guide-pending] [data-guide-grid],
+[data-guide-pending] [data-guide-more] {
+  visibility: hidden;
+}

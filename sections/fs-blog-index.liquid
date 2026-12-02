@@ -1,0 +1,25 @@
+{%- comment -%}
+  Every guide in the blog, as cards, for the guides filter. Not on any page: the script
+  (assets/fs-guides.js) asks Shopify for this section on its own
+  (/blogs/guides?section_id=fs-blog-index) and filters the cards in the browser.
+  Each item carries the guide's tags.
+
+  Shopify gives at most 250 articles at once. NOTE: with more than 250 guides the filter
+  would only see the newest 250.
+{%- endcomment -%}
+{%- paginate blog.articles by 250 -%}
+  <ul data-guide-index>
+    {%- for article in blog.articles -%}
+      <li class="col-12 col-md-6" data-guide-tags="{{ article.tags | json | escape }}">
+        {%- render 'fs-guide-card', article: article, wide: true, heading_tag: 'h2' -%}
+      </li>
+    {%- endfor -%}
+  </ul>
+{%- endpaginate -%}
+
+{% schema %}
+{
+  "name": "Guides: full list",
+  "settings": []
+}
+{% endschema %}

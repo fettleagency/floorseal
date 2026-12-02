@@ -1,0 +1,69 @@
+{%- comment -%}
+  Guides page (the blog): hero. The collection hero in its yellow version: title and intro,
+  with the breadcrumb and the image on desktop (lg up). On mobile the hero is solid yellow.
+  Markup and classes are from source/assets/static/guides.html ("Guides hero"); styles are
+  _collection.scss.
+
+  - Title: blog.title.
+  - Intro and image: section settings (a blog has no description or image of its own).
+  - Breadcrumb: Home / the parent page chosen in the settings (Help & advice) / blog. The
+    middle step is left out until a page is chosen.
+{%- endcomment -%}
+
+<section class="collection-hero collection-hero--yellow">
+  {%- if section.settings.image != blank -%}
+    <div class="collection-hero__media d-none d-lg-block">
+      {{ section.settings.image | image_url: width: 2880 | image_tag: widths: '1200, 1600, 2200, 2880', sizes: '100vw', alt: '', loading: 'eager', fetchpriority: 'high' }}
+    </div>
+  {%- endif -%}
+  <div class="container-fluid">
+    <div class="row">
+      <div class="col-lg-8 col-xl-6">
+        <nav class="d-none d-lg-block" aria-label="Breadcrumb">
+          <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="{{ routes.root_url }}">Home</a></li>
+            {%- if section.settings.parent != blank -%}
+              <li class="breadcrumb-item"><a href="{{ section.settings.parent.url }}">{{ section.settings.parent.title }}</a></li>
+            {%- endif -%}
+            <li class="breadcrumb-item active" aria-current="page">{{ blog.title }}</li>
+          </ol>
+        </nav>
+        <h1 class="collection-hero__title">{{ blog.title }}</h1>
+        {%- if section.settings.intro != blank -%}
+          <div class="collection-hero__description">
+            <p>{{ section.settings.intro }}</p>
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Guides: hero",
+  "enabled_on": {
+    "templates": ["blog"]
+  },
+  "settings": [
+    {
+      "type": "textarea",
+      "id": "intro",
+      "label": "Intro",
+      "default": "Step-by-step guides for cleaning, sealing and restoring your surfaces, from patios and driveways to interior floors and roofs."
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image",
+      "info": "Shown on desktop only."
+    },
+    {
+      "type": "page",
+      "id": "parent",
+      "label": "Breadcrumb: parent page",
+      "info": "The step between Home and this page, e.g. Help & advice."
+    }
+  ]
+}
+{% endschema %}

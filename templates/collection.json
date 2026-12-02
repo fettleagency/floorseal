@@ -9,7 +9,7 @@
     "hero": { "type": "fs-collection-hero", "settings": {} },
     "listing": { "type": "fs-collection-listing", "settings": {} },
     "help-choosing": { "type": "fs-help-choosing", "settings": {} },
-    "guides": { "type": "fs-guides", "settings": {} },
+    "guides": { "type": "fs-guides", "settings": { "blog": "guides" } },
     "reviews": { "type": "fs-reviews", "settings": {} }
   },
   "order": ["hero", "listing", "help-choosing", "guides", "reviews"]
