@@ -1,0 +1,12 @@
+{%- comment -%}
+  Product selector results: Cleaners for a surface. Not on any page; see
+  snippets/fs-selector-results.liquid for how it is used.
+{%- endcomment -%}
+{%- render 'fs-selector-results', collection: collection, kind: 'cleaners' -%}
+
+{% schema %}
+{
+  "name": "Selector: cleaners",
+  "settings": []
+}
+{% endschema %}

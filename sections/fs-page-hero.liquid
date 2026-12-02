@@ -1,0 +1,76 @@
+{%- comment -%}
+  Page hero: title, intro and a row of buttons, on white.
+  Markup and classes are from source/assets/static/help-advice.html ("Page hero"); styles are
+  _help-advice.scss.
+
+  - Title: the page's title (page.title).
+  - Intro: the section's text. Left empty, the page's own content from the Shopify editor is
+    used, as plain text.
+  - Buttons: one "Button" block each.
+{%- endcomment -%}
+
+{%- liquid
+  assign intro = section.settings.text
+  if intro == blank
+    assign intro = page.content | strip_html | strip
+  endif
+-%}
+
+<section class="page-hero">
+  <div class="container-fluid">
+    <div class="row">
+      <div class="col-lg-8">
+        <h1 class="page-hero__title">{{ page.title }}</h1>
+        {%- if intro != blank -%}
+          <p class="page-hero__text">{{ intro }}</p>
+        {%- endif -%}
+        {%- if section.blocks.size > 0 -%}
+          <div class="page-hero__actions">
+            {%- for block in section.blocks -%}
+              {%- if block.settings.label != blank -%}
+                <a class="btn btn-yellow" href="{{ block.settings.link | default: '#' }}" {{ block.shopify_attributes }}>{{ block.settings.label }}</a>
+              {%- endif -%}
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Page: hero",
+  "enabled_on": {
+    "templates": ["page"]
+  },
+  "max_blocks": 3,
+  "blocks": [
+    {
+      "type": "button",
+      "name": "Button",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "Contact us"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
+        }
+      ]
+    }
+  ],
+  "settings": [
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Intro",
+      "info": "Left empty, the page's own content is used."
+    }
+  ]
+}
+{% endschema %}

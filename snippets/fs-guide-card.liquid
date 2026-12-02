@@ -7,12 +7,13 @@
 
   @param {article} article - The guide to show
   @param {boolean} [wide] - The wide first card of a slider
-  @param {string} [heading_tag] - The tag for the title: h3 (default) or h2
+  @param {boolean} [stacked] - The card beside product cards (product selector results): photo over the title, no text
+  @param {string} [heading_tag] - The tag for the title: h3 (default), h2 or h4
 {%- enddoc -%}
 
 {%- assign heading_tag = heading_tag | default: 'h3' -%}
 
-<a class="guide-card{% if wide %} guide-card--wide{% endif %}" href="{{ article.url }}">
+<a class="guide-card{% if wide %} guide-card--wide{% endif %}{% if stacked %} guide-card--stacked{% endif %}" href="{{ article.url }}">
   <div class="guide-card__image">
     {%- if article.image != blank -%}
       {{ article.image | image_url: width: 1400 | image_tag: widths: '400, 700, 1000, 1400', sizes: '(min-width: 1200px) 50vw, 85vw', alt: '', loading: 'lazy' }}
@@ -23,7 +24,7 @@
   </div>
   <div class="guide-card__body">
     <{{ heading_tag }} class="guide-card__title">{{ article.title }}</{{ heading_tag }}>
-    {%- if article.excerpt != blank -%}
+    {%- if article.excerpt != blank and stacked != true -%}
       <p class="guide-card__text">{{ article.excerpt | strip_html | truncate: 140 }}</p>
     {%- endif -%}
     <p class="guide-card__more" aria-hidden="true">Read more <svg class="icon icon--14"><use href="#icon-arrow"></use></svg></p>

@@ -1,0 +1,126 @@
+{%- doc -%}
+  Product selector: the results for one pair of answers. Rendered by the two sections
+  fs-selector-cleaners and fs-selector-sealers, which are not on any page: the script
+  (assets/fs-product-selector.js) asks Shopify for one of them at the address of the chosen
+  surface's collection (/collections/indian-sandstone?section_id=fs-selector-cleaners).
+  So "collection" here is the surface, and the section says whether it is cleaning or sealing.
+  Markup and classes are from source/assets/static/help-advice.html ("Product selector",
+  the results); styles are _help-advice.scss.
+
+  - Products: the surface collection's products of that type (Cleaners or Sealers), in the
+    collection's order: the first three. The same products, in the same order, as the step
+    on the surface's own page.
+  - Link: the Cleaners or Sealers collection filtered by the surface, shown when there are
+    more than three.
+  - Guide: one guide from the guides blog (theme setting, "Floorseal" group; otherwise the blog
+    with the handle "guides"), the newest that fits best. In order of preference: tagged with
+    the surface and with "Cleaning" or "Sealing" to match; tagged with the surface; tagged
+    with the surface's group and matching; tagged with the group.
+    NOTE: this looks at the blog's newest 50 guides only.
+  - In the link, the surface is its collection's short name when it has one
+    (custom.short_name), so "All 7 sandstone cleaners".
+
+  Rendered on its own, a section has no settings from the theme editor, so the wording here
+  is fixed. Not designed: the message when nothing matches.
+
+  @param {collection} collection - The surface's collection
+  @param {string} kind - "cleaners" or "sealers"
+{%- enddoc -%}
+
+{%- liquid
+  assign surface = collection.title
+  assign target = collections[kind]
+  assign product_type = kind | capitalize
+  assign job = 'Cleaning'
+  assign job_verb = 'cleaning'
+  if kind == 'sealers'
+    assign job = 'Sealing'
+    assign job_verb = 'sealing'
+  endif
+
+  capture group_handle
+    render 'fs-surface-parent-handle', collection: collection
+  endcapture
+  assign group_handle = group_handle | strip
+  assign group_name = collections[group_handle].title
+  assign short_name = collection.metafields.custom.short_name.value | default: surface | downcase
+
+  # The guide: four passes, best fit first
+  assign guides_blog = settings.fs_guides_blog | default: blogs.guides
+  assign guide = nil
+  assign passes = 'surface+job,surface,group+job,group' | split: ','
+  for pass in passes
+    if guide != nil
+      break
+    endif
+    assign wanted = surface
+    if pass contains 'group'
+      assign wanted = group_name
+    endif
+    if wanted == blank
+      continue
+    endif
+    for article in guides_blog.articles
+      unless article.tags contains wanted
+        continue
+      endunless
+      if pass contains 'job'
+        unless article.tags contains job
+          continue
+        endunless
+      endif
+      assign guide = article
+      break
+    endfor
+  endfor
+
+  assign words = 'no,one,two,three,four,five,six,seven,eight,nine,ten,eleven,twelve' | split: ','
+-%}
+
+{%- paginate collection.products by 250 -%}
+  {%- liquid
+    assign products = collection.products | where: 'type', product_type
+    assign total = products.size
+    assign total_word = total
+    if total <= 12
+      assign total_word = words[total]
+    endif
+  -%}
+  <div data-selector-content>
+    <div class="row align-items-end section-header">
+      <div class="col-lg">
+        <h3 class="section-header__title" data-selector-heading>For {{ job_verb }} {{ surface | escape }}</h3>
+        <p class="section-header__text">
+          {%- if total == 0 -%}
+            We don’t have a product listed for that yet.{% if guide %} This guide may help.{% endif %}
+          {%- elsif total > 3 -%}
+            The first three of {{ total_word }} matching products{% if guide %}, and the guide that shows you how{% endif %}.
+          {%- elsif total == 1 -%}
+            The one matching product{% if guide %}, and the guide that shows you how{% endif %}.
+          {%- else -%}
+            The {{ total_word }} matching products{% if guide %}, and the guide that shows you how{% endif %}.
+          {%- endif -%}
+        </p>
+      </div>
+      {%- if total > 3 and target != blank -%}
+        <div class="col-lg-auto">
+          <a class="section-header__link" href="{{ target.url }}?filter.p.m.custom.surface={{ surface | url_encode }}">All {{ total }} {{ short_name | escape }} {{ target.title | downcase }} <svg class="icon icon--14" aria-hidden="true"><use href="#icon-arrow"></use></svg></a>
+        </div>
+      {%- endif -%}
+    </div>
+    {%- if total > 0 or guide -%}
+      <ul class="row product-grid">
+        {%- for product in products limit: 3 -%}
+          <li class="col-6 col-lg-3">
+            {%- render 'fs-product-card', product: product, heading_tag: 'h4' -%}
+          </li>
+        {%- endfor -%}
+        {%- if guide -%}
+          <li class="col-6 col-lg-3">
+            {%- render 'fs-guide-card', article: guide, stacked: true, heading_tag: 'h4' -%}
+          </li>
+        {%- endif -%}
+      </ul>
+    {%- endif -%}
+  </div>
+{%- endpaginate -%}

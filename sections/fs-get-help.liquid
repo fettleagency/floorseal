@@ -1,0 +1,104 @@
+{%- comment -%}
+  "Get help from the Floorseal team": up to four cards, each one link (icon, heading, a line
+  of text, link label). Two across from md, four from lg.
+  Markup and classes are from source/assets/static/help-advice.html ("Get help"); styles are
+  _help-advice.scss.
+
+  One "Card" block per card. NOTE: only the camera icon is drawn in the design; a card with
+  no icon chosen shows the empty square, as the static build does.
+{%- endcomment -%}
+
+{%- if section.blocks.size > 0 -%}
+  <section class="get-help">
+    <div class="container-fluid">
+      <div class="row section-header">
+        <div class="col-lg-8">
+          <h2 class="section-header__title">{{ section.settings.heading }}</h2>
+          {%- if section.settings.text != blank -%}
+            <p class="section-header__text">{{ section.settings.text }}</p>
+          {%- endif -%}
+        </div>
+      </div>
+      <ul class="row get-help__grid">
+        {%- for block in section.blocks -%}
+          <li class="col-12 col-md-6 col-lg-3" {{ block.shopify_attributes }}>
+            <a class="help-card" href="{{ block.settings.link | default: '#' }}">
+              <span class="help-card__icon">
+                {%- if block.settings.icon != 'none' -%}
+                  <svg class="icon" aria-hidden="true"><use href="#icon-{{ block.settings.icon }}"></use></svg>
+                {%- endif -%}
+              </span>
+              <h3 class="help-card__title">{{ block.settings.title }}</h3>
+              {%- if block.settings.text != blank -%}
+                <p class="help-card__text">{{ block.settings.text }}</p>
+              {%- endif -%}
+              {%- if block.settings.link_label != blank -%}
+                <p class="help-card__link" aria-hidden="true">{{ block.settings.link_label }} <svg class="icon icon--14"><use href="#icon-arrow"></use></svg></p>
+              {%- endif -%}
+            </a>
+          </li>
+        {%- endfor -%}
+      </ul>
+    </div>
+  </section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Get help",
+  "max_blocks": 4,
+  "blocks": [
+    {
+      "type": "card",
+      "name": "Card",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "options": [
+            { "value": "none", "label": "None" },
+            { "value": "photo", "label": "Camera" }
+          ],
+          "default": "none"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Heading",
+          "default": "Upload a photo"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Text"
+        },
+        {
+          "type": "text",
+          "id": "link_label",
+          "label": "Link label"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
+        }
+      ]
+    }
+  ],
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Get help from the Floorseal team"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text",
+      "default": "Free advice from our technical team at Floorseal available via email"
+    }
+  ]
+}
+{% endschema %}

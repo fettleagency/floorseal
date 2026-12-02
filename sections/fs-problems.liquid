@@ -1,0 +1,182 @@
+{%- comment -%}
+  "Solve a problem": problem tiles, two across from md, then a row of smaller links ("Also:").
+  Each tile is one link (photo, name, a line of description, "How to fix it").
+  On mobile the first few tiles show; "Show more" opens the rest and the smaller links
+  (a Bootstrap collapse, which is always open from md).
+  Markup and classes are from source/assets/static/help-advice.html ("Solve a problem");
+  styles are _help-advice.scss.
+
+  One "Problem" block per tile and one "Smaller link" block per link, each going wherever it
+  is pointed: a product, a collection or a guide. Tiles and links can be mixed in any order
+  in the editor; the tiles always come first on the page.
+  (The surface page's "Common problems" is a different section, fed by guides:
+  sections/fs-surface-problems.liquid.)
+{%- endcomment -%}
+
+{%- liquid
+  assign tiles = section.blocks | where: 'type', 'problem'
+  assign chips = section.blocks | where: 'type', 'link'
+  assign first = section.settings.mobile_count
+  assign more_id = 'problemsMore-' | append: section.id
+  assign has_more = false
+  if tiles.size > first or chips.size > 0
+    assign has_more = true
+  endif
+-%}
+
+{%- capture tile_items -%}
+  {%- for block in tiles -%}
+    <li class="col-12 col-md-6" {{ block.shopify_attributes }}>
+      <a class="problem-tile" href="{{ block.settings.link | default: '#' }}">
+        <div class="problem-tile__image">
+          {%- if block.settings.image != blank -%}
+            {{ block.settings.image | image_url: width: 640, height: 480, crop: 'center' | image_tag: widths: '320, 640', sizes: '(min-width: 768px) 20vw, 40vw', alt: '', loading: 'lazy' }}
+          {%- endif -%}
+        </div>
+        <div class="problem-tile__body">
+          <h3 class="problem-tile__title">{{ block.settings.title }}</h3>
+          {%- if block.settings.text != blank -%}
+            <p class="problem-tile__text">{{ block.settings.text }}</p>
+          {%- endif -%}
+          <p class="problem-tile__more" aria-hidden="true">{{ section.settings.tile_label }} <svg class="icon icon--12"><use href="#icon-arrow"></use></svg></p>
+        </div>
+      </a>
+    </li>§
+  {%- endfor -%}
+{%- endcapture -%}
+{%- assign tile_items = tile_items | split: '§' -%}
+
+{%- if tiles.size > 0 or chips.size > 0 -%}
+  <section class="problems">
+    <div class="container-fluid">
+      <div class="row section-header">
+        <div class="col-lg-8">
+          <h2 class="section-header__title">{{ section.settings.heading }}</h2>
+          {%- if section.settings.text != blank -%}
+            <p class="section-header__text">{{ section.settings.text }}</p>
+          {%- endif -%}
+        </div>
+      </div>
+      {%- if tiles.size > 0 -%}
+        <ul class="row problems__grid">
+          {%- for item in tile_items limit: first -%}{{ item }}{%- endfor -%}
+        </ul>
+      {%- endif -%}
+      {%- if has_more -%}
+        <div class="collapse problems__more" id="{{ more_id }}">
+          {%- if tiles.size > first -%}
+            <ul class="row problems__grid">
+              {%- for item in tile_items offset: first -%}{{ item }}{%- endfor -%}
+            </ul>
+          {%- endif -%}
+          {%- if chips.size > 0 -%}
+            <div class="problems__also">
+              <p class="problems__also-label" id="{{ more_id }}-also">{{ section.settings.also_label }}</p>
+              <ul class="problems__chips" aria-labelledby="{{ more_id }}-also">
+                {%- for block in chips -%}
+                  {%- if block.settings.label != blank -%}
+                    <li {{ block.shopify_attributes }}><a class="problem-chip" href="{{ block.settings.link | default: '#' }}">{{ block.settings.label }}</a></li>
+                  {%- endif -%}
+                {%- endfor -%}
+              </ul>
+            </div>
+          {%- endif -%}
+        </div>
+        <button class="problems__toggle d-md-none" type="button" data-bs-toggle="collapse" data-bs-target="#{{ more_id }}" aria-expanded="false" aria-controls="{{ more_id }}">
+          <span class="problems__toggle-open">Show more</span>
+          <span class="problems__toggle-close">Show less</span>
+          <svg class="icon icon--12" aria-hidden="true"><use href="#icon-chevron"></use></svg>
+        </button>
+      {%- endif -%}
+    </div>
+  </section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Solve a problem",
+  "max_blocks": 30,
+  "blocks": [
+    {
+      "type": "problem",
+      "name": "Problem",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Name",
+          "default": "Black spot"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Description"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link",
+          "info": "The product, collection or guide that fixes it."
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Photo"
+        }
+      ]
+    },
+    {
+      "type": "link",
+      "name": "Smaller link",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "Dirty patio"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
+        }
+      ]
+    }
+  ],
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Solve a problem"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text",
+      "default": "Start with what you can see. Each problem takes you to the product, collection or guide that fixes it."
+    },
+    {
+      "type": "text",
+      "id": "tile_label",
+      "label": "Tile link label",
+      "default": "How to fix it"
+    },
+    {
+      "type": "text",
+      "id": "also_label",
+      "label": "Label before the smaller links",
+      "default": "Also:"
+    },
+    {
+      "type": "range",
+      "id": "mobile_count",
+      "label": "Problems shown on mobile before \"Show more\"",
+      "min": 2,
+      "max": 8,
+      "step": 1,
+      "default": 4
+    }
+  ]
+}
+{% endschema %}

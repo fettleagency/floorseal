@@ -1,0 +1,12 @@
+{%- comment -%}
+  Product selector results: Sealers for a surface. Not on any page; see
+  snippets/fs-selector-results.liquid for how it is used.
+{%- endcomment -%}
+{%- render 'fs-selector-results', collection: collection, kind: 'sealers' -%}
+
+{% schema %}
+{
+  "name": "Selector: sealers",
+  "settings": []
+}
+{% endschema %}

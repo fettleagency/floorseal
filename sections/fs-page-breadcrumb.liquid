@@ -1,0 +1,47 @@
+{%- comment -%}
+  Page: breadcrumb row (from md), with the reviews rating badge on the right from lg.
+  The same row as the product page. Markup and classes are from
+  source/assets/static/help-advice.html ("Breadcrumb row").
+
+  Home / the page's title. The badge is the reviews.io app's widget: add it as an app block
+  in the theme editor. Until then the right-hand side is empty.
+{%- endcomment -%}
+
+<div class="product-breadcrumb d-none d-md-block">
+  <div class="container-fluid">
+    <div class="row align-items-center product-breadcrumb__row">
+      <div class="col-12 col-lg">
+        <nav aria-label="Breadcrumb">
+          <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="{{ routes.root_url }}">Home</a></li>
+            <li class="breadcrumb-item active" aria-current="page">{{ page.title }}</li>
+          </ol>
+        </nav>
+      </div>
+      {%- if section.blocks.size > 0 -%}
+        <div class="col-12 col-lg-auto">
+          {%- for block in section.blocks -%}
+            {%- if block.type == '@app' -%}
+              {% render block %}
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Page: breadcrumb",
+  "enabled_on": {
+    "templates": ["page"]
+  },
+  "blocks": [
+    {
+      "type": "@app"
+    }
+  ],
+  "settings": []
+}
+{% endschema %}

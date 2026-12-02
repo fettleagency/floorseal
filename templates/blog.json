@@ -4,7 +4,7 @@
 {
   "layout": "floorseal",
   "sections": {
-    "hero": { "type": "fs-blog-hero", "settings": {} },
+    "hero": { "type": "fs-blog-hero", "settings": { "parent": "help-advice" } },
     "listing": { "type": "fs-blog-listing", "settings": {} }
   },
   "order": ["hero", "listing"]

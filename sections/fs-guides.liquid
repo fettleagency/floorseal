@@ -11,6 +11,10 @@
   2. otherwise the newest guides from the blog chosen in the section settings.
   The section is left out when there are none.
 
+  Category buttons (Help & advice page): one "Category button" block each, between the heading
+  and the cards. Each opens the guides page with that tag's filter applied
+  (/blogs/guides?tag=Cleaning), so the tag must be one the guides page filters by.
+
   NOTE: the heading is a section setting, so it is the same on every collection that shares
   this template. (Open question for Charlie: the static says "Cleaning guides and advice".)
 {%- endcomment -%}
@@ -23,7 +27,7 @@
 -%}
 
 {%- if guides != blank and guides.size > 0 -%}
-  <section class="guides">
+  <section class="guides{% if section.blocks.size > 0 and section.settings.blog != blank %} guides--categories{% endif %}">
     <div class="container-fluid">
       <div class="row align-items-start section-header">
         <div class="col-lg">
@@ -35,6 +39,14 @@
           </div>
         {%- endif -%}
       </div>
+      {%- if section.blocks.size > 0 and section.settings.blog != blank -%}
+        <ul class="row guides__categories">
+          {%- for block in section.blocks -%}
+            {%- if block.settings.label == blank or block.settings.tag == blank -%}{%- continue -%}{%- endif -%}
+            <li class="col-12 col-md-6 col-lg-3" {{ block.shopify_attributes }}><a class="btn btn-outline-navy" href="{{ section.settings.blog.url }}?tag={{ block.settings.tag | url_encode }}">{{ block.settings.label }}</a></li>
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
       <div class="row">
         <div class="col-12">
           <div class="splide guides-slider" role="group" aria-label="{{ section.settings.heading | escape }}">
@@ -57,6 +69,28 @@
 {% schema %}
 {
   "name": "Guides",
+  "max_blocks": 4,
+  "blocks": [
+    {
+      "type": "category",
+      "name": "Category button",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "Cleaning guides"
+        },
+        {
+          "type": "text",
+          "id": "tag",
+          "label": "Guide tag",
+          "default": "Cleaning",
+          "info": "Opens the guides page filtered by this tag."
+        }
+      ]
+    }
+  ],
   "settings": [
     {
       "type": "text",

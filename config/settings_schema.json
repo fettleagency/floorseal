@@ -2163,6 +2163,12 @@
         "id": "fs_surfaces_menu",
         "label": "Surfaces menu",
         "info": "The surface groups with their sub-surfaces underneath. Groups the Surface filter and drives the surface pages. Left empty, the menu with the handle \"surfaces\" is used."
+      },
+      {
+        "type": "blog",
+        "id": "fs_guides_blog",
+        "label": "Guides blog",
+        "info": "Where the product selector looks for a guide to suggest. Left empty, the blog with the handle \"guides\" is used."
       }
     ]
   }

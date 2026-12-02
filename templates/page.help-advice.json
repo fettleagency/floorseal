@@ -1,0 +1,71 @@
+/*
+ * Help & advice page, on the Floorseal layout. Assign this template to the page.
+ * The tiles, links and cards below are the static build's content with no photos or
+ * destinations yet: set them in the theme editor.
+ */
+{
+  "layout": "floorseal",
+  "sections": {
+    "breadcrumb": { "type": "fs-page-breadcrumb", "settings": {} },
+    "hero": {
+      "type": "fs-page-hero",
+      "blocks": {
+        "contact": { "type": "button", "settings": { "label": "Contact us" } }
+      },
+      "block_order": ["contact"],
+      "settings": {
+        "text": "We have extensive hands-on experience with cleaning, sealing and restoration, so get in touch if you need help finding the right product or application for your project."
+      }
+    },
+    "problems": {
+      "type": "fs-problems",
+      "blocks": {
+        "p1": { "type": "problem", "settings": { "title": "Black spot", "text": "Stubborn black lichen on patios that pressure washing won’t shift." } },
+        "p2": { "type": "problem", "settings": { "title": "Green growth, moss & algae", "text": "Slippery green film on shaded or damp paving, roofs and drives." } },
+        "p3": { "type": "problem", "settings": { "title": "Rust marks", "text": "Orange stains from furniture, fertiliser or iron in the stone." } },
+        "p4": { "type": "problem", "settings": { "title": "Cement & grout haze", "text": "Cloudy residue left on new tiles and paving." } },
+        "p5": { "type": "problem", "settings": { "title": "Efflorescence", "text": "White salt deposits rising through new paving." } },
+        "p6": { "type": "problem", "settings": { "title": "Tyre marks & oil", "text": "Rubber and oil marks on driveways and garage floors." } },
+        "p7": { "type": "problem", "settings": { "title": "Faded colour", "text": "Stone that has lost its colour and looks dry." } },
+        "p8": { "type": "problem", "settings": { "title": "Dusty concrete floors", "text": "Concrete that sheds dust and marks easily." } },
+        "l1": { "type": "link", "settings": { "label": "Dirty patio" } },
+        "l2": { "type": "link", "settings": { "label": "Sealing a new patio" } },
+        "l3": { "type": "link", "settings": { "label": "Wet look finish" } },
+        "l4": { "type": "link", "settings": { "label": "Waterproofing brick & masonry" } },
+        "l5": { "type": "link", "settings": { "label": "Mossy roof" } },
+        "l6": { "type": "link", "settings": { "label": "Loose or crumbling surfaces" } },
+        "l7": { "type": "link", "settings": { "label": "Stripping old sealer" } },
+        "l8": { "type": "link", "settings": { "label": "Wood & decking" } }
+      },
+      "block_order": ["p1", "p2", "p3", "p4", "p5", "p6", "p7", "p8", "l1", "l2", "l3", "l4", "l5", "l6", "l7", "l8"],
+      "settings": {}
+    },
+    "selector": { "type": "fs-product-selector", "settings": {} },
+    "guides": {
+      "type": "fs-guides",
+      "blocks": {
+        "cleaning": { "type": "category", "settings": { "label": "Cleaning guides", "tag": "Cleaning" } },
+        "sealing": { "type": "category", "settings": { "label": "Sealing guides", "tag": "Sealing" } }
+      },
+      "block_order": ["cleaning", "sealing"],
+      "settings": {
+        "heading": "How-to guides",
+        "blog": "guides",
+        "link_label": "All how-to guides"
+      }
+    },
+    "get-help": {
+      "type": "fs-get-help",
+      "blocks": {
+        "photo": { "type": "card", "settings": { "icon": "photo", "title": "Upload a photo", "text": "Send a picture of your surface and we’ll recommend the right cleaner or sealer.", "link_label": "Upload a photo" } },
+        "datasheets": { "type": "card", "settings": { "title": "Technical Datasheets", "text": "Technical data sheets for every product. Safety data sheets on request.", "link_label": "Technical Datasheets" } },
+        "faqs": { "type": "card", "settings": { "title": "Frequently asked questions", "text": "Delivery, returns, coverage and the most common product questions.", "link_label": "Read the FAQs" } },
+        "contact": { "type": "card", "settings": { "title": "Contact us", "text": "Email the team with your question. We reply within one working day.", "link_label": "Get in touch" } }
+      },
+      "block_order": ["photo", "datasheets", "faqs", "contact"],
+      "settings": {}
+    },
+    "reviews": { "type": "fs-reviews", "settings": {} }
+  },
+  "order": ["breadcrumb", "hero", "problems", "selector", "guides", "get-help", "reviews"]
+}
