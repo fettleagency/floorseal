@@ -1,0 +1,110 @@
+{%- comment -%}
+  A form from an app (Shopify Forms) in eight columns, with a note card in four from lg,
+  stacked below. Used by the Upload a photo page (templates/page.upload-a-photo.json).
+  The layout is Request SDS's (sections/fs-request-form.liquid, source/assets/static/
+  request-sds.html); styles are _forms.scss.
+
+  - The form itself is the app's block: in the theme editor, add the Shopify Forms block to
+    this section and pick the form (Upload a photo is form 1297595). Its fields, success
+    message and fonts are set in the Shopify Forms app, not here.
+  - The note card: a heading, a line of text, then one "Tip" block per point in a list
+    (for example how to take a good photo).
+  Not designed: the whole page. It follows Request SDS.
+{%- endcomment -%}
+
+{%- assign tips = section.blocks | where: 'type', 'tip' -%}
+
+<section class="page-form">
+  <div class="container-fluid">
+    <div class="row page-form__row">
+      <div class="col-lg-8">
+        {%- for block in section.blocks -%}
+          {%- if block.type == '@app' -%}
+            {% render block %}
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+      {%- if section.settings.card_title != blank -%}
+        <div class="col-lg-4">
+          <aside class="note-card" aria-labelledby="noteTitle-{{ section.id }}">
+            <h2 class="note-card__title" id="noteTitle-{{ section.id }}">{{ section.settings.card_title }}</h2>
+            {%- if section.settings.card_text != blank -%}
+              <p class="note-card__text">{{ section.settings.card_text }}</p>
+            {%- endif -%}
+            {%- if tips.size > 0 -%}
+              <ul class="note-card__text note-card__list">
+                {%- for block in tips -%}
+                  <li {{ block.shopify_attributes }}>{{ block.settings.text }}</li>
+                {%- endfor -%}
+              </ul>
+            {%- endif -%}
+            {%- if section.settings.card_link_label != blank -%}
+              <a class="section-header__link" href="{{ section.settings.card_link | default: '#' }}">{{ section.settings.card_link_label }} <svg class="icon icon--14" aria-hidden="true"><use href="#icon-arrow"></use></svg></a>
+            {%- endif -%}
+          </aside>
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "App form",
+  "enabled_on": {
+    "templates": ["page"]
+  },
+  "blocks": [
+    {
+      "type": "@app"
+    },
+    {
+      "type": "tip",
+      "name": "Tip",
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text"
+        }
+      ]
+    }
+  ],
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Add the form app's block (Shopify Forms) to this section and pick the form. Its fields and messages are set in the app."
+    },
+    {
+      "type": "header",
+      "content": "Note card"
+    },
+    {
+      "type": "text",
+      "id": "card_title",
+      "label": "Heading",
+      "info": "Leave empty for no card."
+    },
+    {
+      "type": "textarea",
+      "id": "card_text",
+      "label": "Text"
+    },
+    {
+      "type": "text",
+      "id": "card_link_label",
+      "label": "Link label"
+    },
+    {
+      "type": "url",
+      "id": "card_link",
+      "label": "Link"
+    }
+  ],
+  "presets": [
+    {
+      "name": "App form"
+    }
+  ]
+}
+{% endschema %}

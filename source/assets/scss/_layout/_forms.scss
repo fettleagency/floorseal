@@ -148,6 +148,14 @@
     text-transform: uppercase;
   }
 
+  // Tips under the text (Upload a photo): a plain bulleted list
+  &__list {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding-left: 20px;
+  }
+
   &__text {
     margin: 0;
     font-size: 14px;

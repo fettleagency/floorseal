@@ -1,0 +1,29 @@
+/*
+ * Upload a photo page, on the Floorseal layout. Assign this template to the page.
+ * The intro under the title is the page's own content from the Shopify editor.
+ * The form is the Shopify Forms app's block: add it to the "form" section in the theme
+ * editor and pick the Upload a photo form (1297595).
+ */
+{
+  "layout": "floorseal",
+  "sections": {
+    "breadcrumb": { "type": "fs-page-breadcrumb", "settings": { "title": "Upload a photo", "parent": "help-advice" } },
+    "hero": { "type": "fs-page-hero", "settings": { "use_content": true, "wide": true } },
+    "form": {
+      "type": "fs-app-form",
+      "blocks": {
+        "tip1": { "type": "tip", "settings": { "text": "A close-up, and a wider shot of the whole area" } },
+        "tip2": { "type": "tip", "settings": { "text": "In daylight, without the flash" } },
+        "tip3": { "type": "tip", "settings": { "text": "Include any staining, moss or marks you want to fix" } }
+      },
+      "block_order": ["tip1", "tip2", "tip3"],
+      "settings": {
+        "card_title": "Taking a good photo",
+        "card_text": "The clearer the photo, the surer we can be about your surface. These help:",
+        "card_link_label": "Or use the product selector",
+        "card_link": "/pages/help-advice#product-selector"
+      }
+    }
+  },
+  "order": ["breadcrumb", "hero", "form"]
+}
