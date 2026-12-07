@@ -5,7 +5,7 @@
 // (4 columns), the same height as each other.
 //
 // Padding: XLG top and bottom on mobile. On desktop there is none on top (the section above
-// supplies the space) and LG underneath.
+// supplies the space) and LG underneath; LG on top too when it follows the accessories band.
 
 .help-choosing {
   padding: var(--xl-space) 0;
@@ -15,6 +15,14 @@
   @include media-breakpoint-up(lg) {
     padding: 0 0 var(--lg-space);
     background-color: $neutral-grey;
+  }
+
+  // After the accessories photo band (surface page) there is no section above to supply the
+  // space, so it has LG on top as well (56px in the frame)
+  .aftercare--plain + & {
+    @include media-breakpoint-up(lg) {
+      padding-top: var(--lg-space);
+    }
   }
 
   // Stacked on mobile, photo first (.order-first in the markup), 24px apart

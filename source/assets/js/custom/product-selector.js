@@ -1,4 +1,6 @@
 // Product selector (the form marked data-product-selector, on the Help & advice page).
+// The home page's selector panel is a plain form that sends its answers to that page; this
+// script only looks after its keyboard focus (see below).
 // Sending the form shows the results under it without a reload, puts the two answers in the
 // URL (so a result can be linked to and the back button works) and scrolls to the results.
 // Changing an answer afterwards updates the results in place.
@@ -8,6 +10,24 @@
     'use strict';
 
     document.addEventListener('DOMContentLoaded', function () {
+        // The selects show their focus outline only when reached with the Tab key, not when
+        // clicked (see .product-selector__select in _help-advice.scss). This applies to every
+        // selector, including the home page's panel, which has no results of its own.
+        var sections = document.querySelectorAll('.product-selector');
+
+        document.addEventListener('keydown', function (event) {
+            if (event.key === 'Tab') {
+                sections.forEach(function (el) {
+                    el.classList.add('is-keyboard');
+                });
+            }
+        });
+        document.addEventListener('pointerdown', function () {
+            sections.forEach(function (el) {
+                el.classList.remove('is-keyboard');
+            });
+        });
+
         var form = document.querySelector('[data-product-selector]');
 
         if (!form) {
@@ -78,17 +98,6 @@
 
             window.history.replaceState(null, '', url());
             render();
-        });
-
-        // The selects show their focus outline only when reached with the Tab key, not when
-        // clicked (see .product-selector__select in _help-advice.scss)
-        document.addEventListener('keydown', function (event) {
-            if (event.key === 'Tab') {
-                section.classList.add('is-keyboard');
-            }
-        });
-        document.addEventListener('pointerdown', function () {
-            section.classList.remove('is-keyboard');
         });
 
         window.addEventListener('popstate', read);

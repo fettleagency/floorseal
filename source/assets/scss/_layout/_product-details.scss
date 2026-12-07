@@ -99,6 +99,34 @@
   }
 }
 
+// Band version, on the home page (Figma "section/why floorseal"): one block on Neutral/Grey
+// that is not part of an accordion, so it is open at every size (no .details-row, toggle or
+// .collapse in the markup) and has XXXLG under it on mobile too.
+// On mobile the lead is Body in Medium and navy, as drawn, and the image is 32px under the text.
+.product-details--band {
+  padding-bottom: var(--xxxl-space);
+  background-color: $neutral-grey;
+
+  // The link under the points is navy, with the usual yellow arrow
+  --section-header-link: #{$brand-navy};
+
+  .product-detail__lead {
+    color: $brand-navy;
+    font-weight: 500;
+
+    @include media-breakpoint-down(md) {
+      font-size: 16px;
+      line-height: 24px;
+    }
+  }
+
+  .product-detail__media {
+    @include media-breakpoint-down(md) {
+      padding: 32px 0 0;
+    }
+  }
+}
+
 .product-detail {
   @include media-breakpoint-up(md) {
     & + & {
@@ -539,6 +567,8 @@
 // bottom right. The card starts on the second column, as "How to use" does.
 // Mobile (Figma "product details open states"): the last accordion row. The photo, 200px
 // tall, then overline, heading, text and a full-width link, all 24px apart.
+// .aftercare--plain is the same block without the product cut-out, used for "Accessories" on
+// the surface page (see the end of this block).
 
 .aftercare {
   position: relative;
@@ -651,6 +681,45 @@
     height: auto;
     aspect-ratio: 280 / 248;
     object-fit: contain;
+  }
+
+  // Plain version: the surface page's accessories block (Figma "section/accessories").
+  // The same band and card with no product cut-out and no accordion around it.
+  // From md the band stays as tall as the aftercare one, but the card is only as tall as its
+  // text and sits in the middle of it. The text has the room the cut-out took (312px).
+  // Below md (not designed) it is the aftercare row's open state on white: XXXLG above and
+  // below, the photo, then the text and a full-width button.
+  &--plain {
+    padding-top: var(--xxxl-space);
+
+    @include media-breakpoint-up(md) {
+      .row {
+        align-items: center;
+        min-height: 416px;
+      }
+
+      .aftercare__card {
+        min-height: 0;
+      }
+
+      .aftercare__text {
+        max-width: 312px;
+      }
+    }
+
+    @include media-breakpoint-up(lg) {
+      .row {
+        min-height: 496px;
+      }
+    }
+
+    .aftercare__card {
+      padding-bottom: 0;
+
+      @include media-breakpoint-up(md) {
+        padding-bottom: var(--lg-space);
+      }
+    }
   }
 }
 

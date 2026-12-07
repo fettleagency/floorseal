@@ -1,6 +1,6 @@
 // Forms (Figma "Request SDS – desktop 1440").
 // The site's text field, select and textarea, a field's label, and the layout of a page with
-// a form beside a note (the Request SDS page; the same parts suit a contact form).
+// a form beside a note (the Request SDS page) or beside contact cards (the contact page).
 
 // The box every control shares: 56px tall, white with a 1px Neutral/Line border and 4px
 // corners, 16px side padding, Body (16/24). The text is Text/Muted, as drawn, for the
@@ -89,6 +89,25 @@
     --bs-gutter-y: 32px;
   }
 
+  // Where the section follows an image hero instead of the white page hero (the contact
+  // page): XXXLG on top as well
+  &--spaced {
+    padding-top: var(--xxxl-space);
+  }
+
+  // A heading and intro above the fields (the contact page): an h2 at the H3 sizes (24/32,
+  // 28/32, 32/40) in navy capitals, then Body (16/24) 16px under it, with the fields 40px below
+  &__title {
+    margin: 0;
+    color: $brand-navy;
+    text-transform: uppercase;
+  }
+
+  &__intro {
+    margin: 16px 0 40px;
+    color: $text-dark;
+  }
+
   // Fields: 24px apart across and down, two across from md
   &__fields {
     --bs-gutter-x: 24px;
@@ -151,6 +170,79 @@
   &__text {
     margin: 0;
     font-size: 14px;
+    line-height: 20px;
+  }
+}
+
+// ----- Contact cards -----
+// Beside the contact form: navy panels with 4px corners, 24px apart. Each has a yellow heading
+// (H4 in capitals) with a 20px yellow icon 8px before it, then white text 16px under it.
+// 24px padding on mobile, 32px from lg, as the note card.
+.contact-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.contact-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 24px;
+  border-radius: 4px;
+  background-color: $brand-navy;
+  color: #FFF;
+
+  @include media-breakpoint-up(lg) {
+    padding: 32px;
+  }
+
+  &__title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    color: $brand-yellow;
+    font-size: 18px;
+    line-height: 24px;
+    text-transform: uppercase;
+  }
+
+  &__icon {
+    width: 20px;
+    height: 20px;
+  }
+
+  // Label L (Medium 18/24), white; it underlines on hover. Long addresses break rather than
+  // push the card wider.
+  &__email {
+    color: #FFF;
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 24px;
+    text-decoration: underline;
+    text-decoration-color: transparent;
+    overflow-wrap: anywhere;
+    transition: text-decoration-color $hover-duration ease-in-out;
+
+    &:hover,
+    &:focus-visible {
+      color: #FFF;
+      text-decoration-color: currentcolor;
+    }
+
+    &:focus-visible {
+      outline: 2px solid #FFF;
+      outline-offset: 2px;
+    }
+  }
+
+  // Body S (14/20; 14/22 in the frame), one line of the address to a row
+  &__address {
+    margin: 0;
+    font-size: 14px;
+    font-style: normal;
     line-height: 20px;
   }
 }
