@@ -1,0 +1,91 @@
+{%- comment -%}
+  Page: hero with a photo. The collection page's hero (navy, the photo fading in from the
+  right on desktop) on a page, with the breadcrumb inside it: Home / an optional parent page /
+  this page. Used by the Contact page.
+  Markup and classes are from source/assets/static/contact.html ("Contact hero"), the same as
+  collection.html ("Collection hero"); styles are _collection.scss.
+
+  - Title: the page's title (page.title), unless the section gives one.
+  - Intro: the section's text, or, with "Use the page's content as the intro" ticked, the
+    page's own content from the Shopify editor as plain text.
+  - Photo: a section setting. Desktop only (lg up), with the breadcrumb; on mobile the hero is
+    solid navy.
+{%- endcomment -%}
+
+{%- liquid
+  assign title = section.settings.title | default: page.title
+  assign intro = section.settings.text
+  if intro == blank and section.settings.use_content
+    assign intro = page.content | strip_html | strip
+  endif
+-%}
+
+<section class="collection-hero">
+  {%- if section.settings.image != blank -%}
+    <div class="collection-hero__media d-none d-lg-block">
+      {{ section.settings.image | image_url: width: 2880 | image_tag: widths: '1200, 1600, 2200, 2880', sizes: '100vw', alt: '', loading: 'eager', fetchpriority: 'high' }}
+    </div>
+  {%- endif -%}
+  <div class="container-fluid">
+    <div class="row">
+      <div class="col-lg-8 col-xl-6">
+        <nav class="d-none d-lg-block" aria-label="Breadcrumb">
+          <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="{{ routes.root_url }}">Home</a></li>
+            {%- if section.settings.parent != blank -%}
+              <li class="breadcrumb-item"><a href="{{ section.settings.parent.url }}">{{ section.settings.parent.title }}</a></li>
+            {%- endif -%}
+            <li class="breadcrumb-item active" aria-current="page">{{ title }}</li>
+          </ol>
+        </nav>
+        <h1 class="collection-hero__title">{{ title }}</h1>
+        {%- if intro != blank -%}
+          <div class="collection-hero__description">
+            <p>{{ intro }}</p>
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Page: hero with photo",
+  "enabled_on": {
+    "templates": ["page"]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "info": "Left empty, the page's title is used."
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Intro"
+    },
+    {
+      "type": "checkbox",
+      "id": "use_content",
+      "label": "Use the page's content as the intro",
+      "info": "When the intro above is empty.",
+      "default": false
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Photo",
+      "info": "Desktop only. Keep the subject on the right: the left fades into navy behind the text."
+    },
+    {
+      "type": "page",
+      "id": "parent",
+      "label": "Parent page",
+      "info": "A breadcrumb step between Home and this page, e.g. Help & advice."
+    }
+  ]
+}
+{% endschema %}

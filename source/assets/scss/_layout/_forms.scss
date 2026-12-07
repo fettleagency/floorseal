@@ -89,6 +89,37 @@
     --bs-gutter-y: 32px;
   }
 
+  // Not straight under a plain page hero (Contact, under the photo hero): XXXLG above too
+  &--padded {
+    padding-top: var(--xxxl-space);
+  }
+
+  // A heading (H3) and intro (Body) over the form, 16px apart, 40px above the fields
+  &__header {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: 32px;
+
+    @include media-breakpoint-up(lg) {
+      margin-bottom: 40px;
+    }
+  }
+
+  &__title {
+    margin: 0;
+    color: $brand-navy;
+    text-transform: uppercase;
+  }
+
+  &__intro {
+    max-width: 745px;
+    margin: 0;
+    color: $text-dark;
+    font-size: 16px;
+    line-height: 24px;
+  }
+
   // Fields: 24px apart across and down, two across from md
   &__fields {
     --bs-gutter-x: 24px;
@@ -162,3 +193,51 @@
     line-height: 20px;
   }
 }
+
+// ----- Contact cards -----
+// The Contact page's cards beside the form (Figma "Contact page – desktop 1440"): note cards
+// in navy, 24px apart. The heading is yellow with a 20px icon 8px before it; under it the
+// email address (Label, Medium 18/24, white) or the address (Body S, 14/22, white).
+.contact-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.note-card--navy {
+  background-color: $brand-navy;
+  color: #FFF;
+
+  .note-card__title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: $brand-yellow;
+  }
+
+  .note-card__lead {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 24px;
+    overflow-wrap: anywhere;
+
+    a {
+      color: inherit;
+      text-decoration: none;
+
+      &:hover,
+      &:focus-visible {
+        text-decoration: underline;
+      }
+    }
+  }
+
+  .note-card__address {
+    margin: 0;
+    font-size: 14px;
+    font-style: normal;
+    line-height: 22px;
+  }
+}
+
