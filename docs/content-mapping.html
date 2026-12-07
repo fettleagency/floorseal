@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Floorseal content mapping</title>
+<!--
+  Source of docs/content-mapping.pdf. To rebuild the PDF after editing this file:
+
+  "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless --no-pdf-header-footer \
+    --print-to-pdf=docs/content-mapping.pdf docs/content-mapping.html
+
+  The field lists must agree with tools/setup_fields.py, which creates the fields in the store.
+-->
+<style>
+  @page { size: A4; margin: 18mm 18mm 16mm; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 9.5pt/1.4 Helvetica, Arial, sans-serif; color: #2b3440; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  h1 { margin: 0 0 4pt; font-size: 26pt; line-height: 1.15; color: #0a2a5c; }
+  h2 { margin: 18pt 0 7pt; font-size: 14pt; color: #0a2a5c; break-after: avoid; }
+  h3 { margin: 14pt 0 6pt; font-size: 11.5pt; color: #0a2a5c; break-after: avoid; }
+  p { margin: 0 0 8pt; }
+  .lead { margin-bottom: 14pt; font-size: 11pt; color: #6b7480; }
+  .note { font-size: 9.5pt; color: #6b7480; }
+  ul, ol { margin: 0 0 8pt; padding-left: 16pt; }
+  li { margin-bottom: 3pt; }
+  code { font: 8.25pt Menlo, Consolas, monospace; color: #0a2a5c; }
+
+  .stats { display: flex; margin-bottom: 14pt; border-top: 3pt solid #f2c200; background: #f5f6f7; }
+  .stats div { flex: 1; padding: 12pt 8pt; text-align: center; font-size: 9.5pt; line-height: 1.35; color: #4a5360; }
+  .stats div + div { border-left: 1pt solid #dfe2e6; }
+  .stats strong { display: block; font-size: 26pt; line-height: 1.2; color: #0a2a5c; }
+
+  .pair { display: flex; gap: 12pt; margin-bottom: 4pt; }
+  .pair div { flex: 1; padding: 9pt 12pt; border: 1pt solid #dfe2e6; border-left: 3pt solid #0a2a5c; font-size: 9.5pt; }
+  .pair div.shared { border-left-color: #f2c200; }
+  .pair strong { display: block; margin-bottom: 2pt; font-size: 10.5pt; color: #0a2a5c; }
+
+  table { width: 100%; margin-bottom: 8pt; border-collapse: collapse; font-size: 8.75pt; }
+  tr { break-inside: avoid; }
+  th { padding: 5pt 8pt; background: #0a2a5c; color: #fff; text-align: left; font-size: 8.5pt; }
+  td { padding: 4pt 8pt; border-bottom: 1pt solid #dfe2e6; vertical-align: top; }
+  tr:nth-child(even) td { background: #f5f6f7; }
+  td.name { font-weight: bold; color: #0a2a5c; white-space: nowrap; }
+  td.kind { width: 62pt; }
+
+  .tag { display: inline-block; min-width: 54pt; padding: 1pt 6pt; border-radius: 3pt; font-size: 8pt; font-weight: bold; text-align: center; }
+  .owned { background: #0a2a5c; color: #fff; }
+  .shared-tag { background: #f2c200; color: #2b2400; }
+  .auto { background: #dfe2e6; color: #4a5360; }
+  .new { color: #8a6d00; font-weight: bold; }
+</style>
+</head>
+<body>
+
+<h1>Floorseal content mapping</h1>
+<p class="lead">Where every part of the site comes from in Shopify, and how admins manage it. Version 3, 2 December 2026.</p>
+
+<div class="stats">
+  <div><strong>17</strong>fields filled in<br>on the product</div>
+  <div><strong>4</strong>optional overrides<br>(blank on most products)</div>
+  <div><strong>0</strong>separate entries to<br>create per product</div>
+</div>
+
+<div class="pair">
+  <div><strong>Guidance is owned by the product</strong>How to use, FAQs, facts and product details are that product’s own text. A similar product starts as a copy and is then edited, so changing one product can never change another.</div>
+  <div class="shared"><strong>Merchandising is shared</strong>Surfaces, aftercare, accessories and guides are set once and reused. Each collection has a default, and a product can override it.</div>
+</div>
+
+<h2>What changed since version 2</h2>
+<p>Version 2 covered the product page only and was written before the theme was built. This version describes what is built.</p>
+<ul>
+  <li><strong>Surfaces are collections.</strong> Version 2 described a shared “Surface” content type holding a name, group, material and texture photo. There is no such type. Each surface is a collection; its photo is the collection image and its group comes from the Surfaces menu.</li>
+  <li><strong>“Suitable for” shows one tile per ticked surface.</strong> Version 2 said one tile per material. Nothing records a surface’s material, so Slate paving and Slate tiles are two tiles. This is still to confirm (see “Still to confirm”).</li>
+  <li><strong>Two more product fields:</strong> Strapline and Location.</li>
+  <li><strong>A product-level Coverage field exists in the store but nothing shows it.</strong> Only the coverage on each size is used. Still to confirm.</li>
+  <li><strong>Added:</strong> surface pages, guides, Help &amp; advice, the basket, menus, theme settings and pages.</li>
+</ul>
+
+<h2>How the pieces connect</h2>
+<table>
+  <tr><th>This</th><th>Is set on</th><th>And drives</th></tr>
+  <tr><td class="name">Surfaces ticked</td><td>The product (one field, 28 fixed choices)</td><td>The Surface filter, which surface pages the product appears on, and “Suitable for”</td></tr>
+  <tr><td class="name">Surface hierarchy</td><td>The Surfaces menu (6 groups, 26 sub-surfaces)</td><td>The header panel, the footer column, the filters, the sub-surface tiles, the product selector and the guides filter</td></tr>
+  <tr><td class="name">Primary collection</td><td>Worked out: Cleaners, Sealers or Accessories</td><td>The breadcrumb, and the default aftercare, guides and “complete job” products</td></tr>
+  <tr><td class="name">Product type</td><td>The product (“Cleaners” or “Sealers”)</td><td>Which step of a surface page the product is listed under, and the selector results</td></tr>
+  <tr><td class="name">Guide tags</td><td>The guide (blog article)</td><td>The guides filter, related guides, and the guide shown in the selector results</td></tr>
+</table>
+
+<div class="page">
+<h2>The product page, top to bottom</h2>
+<table>
+  <tr><th>Section</th><th>What the customer sees</th><th>Where it comes from</th><th>Kind</th></tr>
+  <tr><td class="name">Breadcrumb</td><td>Home / Cleaners / product name</td><td>The product’s primary collection</td><td class="kind"><span class="tag auto">Automatic</span></td></tr>
+  <tr><td class="name">Gallery</td><td>Product photos, some with a caption</td><td>Media and image alt text</td><td class="kind"><span class="tag owned">Owned</span></td></tr>
+  <tr><td class="name">Buy panel</td><td>Title, sizes, price, Add to basket</td><td>Standard product and sizes</td><td><span class="tag owned">Owned</span></td></tr>
+  <tr><td></td><td>“Covers 20–25 m²” under each size</td><td>Field on each size: coverage</td><td><span class="tag owned">Owned</span></td></tr>
+  <tr><td></td><td>Summary and bullet points</td><td>Fields: summary, key points</td><td><span class="tag owned">Owned</span></td></tr>
+  <tr><td></td><td>“View the user guide” button</td><td>Field: user guide</td><td><span class="tag owned">Owned</span></td></tr>
+  <tr><td></td><td>Star rating</td><td>reviews.io app (Shopify’s rating field)</td><td><span class="tag auto">Automatic</span></td></tr>
+  <tr><td></td><td>Delivery and despatch notes</td><td>Theme settings</td><td><span class="tag shared-tag">Shared</span></td></tr>
+  <tr><td class="name">Quick facts</td><td>Three icons with a label and value</td><td>Field: quick facts</td><td><span class="tag owned">Owned</span></td></tr>
+  <tr><td class="name">Intro</td><td>Heading, paragraph, “Read more”</td><td>Intro heading; description</td><td><span class="tag owned">Owned</span></td></tr>
+  <tr><td></td><td>“Download technical data sheet”</td><td>Field: technical data sheet</td><td><span class="tag owned">Owned</span></td></tr>
+  <tr><td class="name">Video</td><td>YouTube video, if there is one</td><td>YouTube video added to product media</td><td><span class="tag owned">Owned</span></td></tr>
+  <tr><td class="name">Suitable for</td><td>Scrolling strip of surface photos</td><td>Field: surface. Each photo is that surface collection’s image</td><td><span class="tag shared-tag">Shared</span></td></tr>
+  <tr><td class="name">Product details</td><td>“What it does”, “Where to use it”</td><td>Fields: text and image per block</td><td><span class="tag owned">Owned</span></td></tr>
+  <tr><td class="name">Reviews</td><td>Reviews for this product</td><td>reviews.io app</td><td><span class="tag auto">Automatic</span></td></tr>
+  <tr><td class="name">How to use</td><td>Intro, numbered steps, closing note</td><td>Field: how to use</td><td><span class="tag owned">Owned</span></td></tr>
+  <tr><td class="name">Aftercare</td><td>Photo, card and link to sealers</td><td>Collection default or override</td><td><span class="tag shared-tag">Shared</span></td></tr>
+  <tr><td class="name">FAQs</td><td>Questions that open to show answers</td><td>Field: FAQs</td><td><span class="tag owned">Owned</span></td></tr>
+  <tr><td class="name">Guides</td><td>Slider of how-to guides, the user guide first</td><td>Field: user guide, then collection default or override</td><td><span class="tag shared-tag">Shared</span></td></tr>
+  <tr><td class="name">The complete job</td><td>Products to buy alongside</td><td>Collection default or override</td><td><span class="tag shared-tag">Shared</span></td></tr>
+  <tr><td class="name">Customer reviews</td><td>Site-wide reviews</td><td>reviews.io app</td><td><span class="tag auto">Automatic</span></td></tr>
+</table>
+<p class="note">Product cards (collections, surface pages, selector, guides) show the strapline, the rating and a “From” price that leaves out the sample size.</p>
+</div>
+
+<div class="page">
+<h2>The 17 fields on the product</h2>
+<table>
+  <tr><th>Field</th><th>Type</th><th>How the admin fills it in</th></tr>
+  <tr><td><code>custom.strapline</code> <span class="new">new</span></td><td>Text</td><td>A few words above the product name on product cards</td></tr>
+  <tr><td><code>custom.summary</code></td><td>Multi-line text</td><td>A short paragraph</td></tr>
+  <tr><td><code>custom.key_points</code></td><td>List of text</td><td>One bullet per entry</td></tr>
+  <tr><td><code>custom.user_guide</code></td><td>Article</td><td>Pick the guide; feeds every “user guide” button and leads the guides slider</td></tr>
+  <tr><td><code>custom.technical_data_sheet</code></td><td>File (PDF)</td><td>Upload once; feeds both download buttons</td></tr>
+  <tr><td><code>custom.surface</code></td><td>List, fixed choices</td><td>Tick the surfaces; also drives the filter and the surface pages</td></tr>
+  <tr><td><code>custom.location</code> <span class="new">new</span></td><td>List, fixed choices</td><td>Exterior, Interior or both; drives the Location filter</td></tr>
+  <tr><td><code>custom.quick_facts</code></td><td>List of text</td><td>Up to three entries, written “Label: value”</td></tr>
+  <tr><td><code>custom.intro_heading</code></td><td>Text</td><td>One line</td></tr>
+  <tr><td><code>custom.what_it_does</code></td><td>Rich text</td><td>Heading, paragraph, bullet points</td></tr>
+  <tr><td><code>custom.what_it_does_image</code></td><td>Image</td><td>The photo, or the “after” photo. Left empty, a gallery image is used</td></tr>
+  <tr><td><code>custom.what_it_does_before</code></td><td>Image</td><td>Optional. Adding it turns the photo into a before/after slider</td></tr>
+  <tr><td><code>custom.where_to_use</code></td><td>Rich text</td><td>Heading, paragraph, bullet points</td></tr>
+  <tr><td><code>custom.where_to_use_image</code></td><td>Image</td><td>The photo, or the “after” photo</td></tr>
+  <tr><td><code>custom.where_to_use_before</code></td><td>Image</td><td>Optional, as above</td></tr>
+  <tr><td><code>custom.how_to_use</code></td><td>Rich text</td><td>Intro paragraph, a numbered list of steps, a closing note</td></tr>
+  <tr><td><code>custom.faqs</code></td><td>Rich text</td><td>Each question as a heading with its answer underneath</td></tr>
+</table>
+<p class="note">Plus on each size: <code>custom.coverage</code> (text), for example “covers 20–25 m²”. Title, description, product type, photos, video, sizes and prices are standard Shopify product fields. The store also has a product-level <code>custom.coverage</code> field that no page shows (see “Still to confirm”).</p>
+
+<h2>The 4 optional overrides</h2>
+<p>Left blank, the product uses its primary collection’s default. Filled in, the product’s own choice wins.</p>
+<table>
+  <tr><th>Override</th><th>Where the admin sets it</th><th>Default when blank</th></tr>
+  <tr><td class="name">Aftercare</td><td>Product field: Aftercare (override)</td><td>Collection field: Aftercare (default)</td></tr>
+  <tr><td class="name">Complementary products</td><td>Search &amp; Discovery app, on the product</td><td>Collection field: The complete job (default)</td></tr>
+  <tr><td class="name">Guides</td><td>Product field: Guides (override)</td><td>Collection field: Guides (default)</td></tr>
+  <tr><td class="name">Primary collection</td><td>Product field: Primary collection (override)</td><td>Cleaners, Sealers or Accessories, whichever it is in</td></tr>
+</table>
+<p class="note">The three defaults are set once each on Cleaners, Sealers and Accessories. “The complete job” also decides the suggested products in the basket and the basket drawer.</p>
+
+<h2>Shared content, set up once</h2>
+<table>
+  <tr><th>Type</th><th>What one entry holds</th><th>How many</th></tr>
+  <tr><td class="name">Aftercare</td><td>Photo, heading, text, link label, link to a collection, cut-out image</td><td>A handful</td></tr>
+  <tr><td class="name">Surface collection</td><td>Name, description, photo, and the surface page fields listed under “Surfaces”</td><td>32: 6 groups and 26 sub-surfaces</td></tr>
+</table>
+</div>
+
+<div class="page">
+<h2>Surfaces</h2>
+<p>A surface exists in three places, and its name must be spelled the same in each:</p>
+<ol>
+  <li><strong>A choice on the product’s Surfaces field.</strong> 28 choices: the 26 sub-surfaces, plus Roofs and Wood &amp; decking, which have no sub-surfaces.</li>
+  <li><strong>A collection</strong> that gathers every product with that surface ticked. A group’s collection gathers all of its sub-surfaces. All 32 use the “surface” template.</li>
+  <li><strong>An entry in the Surfaces menu</strong>, which records which group each sub-surface belongs to and the order they appear in.</li>
+</ol>
+
+<h3>The surface page, top to bottom</h3>
+<table>
+  <tr><th>Section</th><th>What the customer sees</th><th>Where it comes from</th></tr>
+  <tr><td class="name">Hero</td><td>Title, description, photo, two colours, up to three ticked points</td><td>Collection title, description and image; fields: hero colour, hero tint, hero points</td></tr>
+  <tr><td class="name">Sub-surfaces</td><td>A tile per sub-surface with a product count</td><td>Surfaces menu; each tile is that collection’s image</td></tr>
+  <tr><td class="name">Step 1: clean</td><td>Advice, cleaners, “View all”</td><td>Field: step 1 text; this collection’s products of type “Cleaners”</td></tr>
+  <tr><td class="name">Step 2: seal</td><td>Advice, sealers, “View all”</td><td>Field: step 2 text; this collection’s products of type “Sealers”</td></tr>
+  <tr><td class="name">Common problems</td><td>Up to four guide tiles</td><td>Field: common problems</td></tr>
+  <tr><td class="name">Guides</td><td>Slider of guides</td><td>Field: guides, otherwise the newest guides</td></tr>
+  <tr><td class="name">More about</td><td>Two columns of text</td><td>Fields: more about (left), more about (right)</td></tr>
+  <tr><td class="name">Help, reviews</td><td>Help panel and site-wide reviews</td><td>Section settings; reviews.io app</td></tr>
+</table>
+
+<h3>The surface fields on a collection</h3>
+<p>A sub-surface with a field left empty uses its group’s, so most of these only need filling in on the six groups.</p>
+<table>
+  <tr><th>Field</th><th>Type</th><th>How the admin fills it in</th></tr>
+  <tr><td><code>custom.short_name</code></td><td>Text</td><td>How the surface reads inside headings: “patio” gives “Clean your patio”</td></tr>
+  <tr><td><code>custom.surface_colour</code></td><td>Colour</td><td>The colour behind the title</td></tr>
+  <tr><td><code>custom.surface_tint</code></td><td>Colour</td><td>The lighter colour behind the photo</td></tr>
+  <tr><td><code>custom.hero_points</code></td><td>List of text</td><td>Up to three short points</td></tr>
+  <tr><td><code>custom.clean_text</code></td><td>Multi-line text</td><td>The line of advice above the cleaners</td></tr>
+  <tr><td><code>custom.seal_text</code></td><td>Multi-line text</td><td>The line of advice above the sealers</td></tr>
+  <tr><td><code>custom.problems</code></td><td>List of articles</td><td>Up to four guides</td></tr>
+  <tr><td><code>custom.more_about_cleaning</code></td><td>Rich text</td><td>A heading, then paragraphs</td></tr>
+  <tr><td><code>custom.more_about_sealing</code></td><td>Rich text</td><td>A heading, then paragraphs</td></tr>
+</table>
+
+<h3>Cleaners, Sealers and Accessories pages</h3>
+<p>Title, description and image are the collection’s own. The Surface filter is the product field grouped by the Surfaces menu; the Location filter is the Location field. Both filters are switched on in the Search &amp; Discovery app.</p>
+</div>
+
+<div class="page">
+<h2>Guides</h2>
+<p>Guides are articles in the blog “How-to guides”. The guides page’s intro and photo are settings on its hero section, because a blog has no description or image of its own.</p>
+<table>
+  <tr><th>On the guide</th><th>Type</th><th>What it does</th></tr>
+  <tr><td class="name">Title, photo, excerpt, content</td><td>Standard article</td><td>The guide itself. Reading time is worked out from the length</td></tr>
+  <tr><td class="name">Tags</td><td>Standard article</td><td>Surface names, and “Cleaning” or “Sealing”. They drive the guides filter and related guides. A group’s name (“Patio &amp; paving”) matches all of its sub-surfaces</td></tr>
+  <tr><td><code>custom.category</code></td><td>Text</td><td>The label on the photo: “Surface guide”, “Cleaning guide”, “Product guide”</td></tr>
+  <tr><td><code>custom.products</code></td><td>List of products</td><td>“Products used in this guide”, up to four</td></tr>
+  <tr><td><code>custom.related_guides</code></td><td>List of articles</td><td>Optional. Left empty, guides that share a tag are shown</td></tr>
+</table>
+
+<h2>Help &amp; advice</h2>
+<table>
+  <tr><th>Section</th><th>Where it comes from</th></tr>
+  <tr><td class="name">Hero, problems, get help</td><td>Settings and blocks on each section, edited in the theme editor</td></tr>
+  <tr><td class="name">Product selector</td><td>Surfaces menu for the choices. The result is the chosen surface’s cleaners or sealers (by product type), a link to all of them, and one guide tagged with the surface</td></tr>
+  <tr><td class="name">Guides</td><td>The newest guides, with a “Category button” block per tag</td></tr>
+</table>
+
+<h2>Menus</h2>
+<table>
+  <tr><th>Menu</th><th>Feeds</th></tr>
+  <tr><td class="name">Surfaces</td><td>Everything listed under “Surface hierarchy” in “How the pieces connect”</td></tr>
+  <tr><td class="name">Help &amp; advice</td><td>The header’s Help &amp; advice panel. Its first three items are the problems, guides and get-help columns</td></tr>
+  <tr><td class="name">Footer columns</td><td>The footer columns after Surfaces</td></tr>
+  <tr><td class="name">Footer policies</td><td>The policy links at the foot of every page</td></tr>
+  <tr><td class="name">Header more</td><td>The extra links in the header</td></tr>
+</table>
+
+<h2>Theme settings (Floorseal group)</h2>
+<table>
+  <tr><th>Setting</th><th>Feeds</th></tr>
+  <tr><td class="name">Delivery and despatch notes</td><td>Under Add to basket on every product, and in the basket</td></tr>
+  <tr><td class="name">Surfaces menu, Guides blog</td><td>Which menu and blog the theme reads</td></tr>
+  <tr><td class="name">Trade sign-in</td><td>The header’s trade link</td></tr>
+  <tr><td class="name">Facebook, Instagram, YouTube</td><td>The footer icons. An icon is hidden until its link is set</td></tr>
+</table>
+
+<h2>Pages</h2>
+<table>
+  <tr><th>Page</th><th>Template</th><th>Where the content comes from</th></tr>
+  <tr><td class="name">Text pages (Delivery, legal)</td><td>Default page</td><td>The page’s title and content</td></tr>
+  <tr><td class="name">Request a safety data sheet</td><td>Request SDS</td><td>The page’s content as the intro. The product list is every product, or one collection chosen on the form section. Requests arrive by email</td></tr>
+  <tr><td class="name">Help &amp; advice</td><td>Help &amp; advice</td><td>See “Help &amp; advice”</td></tr>
+  <tr><td class="name">Page not found</td><td>404</td><td>Section settings</td></tr>
+</table>
+</div>
+
+<div class="page">
+<h2>Names the theme depends on</h2>
+<p>These link things together by name. Changing one in the admin without the others breaks the link.</p>
+<ul>
+  <li><strong>Surface names:</strong> the field choice, the collection title and handle, the menu entry and the guide tag must all match. Guide tags are typed by hand, so nothing checks them.</li>
+  <li><strong>Collection handles:</strong> <code>cleaners</code>, <code>sealers</code> and <code>accessories</code>.</li>
+  <li><strong>Product types:</strong> “Cleaners” and “Sealers”.</li>
+  <li><strong>Page and blog handles:</strong> the page <code>help-advice</code> and the blog <code>guides</code>.</li>
+  <li><strong>Menu handles:</strong> <code>surfaces</code>, <code>help-advice</code>, <code>footer-columns</code>, <code>footer-policies</code>, <code>header-more</code>.</li>
+</ul>
+
+<h2>Adding a similar product</h2>
+<ol>
+  <li>Duplicate the closest existing product. Its guidance text comes across as a copy.</li>
+  <li>Change the title, strapline, photos, sizes, prices and coverage.</li>
+  <li>Edit the guidance where it differs, for example a dwell time or a surface warning. The original product is not affected.</li>
+  <li>Tick the surfaces and location it suits. It then appears on those surface pages and in the filters without further work.</li>
+  <li>Leave the overrides blank unless it needs different aftercare, accessories or guides.</li>
+</ol>
+
+<h2>Writing rules admins need to know</h2>
+<ul>
+  <li><strong>FAQs:</strong> write each question as a heading and its answer as normal text below it.</li>
+  <li><strong>Quick facts:</strong> one fact per entry, written “Label: value”, for example “Coverage: ~4 m² per litre”.</li>
+  <li><strong>Gallery captions:</strong> to show a caption over a photo, start that image’s alt text with “Caption:”.</li>
+  <li><strong>Sample sizes:</strong> a size with “sample” in its name is left out of “From” prices and is never the size a basket suggestion adds.</li>
+  <li><strong>Guide tags:</strong> copy surface names exactly as they appear in the Surfaces menu.</li>
+</ul>
+
+<h2>How the pages behave</h2>
+<ul>
+  <li><strong>Empty sections disappear</strong>, so one template suits cleaners, sealers and accessories, and one suits every surface.</li>
+  <li><strong>On a phone</strong>, the two detail blocks, How to use and Aftercare become closed accordion rows.</li>
+  <li><strong>FAQs:</strong> the first six show; a button reveals the rest.</li>
+  <li><strong>Add to basket</strong> opens the basket drawer, on every page.</li>
+</ul>
+
+<h2>Still to confirm</h2>
+<ul>
+  <li><strong>Surface to material.</strong> Whether “Suitable for” should group surfaces by material (one Slate tile for Slate paving and Slate tiles). It needs a material recorded for each surface, which nothing holds today.</li>
+  <li><strong>Product-level Coverage field.</strong> Give it a place on the page or remove it from the store.</li>
+  <li><strong>Collection defaults.</strong> Only Cleaners has a “complete job” default. No collection has default aftercare or guides yet.</li>
+  <li><strong>Surface photos.</strong> 24 of the 32 surface collections have no image, so their tiles are empty.</li>
+  <li><strong>Request SDS product list.</strong> It includes accessories unless a collection is chosen.</li>
+  <li><strong>Duplicate copies the fields.</strong> A quick test on the store that “Duplicate product” carries these fields across.</li>
+  <li><strong>Two detail blocks.</strong> That every product has exactly “What it does” and “Where to use it”, never a third.</li>
+  <li><strong>reviews.io ratings.</strong> That the app fills in Shopify’s standard rating field for product cards.</li>
+  <li><strong>Not designed yet:</strong> sold-out sizes, and a size picker with four options.</li>
+</ul>
+</div>
+
+</body>
+</html>
