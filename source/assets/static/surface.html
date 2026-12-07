@@ -1142,6 +1142,34 @@
                 </div>
             </section>
             <!--
+                Promo banner (Figma "section/accessories – in-use image, applying with sprayer"): a photo across
+                the section with a white card on it (overline, heading, a line of text, a button).
+                Mobile is not designed: the photo, then the text under it. See _promo-banner.scss.
+                Shopify: a theme section; the photo, overline, heading, text, button label and link are settings.
+                It is in the surface template, so it shows on every surface and sub-surface page (the
+                sub-surface mock in Figma does not have it; the section can be removed there if so).
+            -->
+            <section class="promo-banner">
+                <div class="promo-banner__media">
+                    <img src="https://placehold.co/1920x940/D9DBE0/6B7380/png" width="1920" height="940" alt="" loading="lazy">
+                </div>
+                <div class="container-fluid">
+                    <div class="row">
+                        <div class="col-lg-6">
+                            <div class="promo-banner__card">
+                                <p class="overline promo-banner__label">Accessories</p>
+                                <h2 class="promo-banner__title">Finish the job with our range of accessories</h2>
+                                <p class="label promo-banner__text">Professional-grade accessories for all your cleaning and sealing projects.</p>
+                                <a class="btn btn-outline-yellow" href="collection.html">
+                                    Shop accessories
+                                    <svg class="icon icon--14" aria-hidden="true"><use href="#icon-arrow"></use></svg>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!--
                 Help choosing: heading, copy and two links beside a photo.
                 Shopify: a theme section; the heading, copy, both links and the image are section settings.
                 The photo comes first on mobile and sits on the right on desktop.

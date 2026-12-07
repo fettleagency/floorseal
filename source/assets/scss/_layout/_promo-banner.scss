@@ -1,0 +1,85 @@
+// Promo banner (Figma "section/accessories – in-use image, applying with sprayer", on the
+// surface page between "More about" and "Not sure which cleaner you need?").
+// A photo across the whole section with a white card on it: an overline, heading, a line of
+// text and a button.
+//
+// Desktop (lg up): the photo fills the section; the card is on the left, six columns wide
+// (624px at 1440; 588px in the frame, which sits it 130px in from the edge; here it is on the
+// grid), with LG padding top and bottom (56px) and 64px at the sides.
+// XXXLG padding above and below the card (the frame has 138px; the section is 705px tall).
+// Mobile and tablet: not designed. The photo comes first, the width of the window, and the
+// card's text sits under it on white, with XL padding underneath.
+//
+// Overline: yellow. Heading: H2 (28/32, 32/40, 40/48) in capitals, no wider than 352px, as
+// drawn. Text: Label (Medium 16/24), no wider than 312px. 8px from overline to heading and
+// 24px between the rest. The button is the yellow outline button with an arrow.
+// The surface page's "Help choosing" sits straight under it with LG of grey between them
+// (see .help-choosing in _help-choosing.scss).
+
+.promo-banner {
+  position: relative;
+  padding: 0 0 var(--xl-space);
+  background-color: #FFF;
+
+  @include media-breakpoint-up(lg) {
+    padding: var(--xxxl-space) 0;
+  }
+
+  &__media {
+    margin-bottom: 24px;
+
+    img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 3 / 2;
+      object-fit: cover;
+    }
+
+    @include media-breakpoint-up(lg) {
+      position: absolute;
+      inset: 0;
+      margin: 0;
+      overflow: hidden;
+
+      img {
+        height: 100%;
+        aspect-ratio: auto;
+      }
+    }
+  }
+
+  .container-fluid {
+    position: relative;
+  }
+
+  &__card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px;
+    color: $brand-navy;
+
+    @include media-breakpoint-up(lg) {
+      padding: var(--lg-space) 64px;
+      background-color: #FFF;
+    }
+  }
+
+  &__label {
+    margin: 0 0 -16px; // 8px above the heading inside the 24px stack
+    color: $brand-yellow;
+  }
+
+  &__title {
+    max-width: 352px;
+    margin: 0;
+    color: $brand-navy;
+    text-transform: uppercase;
+  }
+
+  &__text {
+    max-width: 312px;
+    margin: 0;
+  }
+}

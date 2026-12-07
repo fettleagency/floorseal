@@ -8,6 +8,8 @@
 //   .btn-outline-yellow   2px yellow outline with navy text ("Show more products")
 //   .btn-outline-navy     2px navy outline with navy text, for the yellow band ("Product guides");
 //                         navy with white text on hover
+//   .btn-outline-white    2px white outline with white text, on a photo ("Shop sealers" on the
+//                         home page hero); white with navy text on hover
 //
 // Hover (and focus and pressed) colours, set here for every button of that kind:
 //   yellow buttons go navy with white text;
@@ -88,5 +90,10 @@
 
 .btn-outline-navy {
   @include button-outline-variant($brand-navy);
+  --bs-btn-border-width: 2px;
+}
+
+.btn-outline-white {
+  @include button-outline-variant(#FFF, $brand-navy);
   --bs-btn-border-width: 2px;
 }

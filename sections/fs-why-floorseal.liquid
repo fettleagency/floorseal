@@ -1,0 +1,132 @@
+{%- comment -%}
+  Home page: "See the difference". Text on the left (overline, heading, a line of text, a list
+  of points with chevrons and a link), and the before/after slider on the right.
+  Markup and classes are from source/assets/static/index.html ("See the difference"); the copy
+  uses the product page's .product-detail__* classes and the slider is the product page's
+  .compare (js/custom/product.js). Styles: _product.scss and .why-floorseal in _home.scss.
+
+  One "Point" block per list item. With only one photo it shows on its own, without the slider.
+{%- endcomment -%}
+
+{%- assign points = section.blocks | where: 'type', 'point' -%}
+
+<section class="why-floorseal">
+  <div class="container-fluid">
+    <div class="row align-items-center why-floorseal__row">
+      <div class="col-lg-5">
+        <div class="product-detail__copy">
+          {%- if section.settings.overline != blank -%}
+            <p class="overline product-detail__label">{{ section.settings.overline }}</p>
+          {%- endif -%}
+          <h2 class="h3 product-detail__title">{{ section.settings.heading }}</h2>
+          {%- if section.settings.text != blank -%}
+            <p class="product-detail__lead">{{ section.settings.text }}</p>
+          {%- endif -%}
+          {%- if points.size > 0 -%}
+            <ul class="product-detail__points">
+              {%- for block in points -%}
+                <li {{ block.shopify_attributes }}>
+                  <svg class="icon" aria-hidden="true"><use href="#icon-chevron"></use></svg>
+                  {{ block.settings.text }}
+                </li>
+              {%- endfor -%}
+            </ul>
+          {%- endif -%}
+          {%- if section.settings.link_label != blank -%}
+            <a class="section-header__link" href="{{ section.settings.link | default: '#' }}">{{ section.settings.link_label }} <svg class="icon icon--14" aria-hidden="true"><use href="#icon-arrow"></use></svg></a>
+          {%- endif -%}
+        </div>
+      </div>
+      <div class="col-lg-6 offset-lg-1">
+        {%- assign after = section.settings.after_image -%}
+        {%- assign before = section.settings.before_image -%}
+        {%- if after != blank and before != blank -%}
+          <div class="compare" data-compare>
+            {{ after | image_url: width: 1500 | image_tag: class: 'compare__image', widths: '500, 800, 1100, 1500', sizes: '(min-width: 992px) 50vw, 100vw', alt: 'After cleaning', loading: 'lazy' }}
+            <div class="compare__before">
+              {{ before | image_url: width: 1500 | image_tag: class: 'compare__image', widths: '500, 800, 1100, 1500', sizes: '(min-width: 992px) 50vw, 100vw', alt: 'Before cleaning', loading: 'lazy' }}
+            </div>
+            <span class="overline compare__label compare__label--before">Before</span>
+            <span class="overline compare__label compare__label--after">After</span>
+            <input class="compare__range" type="range" min="0" max="100" value="50" aria-label="Slide to compare the before and after photos">
+            <span class="compare__divider" aria-hidden="true">
+              <span class="compare__handle">
+                <svg class="icon" aria-hidden="true"><use href="#icon-chevron-down"></use></svg>
+                <svg class="icon" aria-hidden="true"><use href="#icon-chevron-down"></use></svg>
+              </span>
+            </span>
+          </div>
+        {%- elsif after != blank or before != blank -%}
+          {%- assign photo = after | default: before -%}
+          {{ photo | image_url: width: 1500 | image_tag: class: 'product-detail__image', widths: '500, 800, 1100, 1500', sizes: '(min-width: 992px) 50vw, 100vw', alt: '', loading: 'lazy' }}
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "See the difference",
+  "max_blocks": 6,
+  "blocks": [
+    {
+      "type": "point",
+      "name": "Point",
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text"
+        }
+      ]
+    }
+  ],
+  "settings": [
+    {
+      "type": "text",
+      "id": "overline",
+      "label": "Overline",
+      "default": "See the difference"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Professional strength, easy to apply"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text",
+      "default": "Full strength, professional grade cleaners and sealers, backed by hands-on advice. Drag the slider to see what they can do."
+    },
+    {
+      "type": "text",
+      "id": "link_label",
+      "label": "Link label",
+      "default": "Buying for work? Apply for a trade account"
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "Link"
+    },
+    {
+      "type": "header",
+      "content": "Before and after"
+    },
+    {
+      "type": "image_picker",
+      "id": "before_image",
+      "label": "Before"
+    },
+    {
+      "type": "image_picker",
+      "id": "after_image",
+      "label": "After",
+      "info": "Use two photos of the same view, the same size."
+    }
+  ]
+}
+{% endschema %}

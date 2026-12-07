@@ -1,0 +1,89 @@
+{%- comment -%}
+  Home page hero: a photo across the section with the heading, a line of text and two buttons
+  on it, in white. The photo gets a 40% black layer so the text can be read on any photo.
+  Markup and classes are from source/assets/static/index.html ("Hero"); styles are _home.scss.
+  Everything is a section setting.
+{%- endcomment -%}
+
+<section class="home-hero">
+  <div class="home-hero__media">
+    {%- if section.settings.image != blank -%}
+      {{ section.settings.image | image_url: width: 2400 | image_tag: widths: '750, 1100, 1500, 1920, 2400', sizes: '100vw', alt: '', fetchpriority: 'high' }}
+    {%- endif -%}
+  </div>
+  <div class="container-fluid">
+    <div class="row">
+      <div class="col-lg-8">
+        <h1 class="home-hero__title">{{ section.settings.heading }}</h1>
+        {%- if section.settings.text != blank -%}
+          <p class="home-hero__text">{{ section.settings.text }}</p>
+        {%- endif -%}
+        {%- if section.settings.button_1_label != blank or section.settings.button_2_label != blank -%}
+          <div class="home-hero__actions">
+            {%- if section.settings.button_1_label != blank -%}
+              <a class="btn btn-yellow" href="{{ section.settings.button_1_link | default: '/collections/cleaners' }}">
+                {{ section.settings.button_1_label }}
+                <svg class="icon icon--14" aria-hidden="true"><use href="#icon-arrow"></use></svg>
+              </a>
+            {%- endif -%}
+            {%- if section.settings.button_2_label != blank -%}
+              <a class="btn btn-outline-white" href="{{ section.settings.button_2_link | default: '/collections/sealers' }}">
+                {{ section.settings.button_2_label }}
+                <svg class="icon icon--14" aria-hidden="true"><use href="#icon-arrow"></use></svg>
+              </a>
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Home hero",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Photo"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Professional cleaning and sealing products for interior and exterior surfaces"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text",
+      "default": "Full strength, professional grade cleaners and sealers for patios, driveways, floors, walls and roofs."
+    },
+    {
+      "type": "text",
+      "id": "button_1_label",
+      "label": "First button label",
+      "default": "Shop cleaners"
+    },
+    {
+      "type": "url",
+      "id": "button_1_link",
+      "label": "First button link",
+      "info": "Leave empty for /collections/cleaners."
+    },
+    {
+      "type": "text",
+      "id": "button_2_label",
+      "label": "Second button label",
+      "default": "Shop sealers"
+    },
+    {
+      "type": "url",
+      "id": "button_2_link",
+      "label": "Second button link",
+      "info": "Leave empty for /collections/sealers."
+    }
+  ]
+}
+{% endschema %}

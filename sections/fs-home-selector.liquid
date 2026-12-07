@@ -1,0 +1,156 @@
+{%- comment -%}
+  Home page: the product selector in a navy box on a photo ("Find the right product").
+  The two questions are the Help & advice page's (sections/fs-product-selector.liquid), with the
+  same options from the Surfaces menu. The form is a plain GET form to the Help & advice page's
+  selector (…/pages/help-and-advice?job=Sealing&surface=Block+paving#product-selector): that page
+  reads both answers from the address, keeps them in its selects and shows the results there.
+  Markup and classes are from source/assets/static/index.html ("Product selector, boxed");
+  styles are _help-advice.scss and .product-selector--boxed in _home.scss.
+
+  Below lg there is no photo: the box is the usual navy band. On mobile the link is just its
+  short label ("Upload a photo"), as drawn.
+{%- endcomment -%}
+
+{%- liquid
+  assign surfaces_menu = settings.fs_surfaces_menu | default: linklists.surfaces
+  assign help_page = section.settings.page | default: pages['help-advice']
+  assign action = '#'
+  if help_page != blank
+    assign action = help_page.url | append: '#product-selector'
+  endif
+  assign job_id = 'homeSelectorJob-' | append: section.id
+  assign surface_id = 'homeSelectorSurface-' | append: section.id
+-%}
+
+<section class="product-selector product-selector--boxed">
+  <div class="product-selector__media d-none d-lg-block">
+    {%- if section.settings.image != blank -%}
+      {{ section.settings.image | image_url: width: 2400 | image_tag: widths: '1100, 1500, 1920, 2400', sizes: '100vw', alt: '', loading: 'lazy' }}
+    {%- endif -%}
+  </div>
+  <div class="container-fluid">
+    <div class="row">
+      <div class="col-lg-8 offset-lg-2">
+        <div class="product-selector__box">
+          <svg class="product-selector__icon" aria-hidden="true"><use href="#icon-find-product"></use></svg>
+          <h2 class="product-selector__title">{{ section.settings.heading }}</h2>
+          {%- if section.settings.text != blank -%}
+            <p class="product-selector__text">{{ section.settings.text }}</p>
+          {%- endif -%}
+          <form class="row product-selector__form" method="get" action="{{ action }}">
+            <div class="col-12 col-lg-4">
+              <label class="visually-hidden" for="{{ job_id }}">{{ section.settings.job_label }}</label>
+              <select class="form-select product-selector__select" id="{{ job_id }}" name="job" required>
+                <option value="" selected disabled hidden>{{ section.settings.job_label }}</option>
+                <option value="Cleaning">Cleaning</option>
+                <option value="Sealing">Sealing</option>
+              </select>
+            </div>
+            <div class="col-12 col-lg-4">
+              <label class="visually-hidden" for="{{ surface_id }}">{{ section.settings.surface_label }}</label>
+              <select class="form-select product-selector__select" id="{{ surface_id }}" name="surface" required>
+                <option value="" selected disabled hidden>{{ section.settings.surface_label }}</option>
+                {%- for group in surfaces_menu.links -%}
+                  {%- if group.links.size > 0 -%}
+                    <optgroup label="{{ group.title | escape }}">
+                      {%- for link in group.links -%}
+                        <option value="{{ link.title | escape }}">{{ link.title | escape }}</option>
+                      {%- endfor -%}
+                    </optgroup>
+                  {%- else -%}
+                    <option value="{{ group.title | escape }}">{{ group.title | escape }}</option>
+                  {%- endif -%}
+                {%- endfor -%}
+              </select>
+            </div>
+            <div class="col-12 col-lg-4">
+              <button class="btn btn-yellow product-selector__submit" type="submit">{{ section.settings.button_label }}</button>
+            </div>
+          </form>
+          {%- if section.settings.link_label != blank -%}
+            <a class="section-header__link product-selector__link" href="{{ section.settings.photo_link | default: '#' }}">
+              {%- if section.settings.link_label_mobile != blank -%}
+                <span class="d-lg-none">{{ section.settings.link_label_mobile }}</span>
+                <span class="d-none d-lg-inline">{{ section.settings.link_label }}</span>
+              {%- else -%}
+                {{ section.settings.link_label }}
+              {%- endif %}
+              <svg class="icon icon--14" aria-hidden="true"><use href="#icon-arrow"></use></svg>
+            </a>
+          {%- endif -%}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Product selector (boxed)",
+  "settings": [
+    {
+      "type": "page",
+      "id": "page",
+      "label": "Help & advice page",
+      "info": "The answers open this page's product selector, which shows the results. Left empty, the page with the handle \"help-advice\" is used."
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Photo",
+      "info": "Desktop only, behind the box."
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Find the right product"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text",
+      "default": "Tell us whether you’re cleaning or sealing and what the surface is, and we’ll show you the products that fit."
+    },
+    {
+      "type": "text",
+      "id": "job_label",
+      "label": "First question",
+      "default": "Clean or seal?"
+    },
+    {
+      "type": "text",
+      "id": "surface_label",
+      "label": "Second question",
+      "default": "Your surface"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "Show products"
+    },
+    {
+      "type": "header",
+      "content": "Upload a photo link"
+    },
+    {
+      "type": "url",
+      "id": "photo_link",
+      "label": "Link"
+    },
+    {
+      "type": "text",
+      "id": "link_label",
+      "label": "Label",
+      "default": "Not sure what your surface is? Upload a photo"
+    },
+    {
+      "type": "text",
+      "id": "link_label_mobile",
+      "label": "Label on mobile",
+      "default": "Upload a photo"
+    }
+  ]
+}
+{% endschema %}

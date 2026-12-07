@@ -1,0 +1,91 @@
+{%- comment -%}
+  Promo banner: a photo across the section with a white card on it (overline, heading, a line
+  of text and a button). On the surface pages it is "Finish the job with our range of
+  accessories", between "More about" and "Help choosing".
+  Markup and classes are from source/assets/static/surface.html ("Promo banner"); styles are
+  _promo-banner.scss. Mobile is not designed: the photo, then the text under it.
+
+  Everything is a section setting. NOTE: section settings are shared by every page that uses
+  the same template, so it shows on every surface and sub-surface page. (The sub-surface mock
+  in Figma does not have it; it can be removed from a template of its own if so.)
+{%- endcomment -%}
+
+<section class="promo-banner">
+  <div class="promo-banner__media">
+    {%- if section.settings.image != blank -%}
+      {{ section.settings.image | image_url: width: 2400 | image_tag: widths: '750, 1100, 1500, 1920, 2400', sizes: '100vw', alt: section.settings.image.alt | default: '', loading: 'lazy' }}
+    {%- endif -%}
+  </div>
+  <div class="container-fluid">
+    <div class="row">
+      <div class="col-lg-6">
+        <div class="promo-banner__card">
+          {%- if section.settings.overline != blank -%}
+            <p class="overline promo-banner__label">{{ section.settings.overline }}</p>
+          {%- endif -%}
+          {%- if section.settings.heading != blank -%}
+            <h2 class="promo-banner__title">{{ section.settings.heading }}</h2>
+          {%- endif -%}
+          {%- if section.settings.text != blank -%}
+            <p class="label promo-banner__text">{{ section.settings.text }}</p>
+          {%- endif -%}
+          {%- if section.settings.button_label != blank -%}
+            <a class="btn btn-outline-yellow" href="{{ section.settings.button_link | default: '/collections/accessories' }}">
+              {{ section.settings.button_label }}
+              <svg class="icon icon--14" aria-hidden="true"><use href="#icon-arrow"></use></svg>
+            </a>
+          {%- endif -%}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Promo banner",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Photo",
+      "info": "Fills the section on desktop; keep the subject on the right, clear of the card."
+    },
+    {
+      "type": "text",
+      "id": "overline",
+      "label": "Overline",
+      "default": "Accessories"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Finish the job with our range of accessories"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text",
+      "default": "Professional-grade accessories for all your cleaning and sealing projects."
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "Shop accessories"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link",
+      "info": "Leave empty for /collections/accessories."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Promo banner"
+    }
+  ]
+}
+{% endschema %}

@@ -27,6 +27,8 @@
             <symbol id="icon-close" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" d="m6 6 12 12M18 6 6 18"/></symbol>
             <symbol id="icon-close-small" viewBox="0 0 12 12"><path fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" d="m3 3 6 6M9 3 3 9"/></symbol>
             <symbol id="icon-tick-box" viewBox="0 0 20 20"><path fill="var(--icon-tick, currentColor)" d="M8.0663 11.9147 16.6241 1.92347l1.8604 1.59351L8.3062 15.4003 3.78512 11.3934l1.62452-1.83316 2.65666 2.35446Z"/><path fill="currentColor" d="M13.04 3.25586l-.7968.93066H1.05762V18.4014H15.2725V9.59961l1.0576-1.23535V18.46c0 .5514-.4476.999-.999.999H.999023C.447536 19.459.0000152082 19.0114 0 18.46V4.12793c0-.5515.447527-.99902.999023-.99902H13.04v.12695Z"/></symbol>
+            <symbol id="icon-chevron-down" viewBox="0 0 16 16"><path fill="none" stroke="currentColor" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round" d="m4 6 4 4 4-4"/></symbol>
+            <symbol id="icon-find-product" viewBox="0 0 80 80"><path fill="#FFF" fill-opacity=".1" d="M31.09 0C48.26 0 62.17 13.92 62.17 31.09c0 5.44-1.4 10.55-3.85 14.99l18.75 18.75.32.33c3.15 3.49 3.05 8.88-.32 12.24l-.33.32a8.9 8.9 0 0 1-11.91 0l-.33-.32-18.84-18.84a31 31 0 0 1-14.57 3.62C13.92 62.17 0 48.26 0 31.09 0 13.92 13.92 0 31.09 0Zm21.58 55.01 17.11 17.11c.56.56 1.46.56 2.02 0 .56-.56.56-1.46 0-2.02L54.69 52.99l-2.02 2.02ZM31.09 7.46C18.04 7.46 7.46 18.04 7.46 31.09c0 13.05 10.58 23.62 23.63 23.62 13.05 0 23.62-10.57 23.62-23.62 0-13.05-10.57-23.63-23.62-23.63Z"/><g transform="translate(18.99 18.17)" opacity=".8"><path fill="#F3C300" d="M2.42 10.93a.8.8 0 0 0-.68 0l-1.6.93c-.19.11-.19.29 0 .4l12.39 7.2c.19.11.5.11.68 0l11.81-6.87c.19-.11.19-.29 0-.39l-1.6-.93a.8.8 0 0 0-.68 0l-9.53 5.54a.8.8 0 0 1-.68 0L2.42 10.93Z"/><path fill="#FFF" d="M2.42 15.91a.8.8 0 0 0-.68 0l-1.6.93c-.19.11-.19.29 0 .4l12.39 7.2c.19.11.5.11.68 0l11.81-6.87c.19-.11.19-.29 0-.39l-1.6-.93a.8.8 0 0 0-.68 0l-9.53 5.54a.8.8 0 0 1-.68 0L2.42 15.91Z"/><path fill="#D0D0D0" d="M25.02 7.27 12.61.08a.8.8 0 0 0-.68 0L.14 6.93c-.19.11-.19.29 0 .4l12.39 7.21c.19.11.49.11.68 0l11.81-6.88c.19-.11.19-.29 0-.39Z"/></g></symbol>
         </svg>
 
         <!--
@@ -447,12 +449,756 @@
             </nav>
         </header>
 
-        <main>
-            <div id="main">
-                <div class="container-fluid">
-
+        <main id="MainContent">
+            <!--
+                Hero (Figma "section/hero"): a photo across the section with the heading, a line of text and
+                two buttons on it. See _home.scss.
+                Shopify: a theme section; the photo, heading, text and both buttons are settings.
+            -->
+            <section class="home-hero">
+                <div class="home-hero__media">
+                    <img src="https://placehold.co/1920x780/6B7380/FFFFFF/png" width="1920" height="780" alt="">
                 </div>
-            </div>
+                <div class="container-fluid">
+                    <div class="row">
+                        <div class="col-lg-8">
+                            <h1 class="home-hero__title">Professional cleaning and sealing products for interior and exterior surfaces</h1>
+                            <p class="home-hero__text">Full strength, professional grade cleaners and sealers for patios, driveways, floors, walls and roofs.</p>
+                            <div class="home-hero__actions">
+                                <a class="btn btn-yellow" href="collection.html">
+                                    Shop cleaners
+                                    <svg class="icon icon--14" aria-hidden="true"><use href="#icon-arrow"></use></svg>
+                                </a>
+                                <a class="btn btn-outline-white" href="collection.html">
+                                    Shop sealers
+                                    <svg class="icon icon--14" aria-hidden="true"><use href="#icon-arrow"></use></svg>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!--
+                Shop by surface (Figma "section/shop by surface"): one tile per surface group, each a link to
+                its surface page. The product page's "Suitable for" strip (.surfaces-slider, a ticker tape that
+                loops and scrolls slowly on its own), with links for tiles.
+                Shopify: the top level of the Surfaces menu (theme setting), in menu order; each tile is that
+                collection's image and the menu item's name. Wood & decking has no photo yet ("Image needed").
+            -->
+            <section class="shop-surfaces">
+                <div class="container-fluid">
+                    <div class="row">
+                        <div class="col-12">
+                            <h2 class="shop-surfaces__title">Shop by surface</h2>
+                            <div class="splide surfaces-slider" role="group" aria-label="Surfaces">
+                                <div class="splide__track">
+                                    <ul class="splide__list row">
+                                        <li class="splide__slide col-5 col-sm-4 col-md-3">
+                                            <a class="surface-tile" href="surface.html">
+                                                <span class="surface-tile__image">
+                                                    <img src="https://placehold.co/672x840/D9DBE0/6B7380/png" width="672" height="840" alt="" loading="lazy">
+                                                </span>
+                                                <span class="surface-tile__label">Patio &amp; paving</span>
+                                            </a>
+                                        </li>
+                                        <li class="splide__slide col-5 col-sm-4 col-md-3">
+                                            <a class="surface-tile" href="surface.html">
+                                                <span class="surface-tile__image">
+                                                    <img src="https://placehold.co/672x840/D9DBE0/6B7380/png" width="672" height="840" alt="" loading="lazy">
+                                                </span>
+                                                <span class="surface-tile__label">Driveways</span>
+                                            </a>
+                                        </li>
+                                        <li class="splide__slide col-5 col-sm-4 col-md-3">
+                                            <a class="surface-tile" href="surface.html">
+                                                <span class="surface-tile__image">
+                                                    <img src="https://placehold.co/672x840/D9DBE0/6B7380/png" width="672" height="840" alt="" loading="lazy">
+                                                </span>
+                                                <span class="surface-tile__label">Interior floors &amp; tiles</span>
+                                            </a>
+                                        </li>
+                                        <li class="splide__slide col-5 col-sm-4 col-md-3">
+                                            <a class="surface-tile" href="surface.html">
+                                                <span class="surface-tile__image">
+                                                    <img src="https://placehold.co/672x840/D9DBE0/6B7380/png" width="672" height="840" alt="" loading="lazy">
+                                                </span>
+                                                <span class="surface-tile__label">Brick, render &amp; masonry</span>
+                                            </a>
+                                        </li>
+                                        <li class="splide__slide col-5 col-sm-4 col-md-3">
+                                            <a class="surface-tile" href="surface.html">
+                                                <span class="surface-tile__image">
+                                                    <img src="https://placehold.co/672x840/D9DBE0/6B7380/png" width="672" height="840" alt="" loading="lazy">
+                                                </span>
+                                                <span class="surface-tile__label">Roofs</span>
+                                            </a>
+                                        </li>
+                                        <li class="splide__slide col-5 col-sm-4 col-md-3">
+                                            <a class="surface-tile" href="surface.html">
+                                                <span class="surface-tile__image">
+                                                    <img src="https://placehold.co/672x840/D9DBE0/6B7380/png" width="672" height="840" alt="" loading="lazy">
+                                                </span>
+                                                <span class="surface-tile__label">Wood &amp; decking</span>
+                                            </a>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!--
+                Shop the range (Figma "section/shop the range"): the section header, three tabs and a slider of
+                product cards for the chosen tab (Bootstrap tabs; the sliders are in js/custom/sliders.js).
+                Not designed: the Popular sealers and Accessories tabs' products; these are examples.
+                Shopify: one block per tab, each a label and a collection; the slider shows that collection's
+                first products in the collection's own order (so "popular" is the order set on the collection,
+                for example best selling). "All products" is a link setting.
+            -->
+            <section class="shop-range">
+                <div class="container-fluid">
+                    <div class="row align-items-start section-header">
+                        <div class="col-lg">
+                            <h2 class="section-header__title">Shop the range</h2>
+                        </div>
+                        <div class="col-lg-auto">
+                            <a class="section-header__link" href="collection.html">All products <svg class="icon icon--14" aria-hidden="true"><use href="#icon-arrow"></use></svg></a>
+                        </div>
+                    </div>
+                    <ul class="row shop-range__tabs" role="tablist">
+                        <li class="col-12 col-md-auto" role="presentation">
+                            <button class="btn btn-outline-navy active" id="rangeTab-cleaners" type="button" role="tab" data-bs-toggle="tab" data-bs-target="#rangePane-cleaners" aria-controls="rangePane-cleaners" aria-selected="true">Popular cleaners</button>
+                        </li>
+                        <li class="col-12 col-md-auto" role="presentation">
+                            <button class="btn btn-outline-navy" id="rangeTab-sealers" type="button" role="tab" data-bs-toggle="tab" data-bs-target="#rangePane-sealers" aria-controls="rangePane-sealers" aria-selected="false" tabindex="-1">Popular sealers</button>
+                        </li>
+                        <li class="col-12 col-md-auto" role="presentation">
+                            <button class="btn btn-outline-navy" id="rangeTab-accessories" type="button" role="tab" data-bs-toggle="tab" data-bs-target="#rangePane-accessories" aria-controls="rangePane-accessories" aria-selected="false" tabindex="-1">Accessories</button>
+                        </li>
+                    </ul>
+                    <div class="tab-content">
+                        <div class="tab-pane fade show active" id="rangePane-cleaners" role="tabpanel" aria-labelledby="rangeTab-cleaners" tabindex="0">
+                            <div class="splide products-slider" role="group" aria-label="Popular cleaners">
+                                <div class="splide__track">
+                                    <ul class="splide__list row">
+                                        <li class="splide__slide col-6 col-lg-3">
+                                            <article class="product-card">
+                                                <div class="product-card__image">
+                                                    <img src="https://placehold.co/800x800/D9DBE0/6B7380/png" width="800" height="800" alt="" loading="lazy">
+                                                </div>
+                                                <div class="product-card__body">
+                                                    <p class="product-card__strapline d-none d-lg-block">Removes black spot lichen</p>
+                                                    <h3 class="product-card__title"><a class="product-card__link" href="/products/black-spot-remover-plus">Black Spot Remover Plus</a></h3>
+                                                    <p class="product-card__rating"><span class="product-card__stars" aria-hidden="true">★★★★★</span> <span class="visually-hidden">Rated</span> 4.8 <span class="visually-hidden">out of 5</span></p>
+                                                    <div class="product-card__footer">
+                                                        <p class="product-card__price">From £29.95</p>
+                                                        <span class="product-card__arrow" aria-hidden="true"><svg class="icon"><use href="#icon-arrow"></use></svg></span>
+                                                    </div>
+                                                </div>
+                                            </article>
+                                        </li>
+                                        <li class="splide__slide col-6 col-lg-3">
+                                            <article class="product-card">
+                                                <div class="product-card__image">
+                                                    <img src="https://placehold.co/800x800/D9DBE0/6B7380/png" width="800" height="800" alt="" loading="lazy">
+                                                </div>
+                                                <div class="product-card__body">
+                                                    <p class="product-card__strapline d-none d-lg-block">Everyday patio cleaning</p>
+                                                    <h3 class="product-card__title"><a class="product-card__link" href="/products/patio-cleaner-plus">Patio Cleaner Plus</a></h3>
+                                                    <p class="product-card__rating"><span class="product-card__stars" aria-hidden="true">★★★★★</span> <span class="visually-hidden">Rated</span> 4.8 <span class="visually-hidden">out of 5</span></p>
+                                                    <div class="product-card__footer">
+                                                        <p class="product-card__price">From £27.95</p>
+                                                        <span class="product-card__arrow" aria-hidden="true"><svg class="icon"><use href="#icon-arrow"></use></svg></span>
+                                                    </div>
+                                                </div>
+                                            </article>
+                                        </li>
+                                        <li class="splide__slide col-6 col-lg-3">
+                                            <article class="product-card">
+                                                <div class="product-card__image">
+                                                    <img src="https://placehold.co/800x800/D9DBE0/6B7380/png" width="800" height="800" alt="" loading="lazy">
+                                                </div>
+                                                <div class="product-card__body">
+                                                    <p class="product-card__strapline d-none d-lg-block">Soft wash render cleaning</p>
+                                                    <h3 class="product-card__title"><a class="product-card__link" href="/products/render-cleaner-softwash-solution">Render Cleaner Softwash Solution</a></h3>
+                                                    <p class="product-card__rating"><span class="product-card__stars" aria-hidden="true">★★★★★</span> <span class="visually-hidden">Rated</span> 4.8 <span class="visually-hidden">out of 5</span></p>
+                                                    <div class="product-card__footer">
+                                                        <p class="product-card__price">From £34.95</p>
+                                                        <span class="product-card__arrow" aria-hidden="true"><svg class="icon"><use href="#icon-arrow"></use></svg></span>
+                                                    </div>
+                                                </div>
+                                            </article>
+                                        </li>
+                                        <li class="splide__slide col-6 col-lg-3">
+                                            <article class="product-card">
+                                                <div class="product-card__image">
+                                                    <img src="https://placehold.co/800x800/D9DBE0/6B7380/png" width="800" height="800" alt="" loading="lazy">
+                                                </div>
+                                                <div class="product-card__body">
+                                                    <p class="product-card__strapline d-none d-lg-block">Removes algae, dirt &amp; grime</p>
+                                                    <h3 class="product-card__title"><a class="product-card__link" href="/products/porcelain-patio-spring-clean">Porcelain Patio Spring Clean</a></h3>
+                                                    <p class="product-card__rating"><span class="product-card__stars" aria-hidden="true">★★★★★</span> <span class="visually-hidden">Rated</span> 4.8 <span class="visually-hidden">out of 5</span></p>
+                                                    <div class="product-card__footer">
+                                                        <p class="product-card__price">From £36.95</p>
+                                                        <span class="product-card__arrow" aria-hidden="true"><svg class="icon"><use href="#icon-arrow"></use></svg></span>
+                                                    </div>
+                                                </div>
+                                            </article>
+                                        </li>
+                                        <li class="splide__slide col-6 col-lg-3">
+                                            <article class="product-card">
+                                                <div class="product-card__image">
+                                                    <img src="https://placehold.co/800x800/D9DBE0/6B7380/png" width="800" height="800" alt="" loading="lazy">
+                                                </div>
+                                                <div class="product-card__body">
+                                                    <p class="product-card__strapline d-none d-lg-block">Removes cement &amp; grout haze</p>
+                                                    <h3 class="product-card__title"><a class="product-card__link" href="/products/cement-and-grout-haze-remover">Cement &amp; Grout Haze Remover</a></h3>
+                                                    <p class="product-card__rating"><span class="product-card__stars" aria-hidden="true">★★★★★</span> <span class="visually-hidden">Rated</span> 4.8 <span class="visually-hidden">out of 5</span></p>
+                                                    <div class="product-card__footer">
+                                                        <p class="product-card__price">From £19.95</p>
+                                                        <span class="product-card__arrow" aria-hidden="true"><svg class="icon"><use href="#icon-arrow"></use></svg></span>
+                                                    </div>
+                                                </div>
+                                            </article>
+                                        </li>
+                                        <li class="splide__slide col-6 col-lg-3">
+                                            <article class="product-card">
+                                                <div class="product-card__image">
+                                                    <img src="https://placehold.co/800x800/D9DBE0/6B7380/png" width="800" height="800" alt="" loading="lazy">
+                                                </div>
+                                                <div class="product-card__body">
+                                                    <p class="product-card__strapline d-none d-lg-block">Removes moss, algae &amp; lichen</p>
+                                                    <h3 class="product-card__title"><a class="product-card__link" href="/products/green-remover-concentrate">Green Remover Concentrate</a></h3>
+                                                    <p class="product-card__rating"><span class="product-card__stars" aria-hidden="true">★★★★★</span> <span class="visually-hidden">Rated</span> 4.8 <span class="visually-hidden">out of 5</span></p>
+                                                    <div class="product-card__footer">
+                                                        <p class="product-card__price">From £24.95</p>
+                                                        <span class="product-card__arrow" aria-hidden="true"><svg class="icon"><use href="#icon-arrow"></use></svg></span>
+                                                    </div>
+                                                </div>
+                                            </article>
+                                        </li>
+                                        <li class="splide__slide col-6 col-lg-3">
+                                            <article class="product-card">
+                                                <div class="product-card__image">
+                                                    <img src="https://placehold.co/800x800/D9DBE0/6B7380/png" width="800" height="800" alt="" loading="lazy">
+                                                </div>
+                                                <div class="product-card__body">
+                                                    <p class="product-card__strapline d-none d-lg-block">Deep cleans natural stone</p>
+                                                    <h3 class="product-card__title"><a class="product-card__link" href="/products/stone-floor-cleaner">Stone Floor Cleaner</a></h3>
+                                                    <p class="product-card__rating"><span class="product-card__stars" aria-hidden="true">★★★★★</span> <span class="visually-hidden">Rated</span> 4.8 <span class="visually-hidden">out of 5</span></p>
+                                                    <div class="product-card__footer">
+                                                        <p class="product-card__price">From £26.99</p>
+                                                        <span class="product-card__arrow" aria-hidden="true"><svg class="icon"><use href="#icon-arrow"></use></svg></span>
+                                                    </div>
+                                                </div>
+                                            </article>
+                                        </li>
+                                        <li class="splide__slide col-6 col-lg-3">
+                                            <article class="product-card">
+                                                <div class="product-card__image">
+                                                    <img src="https://placehold.co/800x800/D9DBE0/6B7380/png" width="800" height="800" alt="" loading="lazy">
+                                                </div>
+                                                <div class="product-card__body">
+                                                    <p class="product-card__strapline d-none d-lg-block">No-rinse roof cleaner</p>
+                                                    <h3 class="product-card__title"><a class="product-card__link" href="/products/roof-cleaner-pro-wash">Roof Cleaner Pro Wash</a></h3>
+                                                    <p class="product-card__rating"><span class="product-card__stars" aria-hidden="true">★★★★★</span> <span class="visually-hidden">Rated</span> 4.8 <span class="visually-hidden">out of 5</span></p>
+                                                    <div class="product-card__footer">
+                                                        <p class="product-card__price">From £26.95</p>
+                                                        <span class="product-card__arrow" aria-hidden="true"><svg class="icon"><use href="#icon-arrow"></use></svg></span>
+                                                    </div>
+                                                </div>
+                                            </article>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="tab-pane fade" id="rangePane-sealers" role="tabpanel" aria-labelledby="rangeTab-sealers" tabindex="0">
+                            <div class="splide products-slider" role="group" aria-label="Popular sealers">
+                                <div class="splide__track">
+                                    <ul class="splide__list row">
+                                        <li class="splide__slide col-6 col-lg-3">
+                                            <article class="product-card">
+                                                <div class="product-card__image">
+                                                    <img src="https://placehold.co/800x800/D9DBE0/6B7380/png" width="800" height="800" alt="" loading="lazy">
+                                                </div>
+                                                <div class="product-card__body">
+                                                    <p class="product-card__strapline d-none d-lg-block">Seals and enhances sandstone</p>
+                                                    <h3 class="product-card__title"><a class="product-card__link" href="/products/indian-sandstone-sealer-and-colour-intensifier">Indian Sandstone Sealer &amp; Colour Intensifier</a></h3>
+                                                    <p class="product-card__rating"><span class="product-card__stars" aria-hidden="true">★★★★★</span> <span class="visually-hidden">Rated</span> 4.8 <span class="visually-hidden">out of 5</span></p>
+                                                    <div class="product-card__footer">
+                                                        <p class="product-card__price">From £44.95</p>
+                                                        <span class="product-card__arrow" aria-hidden="true"><svg class="icon"><use href="#icon-arrow"></use></svg></span>
+                                                    </div>
+                                                </div>
+                                            </article>
+                                        </li>
+                                        <li class="splide__slide col-6 col-lg-3">
+                                            <article class="product-card">
+                                                <div class="product-card__image">
+                                                    <img src="https://placehold.co/800x800/D9DBE0/6B7380/png" width="800" height="800" alt="" loading="lazy">
+                                                </div>
+                                                <div class="product-card__body">
+                                                    <p class="product-card__strapline d-none d-lg-block">Natural look, breathable</p>
+                                                    <h3 class="product-card__title"><a class="product-card__link" href="/products/natural-stone-sealer-breathe">Natural Stone Sealer Breathe</a></h3>
+                                                    <p class="product-card__rating"><span class="product-card__stars" aria-hidden="true">★★★★★</span> <span class="visually-hidden">Rated</span> 4.8 <span class="visually-hidden">out of 5</span></p>
+                                                    <div class="product-card__footer">
+                                                        <p class="product-card__price">From £39.95</p>
+                                                        <span class="product-card__arrow" aria-hidden="true"><svg class="icon"><use href="#icon-arrow"></use></svg></span>
+                                                    </div>
+                                                </div>
+                                            </article>
+                                        </li>
+                                        <li class="splide__slide col-6 col-lg-3">
+                                            <article class="product-card">
+                                                <div class="product-card__image">
+                                                    <img src="https://placehold.co/800x800/D9DBE0/6B7380/png" width="800" height="800" alt="" loading="lazy">
+                                                </div>
+                                                <div class="product-card__body">
+                                                    <p class="product-card__strapline d-none d-lg-block">For porcelain patios</p>
+                                                    <h3 class="product-card__title"><a class="product-card__link" href="/products/porcelain-tile-sealer-for-patios">Porcelain Tile Sealer for Patios</a></h3>
+                                                    <p class="product-card__rating"><span class="product-card__stars" aria-hidden="true">★★★★★</span> <span class="visually-hidden">Rated</span> 4.8 <span class="visually-hidden">out of 5</span></p>
+                                                    <div class="product-card__footer">
+                                                        <p class="product-card__price">From £42.95</p>
+                                                        <span class="product-card__arrow" aria-hidden="true"><svg class="icon"><use href="#icon-arrow"></use></svg></span>
+                                                    </div>
+                                                </div>
+                                            </article>
+                                        </li>
+                                        <li class="splide__slide col-6 col-lg-3">
+                                            <article class="product-card">
+                                                <div class="product-card__image">
+                                                    <img src="https://placehold.co/800x800/D9DBE0/6B7380/png" width="800" height="800" alt="" loading="lazy">
+                                                </div>
+                                                <div class="product-card__body">
+                                                    <p class="product-card__strapline d-none d-lg-block">Seals block paving</p>
+                                                    <h3 class="product-card__title"><a class="product-card__link" href="/products/block-paving-sealer-and-enhancer">Block Paving Sealer &amp; Enhancer</a></h3>
+                                                    <p class="product-card__rating"><span class="product-card__stars" aria-hidden="true">★★★★★</span> <span class="visually-hidden">Rated</span> 4.8 <span class="visually-hidden">out of 5</span></p>
+                                                    <div class="product-card__footer">
+                                                        <p class="product-card__price">From £49.95</p>
+                                                        <span class="product-card__arrow" aria-hidden="true"><svg class="icon"><use href="#icon-arrow"></use></svg></span>
+                                                    </div>
+                                                </div>
+                                            </article>
+                                        </li>
+                                        <li class="splide__slide col-6 col-lg-3">
+                                            <article class="product-card">
+                                                <div class="product-card__image">
+                                                    <img src="https://placehold.co/800x800/D9DBE0/6B7380/png" width="800" height="800" alt="" loading="lazy">
+                                                </div>
+                                                <div class="product-card__body">
+                                                    <p class="product-card__strapline d-none d-lg-block">Invisible water repellent</p>
+                                                    <h3 class="product-card__title"><a class="product-card__link" href="/products/breathable-brick-sealer-and-waterproofer">Breathable Brick Sealer &amp; Waterproofer</a></h3>
+                                                    <p class="product-card__rating"><span class="product-card__stars" aria-hidden="true">★★★★★</span> <span class="visually-hidden">Rated</span> 4.8 <span class="visually-hidden">out of 5</span></p>
+                                                    <div class="product-card__footer">
+                                                        <p class="product-card__price">From £34.95</p>
+                                                        <span class="product-card__arrow" aria-hidden="true"><svg class="icon"><use href="#icon-arrow"></use></svg></span>
+                                                    </div>
+                                                </div>
+                                            </article>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="tab-pane fade" id="rangePane-accessories" role="tabpanel" aria-labelledby="rangeTab-accessories" tabindex="0">
+                            <div class="splide products-slider" role="group" aria-label="Accessories">
+                                <div class="splide__track">
+                                    <ul class="splide__list row">
+                                        <li class="splide__slide col-6 col-lg-3">
+                                            <article class="product-card">
+                                                <div class="product-card__image">
+                                                    <img src="https://placehold.co/800x800/D9DBE0/6B7380/png" width="800" height="800" alt="" loading="lazy">
+                                                </div>
+                                                <div class="product-card__body">
+                                                    <p class="product-card__strapline d-none d-lg-block">Budget sprayer option</p>
+                                                    <h3 class="product-card__title"><a class="product-card__link" href="/products/basic-7-pump-up-sprayer">Basic 7 Pump-Up Sprayer</a></h3>
+                                                    <p class="product-card__rating"><span class="product-card__stars" aria-hidden="true">★★★★★</span> <span class="visually-hidden">Rated</span> 4.8 <span class="visually-hidden">out of 5</span></p>
+                                                    <div class="product-card__footer">
+                                                        <p class="product-card__price">From £29.99</p>
+                                                        <span class="product-card__arrow" aria-hidden="true"><svg class="icon"><use href="#icon-arrow"></use></svg></span>
+                                                    </div>
+                                                </div>
+                                            </article>
+                                        </li>
+                                        <li class="splide__slide col-6 col-lg-3">
+                                            <article class="product-card">
+                                                <div class="product-card__image">
+                                                    <img src="https://placehold.co/800x800/D9DBE0/6B7380/png" width="800" height="800" alt="" loading="lazy">
+                                                </div>
+                                                <div class="product-card__body">
+                                                    <p class="product-card__strapline d-none d-lg-block">For applying undiluted</p>
+                                                    <h3 class="product-card__title"><a class="product-card__link" href="/products/industrial-7-pump-up-sprayer">Industrial 7 Pump-Up Sprayer</a></h3>
+                                                    <p class="product-card__rating"><span class="product-card__stars" aria-hidden="true">★★★★★</span> <span class="visually-hidden">Rated</span> 4.8 <span class="visually-hidden">out of 5</span></p>
+                                                    <div class="product-card__footer">
+                                                        <p class="product-card__price">From £44.99</p>
+                                                        <span class="product-card__arrow" aria-hidden="true"><svg class="icon"><use href="#icon-arrow"></use></svg></span>
+                                                    </div>
+                                                </div>
+                                            </article>
+                                        </li>
+                                        <li class="splide__slide col-6 col-lg-3">
+                                            <article class="product-card">
+                                                <div class="product-card__image">
+                                                    <img src="https://placehold.co/800x800/D9DBE0/6B7380/png" width="800" height="800" alt="" loading="lazy">
+                                                </div>
+                                                <div class="product-card__body">
+                                                    <p class="product-card__strapline d-none d-lg-block">For smaller jobs</p>
+                                                    <h3 class="product-card__title"><a class="product-card__link" href="/products/hand-sprayer">Hand Sprayer</a></h3>
+                                                    <p class="product-card__rating"><span class="product-card__stars" aria-hidden="true">★★★★★</span> <span class="visually-hidden">Rated</span> 4.8 <span class="visually-hidden">out of 5</span></p>
+                                                    <div class="product-card__footer">
+                                                        <p class="product-card__price">From £9.99</p>
+                                                        <span class="product-card__arrow" aria-hidden="true"><svg class="icon"><use href="#icon-arrow"></use></svg></span>
+                                                    </div>
+                                                </div>
+                                            </article>
+                                        </li>
+                                        <li class="splide__slide col-6 col-lg-3">
+                                            <article class="product-card">
+                                                <div class="product-card__image">
+                                                    <img src="https://placehold.co/800x800/D9DBE0/6B7380/png" width="800" height="800" alt="" loading="lazy">
+                                                </div>
+                                                <div class="product-card__body">
+                                                    <p class="product-card__strapline d-none d-lg-block">For sealers</p>
+                                                    <h3 class="product-card__title"><a class="product-card__link" href="/products/sealer-applicator-roller">Sealer Applicator Roller</a></h3>
+                                                    <p class="product-card__rating"><span class="product-card__stars" aria-hidden="true">★★★★★</span> <span class="visually-hidden">Rated</span> 4.8 <span class="visually-hidden">out of 5</span></p>
+                                                    <div class="product-card__footer">
+                                                        <p class="product-card__price">From £14.99</p>
+                                                        <span class="product-card__arrow" aria-hidden="true"><svg class="icon"><use href="#icon-arrow"></use></svg></span>
+                                                    </div>
+                                                </div>
+                                            </article>
+                                        </li>
+                                        <li class="splide__slide col-6 col-lg-3">
+                                            <article class="product-card">
+                                                <div class="product-card__image">
+                                                    <img src="https://placehold.co/800x800/D9DBE0/6B7380/png" width="800" height="800" alt="" loading="lazy">
+                                                </div>
+                                                <div class="product-card__body">
+                                                    <p class="product-card__strapline d-none d-lg-block">Soft, lint free</p>
+                                                    <h3 class="product-card__title"><a class="product-card__link" href="/products/microfibre-cloths">Microfibre Cloths</a></h3>
+                                                    <p class="product-card__rating"><span class="product-card__stars" aria-hidden="true">★★★★★</span> <span class="visually-hidden">Rated</span> 4.8 <span class="visually-hidden">out of 5</span></p>
+                                                    <div class="product-card__footer">
+                                                        <p class="product-card__price">From £6.99</p>
+                                                        <span class="product-card__arrow" aria-hidden="true"><svg class="icon"><use href="#icon-arrow"></use></svg></span>
+                                                    </div>
+                                                </div>
+                                            </article>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!--
+                Product selector, boxed (Figma "section/product selector" on the home page): the Help & advice
+                page's selector in a navy box on a photo. The form is a plain GET form to the Help & advice
+                page, which reads the two answers from the address and shows the results there.
+                See .product-selector--boxed in _home.scss.
+                Shopify: a theme section; the photo, text, labels and the Help & advice page are settings. The
+                surfaces come from the Surfaces menu, as on the Help & advice page.
+            -->
+            <section class="product-selector product-selector--boxed">
+                <div class="product-selector__media d-none d-lg-block">
+                    <img src="https://placehold.co/1920x920/D9DBE0/6B7380/png" width="1920" height="920" alt="" loading="lazy">
+                </div>
+                <div class="container-fluid">
+                    <div class="row">
+                        <div class="col-lg-8 offset-lg-2">
+                            <div class="product-selector__box">
+                                <svg class="product-selector__icon" aria-hidden="true"><use href="#icon-find-product"></use></svg>
+                                <h2 class="product-selector__title">Find the right product</h2>
+                                <p class="product-selector__text">Tell us whether you’re cleaning or sealing and what the surface is, and we’ll show you the products that fit.</p>
+                    <form class="row product-selector__form" method="get" action="help-advice.html#product-selector">
+                        <div class="col-12 col-lg-4">
+                            <label class="visually-hidden" for="homeSelectorJob">Clean or seal?</label>
+                            <select class="form-select product-selector__select" id="homeSelectorJob" name="job" required>
+                                <option value="" selected disabled hidden>Clean or seal?</option>
+                                <option value="Cleaning">Cleaning</option>
+                                <option value="Sealing">Sealing</option>
+                            </select>
+                        </div>
+                        <div class="col-12 col-lg-4">
+                            <label class="visually-hidden" for="homeSelectorSurface">Your surface</label>
+                            <select class="form-select product-selector__select" id="homeSelectorSurface" name="surface" required>
+                                <option value="" selected disabled hidden>Your surface</option>
+                                    <optgroup label="Patio &amp; paving">
+                                        <option value="Indian sandstone">Indian sandstone</option>
+                                        <option value="Limestone paving">Limestone paving</option>
+                                        <option value="Black limestone">Black limestone</option>
+                                        <option value="Slate paving">Slate paving</option>
+                                        <option value="Yorkstone &amp; flagstone">Yorkstone &amp; flagstone</option>
+                                        <option value="Granite pavers">Granite pavers</option>
+                                        <option value="Outdoor porcelain">Outdoor porcelain</option>
+                                    </optgroup>
+                                    <optgroup label="Driveways">
+                                        <option value="Block paving">Block paving</option>
+                                        <option value="Tarmac">Tarmac</option>
+                                        <option value="Resin bound">Resin bound</option>
+                                        <option value="Concrete">Concrete</option>
+                                    </optgroup>
+                                    <optgroup label="Interior floors &amp; tiles">
+                                        <option value="Natural stone floors">Natural stone floors</option>
+                                        <option value="Travertine tiles">Travertine tiles</option>
+                                        <option value="Limestone tiles">Limestone tiles</option>
+                                        <option value="Slate tiles">Slate tiles</option>
+                                        <option value="Victorian tiles">Victorian tiles</option>
+                                        <option value="Quarry tiles">Quarry tiles</option>
+                                        <option value="Terracotta">Terracotta</option>
+                                        <option value="Ceramic">Ceramic</option>
+                                        <option value="Marble">Marble</option>
+                                        <option value="Terrazzo">Terrazzo</option>
+                                        <option value="Vinyl">Vinyl</option>
+                                        <option value="Indoor porcelain">Indoor porcelain</option>
+                                    </optgroup>
+                                    <optgroup label="Brick, render &amp; masonry">
+                                        <option value="Exterior brick">Exterior brick</option>
+                                        <option value="Interior exposed brick">Interior exposed brick</option>
+                                        <option value="Render &amp; masonry">Render &amp; masonry</option>
+                                    </optgroup>
+                                    <option value="Roofs">Roofs</option>
+                                    <option value="Wood &amp; decking">Wood &amp; decking</option>
+                            </select>
+                        </div>
+                        <div class="col-12 col-lg-4">
+                            <button class="btn btn-yellow product-selector__submit" type="submit">Show products</button>
+                        </div>
+                    </form>
+                                <a class="section-header__link product-selector__link" href="/pages/upload-a-photo"><span class="d-lg-none">Upload a photo</span><span class="d-none d-lg-inline">Not sure what your surface is? Upload a photo</span> <svg class="icon icon--14" aria-hidden="true"><use href="#icon-arrow"></use></svg></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!--
+                Solve a problem: the Help & advice page's section with its first four tiles, and an "All problems"
+                link to that page in the header. No "Show more" and no smaller links here.
+                Shopify: the same section as on Help & advice, with four problem blocks and the link set.
+            -->
+            <section class="problems problems--padded">
+                <div class="container-fluid">
+                    <div class="row align-items-lg-end section-header">
+                        <div class="col-lg">
+                            <h2 class="section-header__title">Solve a problem</h2>
+                            <p class="section-header__text">Start with what you can see. Each problem takes you to the product or guide that fixes it.</p>
+                        </div>
+                        <div class="col-lg-auto">
+                            <a class="section-header__link" href="help-advice.html">All problems <svg class="icon icon--14" aria-hidden="true"><use href="#icon-arrow"></use></svg></a>
+                        </div>
+                    </div>
+                    <ul class="row problems__grid">
+                        <li class="col-12 col-md-6">
+                            <a class="problem-tile" href="guide.html">
+                                <div class="problem-tile__image"><img src="https://placehold.co/640x480/D9DBE0/6B7380/png" width="640" height="480" alt="" loading="lazy"></div>
+                                <div class="problem-tile__body">
+                                    <h3 class="problem-tile__title">Black spot</h3>
+                                    <p class="problem-tile__text">Stubborn black lichen on patios that pressure washing won’t shift.</p>
+                                    <p class="problem-tile__more" aria-hidden="true">How to fix it <svg class="icon icon--12"><use href="#icon-arrow"></use></svg></p>
+                                </div>
+                            </a>
+                        </li>
+                        <li class="col-12 col-md-6">
+                            <a class="problem-tile" href="#">
+                                <div class="problem-tile__image"><img src="https://placehold.co/640x480/D9DBE0/6B7380/png" width="640" height="480" alt="" loading="lazy"></div>
+                                <div class="problem-tile__body">
+                                    <h3 class="problem-tile__title">Green growth, moss &amp; algae</h3>
+                                    <p class="problem-tile__text">Slippery green film on shaded or damp paving, roofs and drives.</p>
+                                    <p class="problem-tile__more" aria-hidden="true">How to fix it <svg class="icon icon--12"><use href="#icon-arrow"></use></svg></p>
+                                </div>
+                            </a>
+                        </li>
+                        <li class="col-12 col-md-6">
+                            <a class="problem-tile" href="#">
+                                <div class="problem-tile__image"><img src="https://placehold.co/640x480/D9DBE0/6B7380/png" width="640" height="480" alt="" loading="lazy"></div>
+                                <div class="problem-tile__body">
+                                    <h3 class="problem-tile__title">Rust marks</h3>
+                                    <p class="problem-tile__text">Orange stains from furniture, fertiliser or iron in the stone.</p>
+                                    <p class="problem-tile__more" aria-hidden="true">How to fix it <svg class="icon icon--12"><use href="#icon-arrow"></use></svg></p>
+                                </div>
+                            </a>
+                        </li>
+                        <li class="col-12 col-md-6">
+                            <a class="problem-tile" href="#">
+                                <div class="problem-tile__image"><img src="https://placehold.co/640x480/D9DBE0/6B7380/png" width="640" height="480" alt="" loading="lazy"></div>
+                                <div class="problem-tile__body">
+                                    <h3 class="problem-tile__title">Cement &amp; grout haze</h3>
+                                    <p class="problem-tile__text">Cloudy residue left on new tiles and paving.</p>
+                                    <p class="problem-tile__more" aria-hidden="true">How to fix it <svg class="icon icon--12"><use href="#icon-arrow"></use></svg></p>
+                                </div>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </section>
+
+            <!--
+                How-to guides: the Help & advice page's guides band, as it is there: the shared guides
+                slider (_guides.scss, js/custom/sliders.js, js/custom/guide-cards.js) with a row of
+                category buttons between the heading and the cards (.guides--categories).
+                The buttons are Cleaning guides and Sealing guides, the two that match the "Cleaning or
+                sealing" filter on the guides page; each opens that page with the filter applied. The design
+                also draws Product guides and Surface guides, which were dropped because the guides page has
+                no filter for them to open.
+                Shopify: each button links to the guides blog filtered by that tag (/blogs/guides/tagged/...).
+            -->
+            <section class="guides guides--categories">
+                <div class="container-fluid">
+                    <div class="row align-items-start section-header">
+                        <div class="col-lg">
+                            <h2 class="section-header__title">How-to guides</h2>
+                        </div>
+                        <div class="col-lg-auto">
+                            <a class="section-header__link" href="guides.html">All how-to guides <svg class="icon icon--14" aria-hidden="true"><use href="#icon-arrow"></use></svg></a>
+                        </div>
+                    </div>
+                    <ul class="row guides__categories">
+                        <li class="col-12 col-md-6 col-lg-3"><a class="btn btn-outline-navy" href="guides.html?tag=Cleaning">Cleaning guides</a></li>
+                        <li class="col-12 col-md-6 col-lg-3"><a class="btn btn-outline-navy" href="guides.html?tag=Sealing">Sealing guides</a></li>
+                    </ul>
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="splide guides-slider" role="group" aria-label="How-to guides">
+                                <div class="splide__track">
+                                    <ul class="splide__list row">
+                                        <li class="splide__slide col-10 col-sm-6 col-md-5 col-xl-6">
+                                            <a class="guide-card guide-card--wide" href="/blogs/guides/how-to-clean-travertine-tiles">
+                                                <div class="guide-card__image">
+                                                    <img src="https://placehold.co/1400x1000/D9DBE0/6B7380/png" width="1400" height="1000" alt="" loading="lazy">
+                                                    <p class="guide-card__tag">Surface guide</p>
+                                                </div>
+                                                <div class="guide-card__body">
+                                                    <h3 class="guide-card__title">How to clean travertine tiles</h3>
+                                                    <p class="guide-card__text">Everyday and deep cleaning for interior travertine floors.</p>
+                                                    <p class="guide-card__more" aria-hidden="true">Read more <svg class="icon icon--14"><use href="#icon-arrow"></use></svg></p>
+                                                </div>
+                                            </a>
+                                        </li>
+                                        <li class="splide__slide col-10 col-sm-6 col-md-5 col-xl-4">
+                                            <a class="guide-card" href="/blogs/guides/how-to-clean-slate-tiles">
+                                                <div class="guide-card__image">
+                                                    <img src="https://placehold.co/1400x1000/D9DBE0/6B7380/png" width="1400" height="1000" alt="" loading="lazy">
+                                                    <p class="guide-card__tag">Surface guide</p>
+                                                </div>
+                                                <div class="guide-card__body">
+                                                    <h3 class="guide-card__title">How to clean slate tiles</h3>
+                                                    <p class="guide-card__text">Cleaning and sealing an interior slate floor.</p>
+                                                    <p class="guide-card__more" aria-hidden="true">Read more <svg class="icon icon--14"><use href="#icon-arrow"></use></svg></p>
+                                                </div>
+                                            </a>
+                                        </li>
+                                        <li class="splide__slide col-10 col-sm-6 col-md-5 col-xl-4">
+                                            <a class="guide-card" href="/blogs/guides/how-to-clean-a-patio">
+                                                <div class="guide-card__image">
+                                                    <img src="https://placehold.co/1400x1000/D9DBE0/6B7380/png" width="1400" height="1000" alt="" loading="lazy">
+                                                    <p class="guide-card__tag">Surface guide</p>
+                                                </div>
+                                                <div class="guide-card__body">
+                                                    <h3 class="guide-card__title">How to clean your patio: the complete guide</h3>
+                                                    <p class="guide-card__text">Concrete, porcelain, block paving, natural stone and limestone.</p>
+                                                    <p class="guide-card__more" aria-hidden="true">Read more <svg class="icon icon--14"><use href="#icon-arrow"></use></svg></p>
+                                                </div>
+                                            </a>
+                                        </li>
+                                        <li class="splide__slide col-10 col-sm-6 col-md-5 col-xl-4">
+                                            <a class="guide-card" href="guide.html">
+                                                <div class="guide-card__image">
+                                                    <img src="https://placehold.co/1400x1000/D9DBE0/6B7380/png" width="1400" height="1000" alt="" loading="lazy">
+                                                    <p class="guide-card__tag">Cleaning guide</p>
+                                                </div>
+                                                <div class="guide-card__body">
+                                                    <h3 class="guide-card__title">How to remove black spot from sandstone patios and pavers</h3>
+                                                    <p class="guide-card__text">What black spot is, why it returns and the full process.</p>
+                                                    <p class="guide-card__more" aria-hidden="true">Read more <svg class="icon icon--14"><use href="#icon-arrow"></use></svg></p>
+                                                </div>
+                                            </a>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!--
+                See the difference (Figma "section/why floorseal"): the product page's detail text (overline,
+                heading, lead and points) and its before and after slider, with a link to trade accounts.
+                See .why-floorseal in _home.scss; the slider is js/custom/product.js.
+                Shopify: a theme section; the text, the points (one block each), the link and the two photos
+                are settings.
+            -->
+            <section class="why-floorseal">
+                <div class="container-fluid">
+                    <div class="row align-items-center why-floorseal__row">
+                        <div class="col-lg-5">
+                            <div class="product-detail__copy">
+                                <p class="overline product-detail__label">See the difference</p>
+                                <h2 class="h3 product-detail__title">Professional strength, easy to apply</h2>
+                                <p class="product-detail__lead">Full strength, professional grade cleaners and sealers, backed by hands-on advice. Drag the slider to see what they can do.</p>
+                                <ul class="product-detail__points">
+                                    <li>
+                                        <svg class="icon" aria-hidden="true"><use href="#icon-chevron"></use></svg>
+                                        Easy to apply: our products go on with non-specialist tools
+                                    </li>
+                                    <li>
+                                        <svg class="icon" aria-hidden="true"><use href="#icon-chevron"></use></svg>
+                                        Lasting results: full strength, professional cleaning and sealing products
+                                    </li>
+                                    <li>
+                                        <svg class="icon" aria-hidden="true"><use href="#icon-chevron"></use></svg>
+                                        After-sales support: help with application methods and top tips
+                                    </li>
+                                </ul>
+                                <a class="section-header__link" href="#">Buying for work? Apply for a trade account <svg class="icon icon--14" aria-hidden="true"><use href="#icon-arrow"></use></svg></a>
+                            </div>
+                        </div>
+                        <div class="col-lg-6 offset-lg-1">
+                            <div class="compare" data-compare>
+                                <img class="compare__image" src="https://placehold.co/1280x1280/D9DBE0/6B7380/png" width="1280" height="1280" alt="After cleaning" loading="lazy">
+                                <div class="compare__before">
+                                    <img class="compare__image" src="https://placehold.co/1280x1280/6B7380/FFFFFF/png" width="1280" height="1280" alt="Before cleaning" loading="lazy">
+                                </div>
+                                <span class="overline compare__label compare__label--before">Before</span>
+                                <span class="overline compare__label compare__label--after">After</span>
+                                <input class="compare__range" type="range" min="0" max="100" value="50" aria-label="Slide to compare the before and after photos">
+                                <span class="compare__divider" aria-hidden="true">
+                                    <span class="compare__handle">
+                                        <svg class="icon" aria-hidden="true"><use href="#icon-chevron-down"></use></svg>
+                                        <svg class="icon" aria-hidden="true"><use href="#icon-chevron-down"></use></svg>
+                                    </span>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!--
+                Reviews: the heading row, then the reviews.io widget.
+                Shopify: the reviews come from the reviews.io app. Its widget replaces the temporary space below.
+                "Read all reviews" needs a destination (the reviews.io page or a reviews page on the site).
+            -->
+            <section class="reviews">
+                <div class="container-fluid">
+                    <div class="row align-items-start section-header">
+                        <div class="col-lg">
+                            <h2 class="section-header__title">What customers say</h2>
+                        </div>
+                        <div class="col-lg-auto">
+                            <a class="section-header__link" href="#">Read all reviews <svg class="icon icon--14" aria-hidden="true"><use href="#icon-arrow"></use></svg></a>
+                        </div>
+                    </div>
+                    <!-- Temporary space for the reviews.io widget -->
+                    <div style="height: 320px"></div>
+                </div>
+            </section>
         </main>
 
         <!--

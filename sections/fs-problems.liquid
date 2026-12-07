@@ -11,6 +11,10 @@
   in the editor; the tiles always come first on the page.
   (The surface page's "Common problems" is a different section, fed by guides:
   sections/fs-surface-problems.liquid.)
+
+  Home page: four problems, an "All problems" link in the header (link label and link
+  settings) and "Space above" switched on, because the section is not straight under a hero
+  there (.problems--padded, _home.scss).
 {%- endcomment -%}
 
 {%- liquid
@@ -47,15 +51,20 @@
 {%- assign tile_items = tile_items | split: '§' -%}
 
 {%- if tiles.size > 0 or chips.size > 0 -%}
-  <section class="problems">
+  <section class="problems{% if section.settings.padded %} problems--padded{% endif %}">
     <div class="container-fluid">
-      <div class="row section-header">
-        <div class="col-lg-8">
+      <div class="row{% if section.settings.link_label != blank %} align-items-lg-end{% endif %} section-header">
+        <div class="{% if section.settings.link_label != blank %}col-lg{% else %}col-lg-8{% endif %}">
           <h2 class="section-header__title">{{ section.settings.heading }}</h2>
           {%- if section.settings.text != blank -%}
             <p class="section-header__text">{{ section.settings.text }}</p>
           {%- endif -%}
         </div>
+        {%- if section.settings.link_label != blank -%}
+          <div class="col-lg-auto">
+            <a class="section-header__link" href="{{ section.settings.link | default: '#' }}">{{ section.settings.link_label }} <svg class="icon icon--14" aria-hidden="true"><use href="#icon-arrow"></use></svg></a>
+          </div>
+        {%- endif -%}
       </div>
       {%- if tiles.size > 0 -%}
         <ul class="row problems__grid">
@@ -155,6 +164,24 @@
       "id": "text",
       "label": "Text",
       "default": "Start with what you can see. Each problem takes you to the product, collection or guide that fixes it."
+    },
+    {
+      "type": "text",
+      "id": "link_label",
+      "label": "Header link label",
+      "info": "For example \"All problems\" on the home page. Leave empty for no link."
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "Header link"
+    },
+    {
+      "type": "checkbox",
+      "id": "padded",
+      "label": "Space above",
+      "info": "On when the section is not straight under a page heading (home page).",
+      "default": false
     },
     {
       "type": "text",

@@ -9,6 +9,14 @@
   display: none;
 }
 
+// The surface page's "Help choosing" has LG on top when it comes straight after the promo
+// banner (_help-choosing.scss). Here each sits in its own section wrapper.
+.shopify-section:has(> .promo-banner) + .shopify-section > .help-choosing {
+  @include media-breakpoint-up(lg) {
+    padding-top: var(--lg-space);
+  }
+}
+
 // Horizon's <product-price> element wraps the amount so its script can swap it when a size is
 // chosen. It must not become a box of its own, or the amount stops being an item of the
 // price row (.product-form__price is a flex row).
@@ -34,8 +42,10 @@ product-price {
     @extend .product-detail__lead;
   }
 
-  // The points have no <svg> chevron here, so it is drawn the way .rte draws it
-  > ul {
+  // The points have no <svg> chevron here, so it is drawn the way .rte draws it. A list
+  // that is already .product-detail__points (home "See the difference") has its own <svg>
+  // chevrons, so it is left out.
+  > ul:not(.product-detail__points) {
     @extend .product-detail__points;
 
     > li {

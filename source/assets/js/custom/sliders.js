@@ -18,7 +18,29 @@
                 }
             },
             {
-                // Surfaces ("Suitable for"): a ticker tape. The strip loops and scrolls slowly
+                // Products ("Shop the range" on the home page): dragged by hand, like the guides.
+                // Each tab's slider is hidden until its tab is chosen, and Splide cannot measure
+                // a hidden slider, so it measures again when its tab is shown (Bootstrap's
+                // shown.bs.tab event, on the tab button that controls the slider's pane).
+                selector: '.splide.products-slider',
+                options: {
+                    autoWidth: true,
+                    pagination: false,
+                    arrows: false
+                },
+                ready: function (el, splide) {
+                    var pane = el.closest('.tab-pane');
+                    var tab = pane && document.querySelector('[data-bs-target="#' + pane.id + '"]');
+
+                    if (tab) {
+                        tab.addEventListener('shown.bs.tab', function () {
+                            splide.refresh();
+                        });
+                    }
+                }
+            },
+            {
+                // Surfaces ("Suitable for", and "Shop by surface" on the home page): a ticker tape. The strip loops and scrolls slowly
                 // to the left on its own (Splide's AutoScroll extension). It does not pause on
                 // hover: scrolling the page puts the pointer over the strip, which stopped it
                 // (and a tap on a touch screen left it stopped). It can still be dragged and

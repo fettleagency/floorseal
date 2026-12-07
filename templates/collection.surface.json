@@ -30,8 +30,9 @@
     "problems": { "type": "fs-surface-problems", "settings": {} },
     "guides": { "type": "fs-guides", "settings": { "blog": "guides" } },
     "more-info": { "type": "fs-surface-more-info", "settings": {} },
+    "promo": { "type": "fs-promo-banner", "settings": {} },
     "help-choosing": { "type": "fs-help-choosing", "settings": {} },
     "reviews": { "type": "fs-reviews", "settings": {} }
   },
-  "order": ["hero", "children", "clean", "seal", "problems", "guides", "more-info", "help-choosing", "reviews"]
+  "order": ["hero", "children", "clean", "seal", "problems", "guides", "more-info", "promo", "help-choosing", "reviews"]
 }
