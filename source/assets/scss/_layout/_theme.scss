@@ -96,3 +96,13 @@ product-price {
 [data-guide-pending] [data-guide-more] {
   visibility: hidden;
 }
+
+// ----- App form (sections/fs-app-form.liquid, Upload a photo) -----
+// The Shopify Forms block keeps an empty slot for its intro text above the first field, plus
+// a 12px gap and a 2px margin, inside its own shadow DOM where these styles can't reach. The
+// block is pulled up by that 14px so the first field lines up with the note card and sits
+// the usual distance under the page intro, as on Request SDS. If the form's Content text is
+// filled in again in the app, this can be removed.
+.page-form--app .shopify-app-block {
+  margin-top: -14px;
+}
