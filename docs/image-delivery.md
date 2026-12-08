@@ -33,8 +33,8 @@ The names are the Figma frame names, so **don't rename frames in Figma**. Figma'
 |---|---|---|
 | Packshot | `<product>-<sku>` | `black-spot-remover-plus-pbsrp-5` |
 | Gallery photo | `<product>-gallery-<n>` | `black-spot-remover-plus-gallery-1` |
-| Guide main image | `<guide>-main` | `how-to-use-black-spot-remover-plus-main` |
-| Image in a guide's text | `<guide>-<n>` | `how-to-use-black-spot-remover-plus-2` |
+| Guide main image | `<guide>-main` (or `<guide>-hero`) | `how-to-use-black-spot-remover-plus-hero` |
+| Image in a guide's text | `<guide>-<n>` (or `<guide>-image-<n>`) | `how-to-use-black-spot-remover-plus-image-2` |
 | Surface photo | `<surface>` | `yorkstone-and-flagstone` |
 
 - **`<product>`** is the product name in lower case, with hyphens for spaces and "and" for "&", as the Figma page already does.
@@ -73,6 +73,8 @@ how-to-use-black-spot-remover-plus-2,,Black spot lichen on a sandstone slab
 A spreadsheet saved as CSV is fine. The caption list from 8 December (`product,image,caption,note,client source file`) also works as it is: `image` is read as `file`, notes show in the report, and rows with no image name are skipped. In Shopify the caption is kept in the image's alt text, starting with "Caption:", which is what the theme reads. The script does that, so nobody types "Caption:" by hand.
 
 ## Guide images
+
+The Figma page "Guide images" (8 December 2026) has a frame for every image of all 72 guides, named `<guide>-hero` and `<guide>-image-<n>`. Both those names and the ones above work.
 
 - **Main image (`-main`):**
   - It is shown 2176 × 1200 at the top of the guide.

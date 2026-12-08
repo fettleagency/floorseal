@@ -165,6 +165,9 @@ def clean(text):
     for level in ('h2', 'h3', 'h4'):  # headings are already bold
         body = re.sub(r'<%s>(.*?)</%s>' % (level, level),
                       lambda m, level=level: '<%s>%s</%s>' % (level, re.sub(r'</?strong>', '', m.group(1)), level), body, flags=re.S)
+    # An image typed inside a heading on the current site (51 in 28 guides): a paragraph, so it
+    # isn't styled or announced as a heading
+    body = re.sub(r'<(h[2-4])>(\s*(?:<a [^>]*>)?\s*<img [^>]*>\s*(?:</a>)?\s*)</\1>', r'<p>\2</p>', body)
     for _ in range(2):
         body = re.sub(r'<(p|h2|h3|h4|li)>(\s|<br>)*</\1>', '', body)
     body = re.sub(r'(<br>\s*)+</(p|li|h2|h3|h4)>', r'</\2>', body)
@@ -658,7 +661,8 @@ def write_guide(item, folder=None, test=False, dry_run=False):
     print('  type %s; tags %s' % (item['label'], ', '.join(tags) or '(none)'))
     print('  products: %d of %d in the store%s' % (len(product_ids), len(item['products']),
                                                      '; not yet: %s' % ', '.join(missing) if missing else ''))
-    print('  images: main %s; %d in the text%s%s' % (image_note, len(inline) + len(extra),
+    print('  images: main %s%s; %d in the text%s%s' % (image_note, ' (from the folder)' if main and 'path' in main else '',
+                                                    len(inline) + len(extra),
                                                   ', %d to copy into Files' % new_images if new_images else '',
                                                   ' (%d from the folder)' % sum('path' in i for i in inline + extra) if folder else ''))
     if item['videos']:

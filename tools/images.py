@@ -7,7 +7,8 @@ a product size, a product gallery, a guide or a surface. Read-only: it changes n
 
 The folder:
     products/   <product>-<sku>.png packshots, <product>-gallery-<n>.jpg gallery photos
-    guides/     <guide>-main.jpg, <guide>-<n>.jpg (images in the guide's text, in order)
+    guides/     <guide>-main.jpg, <guide>-<n>.jpg (images in the guide's text, in order); the
+                Figma frame names <guide>-hero and <guide>-image-<n> work too
     surfaces/   <surface>.jpg (one texture photo per surface)
     captions.csv   file,caption,alt (file without its extension). "image" works in place of
                    "file", a "note" column is shown in the report, and other columns are ignored.
@@ -26,7 +27,8 @@ import sys
 
 EXTENSIONS = {'.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp'}
 GALLERY = re.compile(r'^(.+)-gallery-(\d+)$')
-GUIDE = re.compile(r'^(.+)-(main|\d+)$')
+# <guide>-main / <guide>-<n>, or the Figma "Guide images" frame names <guide>-hero / <guide>-image-<n>
+GUIDE = re.compile(r'^(.+?)-(main|hero|(?:image-)?\d+)$')
 
 
 def slug(text):
@@ -62,10 +64,10 @@ class Delivery:
         for stem, path in self._files('guides'):
             match = GUIDE.match(stem)
             if not match:
-                self.problems.append('guides/%s: the name should end in -main or -<number>' % os.path.basename(path))
+                self.problems.append('guides/%s: the name should end in -main (or -hero) or -<number> (or -image-<number>)' % os.path.basename(path))
                 continue
             key = match.group(2)
-            self.guides[match.group(1)]['main' if key == 'main' else int(key)] = path
+            self.guides[match.group(1)]['main' if key in ('main', 'hero') else int(key.rsplit('-', 1)[-1])] = path
         for stem, path in self._files('surfaces'):
             self.surfaces[stem] = path
         for product, numbered in self.gallery.items():
