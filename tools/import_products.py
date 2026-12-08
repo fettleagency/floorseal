@@ -39,8 +39,17 @@ Not in the export, so not filled in: strapline, quick facts, the coverage line o
 the user guide, the before/after and detail block images.
 Not imported: the safety data sheet link (customers request it through the Request SDS page).
 
-Not built yet: writing to the store. `--apply` stops with a message. The one-product version
-of that is tools/create_test_product.py.
+Adapted text: what has no field of its own in the export (strapline, quick facts, the coverage
+of each size) is adapted from the product's own text and kept in docs/adapted/<handle>.json,
+each value with the text it came from, so it can be reviewed. The same file can sort the How To
+Use bullets into an intro, numbered steps and notes ("how_to_use": bullet numbers, see
+sorted_directions); the wording is the product's own and every bullet must be used once.
+
+Writing to the store, one product at a time and only as a test copy for now:
+    python3 tools/import_products.py --only "Black Spot Remover Plus" --apply    create "TEST full – …"
+    python3 tools/import_products.py --only "Black Spot Remover Plus" --delete   remove it again
+The copy has the real content, images (fetched by Shopify from the current site), video,
+data sheet, sizes and prices; SKUs are prefixed TEST- and stock is not tracked.
 """
 
 import collections
@@ -60,6 +69,9 @@ LOCATIONS = ('Exterior', 'Interior')
 CATEGORY_LOCATIONS = {'Suitable for External Use': 'Exterior', 'Suitable for Internal Use': 'Interior'}
 SURFACE_CSV = os.path.join(ROOT, 'docs', 'surface-mapping.csv')
 REPORT = os.path.join(ROOT, 'data', 'import-report.csv')
+ADAPTED = os.path.join(ROOT, 'docs', 'adapted')
+TEST_TITLE = 'TEST full – %s'
+TEST_HANDLE = 'test-full-%s'
 DETAIL_KEYS = ('what_it_does', 'where_to_use')
 
 # Fields the theme shows that the export has no source for
@@ -210,8 +222,12 @@ def map_product(site, post, surfaces):
 
     # Guidance
     directions = meta.get('directions_for_use') or ''
+    sorting = adapted_for(post['post_name']).get('how_to_use')
     if not plain(directions):
         notes.append('how to use: empty')
+    elif sorting:
+        general.append('how to use: sorted into intro, steps and notes (docs/adapted)')
+        directions = sorted_directions(directions, sorting, title)
     elif '<ol' not in directions:
         general.append('how to use: no numbered list, so it shows as text and bullets, not as numbered steps')
     field('how_to_use', 'rich_text_field', document(from_html(directions)) if plain(directions) else '')
@@ -374,9 +390,181 @@ def argument(flag):
     return sys.argv[sys.argv.index(flag) + 1] if flag in sys.argv and sys.argv.index(flag) + 1 < len(sys.argv) else None
 
 
+def adapted_for(handle):
+    """The text adapted by hand to fit the new layout (docs/adapted/<handle>.json), or {}."""
+    path = os.path.join(ADAPTED, handle + '.json')
+    if not os.path.exists(path):
+        return {}
+    with open(path, encoding='utf-8') as handle_file:
+        return {key: entry['value'] for key, entry in json.load(handle_file).items() if isinstance(entry, dict)}
+
+
+def sorted_directions(directions, sorting, title):
+    """The How To Use bullet list rebuilt as an intro paragraph, numbered steps and a notes
+    paragraph, the shape the How to use section shows as steps. `sorting` (docs/adapted) gives
+    bullet numbers, counted from 1: "intro", "steps" (a list of lists), "notes" and "button" (the
+    user guide link, which is a button and not text). The bullets keep their wording; bold is
+    dropped and product links point at /products/. Every bullet must be used exactly once."""
+    bullets = [item.strip() for item in re.findall(r'<li[^>]*>(.*?)</li>', directions, re.S)]
+    used = (sorting.get('intro', []) + [n for step in sorting['steps'] for n in step]
+            + sorting.get('notes', []) + sorting.get('button', []))
+    counts = collections.Counter(used)
+    missing = [n for n in range(1, len(bullets) + 1) if not counts[n]]
+    twice = sorted(n for n, count in counts.items() if count > 1)
+    unknown = sorted(n for n in counts if not 1 <= n <= len(bullets))
+    if missing or twice or unknown:
+        sys.exit('How to use for %s: bullets not used %s, used twice %s, not in the list %s (it has %d).'
+                 % (title, missing, twice, unknown, len(bullets)))
+
+    def join(numbers):
+        text = ' '.join(bullets[n - 1] for n in numbers)
+        text = re.sub(r'</?(?:strong|b)\b[^>]*>', '', text)
+        return re.sub(r'https?://(?:www\.)?floorseal\.co\.uk/product/([^/"#?]+)/?', r'/products/\1', text)
+
+    html_out = ''
+    if sorting.get('intro'):
+        html_out += '<p>%s</p>' % join(sorting['intro'])
+    html_out += '<ol>%s</ol>' % ''.join('<li>%s</li>' % join(step) for step in sorting['steps'])
+    if sorting.get('notes'):
+        html_out += '<p>%s</p>' % join(sorting['notes'])
+    return html_out
+
+
+def test_copy(item):
+    from shopify_admin import graphql
+    data = graphql('query($q: String!) { products(first: 5, query: $q) { nodes { id title handle } } }',
+                   {'q': 'handle:%s' % (TEST_HANDLE % item['handle'])})
+    return [node for node in data['products']['nodes'] if node['handle'] == TEST_HANDLE % item['handle']]
+
+
+def user_guide(title):
+    """The guide "How to use <product>" in the store, if it is there."""
+    from shopify_admin import graphql
+    wanted = 'How to use %s' % title
+    nodes = graphql('query($q: String!) { articles(first: 10, query: $q) { nodes { id title } } }',
+                    {'q': 'title:"%s"' % wanted})['articles']['nodes']
+    return next((node['id'] for node in nodes if node['title'].lower() == wanted.lower()), None)
+
+
+def apply_test(item):
+    """Creates the product as a TEST copy (title "TEST full – …", handle test-full-…), with
+    everything the import maps plus its adapted text. Real content, real images (Shopify fetches
+    them from the current site), real prices; SKUs prefixed TEST- and stock not tracked."""
+    from shopify_admin import graphql
+    from shopify_files import upload_from_url
+    from shopify_publish import publish
+
+    if test_copy(item):
+        sys.exit('The test copy of "%s" already exists. Use --delete to remove it first.' % item['title'])
+
+    adapted = adapted_for(item['handle'])
+    fields = dict(item['fields'])
+    if adapted.get('strapline'):
+        fields['strapline'] = ('single_line_text_field', adapted['strapline'])
+    if adapted.get('quick_facts'):
+        fields['quick_facts'] = ('list.single_line_text_field', json.dumps(adapted['quick_facts'], ensure_ascii=False))
+    if item['technical_data_sheet']:
+        print('Uploading the technical data sheet…')
+        fields['technical_data_sheet'] = ('file_reference', upload_from_url(item['technical_data_sheet']))
+    guide = user_guide(item['title'])
+    if guide:
+        fields['user_guide'] = ('article_reference', guide)
+    else:
+        print('No guide "How to use %s" in the store yet, so no user guide button.' % item['title'])
+
+    media = [{'originalSource': image['url'], 'alt': image['alt'], 'mediaContentType': 'IMAGE'} for image in item['images']]
+    if item['video']:
+        media.append({'originalSource': item['video'], 'alt': '%s video' % item['title'], 'mediaContentType': 'EXTERNAL_VIDEO'})
+
+    product = {
+        'title': TEST_TITLE % item['title'],
+        'handle': TEST_HANDLE % item['handle'],
+        'descriptionHtml': item['description'],
+        'status': 'ACTIVE',
+        'vendor': 'Floorseal',
+        'productType': item['type'],
+        'metafields': [{'namespace': 'custom', 'key': key, 'type': kind, 'value': value}
+                       for key, (kind, value) in fields.items()],
+    }
+    if item['seo_description']:
+        product['seo'] = {'description': item['seo_description']}
+    named = [size for size in item['sizes'] if size['name']]
+    if named:
+        product['productOptions'] = [{'name': 'Size', 'values': [{'name': size['name']} for size in named]}]
+
+    created = graphql('''
+        mutation($product: ProductCreateInput!, $media: [CreateMediaInput!]) {
+          productCreate(product: $product, media: $media) {
+            product { id handle variants(first: 1) { nodes { id } } }
+            userErrors { field message }
+          }
+        }''', {'product': product, 'media': media})['productCreate']
+    if created['userErrors']:
+        sys.exit('productCreate failed: ' + json.dumps(created['userErrors'], indent=2))
+    product_id = created['product']['id']
+    print('Created /products/%s' % created['product']['handle'])
+
+    coverage = adapted.get('size_coverage') or {}
+    rows = []
+    for size in item['sizes']:
+        row = {'price': size['price'] or '0.00', 'inventoryItem': {'tracked': False}}
+        if size['name']:
+            row['optionValues'] = [{'optionName': 'Size', 'name': size['name']}]
+        if size['sku']:
+            row['inventoryItem']['sku'] = 'TEST-' + size['sku']
+        if size['weight_kg']:
+            row['inventoryItem']['measurement'] = {'weight': {'value': float(size['weight_kg']), 'unit': 'KILOGRAMS'}}
+        if size['barcode']:
+            row['barcode'] = size['barcode']
+        if coverage.get(size['name']):
+            row['metafields'] = [{'namespace': 'custom', 'key': 'coverage', 'type': 'single_line_text_field',
+                                  'value': coverage[size['name']]}]
+        rows.append(row)
+    if named:
+        result = graphql('''
+            mutation($id: ID!, $variants: [ProductVariantsBulkInput!]!) {
+              productVariantsBulkCreate(productId: $id, variants: $variants, strategy: REMOVE_STANDALONE_VARIANT) {
+                productVariants { title price }
+                userErrors { field message }
+              }
+            }''', {'id': product_id, 'variants': rows})['productVariantsBulkCreate']
+    else:
+        rows[0]['id'] = created['product']['variants']['nodes'][0]['id']
+        result = graphql('''
+            mutation($id: ID!, $variants: [ProductVariantsBulkInput!]!) {
+              productVariantsBulkUpdate(productId: $id, variants: $variants) {
+                productVariants { title price }
+                userErrors { field message }
+              }
+            }''', {'id': product_id, 'variants': rows})['productVariantsBulkUpdate']
+    if result['userErrors']:
+        sys.exit('Sizes failed: ' + json.dumps(result['userErrors'], indent=2))
+    for variant in result['productVariants']:
+        print('  size: %-14s £%s' % (variant['title'], variant['price']))
+    print('Published to the Online Store.' if publish([product_id]) else 'Not published: see above.')
+
+
 def main():
-    if '--apply' in sys.argv:
-        sys.exit('Writing to the store is not built yet. This script only reports.')
+    if '--apply' in sys.argv or '--delete' in sys.argv:
+        only = argument('--only')
+        if not only:
+            sys.exit('--apply and --delete work on one product for now: add --only "<title>".')
+        site = load(argument('--export') or DEFAULT)
+        post = site.product(only)
+        if not post:
+            sys.exit('No product called "%s" in the export.' % only)
+        item = map_product(site, post, surface_rows())
+        if '--delete' in sys.argv:
+            from shopify_admin import graphql
+            for node in test_copy(item):
+                errors = graphql('mutation($id: ID!) { productDelete(input: {id: $id}) { userErrors { message } } }',
+                                 {'id': node['id']})['productDelete']['userErrors']
+                print('Deleted %s' % node['title'] if not errors else 'FAILED: %s' % errors)
+            return
+        show(item)
+        print()
+        apply_test(item)
+        return
 
     site = load(argument('--export') or DEFAULT)
     surfaces = surface_rows()

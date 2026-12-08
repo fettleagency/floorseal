@@ -1,0 +1,36 @@
+{
+  "product": "Black Spot Remover Plus",
+  "strapline": {
+    "value": "Removes black spot lichen",
+    "from": "Summary: \"…specifically removes black spot lichen from patio's and paving slabs.\""
+  },
+  "quick_facts": {
+    "value": [
+      "Coverage: ~4 m² per litre",
+      "Application: Neat, no pressure washer needed",
+      "Removes: Black spot, algae & mould"
+    ],
+    "from": [
+      "Coverage note: \"Approximately 4m² per litre (use undiluted).\"",
+      "Coverage note \"use undiluted\" and key point \"Can be used without the need for a pressure washer\"",
+      "Key point: \"Removes black spot lichen, algae, bird droppings, mould, dirt & grime\""
+    ]
+  },
+  "size_coverage": {
+    "value": {
+      "5 Litre": "covers ~20 m²",
+      "10 Litre": "covers ~40 m²",
+      "20 Litre": "covers ~80 m²"
+    },
+    "from": "Coverage note (4m² per litre) times the size"
+  },
+  "how_to_use": {
+    "value": {
+      "intro": [1, 2, 3, 4],
+      "steps": [[5, 16, 17], [6, 10, 15, 19], [7, 8, 9, 11, 12], [13, 14]],
+      "notes": [20, 18, 21],
+      "button": [22]
+    },
+    "from": "The How To Use bullets, by their number in the current list, sorted by the rules in the product migration guide (8 December 2026, section 3): before-you-start lines as the intro; one step per stage of the job (prepare, apply, dwell, rinse) with each caution moved to the step it is about; what is true of the whole job as the notes. Wording is not changed, bold is dropped, product links point at /products/. Bullet 22 is the user guide link, which is the \"Read full user guide\" button."
+  }
+}
