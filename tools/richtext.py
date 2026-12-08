@@ -39,8 +39,9 @@ def document(blocks):
 
 
 class _Converter(HTMLParser):
-    def __init__(self, heading_shift, min_level):
+    def __init__(self, heading_shift, min_level, line_breaks=False):
         super().__init__(convert_charrefs=True)
+        self.line_breaks = line_breaks
         self.blocks = []
         self.inline = []          # the inline nodes of the block being built
         self.block = None         # None (a paragraph), ('heading', level) or 'list-item'
@@ -130,8 +131,11 @@ class _Converter(HTMLParser):
 
     def handle_data(self, data):
         # A blank line is a paragraph break, unless we are inside a heading or list item
+        # With line_breaks, a single line break starts a new paragraph too, as WordPress shows
+        # it on a line of its own (outside a link, which can't be split)
         in_paragraph = self.block is None and not self.lists
-        parts = re.split(r'\n\s*\n', data) if in_paragraph else [data]
+        breaks = r'\n' if self.line_breaks and self.link is None else r'\n\s*\n'
+        parts = re.split(breaks, data) if in_paragraph else [data]
         for index, part in enumerate(parts):
             if index:
                 self.flush()
@@ -152,9 +156,10 @@ def _trim(nodes, edges=True):
     return nodes
 
 
-def from_html(html, heading_shift=0, min_level=2):
-    """A list of rich text blocks. heading_shift moves every heading down (+) or up (-) a level."""
-    converter = _Converter(heading_shift, min_level)
+def from_html(html, heading_shift=0, min_level=2, line_breaks=False):
+    """A list of rich text blocks. heading_shift moves every heading down (+) or up (-) a level.
+    line_breaks: a single line break also starts a paragraph (WordPress text with no <p> tags)."""
+    converter = _Converter(heading_shift, min_level, line_breaks)
     converter.feed(html or '')
     converter.close()
     converter.flush()
@@ -163,6 +168,38 @@ def from_html(html, heading_shift=0, min_level=2):
         if not converter.lists and finished['children']:
             converter.blocks.append(finished)
     return converter.blocks
+
+
+def to_html(blocks):
+    """Clean HTML for rich text blocks: paragraphs, headings and lists, with bold, italic and
+    links. Used for the standard product description, which Shopify stores as HTML."""
+    from html import escape
+
+    def inline(nodes):
+        out = []
+        for node in nodes:
+            if node['type'] == 'link':
+                out.append('<a href="%s">%s</a>' % (escape(node['url']), inline(node['children'])))
+                continue
+            value = escape(node['value'], quote=False)
+            if node.get('italic'):
+                value = '<em>%s</em>' % value
+            if node.get('bold'):
+                value = '<strong>%s</strong>' % value
+            out.append(value)
+        return ''.join(out)
+
+    out = []
+    for block in blocks:
+        if block['type'] == 'paragraph':
+            out.append('<p>%s</p>' % inline(block['children']))
+        elif block['type'] == 'heading':
+            out.append('<h%d>%s</h%d>' % (block['level'], inline(block['children']), block['level']))
+        elif block['type'] == 'list':
+            tag = 'ol' if block.get('listType') == 'ordered' else 'ul'
+            out.append('<%s>%s</%s>' % (tag, ''.join('<li>%s</li>' % inline(item['children'])
+                                                    for item in block['children']), tag))
+    return '\n'.join(out)
 
 
 def plain(html):

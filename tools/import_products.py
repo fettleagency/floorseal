@@ -18,7 +18,8 @@ change to how the content is split is a change here.
 The mapping
   title, slug                -> title, handle (the same slug, so old URLs can redirect)
   category                   -> product type: Cleaners, Sealers or Accessories
-  short description          -> custom.summary (the text) and custom.key_points (the bullets)
+  short description          -> custom.summary (the text) and custom.key_points (the bullets);
+                                any text after the bullets -> custom.after_key_points, shown under them
   long description           -> split at its headings:
                                   first heading and its text -> custom.intro_heading, description
                                   next two sections          -> custom.what_it_does, custom.where_to_use
@@ -90,7 +91,7 @@ import sys
 import time
 import urllib.parse
 
-from richtext import document, from_html, heading, plain
+from richtext import document, from_html, heading, plain, to_html
 from wp_data import DEFAULT, ROOT, load, split_sections
 
 from surfaces import SURFACES
@@ -243,6 +244,11 @@ def map_product(site, post, surfaces):
         notes.append('key points: the short description has no bullet list')
     field('summary', 'multi_line_text_field', summary)
     field('key_points', 'list.single_line_text_field', points)
+    # Decided by Charlie, 8 December 2026: the text is copied exactly as it is, so what follows
+    # the bullets (sizes, guide links, warnings) is kept, with its bold and links, under them
+    after = re.sub(r'<ul\b.*?</ul>', '', excerpt[len(excerpt.split('<ul')[0]):], flags=re.S | re.I)
+    if '<ul' in excerpt and plain(after):
+        field('after_key_points', 'rich_text_field', document(from_html(rewrite(after), line_breaks=True)))
 
     # Long description, split at its headings
     sections = split_sections(rewrite(post['post_content']))
@@ -254,10 +260,11 @@ def map_product(site, post, surfaces):
         if intro_heading is None:
             notes.append('description: starts with text, not a heading, so there is no intro heading')
         field('intro_heading', 'single_line_text_field', intro_heading or '')
-        description = intro_body
+        # Clean paragraphs, as WordPress shows them: its line breaks kept, old styles dropped
+        description = to_html(from_html(intro_body, line_breaks=True))
         details = sections[1:3]
         for key, (detail_heading, body) in zip(DETAIL_KEYS, details):
-            blocks = [heading(detail_heading, 3)] + from_html(body, min_level=4)
+            blocks = [heading(detail_heading, 3)] + from_html(body, min_level=4, line_breaks=True)
             if not plain(body):
                 notes.append('%s: the heading "%s" has no text under it' % (key, detail_heading))
             field(key, 'rich_text_field', document(blocks))
@@ -284,13 +291,13 @@ def map_product(site, post, surfaces):
         directions = sorted_directions(directions, sorting, title)
     elif '<ol' not in directions:
         general.append('how to use: no numbered list, so it shows as text and bullets, not as numbered steps')
-    field('how_to_use', 'rich_text_field', document(from_html(directions)) if plain(directions) else '')
+    field('how_to_use', 'rich_text_field', document(from_html(directions, line_breaks=True)) if plain(directions) else '')
 
     faqs = site.faqs(post['ID'])
     faq_blocks = []
     for question, answer in faqs:
         faq_blocks.append(heading(question, 3))
-        faq_blocks.extend(from_html(rewrite(answer), min_level=4))
+        faq_blocks.extend(from_html(rewrite(answer), min_level=4, line_breaks=True))
         if not plain(answer):
             notes.append('faqs: "%s" has no answer' % question)
     if not faqs:
@@ -409,7 +416,7 @@ def plain_rich(value):
 
 def write_report(items):
     os.makedirs(os.path.dirname(REPORT), exist_ok=True)
-    keys = ['summary', 'key_points', 'intro_heading', 'what_it_does', 'where_to_use', 'how_to_use', 'faqs',
+    keys = ['summary', 'key_points', 'after_key_points', 'intro_heading', 'what_it_does', 'where_to_use', 'how_to_use', 'faqs',
             'coverage', 'surface', 'location']
     with open(REPORT, 'w', newline='', encoding='utf-8-sig') as handle:
         writer = csv.writer(handle)
@@ -437,7 +444,7 @@ def summary(items):
         sum(1 for i in items if i['technical_data_sheet'])))
 
     print('Fields filled in, out of %d products:' % len(items))
-    for key in ('summary', 'key_points', 'intro_heading', 'what_it_does', 'where_to_use', 'how_to_use', 'faqs',
+    for key in ('summary', 'key_points', 'after_key_points', 'intro_heading', 'what_it_does', 'where_to_use', 'how_to_use', 'faqs',
                 'coverage', 'surface', 'location'):
         print('  %3d  custom.%s' % (sum(1 for i in items if key in i['fields']), key))
     print('    0  %s  (no source in the export)\n' % ', '.join(NO_SOURCE))
@@ -579,7 +586,7 @@ def wait_for_media(product_id, timeout=180):
         time.sleep(3)
 
 
-IMPORTED_FIELDS = ('summary', 'key_points', 'intro_heading', 'what_it_does', 'where_to_use', 'how_to_use', 'faqs',
+IMPORTED_FIELDS = ('summary', 'key_points', 'after_key_points', 'intro_heading', 'what_it_does', 'where_to_use', 'how_to_use', 'faqs',
                    'coverage', 'surface', 'location', 'strapline', 'quick_facts', 'technical_data_sheet', 'user_guide')
 
 STORE_PRODUCT = '''

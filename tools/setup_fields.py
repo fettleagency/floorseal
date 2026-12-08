@@ -28,6 +28,9 @@ PRODUCT_FIELDS = [
      'The short paragraph under the product title.', {}),
     ('key_points', 'Key points', 'list.single_line_text_field',
      'The bullet points under the summary. One point per entry.', {}),
+    ('after_key_points', 'After the key points', 'rich_text_field',
+     'Text shown under the key points, copied from the old short description (sizes, guide links, '
+     'warnings). Keep any warning here.', {}),
     ('user_guide', 'User guide', 'article_reference',
      'The how-to guide for this product. Feeds every "user guide" button on the page.', {}),
     ('technical_data_sheet', 'Technical data sheet', 'file_reference',

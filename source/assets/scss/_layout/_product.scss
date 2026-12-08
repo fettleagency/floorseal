@@ -293,6 +293,31 @@ $product-border-desktop: #C2C2C2;
 
   // "View the user guide": full width with the arrow on the right on mobile, as wide as
   // its content from md
+  // Text after the key points, copied as it is from the old short description (sizes, guide
+  // links, warnings). Not in the designs: set like the points so it reads as part of them.
+  &__after {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 14px;
+    line-height: 20px;
+
+    @include media-breakpoint-up(lg) {
+      max-width: 580px;
+      font-size: 16px;
+      line-height: 24px;
+    }
+
+    p {
+      margin: 0;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: underline;
+    }
+  }
+
   &__guide {
     justify-content: space-between;
 

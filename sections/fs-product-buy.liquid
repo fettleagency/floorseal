@@ -12,6 +12,8 @@
     when a reviews app has filled them in.
   - Summary: product metafield custom.summary (multi-line text).
   - Points: product metafield custom.key_points (list of text).
+  - After the points: product metafield custom.after_key_points (rich text), the rest of the old
+    short description, copied as it is.
   - User guide button: product metafield custom.user_guide (article).
   - Sizes: the product's options. With one option (Size) each choice also shows that variant's
     price and its coverage (variant metafield custom.coverage).
@@ -134,6 +136,10 @@
                 </li>
               {%- endfor -%}
             </ul>
+          {%- endif -%}
+
+          {%- if product.metafields.custom.after_key_points != blank -%}
+            <div class="product-info__after">{{ product.metafields.custom.after_key_points | metafield_tag }}</div>
           {%- endif -%}
 
           {%- assign user_guide = product.metafields.custom.user_guide.value -%}
