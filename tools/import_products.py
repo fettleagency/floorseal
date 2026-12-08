@@ -45,17 +45,28 @@ each value with the text it came from, so it can be reviewed. The same file can 
 Use bullets into an intro, numbered steps and notes ("how_to_use": bullet numbers, see
 sorted_directions); the wording is the product's own and every bullet must be used once.
 
-Writing to the store, one product at a time and only as a test copy for now:
-    python3 tools/import_products.py --only "Black Spot Remover Plus" --apply    create "TEST full – …"
-    python3 tools/import_products.py --only "Black Spot Remover Plus" --delete   remove it again
-The copy has the real content, images (fetched by Shopify from the current site), video,
-data sheet, sizes and prices; SKUs are prefixed TEST- and stock is not tracked.
+Writing to the store. Each run creates the product, or updates it when its handle is already
+there, so it can be run again after a fresh export. Add --dry-run to see what would change.
+    python3 tools/import_products.py --only "Black Spot Remover Plus" --apply    the TEST copy
+    python3 tools/import_products.py --only "Black Spot Remover Plus" --delete   remove the TEST copy
+    python3 tools/import_products.py --only "Black Spot Remover Plus" --import   the real product
+    python3 tools/import_products.py --all --import --dry-run                    every live product
+The TEST copy is titled "TEST full – …", with handle test-full-… and SKUs prefixed TEST-.
+The real product has the export's title, handle (so old URLs redirect cleanly) and SKUs.
+Creating adds everything mapped, the adapted text, images (Shopify fetches the current site's,
+or see --images), the video, data sheet, sizes and prices, with stock not tracked. Updating
+refreshes the text, fields, prices, SKUs, barcodes, weights and size coverage, adds missing
+sizes and the video, and deletes nothing: anything in Shopify the source lacks is reported and
+left. Status and stock settings are only set when a product is created. A data sheet already in
+Files under the same file name is reused, not uploaded again.
 
 Images from a delivered folder (docs/image-delivery.md) in place of the current site's:
     python3 tools/import_products.py --only "Black Spot Remover Plus" --images DIR            show the plan
     python3 tools/import_products.py --only "Black Spot Remover Plus" --images DIR --apply    use them
 Each size gets its own packshot as its image; the gallery photos follow, with captions from
-captions.csv. A product the folder has nothing for keeps the current site's images.
+captions.csv. On an update the folder's images replace the product's (the old ones are detached,
+not deleted from Files). A product the folder has nothing for keeps the images it has, or, when
+created, gets the current site's.
 """
 
 import collections
@@ -65,6 +76,7 @@ import os
 import re
 import sys
 import time
+import urllib.parse
 
 from richtext import document, from_html, heading, plain
 from wp_data import DEFAULT, ROOT, load, split_sections
@@ -487,84 +499,105 @@ def wait_for_media(product_id, timeout=180):
         time.sleep(3)
 
 
-def apply_test(item, folder=None):
-    """Creates the product as a TEST copy (title "TEST full – …", handle test-full-…), with
-    everything the import maps plus its adapted text. Real content, real images (Shopify fetches
-    them from the current site), real prices; SKUs prefixed TEST- and stock not tracked."""
+IMPORTED_FIELDS = ('summary', 'key_points', 'intro_heading', 'what_it_does', 'where_to_use', 'how_to_use', 'faqs',
+                   'coverage', 'surface', 'location', 'strapline', 'quick_facts', 'technical_data_sheet', 'user_guide')
+
+STORE_PRODUCT = '''
+query($q: String!) {
+  products(first: 5, query: $q) { nodes {
+    id handle title status descriptionHtml productType seo { description }
+    media(first: 100) { nodes { id mediaContentType } }
+    variants(first: 100) { nodes { id sku price barcode selectedOptions { name value } } }
+    metafields(first: 50, namespace: "custom") { nodes { key type value
+      reference { ... on GenericFile { url } ... on Article { id } } } }
+  } }
+}'''
+
+UPDATE = '''
+mutation($product: ProductUpdateInput!, $media: [CreateMediaInput!]) {
+  productUpdate(product: $product, media: $media) { product { id } userErrors { field message } }
+}'''
+
+CREATE = '''
+mutation($product: ProductCreateInput!, $media: [CreateMediaInput!]) {
+  productCreate(product: $product, media: $media) {
+    product { id variants(first: 1) { nodes { id } } }
+    userErrors { field message }
+  }
+}'''
+
+DETACH = '''
+mutation($files: [FileUpdateInput!]!) { fileUpdate(files: $files) { userErrors { field message } } }'''
+
+REORDER = '''
+mutation($id: ID!, $moves: [MoveInput!]!) {
+  productReorderMedia(id: $id, moves: $moves) { job { id } userErrors: mediaUserErrors { field message } }
+}'''
+
+SIZES_UPDATE = '''
+mutation($id: ID!, $variants: [ProductVariantsBulkInput!]!) {
+  productVariantsBulkUpdate(productId: $id, variants: $variants) { userErrors { field message } }
+}'''
+
+SIZES_CREATE = '''
+mutation($id: ID!, $variants: [ProductVariantsBulkInput!]!, $strategy: ProductVariantsBulkCreateStrategy) {
+  productVariantsBulkCreate(productId: $id, variants: $variants, strategy: $strategy) { userErrors { field message } }
+}'''
+
+
+def names(item, test):
+    """Title, handle and a SKU function: the real ones, or the TEST copy's."""
+    if test:
+        return TEST_TITLE % item['title'], TEST_HANDLE % item['handle'], lambda sku: 'TEST-' + sku if sku else ''
+    return item['title'], item['handle'], lambda sku: sku
+
+
+def in_store(handle):
+    """The product with this handle as Shopify has it, or None."""
     from shopify_admin import graphql
+    nodes = graphql(STORE_PRODUCT, {'q': 'handle:%s' % handle})['products']['nodes']
+    return next((node for node in nodes if node['handle'] == handle), None)
+
+
+def file_name(url):
+    """The file name in a URL, without the _<uuid> Shopify adds when a name is already taken."""
+    name = os.path.basename(urllib.parse.urlparse(url or '').path)
+    return re.sub(r'_[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}(?=\.[^.]+$)', '', name)
+
+
+def data_sheet(url, dry_run):
+    """The Files id for a data sheet: the one already in Files with the same file name, else a
+    new upload. A dry run returns the existing id or 'new', and uploads nothing."""
+    from shopify_admin import graphql
+    name = file_name(url)
+    nodes = graphql('query($q: String!) { files(first: 10, query: $q) { nodes { id ... on GenericFile { url } } } }',
+                    {'q': 'filename:%s*' % os.path.splitext(name)[0]})['files']['nodes']
+    found = next((node['id'] for node in nodes if file_name(node.get('url')) == name), None)
+    if found or dry_run:
+        return found or 'new'
     from shopify_files import upload_from_url
-    from shopify_publish import publish
+    print('  uploading the data sheet %s' % name)
+    return upload_from_url(url)
 
-    if test_copy(item):
-        sys.exit('The test copy of "%s" already exists. Use --delete to remove it first.' % item['title'])
 
-    adapted = adapted_for(item['handle'])
-    fields = dict(item['fields'])
-    if adapted.get('strapline'):
-        fields['strapline'] = ('single_line_text_field', adapted['strapline'])
-    if adapted.get('quick_facts'):
-        fields['quick_facts'] = ('list.single_line_text_field', json.dumps(adapted['quick_facts'], ensure_ascii=False))
-    if item['technical_data_sheet']:
-        print('Uploading the technical data sheet…')
-        fields['technical_data_sheet'] = ('file_reference', upload_from_url(item['technical_data_sheet']))
-    guide = user_guide(item['title'])
-    if guide:
-        fields['user_guide'] = ('article_reference', guide)
-    else:
-        print('No guide "How to use %s" in the store yet, so no user guide button.' % item['title'])
+def same_value(kind, a, b):
+    if kind.startswith('list.') or kind == 'rich_text_field':
+        try:
+            return json.loads(a or 'null') == json.loads(b or 'null')
+        except ValueError:
+            pass
+    return (a or '').strip() == (b or '').strip()
 
-    plan = image_plan(item, folder) if folder else []
-    if plan:
-        from shopify_files import stage
-        print('Uploading %d images from the folder…' % len(plan))
-        media = [{'originalSource': stage(path), 'alt': alt, 'mediaContentType': 'IMAGE'} for path, alt, _ in plan]
-    else:
-        if folder:
-            print('Nothing in the image folder for this product, so the current site\'s images are used.')
-        media = [{'originalSource': image['url'], 'alt': image['alt'], 'mediaContentType': 'IMAGE'} for image in item['images']]
-    if item['video']:
-        media.append({'originalSource': item['video'], 'alt': '%s video' % item['title'], 'mediaContentType': 'EXTERNAL_VIDEO'})
 
-    product = {
-        'title': TEST_TITLE % item['title'],
-        'handle': TEST_HANDLE % item['handle'],
-        'descriptionHtml': item['description'],
-        'status': 'ACTIVE',
-        'vendor': 'Floorseal',
-        'productType': item['type'],
-        'metafields': [{'namespace': 'custom', 'key': key, 'type': kind, 'value': value}
-                       for key, (kind, value) in fields.items()],
-    }
-    if item['seo_description']:
-        product['seo'] = {'description': item['seo_description']}
-    named = [size for size in item['sizes'] if size['name']]
-    if named:
-        product['productOptions'] = [{'name': 'Size', 'values': [{'name': size['name']} for size in named]}]
-
-    created = graphql('''
-        mutation($product: ProductCreateInput!, $media: [CreateMediaInput!]) {
-          productCreate(product: $product, media: $media) {
-            product { id handle variants(first: 1) { nodes { id } } }
-            userErrors { field message }
-          }
-        }''', {'product': product, 'media': media})['productCreate']
-    if created['userErrors']:
-        sys.exit('productCreate failed: ' + json.dumps(created['userErrors'], indent=2))
-    product_id = created['product']['id']
-    print('Created /products/%s' % created['product']['handle'])
-
+def size_rows(item, sku_for, adapted, packshot_media, existing):
+    """Variant rows for each size, split into new sizes and sizes already in the store (matched
+    on the size name). New sizes have stock untracked; existing ones keep their stock settings."""
     coverage = adapted.get('size_coverage') or {}
-    packshot_media = {}
-    if plan:
-        nodes = [node for node in wait_for_media(product_id) if node['mediaContentType'] == 'IMAGE']
-        packshot_media = {sku: node['id'] for (_, _, sku), node in zip(plan, nodes) if sku and node['status'] == 'READY'}
-    rows = []
+    creates, updates = [], []
     for size in item['sizes']:
-        row = {'price': size['price'] or '0.00', 'inventoryItem': {'tracked': False}}
-        if size['name']:
-            row['optionValues'] = [{'optionName': 'Size', 'name': size['name']}]
+        row = {'price': size['price'] or '0.00', 'inventoryItem': {}}
         if size['sku']:
-            row['inventoryItem']['sku'] = 'TEST-' + size['sku']
+            row['inventoryItem']['sku'] = sku_for(size['sku'])
         if size['weight_kg']:
             row['inventoryItem']['measurement'] = {'weight': {'value': float(size['weight_kg']), 'unit': 'KILOGRAMS'}}
         if size['barcode']:
@@ -574,53 +607,209 @@ def apply_test(item, folder=None):
         if coverage.get(size['name']):
             row['metafields'] = [{'namespace': 'custom', 'key': 'coverage', 'type': 'single_line_text_field',
                                   'value': coverage[size['name']]}]
-        rows.append(row)
-    if named:
-        result = graphql('''
-            mutation($id: ID!, $variants: [ProductVariantsBulkInput!]!) {
-              productVariantsBulkCreate(productId: $id, variants: $variants, strategy: REMOVE_STANDALONE_VARIANT) {
-                productVariants { title price }
-                userErrors { field message }
-              }
-            }''', {'id': product_id, 'variants': rows})['productVariantsBulkCreate']
-    else:
-        rows[0]['id'] = created['product']['variants']['nodes'][0]['id']
-        result = graphql('''
-            mutation($id: ID!, $variants: [ProductVariantsBulkInput!]!) {
-              productVariantsBulkUpdate(productId: $id, variants: $variants) {
-                productVariants { title price }
-                userErrors { field message }
-              }
-            }''', {'id': product_id, 'variants': rows})['productVariantsBulkUpdate']
+        variant = existing.get(size['name'] or '')
+        if variant:
+            row['id'] = variant['id']
+            updates.append(row)
+        else:
+            row['inventoryItem']['tracked'] = False
+            if size['name']:
+                row['optionValues'] = [{'optionName': 'Size', 'name': size['name']}]
+            creates.append(row)
+    return creates, updates
+
+
+def check(result, what):
     if result['userErrors']:
-        sys.exit('Sizes failed: ' + json.dumps(result['userErrors'], indent=2))
-    for variant in result['productVariants']:
-        print('  size: %-14s £%s' % (variant['title'], variant['price']))
-    print('Published to the Online Store.' if publish([product_id]) else 'Not published: see above.')
+        sys.exit('%s failed: %s' % (what, json.dumps(result['userErrors'], indent=2)))
+    return result
+
+
+def write_product(item, folder=None, test=False, dry_run=False):
+    """Creates the product, or updates it when its handle is already in the store.
+
+    Creating: everything the import maps, its adapted text, its images and its sizes (stock not
+    tracked; the status the source has, or active for the TEST copy).
+    Updating: the text, fields, prices, SKUs, barcodes, weights and size coverage are refreshed
+    from the export; sizes the store lacks are added; the video is added if missing. Nothing is
+    deleted: a size or field in Shopify that the source doesn't have is reported and left. The
+    images are replaced only when an image folder is given and has something for the product
+    (the old ones are detached from the product, not deleted from Files). Status and stock
+    settings are never changed on an update.
+    dry_run: read the store and print what would change, write nothing.
+    test: the TEST copy (title "TEST full – …", handle test-full-…, SKUs TEST-…)."""
+    from shopify_admin import graphql
+    from shopify_publish import publish
+
+    title, handle, sku_for = names(item, test)
+    store = in_store(handle)
+    adapted = adapted_for(item['handle'])
+    plan = image_plan(item, folder) if folder else []
+    print('%s %s  (/products/%s)%s' % ('UPDATE' if store else 'CREATE', title, handle, '  [dry run]' if dry_run else ''))
+
+    # Fields
+    fields = dict(item['fields'])
+    if adapted.get('strapline'):
+        fields['strapline'] = ('single_line_text_field', adapted['strapline'])
+    if adapted.get('quick_facts'):
+        fields['quick_facts'] = ('list.single_line_text_field', json.dumps(adapted['quick_facts'], ensure_ascii=False))
+    current = {node['key']: node for node in (store['metafields']['nodes'] if store else [])}
+    if item['technical_data_sheet']:
+        now = current.get('technical_data_sheet')
+        if now and file_name((now.get('reference') or {}).get('url')) == file_name(item['technical_data_sheet']):
+            fields['technical_data_sheet'] = ('file_reference', now['value'])
+        else:
+            fields['technical_data_sheet'] = ('file_reference', data_sheet(item['technical_data_sheet'], dry_run))
+    guide = user_guide(item['title'])
+    if guide:
+        fields['user_guide'] = ('article_reference', guide)
+
+    changed = [key for key, (kind, value) in fields.items()
+               if key not in current or not same_value(kind, current[key]['value'], value)]
+    metafields = [{'namespace': 'custom', 'key': key, 'type': kind, 'value': value}
+                  for key, (kind, value) in fields.items() if key in changed]
+    product = {'title': title, 'descriptionHtml': item['description'], 'vendor': 'Floorseal',
+               'productType': item['type'], 'metafields': metafields}
+    if item['seo_description']:
+        product['seo'] = {'description': item['seo_description']}
+
+    # Media
+    media = []
+    if plan:
+        media = [{'path': path, 'alt': alt, 'mediaContentType': 'IMAGE'} for path, alt, _ in plan]
+    elif not store:
+        media = [{'originalSource': image['url'], 'alt': image['alt'], 'mediaContentType': 'IMAGE'} for image in item['images']]
+    has_video = bool(store) and any(node['mediaContentType'] == 'EXTERNAL_VIDEO' for node in store['media']['nodes'])
+    if item['video'] and not has_video:
+        media.append({'originalSource': item['video'], 'alt': '%s video' % item['title'], 'mediaContentType': 'EXTERNAL_VIDEO'})
+
+    # Sizes in the store, by size name ('' for a product sold in one size)
+    existing = {}
+    for variant in (store['variants']['nodes'] if store else []):
+        value = next((option['value'] for option in variant['selectedOptions'] if option['name'] == 'Size'), '')
+        existing[value] = variant
+    if store and not any(size['name'] for size in item['sizes']) and len(existing) == 1:
+        existing = {'': next(iter(existing.values()))}
+
+    # What will happen
+    if store:
+        text = []
+        if store['title'] != title:
+            text.append('title')
+        if re.sub(r'\s+', ' ', store['descriptionHtml'] or '').strip() != re.sub(r'\s+', ' ', item['description'] or '').strip():
+            text.append('description')
+        if (store['productType'] or '') != item['type']:
+            text.append('type')
+        if ((store['seo'] or {}).get('description') or '') != (item['seo_description'] or ''):
+            text.append('search description')
+        print('  text: %s' % ('%s changed' % ', '.join(text) if text else 'unchanged'))
+        prices = ['%s £%s → £%s' % (size['name'] or 'one size', existing[size['name'] or '']['price'], size['price'])
+                  for size in item['sizes'] if (size['name'] or '') in existing
+                  and float(existing[size['name'] or '']['price']) != float(size['price'] or 0)]
+        print('  prices: %s' % ('; '.join(prices) if prices else 'unchanged'))
+        new_sizes = [size['name'] for size in item['sizes'] if (size['name'] or '') not in existing]
+        if new_sizes:
+            print('  sizes to add: %s' % ', '.join(new_sizes))
+        wanted = {size['name'] or '' for size in item['sizes']}
+        extra = sorted(name or 'one size' for name in existing if name not in wanted)
+        if extra:
+            print('  sizes in Shopify but not in the source, left as they are: %s' % ', '.join(extra))
+        left = sorted(key for key in current if key in IMPORTED_FIELDS and key not in fields)
+        if left:
+            print('  fields in Shopify but empty in the source, left as they are: %s' % ', '.join(left))
+    print('  fields: %s' % ('%s %s' % (', '.join(changed), 'to update' if store else '') if changed else 'unchanged'))
+    if 'user_guide' not in fields and 'user_guide' not in current:
+        print('  no guide "How to use %s" in the store yet, so no user guide button' % item['title'])
+    if plan:
+        print('  images: %d from the folder%s' % (len(plan), ', replacing the current ones' if store else ''))
+    elif not store:
+        print('  images: %d from the current site%s' % (len(item['images']), ' (nothing in the folder)' if folder else ''))
+    if item['video'] and not has_video:
+        print('  video: added')
+    if dry_run:
+        return
+
+    # Write
+    if plan:
+        from shopify_files import stage
+        print('  uploading %d images…' % len(plan))
+        for entry in media:
+            if 'path' in entry:
+                entry['originalSource'] = stage(entry.pop('path'))
+    if store:
+        product_id = store['id']
+        old = [node['id'] for node in store['media']['nodes'] if node['mediaContentType'] == 'IMAGE']
+        if plan and old:
+            check(graphql(DETACH, {'files': [{'id': media_id, 'referencesToRemove': [product_id]} for media_id in old]})['fileUpdate'],
+                  'Detaching the old images')
+        product['id'] = product_id
+        check(graphql(UPDATE, {'product': product, 'media': media or None})['productUpdate'], 'productUpdate')
+    else:
+        product['handle'] = handle
+        product['status'] = 'ACTIVE' if test else item['status']
+        named = [size for size in item['sizes'] if size['name']]
+        if named:
+            product['productOptions'] = [{'name': 'Size', 'values': [{'name': size['name']} for size in named]}]
+        created = check(graphql(CREATE, {'product': product, 'media': media})['productCreate'], 'productCreate')
+        product_id = created['product']['id']
+        if not named:
+            # A product sold in one size: Shopify made its one variant, which takes the size's details
+            existing = {'': created['product']['variants']['nodes'][0]}
+
+    packshot_media = {}
+    if plan:
+        all_media = wait_for_media(product_id)
+        nodes = [node for node in all_media if node['mediaContentType'] == 'IMAGE']
+        packshot_media = {sku: node['id'] for (_, _, sku), node in zip(plan, nodes) if sku and node['status'] == 'READY'}
+        # New images are added after the video; the first image must lead (it is the card image)
+        videos = [node['id'] for node in all_media if node['mediaContentType'] != 'IMAGE']
+        if videos and all_media[-len(videos):] != [node for node in all_media if node['id'] in videos]:
+            moves = [{'id': media_id, 'newPosition': str(len(all_media) - len(videos) + i)} for i, media_id in enumerate(videos)]
+            check(graphql(REORDER, {'id': product_id, 'moves': moves})['productReorderMedia'], 'Moving the video last')
+    creates, updates = size_rows(item, sku_for, adapted, packshot_media, existing)
+    if updates:
+        check(graphql(SIZES_UPDATE, {'id': product_id, 'variants': updates})['productVariantsBulkUpdate'], 'Updating sizes')
+    if creates:
+        # A new product with sizes replaces the placeholder variant Shopify made with it
+        strategy = 'REMOVE_STANDALONE_VARIANT' if not store else None
+        check(graphql(SIZES_CREATE, {'id': product_id, 'variants': creates, 'strategy': strategy})['productVariantsBulkCreate'],
+              'Adding sizes')
+    print('  done' if publish([product_id]) else '  done, but not published: see above')
 
 
 def main():
-    if '--apply' in sys.argv or '--delete' in sys.argv:
-        only = argument('--only')
-        if not only:
-            sys.exit('--apply and --delete work on one product for now: add --only "<title>".')
+    writing = [flag for flag in ('--apply', '--import', '--delete') if flag in sys.argv]
+    if len(writing) > 1:
+        sys.exit('Use one of --apply, --import and --delete at a time.')
+    if writing:
+        flag = writing[0]
         site = load(argument('--export') or DEFAULT)
-        post = site.product(only)
-        if not post:
-            sys.exit('No product called "%s" in the export.' % only)
-        item = map_product(site, post, surface_rows())
-        if '--delete' in sys.argv:
+        surfaces = surface_rows()
+        if flag == '--import' and '--all' in sys.argv:
+            wanted = ('publish', 'draft') if '--include-drafts' in sys.argv else ('publish',)
+            posts = sorted((post for post in site.of_type('product') if post['post_status'] in wanted),
+                           key=lambda post: post['post_title'].lower())
+        else:
+            only = argument('--only')
+            if not only:
+                sys.exit('%s needs --only "<title>"%s.' % (flag, ' or --all' if flag == '--import' else ''))
+            try:
+                posts = [site.product(only)]
+            except KeyError:
+                sys.exit('No product called "%s" in the export.' % only)
+        if flag == '--delete':
             from shopify_admin import graphql
+            item = map_product(site, posts[0], surfaces)
             for node in test_copy(item):
                 errors = graphql('mutation($id: ID!) { productDelete(input: {id: $id}) { userErrors { message } } }',
                                  {'id': node['id']})['productDelete']['userErrors']
                 print('Deleted %s' % node['title'] if not errors else 'FAILED: %s' % errors)
             return
-        show(item)
-        if argument('--images'):
-            show_image_plan(item, image_plan(item, argument('--images')))
-        print()
-        apply_test(item, argument('--images'))
+        for number, post in enumerate(posts, 1):
+            if len(posts) > 1:
+                print('\n[%d/%d]' % (number, len(posts)), end=' ')
+            write_product(map_product(site, post, surfaces), argument('--images'),
+                          test=flag == '--apply', dry_run='--dry-run' in sys.argv)
         return
 
     site = load(argument('--export') or DEFAULT)
