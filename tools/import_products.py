@@ -50,6 +50,12 @@ Writing to the store, one product at a time and only as a test copy for now:
     python3 tools/import_products.py --only "Black Spot Remover Plus" --delete   remove it again
 The copy has the real content, images (fetched by Shopify from the current site), video,
 data sheet, sizes and prices; SKUs are prefixed TEST- and stock is not tracked.
+
+Images from a delivered folder (docs/image-delivery.md) in place of the current site's:
+    python3 tools/import_products.py --only "Black Spot Remover Plus" --images DIR            show the plan
+    python3 tools/import_products.py --only "Black Spot Remover Plus" --images DIR --apply    use them
+Each size gets its own packshot as its image; the gallery photos follow, with captions from
+captions.csv. A product the folder has nothing for keeps the current site's images.
 """
 
 import collections
@@ -58,6 +64,7 @@ import json
 import os
 import re
 import sys
+import time
 
 from richtext import document, from_html, heading, plain
 from wp_data import DEFAULT, ROOT, load, split_sections
@@ -446,7 +453,41 @@ def user_guide(title):
     return next((node['id'] for node in nodes if node['title'].lower() == wanted.lower()), None)
 
 
-def apply_test(item):
+def image_plan(item, folder):
+    """The product's images from a delivered folder, each (path, alt, sku or None), or []."""
+    from images import Delivery, media_for
+    return media_for(Delivery(folder), item['title'], item['sizes'], is_sample)
+
+
+def show_image_plan(item, plan):
+    if not plan:
+        print('images: nothing in the folder for this product, so the current site\'s are used')
+        return
+    print('images from the folder, in page order:')
+    for path, alt, sku in plan:
+        print('  %-48s %-14s %s' % (os.path.basename(path), ('size ' + sku) if sku else 'gallery', alt))
+    missing = [size['name'] or 'the one size' for size in item['sizes']
+               if size['sku'] not in {sku for _, _, sku in plan}]
+    if missing:
+        print('  no packshot for: %s' % ', '.join(missing))
+
+
+def wait_for_media(product_id, timeout=180):
+    """The product's media ids in order, once Shopify has processed them all."""
+    from shopify_admin import graphql
+    deadline = time.time() + timeout
+    while True:
+        nodes = graphql('query($id: ID!) { product(id: $id) { media(first: 100) { nodes { id status mediaContentType } } } }',
+                        {'id': product_id})['product']['media']['nodes']
+        if all(node['status'] in ('READY', 'FAILED') for node in nodes) or time.time() > deadline:
+            failed = [node['id'] for node in nodes if node['status'] == 'FAILED']
+            if failed:
+                print('Shopify could not process %d image%s.' % (len(failed), '' if len(failed) == 1 else 's'))
+            return nodes
+        time.sleep(3)
+
+
+def apply_test(item, folder=None):
     """Creates the product as a TEST copy (title "TEST full – …", handle test-full-…), with
     everything the import maps plus its adapted text. Real content, real images (Shopify fetches
     them from the current site), real prices; SKUs prefixed TEST- and stock not tracked."""
@@ -472,7 +513,15 @@ def apply_test(item):
     else:
         print('No guide "How to use %s" in the store yet, so no user guide button.' % item['title'])
 
-    media = [{'originalSource': image['url'], 'alt': image['alt'], 'mediaContentType': 'IMAGE'} for image in item['images']]
+    plan = image_plan(item, folder) if folder else []
+    if plan:
+        from shopify_files import stage
+        print('Uploading %d images from the folder…' % len(plan))
+        media = [{'originalSource': stage(path), 'alt': alt, 'mediaContentType': 'IMAGE'} for path, alt, _ in plan]
+    else:
+        if folder:
+            print('Nothing in the image folder for this product, so the current site\'s images are used.')
+        media = [{'originalSource': image['url'], 'alt': image['alt'], 'mediaContentType': 'IMAGE'} for image in item['images']]
     if item['video']:
         media.append({'originalSource': item['video'], 'alt': '%s video' % item['title'], 'mediaContentType': 'EXTERNAL_VIDEO'})
 
@@ -505,6 +554,10 @@ def apply_test(item):
     print('Created /products/%s' % created['product']['handle'])
 
     coverage = adapted.get('size_coverage') or {}
+    packshot_media = {}
+    if plan:
+        nodes = [node for node in wait_for_media(product_id) if node['mediaContentType'] == 'IMAGE']
+        packshot_media = {sku: node['id'] for (_, _, sku), node in zip(plan, nodes) if sku and node['status'] == 'READY'}
     rows = []
     for size in item['sizes']:
         row = {'price': size['price'] or '0.00', 'inventoryItem': {'tracked': False}}
@@ -516,6 +569,8 @@ def apply_test(item):
             row['inventoryItem']['measurement'] = {'weight': {'value': float(size['weight_kg']), 'unit': 'KILOGRAMS'}}
         if size['barcode']:
             row['barcode'] = size['barcode']
+        if packshot_media.get(size['sku']):
+            row['mediaId'] = packshot_media[size['sku']]
         if coverage.get(size['name']):
             row['metafields'] = [{'namespace': 'custom', 'key': 'coverage', 'type': 'single_line_text_field',
                                   'value': coverage[size['name']]}]
@@ -562,8 +617,10 @@ def main():
                 print('Deleted %s' % node['title'] if not errors else 'FAILED: %s' % errors)
             return
         show(item)
+        if argument('--images'):
+            show_image_plan(item, image_plan(item, argument('--images')))
         print()
-        apply_test(item)
+        apply_test(item, argument('--images'))
         return
 
     site = load(argument('--export') or DEFAULT)
@@ -577,7 +634,10 @@ def main():
         posts = [post for post in posts if post['post_title'].lower() == only.lower()]
         if not posts:
             sys.exit('No product called "%s" in the export.' % only)
-        show(map_product(site, posts[0], surfaces))
+        item = map_product(site, posts[0], surfaces)
+        show(item)
+        if argument('--images'):
+            show_image_plan(item, image_plan(item, argument('--images')))
         return
 
     items = [map_product(site, post, surfaces) for post in posts]
