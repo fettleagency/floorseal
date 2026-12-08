@@ -22,7 +22,9 @@
     * The second filter: the tags listed in the section settings ("Cleaning, Sealing").
   - Sending the form reloads the page with the ticked boxes in the address
     (?tag=Indian+sandstone&tag=Cleaning), so a filtered list can be linked to. The script
-    reads them back; the ticked boxes and chips are drawn by collection-filters.js.
+    reads them back; the ticked boxes and chips are drawn by collection-filters.js. It also
+    reads comma-separated tags (?tag=Slate+paving,Slate+tiles), which the redirects from the
+    old blog tag pages use.
   - Without JavaScript the filters are not shown and every guide is listed, page by page.
 {%- endcomment -%}
 

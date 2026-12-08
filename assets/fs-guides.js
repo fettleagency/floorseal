@@ -54,7 +54,24 @@ async function start() {
 
   const grid = listing.querySelector('[data-guide-grid]');
   const perPage = Number(listing.dataset.perPage) || 6;
-  const applied = new URLSearchParams(window.location.search).getAll('tag');
+  // ?tag=A&tag=B, or ?tag=A,B (the old blog tag redirects: Shopify keeps one value per name
+  // when it passes a redirect's query string on, and a tag can't contain a comma)
+  const applied = new URLSearchParams(window.location.search)
+    .getAll('tag')
+    .flatMap((value) => value.split(','))
+    .map((value) => value.trim())
+    .filter(Boolean);
+
+  // Write a comma-separated address out as ?tag=A&tag=B, so the ticked boxes and chips (drawn
+  // from the address when the page has loaded, in fs-script.js) match. This runs first: both
+  // scripts are deferred and that one waits for DOMContentLoaded.
+  const params = new URLSearchParams(window.location.search);
+
+  if (params.getAll('tag').some((value) => value.includes(','))) {
+    params.delete('tag');
+    for (const tag of applied) params.append('tag', tag);
+    window.history.replaceState(window.history.state, '', `${window.location.pathname}?${params}${window.location.hash}`);
+  }
   /** @type {Guide[]} */
   let guides = [];
 
