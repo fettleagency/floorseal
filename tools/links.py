@@ -50,15 +50,16 @@ ALL_PRODUCTS = '/collections/all'
 GUIDES = '/blogs/guides'
 
 # The current site's pages (their path without slashes) and where each one goes, from "Pages" in
-# the structure document. A page Shopify doesn't have yet is still listed: tools/redirects.py
-# waits for it to exist.
+# the structure document, with the page handles the store's menus use (decided by Charlie,
+# 8 December 2026; tools/import_pages.py makes them). A page Shopify doesn't have yet is still
+# listed: tools/redirects.py waits for it to exist.
 PAGES = {
     'welcome': '/',
-    'about-us': '/pages/about-us',
+    'about-us': '/pages/about',
     'all-products': ALL_PRODUCTS,
     'basket-2': '/cart',
     'checkout': '/cart',
-    'complaints-procedure': '/pages/complaints-procedure',
+    'complaints-procedure': '/pages/complaints',
     'cookie-policy-uk': '/policies/privacy-policy',
     'delivery-charges': '/pages/delivery',
     'help-and-advice': '/pages/help-advice',
@@ -67,11 +68,11 @@ PAGES = {
     'help-and-advice/subscribe': '/',
     'help-and-advice/upload-a-photo': '/pages/upload-a-photo',
     'how-to-guides': GUIDES,
-    'late-missing-deliveries': '/pages/late-missing-deliveries',
+    'late-missing-deliveries': '/pages/late-and-missing-deliveries',
     'maintenance': '/',
     'my-account': '/account',
     'privacy-policy': '/policies/privacy-policy',
-    'refund-policy': '/policies/refund-policy',
+    'refund-policy': '/pages/returns',
     'sds-library': '/pages/request-sds',
     'shop': ALL_PRODUCTS,
     'shop/shop-by-location': ALL_PRODUCTS,

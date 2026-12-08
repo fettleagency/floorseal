@@ -223,7 +223,8 @@ def sync(rows, dry_run):
             counts['none'] += 1
             continue
         there = current.get(row['path'].lower())
-        if there and there['target'] == row['target']:
+        # Shopify keeps some characters unencoded (a comma, not %2C), so compare them decoded
+        if there and urllib.parse.unquote(there['target']) == urllib.parse.unquote(row['target']):
             row['store'] = 'in place'
             counts['same'] += 1
             continue
