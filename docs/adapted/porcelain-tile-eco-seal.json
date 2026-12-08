@@ -1,0 +1,31 @@
+{
+  "product": "Porcelain Tile Eco Seal",
+  "strapline": {
+    "value": "Matt finish porcelain sealer",
+    "from": "Intro heading: \"100% breathable matt finish porcelain sealer\""
+  },
+  "quick_facts": {
+    "value": [
+      "Coverage: ~30 m² per litre, up to 50 m² smooth",
+      "Application: Flat mop, 1 thin coat on existing tiles",
+      "Drying time: ~1 hour, cures in 24 hours"
+    ],
+    "from": [
+      "Coverage: \"Approximately 30m² per litre on most porcelains. The coverage rate can increase to up to 50m² on some smoother porcelains.\"",
+      "How to use: \"For use on existing tiles, apply in a single thin coat to both the tile and grout lines.\" and How to use: \"Apply with a microfibre flat mop, cloth or stiff sponge.\"",
+      "How to use: \"The product dries in approximately 1 hour and cures in 24 hours.\""
+    ]
+  },
+  "size_coverage": {
+    "value": {
+      "1 Litre": "covers ~30 m²",
+      "2 Litres": "covers ~60 m²",
+      "5 Litre": "covers ~150 m²"
+    },
+    "from": "Coverage: \"Approximately 30m² per litre on most porcelains.\" times the size"
+  },
+  "notes": [
+    "Size lines use the ~30 m² per litre for most porcelains and assume one thin coat on existing tiles (How to use). The up to 50m² on some smoother porcelains is kept in the coverage fact, not the size lines, so they don't overstate for most tiles. As a pre-grout sealer it is applied twice (before grouting and again 24 hours later), which roughly halves these figures.",
+    "Audit point (wipe away excess vs allow to dry) not used in any field; Application says only \"thin coat\"."
+  ]
+}

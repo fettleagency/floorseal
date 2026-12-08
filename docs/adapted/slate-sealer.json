@@ -1,0 +1,24 @@
+{
+  "product": "Slate Sealer",
+  "strapline": {
+    "value": "Satin finish sealer for slate",
+    "from": "Summary: \"…a water-based sealer which creates an attractive enhanced satin finish.\" and Intro heading: \"…this natural slate sealer\""
+  },
+  "quick_facts": {
+    "value": [
+      "Coverage: ~15 m² per litre, 2–4 thin coats",
+      "Application: Microfibre flat mop or cloth, thin coats",
+      "Recoat time: ~1 hour between coats"
+    ],
+    "from": [
+      "Coverage: \"Approximately 15m² per litre, this product should be applied in 2 thin coats on exterior surfaces and up to 4 thin coats on interior surfaces.\"",
+      "How to use: \"We recommend applying in two thin coats with a microfibre flat mop or microfibre cloths.\"",
+      "How to use: \"Allow approximately one hour between each coat.\""
+    ]
+  },
+  "notes": [
+    "Size coverage left out: the job takes 2 thin coats outside and up to 4 inside, and the 15 m² per litre is effectively per coat (the FAQ's \"40m2+ per 5 litre container\" only fits that reading). The FAQ's 5-litre figure isn't in the Coverage field and covers only one size.",
+    "Coverage fact keeps \"2–4 thin coats\" (2 exterior, up to 4 interior) rather than adding \"per coat\", which the Coverage field doesn't say outright.",
+    "Recoat time: How to use says approximately one hour; the FAQ says \"60-90 minutes apart\" for exterior coats. Floorseal may prefer the range."
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "product": "Hand Held Sprayer",
+  "strapline": {
+    "value": "750ml sprayer for water-based cleaners",
+    "from": "Summary: \"…a 750ml container & spray making head. Suitable for spraying various Floorseal water-based cleaning solutions…\""
+  },
+  "quick_facts": {
+    "value": [
+      "Application: Twist nozzle adjusts mist or spray",
+      "Capacity: 750ml",
+      "Use for: Floorseal water-based cleaners"
+    ],
+    "from": [
+      "Key points: \"Easy twist nozzle system to adjust mist/spray action\"",
+      "Key points: \"750ml capacity\"",
+      "Summary: \"Suitable for spraying various Floorseal water-based cleaning solutions…\""
+    ]
+  },
+  "notes": [
+    "No size coverage: the sizes are pack counts (x1, x3, x5), not litres.",
+    "Did not use \"Resists attack by chemicals\": elsewhere the text says only \"some\" of the stronger cleaning agents (audit points)."
+  ]
+}

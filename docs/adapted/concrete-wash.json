@@ -1,0 +1,31 @@
+{
+  "product": "Concrete Wash",
+  "strapline": {
+    "value": "Cleans and etches concrete",
+    "from": "Intro text: \"…cleans & etches concrete prior to further treatments.\""
+  },
+  "quick_facts": {
+    "value": [
+      "Coverage: ~8 m² per litre undiluted",
+      "Application: Sprayer, bucket or from the container",
+      "Dwell time: A few minutes, then rinse"
+    ],
+    "from": [
+      "Coverage: \"Approximately 8m² per litre of solution when applied undiluted.\"",
+      "How to use: \"Apply with a low-pressure sprayer, bucket or directly from the container.\"",
+      "How to use: \"Apply liberally to the surface & allow to dwell for a few minutes.\" and \"…then rinse away with liberal amounts of clean water.\""
+    ]
+  },
+  "size_coverage": {
+    "value": {
+      "1 Litre": "covers ~8 m²",
+      "5 Litre": "covers ~40 m²",
+      "20 Litre": "covers ~160 m²"
+    },
+    "from": "Coverage: \"Approximately 8m² per litre of solution when applied undiluted.\" times the size"
+  },
+  "notes": [
+    "Size lines assume undiluted use, as the Coverage field's figure does. The product can be diluted for mild contaminations/etching and repeated, so real coverage will vary; drop the size lines if you'd rather not show a full-strength figure.",
+    "Audit point (no PPE in the directions) does not affect these fields but still needs fixing in the page text."
+  ]
+}

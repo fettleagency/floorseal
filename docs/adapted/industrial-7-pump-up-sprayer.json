@@ -1,0 +1,24 @@
+{
+  "product": "Industrial 7 Pump-Up Sprayer",
+  "strapline": {
+    "value": "Pump-up sprayer for cleaners",
+    "from": "Summary: \"…a professional-quality pump-up sprayer…\" and Intro text: \"…suitable for applying all Floorseal cleaning products…\""
+  },
+  "quick_facts": {
+    "value": [
+      "Capacity: 5 L working, 7 L total tank",
+      "Use with: Cleaners and water-based sealers",
+      "Nozzles: Adjustable cone and fan spray"
+    ],
+    "from": [
+      "Intro text: \"The translucent polypropylene tank has a total capacity of 7 litres and a usable working capacity of 5 litres.\"",
+      "Intro text: \"The Industrial 7 is suitable for applying all Floorseal cleaning products…\" and \"It may also be used to apply water-based sealers & impregnators\"",
+      "Key points: \"Adjustable cone nozzle and fan spray nozzle\""
+    ]
+  },
+  "notes": [
+    "No size coverage: accessory with no sizes and no coverage.",
+    "Strapline and the 'Use with' fact say cleaners and water-based sealers only, not 'Floorseal cleaners and sealers' as the key points do, because of the audit point: several Floorseal sealers are solvent-based. The key point itself still needs correcting.",
+    "No Coverage or Application facts; all three use plain labels, so they will all show the default icon."
+  ]
+}

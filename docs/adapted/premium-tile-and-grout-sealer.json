@@ -1,0 +1,25 @@
+{
+  "product": "Premium Tile & Grout Sealer",
+  "strapline": {
+    "value": "Invisible tile & grout sealer spray",
+    "from": "Summary: \"…an invisible breathable tile & grout sealer spray\""
+  },
+  "quick_facts": {
+    "value": [
+      "Coverage: 5–25 m², up to 500 linear m of grout",
+      "Application: Aerosol spray, buff with a soft cloth",
+      "Drying time: 5–15 minutes or less, cures in 5 hours"
+    ],
+    "from": [
+      "Coverage: \"5m2 - 25m2 of surface area.\" and Coverage: \"A 500ml can will cover up to 500 linear metres\"",
+      "How to use: \"Spray once evenly over the grout line.\" and How to use: \"Buff over the grout line and associated tiles with a soft cloth after application.\"",
+      "How to use: \"The sealer will dry in 5 - 15 minutes or less, curing in 5 hours.\""
+    ]
+  },
+  "notes": [
+    "Size coverage left out: the sizes are 500ml cans and packs of cans, not litre sizes, and the area figure is a wide range (5–25 m²) depending on porosity, grout width and number of coats.",
+    "The Coverage field doesn't say the 5–25 m² is per can (only the 500 linear metres is stated per 500ml can), so the fact doesn't say \"per can\".",
+    "Drying fact leaves out the 24-hour wait for shower enclosures and fully wet areas (How to use); Floorseal may want that on the page.",
+    "Audit point (ceramic/porcelain listed as porous) not used in any field."
+  ]
+}

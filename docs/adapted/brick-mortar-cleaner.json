@@ -1,0 +1,31 @@
+{
+  "product": "Brick & Mortar Cleaner",
+  "strapline": {
+    "value": "Removes mortar, cement & lime hazing",
+    "from": "Intro heading: \"For the removal of mortar, cement & lime hazing from general brickwork\""
+  },
+  "quick_facts": {
+    "value": [
+      "Coverage: ~8 m² per litre, undiluted",
+      "Application: Low pressure sprayer or brush",
+      "Dwell time: A few minutes only"
+    ],
+    "from": [
+      "Coverage: \"Approximately 8m² per litre of solution when applied undiluted.\"",
+      "How to use: \"Apply with a low pressure sprayer or brush.\"",
+      "How to use: \"…allow to dwell for a few minutes only.\""
+    ]
+  },
+  "size_coverage": {
+    "value": {
+      "1 Litre": "covers ~8 m²",
+      "5 Litre": "covers ~40 m²",
+      "20 Litre": "covers ~160 m²"
+    },
+    "from": "Coverage: \"Approximately 8m² per litre of solution when applied undiluted.\" times the size"
+  },
+  "notes": [
+    "Size coverage assumes the product is used undiluted, as the Coverage figure states. The text allows diluting for mild contaminations (\"subject to testing\"), which would change coverage.",
+    "Audit point on limestone (\"finely finished\" vs no exception in the FAQ) not used in any field."
+  ]
+}

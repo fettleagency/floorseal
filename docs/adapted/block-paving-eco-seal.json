@@ -1,0 +1,26 @@
+{
+  "product": "Block Paving Eco Seal",
+  "strapline": {
+    "value": "Matt finish block paving sealer",
+    "from": "What it does: \"Matt finish block paving sealer\""
+  },
+  "quick_facts": {
+    "value": [
+      "Coverage: ~2 m²/L 1st coat, ~5 m²/L 2nd coat",
+      "Application: Sprayer, watering can or roller, 2 coats",
+      "Full cure: 24 hours in dry weather"
+    ],
+    "from": [
+      "Coverage: \"Approximately 2m2 per litre (1st coat). 5m2 per litre (2nd coat where required).\"",
+      "How to use: \"Apply the sealer via a sprayer, watering can or roller in 2 applications.\"",
+      "Intro text: \"…allow the product to fully cure over the next 24 hours in dry weather.\""
+    ]
+  },
+  "notes": [
+    "Size coverage left out: the Coverage rate is per coat and the job takes two coats (1st coat ~2 m² per litre, 2nd ~5 m² per litre), so a per-size figure can't be computed simply.",
+    "Coverage conflict (audit): the Coverage field says the 2nd coat is \"where required\", but the rest of the text says two coats every time. The quick fact gives both per-coat rates without saying whether the 2nd coat is optional; Floorseal to confirm.",
+    "Coverage is higher on pavers jointed with brush-in compounds (FAQ: approximately 5–8 m² per litre). Not shown in the quick fact, which uses the Coverage field's sanded-joint figures.",
+    "Drying time (\"Dries in approximately 4 hours\") not used: the audit flags that the 2nd coat goes on two hours after the 1st, before it is said to be dry. Used the 24-hour full cure instead.",
+    "Application doesn't say \"thin\" or \"liberal\" coats: the audit flags that the 1st coat is called liberal in How to use but the FAQ says two thin coats."
+  ]
+}

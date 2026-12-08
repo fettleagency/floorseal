@@ -1,0 +1,24 @@
+{
+  "product": "IK Multi 9 Professional Pump-Up Sprayer",
+  "strapline": {
+    "value": "Professional heavy-duty pump-up sprayer",
+    "from": "Summary: \"IK Multi 9 professional heavy-duty pump-up sprayer…\""
+  },
+  "quick_facts": {
+    "value": [
+      "Capacity: 6 litres working capacity",
+      "Nozzles: Adjustable cone & fan spray",
+      "Hose & lance: 1.3 m hose, 36 cm fibreglass lance"
+    ],
+    "from": [
+      "Key points: \"6-litre working capacity\"",
+      "Key points: \"Adjustable cone nozzle and fan spray nozzle\"",
+      "Key points: \"1.3-metre hose and 36cm fibreglass lance\""
+    ]
+  },
+  "notes": [
+    "No coverage and no size coverage: an accessory with no sizes listed.",
+    "Tank size left out: the text says 8-litre tank but the model name suggests 9 litres (audit point).",
+    "Strapline does not say \"for cleaners & sealers\": the Intro text limits sealers to compatible water-based ones, the key points do not (audit point)."
+  ]
+}

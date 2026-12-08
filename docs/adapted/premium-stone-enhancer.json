@@ -1,0 +1,31 @@
+{
+  "product": "Premium Stone Enhancer",
+  "strapline": {
+    "value": "Seals and deepens surface colour",
+    "from": "Key points: \"Deepens surface colour & seals in one treatment\""
+  },
+  "quick_facts": {
+    "value": [
+      "Coverage: ~30 m² per litre, one coat",
+      "Application: Brush, roller, pad, cloth or flat mop",
+      "Drying time: 2–4 hours, fully cures in 48 hours"
+    ],
+    "from": [
+      "Coverage: \"1 litre of sealer covers approximately 30m² of surface area (one coat only).\"",
+      "How to use: \"Apply once onto small sections (a few square metres at a time) using either a brush, roller, paint pad, or microfibre cloth/flat mop.\"",
+      "How to use: \"Premium Stone Enhancer dries in approximately 2 – 4 hours but does not fully cure for 48 hours.\""
+    ]
+  },
+  "size_coverage": {
+    "value": {
+      "1 Litre": "covers ~30 m²",
+      "2 Litres": "covers ~60 m²"
+    },
+    "from": "Coverage: \"1 litre of sealer covers approximately 30m² of surface area (one coat only).\" times the size"
+  },
+  "notes": [
+    "One-coat product, so the per-litre rate covers the whole job; the 100ml Sample gets no line.",
+    "Key points say \"1 litre covers 30m²+\"; the Coverage field says approximately 30m², which is what the size lines use.",
+    "Audit points (polished granite, leaving product on bricks) are not used by these fields."
+  ]
+}

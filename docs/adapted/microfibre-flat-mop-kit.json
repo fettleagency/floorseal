@@ -1,0 +1,24 @@
+{
+  "product": "Microfibre Flat Mop Kit",
+  "strapline": {
+    "value": "Clean & seal floors whilst standing",
+    "from": "Key points: \"Save your back! Clean & seal floors whilst standing\""
+  },
+  "quick_facts": {
+    "value": [
+      "Contents: 1 pad, 1 pad holder, 3-part handle",
+      "Assembly: No tools needed",
+      "Pad care: Machine washable"
+    ],
+    "from": [
+      "Intro text: \"This kit consists of 1 microfibre pad, 1 pad holder and a handle (which arrives in 3 parts).\"",
+      "Intro text: \"…easily screwed together before use - no tools are necessary!\"",
+      "Key points: \"Wash the reusable microfibre pad in your washing machine\""
+    ]
+  },
+  "notes": [
+    "No size coverage: accessory with no sizes and no Coverage text.",
+    "The text says it applies \"some of sealers\" / \"certain sealers such as Porcelain Tile Eco Seal\", not all sealers; the strapline uses the key point's own wording.",
+    "Handle is called \"metal\" only in After the key points; left out of the contents fact."
+  ]
+}

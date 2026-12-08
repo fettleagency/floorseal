@@ -1,0 +1,23 @@
+{
+  "product": "Sealer Residue Remover",
+  "strapline": {
+    "value": "Pre-cleans pavers before sealing",
+    "from": "Summary: \"Sealer Residue Remover is suitable for pre-cleaning exterior natural stone pavers or porcelain when jointing compounds have been used.\""
+  },
+  "quick_facts": {
+    "value": [
+      "Coverage: ~10 m² per litre of diluted solution",
+      "Application: 1:30 for resin film, 1:10 deep cleaning",
+      "Dwell time: 10–60 minutes, kept wet"
+    ],
+    "from": [
+      "Coverage: \"1 litre solution covers approximately 10m2 after dilution.\"",
+      "How to use: \"For resin film removal, dilute at 1:30 (one part product thirty parts water).\" and \"For deep cleaning/stripping, dilute at 1:10 (one part product ten parts water).\"",
+      "What it does: \"…works at its optimum when left to dwell for between 10 - 60 minutes.\" and How to use: \"Do not allow the product to dry out during the dwell time…\""
+    ]
+  },
+  "notes": [
+    "No size coverage: the rate is per litre of diluted solution and the dilution varies (1:30 or 1:10, adjusted on test).",
+    "Facts avoid 'stripping sealers' because of the audit point (FAQ says stone should not need re-sealing, How to use gives a dilution for stripping sealers). 'Deep cleaning' is used for the 1:10 ratio instead."
+  ]
+}

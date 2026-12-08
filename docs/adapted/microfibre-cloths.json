@@ -1,0 +1,24 @@
+{
+  "product": "Microfibre Cloths",
+  "strapline": {
+    "value": "Applies sealer and removes excess",
+    "from": "Summary: \"…ideal for the application of our topical sealers and the removal of excess impregnating sealers.\""
+  },
+  "quick_facts": {
+    "value": [
+      "Use for: Applying sealer, removing excess",
+      "Size: 40 x 40 cm",
+      "Material: 80% polyester, 20% polyamide"
+    ],
+    "from": [
+      "Intro text: \"Professional quality microfibre cloths are ideal for removing excess sealant and evenly applying our topical sealers.\"",
+      "What it does: \"40x40cms.\"",
+      "Where to use it: \"80% Polyester - 20% Polyamide Ultrasoft Microfibre.\""
+    ]
+  },
+  "notes": [
+    "No size coverage: sold as bundles of 10 or 20, not litres.",
+    "Not added as a fact but worth keeping visible: cloths soaked in sealer are unlikely to be reusable (How to use).",
+    "The size and material come from the fields labelled 'What it does' and 'Where to use it', which on this product hold Dimensions and Composition."
+  ]
+}

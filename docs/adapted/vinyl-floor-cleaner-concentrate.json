@@ -1,0 +1,21 @@
+{
+  "product": "Vinyl Floor Cleaner Concentrate",
+  "strapline": {
+    "value": "Gentle cleaner for all vinyl floors",
+    "from": "Summary: \"Vinyl Floor Cleaner Concentrate has a gentle water-based Ph neutral formula\" and Key points: \"Easily cleans dirt, grime & spills from all vinyl floors\""
+  },
+  "quick_facts": {
+    "value": [
+      "Application: 1:200 (~25ml in 5 L) for general cleaning",
+      "Use on: Karndean, Amtico, LVT & safety floors"
+    ],
+    "from": [
+      "How to use: \"For general cleaning, add a dash to your mop bucket or sprayer (approximately 25ml into 5 litres of warm water) (1:200).\"",
+      "Key points: \"Suitable for cleaning Karndean, Amtico, LVT, safety & general vinyl floors\""
+    ]
+  },
+  "notes": [
+    "No coverage fact or size coverage: the Coverage field has no figure (\"Varies depending on dilution rate.\"). The FAQ's \"approximately 200 litres of cleaning solution\" per litre is a yield, not an area, so it isn't used.",
+    "Audit point: the FAQ answers \"Will this product remove or damage existing floor polishes?\" with \"Yes\", against the key points. No field relies on the polish claim."
+  ]
+}

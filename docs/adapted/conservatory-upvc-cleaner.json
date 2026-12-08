@@ -1,0 +1,22 @@
+{
+  "product": "Conservatory & UPVC Cleaner",
+  "strapline": {
+    "value": "Cleans & degreases UPVC window frames",
+    "from": "Summary: \"…suitable for cleaning & degreasing conservatories & UPVC window frames.\""
+  },
+  "quick_facts": {
+    "value": [
+      "Application: 1:20 general, 1:4 intensive, 1:1 severe",
+      "Dwell time: A few minutes, up to 10 if grimy"
+    ],
+    "from": [
+      "How to use: \"For general cleaning, dilute at 1:20\" and How to use: \"For intensive cleaning, dilute at 1:4\" and How to use: \"Can be applied at 1:1 for severe marks.\"",
+      "How to use: \"Rinse away with clean water after a few minutes.\" and How to use: \"For really grimy surfaces, keep the product wet on the surface for up to 10 minutes\""
+    ]
+  },
+  "notes": [
+    "No coverage fact or size coverage: the Coverage field has no figure (\"Variable - dependant on the level of contamination & surface type.\").",
+    "Strapline avoids the Intro heading's \"The best\" (superlative).",
+    "Only two facts: no third time-type or spec fact beyond dilution and dwell time without repeating them; \"Removes\" could be added from the key points if Floorseal wants three."
+  ]
+}

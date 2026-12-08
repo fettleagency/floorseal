@@ -1,0 +1,23 @@
+{
+  "product": "Green Remover Concentrate",
+  "strapline": {
+    "value": "Removes green organic matter",
+    "from": "Summary: \"…suitable for removing green organic matter from roofs, tarmac driveways, walls, patios & paths.\""
+  },
+  "quick_facts": {
+    "value": [
+      "Coverage: 120–150 m² per 5 L diluted 1:5",
+      "Application: Sprayer, diluted 1:5 (1:3 if severe)",
+      "Works over: Following days & weeks"
+    ],
+    "from": [
+      "Coverage: \"5 litres of concentrate diluted into 25 litres of water produces 30 litres of solution - covers 120m² - 150m² of surface area.\" and Key points: \"5 litres diluted at 1:5 covers 120m² - 150m²\"",
+      "How to use: \"Dilute at 1:5 for light contaminations…\" and How to use: \"Dilute at 1:3 for severe contamination…\" and How to use: \"Apply to dry surfaces with a sprayer or watering can.\"",
+      "After the key points: \"Spray on & allow to take effect over following days & weeks.\""
+    ]
+  },
+  "notes": [
+    "Size coverage left out: the Coverage field's rate is per litre of diluted solution (\"Apply 1 litre of product (after dilution) to approximately 5m²\") and the dilution varies from 1:5 to 1:3, so a 5 litre container covers less at 1:3. If Floorseal wants lines based on 1:5 only, they would be 5 Litre ~120–150 m², 10 Litre ~240–300 m², 20 Litre ~480–600 m².",
+    "Works over: What it does says days/weeks/months and the FAQs say larger clumps may take 5 - 20 days; the After the key points wording was used."
+  ]
+}

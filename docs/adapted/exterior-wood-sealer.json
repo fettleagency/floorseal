@@ -1,0 +1,24 @@
+{
+  "product": "Exterior Wood Sealer",
+  "strapline": {
+    "value": "Seals and preserves exterior wood",
+    "from": "After the key points: \"Exterior Wood Sealer is perfect for sealing & preserving exterior wood…\""
+  },
+  "quick_facts": {
+    "value": [
+      "Coverage: ~5 m² per litre per coat",
+      "Application: 2 coats by brush or low-pressure sprayer",
+      "Recoat time: Ideally within 3 hours of the 1st"
+    ],
+    "from": [
+      "Coverage: \"Approximately 5m² per litre (per coat).\"",
+      "How to use: \"Apply x2 coats…\" and What it does: \"Apply via low pressure pump-up garden sprayer or brush…\"",
+      "How to use: \"Apply x2 coats, the 2nd coat ideally applied within 3 hours of the first coat.\""
+    ]
+  },
+  "notes": [
+    "No size coverage: the rate is per coat and the job is two coats. Softwoods also take more than hardwoods.",
+    "Left the roller out of Application: How to use lists a roller generally, but the FAQ says a masonry roller only \"on very porous surfaces\".",
+    "Strapline keeps to exterior wood; the FAQ's indoor use is not approved yet (audit point). Did not use \"Up to 10 years protection\"."
+  ]
+}

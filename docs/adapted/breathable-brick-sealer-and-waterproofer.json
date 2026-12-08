@@ -1,0 +1,24 @@
+{
+  "product": "Breathable Brick Sealer & Waterproofer",
+  "strapline": {
+    "value": "Breathable exterior brick sealer",
+    "from": "Intro heading: \"A breathable exterior brick sealer & waterproofer\""
+  },
+  "quick_facts": {
+    "value": [
+      "Coverage: 5 m² per litre per coat",
+      "Application: Low-pressure sprayer, roller or brush",
+      "Drying time: ~1 hour, cures over 24 hours"
+    ],
+    "from": [
+      "Coverage: \"5m2 per litre (per coat).\"",
+      "How to use: \"Apply with a low-pressure pump-up sprayer, roller, or brush.\"",
+      "How to use: \"The product dries in approximately 1 hour and cures over 24 hours.\""
+    ]
+  },
+  "notes": [
+    "No size coverage: the rate is per coat and porous brick takes a second light application (\"For highly porous surfaces, such as sandblasted brickwork, lightly reapply the sealer approximately 40 minutes after the first application.\"); dense surfaces may need only one, so the number of coats varies.",
+    "Coverage fact gives the headline 5 m² per litre per coat; the Coverage field adds that up to 10 m² per litre per coat may be possible on dense brickwork. Left out of the fact to keep it short.",
+    "Coverage field gives 5m2 without \"approximately\", so no \"~\" was added."
+  ]
+}

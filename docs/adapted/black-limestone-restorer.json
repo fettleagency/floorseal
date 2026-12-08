@@ -1,0 +1,33 @@
+{
+  "product": "Black Limestone Restorer",
+  "strapline": {
+    "value": "Seals and enhances black limestone",
+    "from": "Summary: \"…formulated to seal and enhance the colour of black limestone patios, pavers & slabs.\""
+  },
+  "quick_facts": {
+    "value": [
+      "Coverage: 30 m²+ per litre, one coat",
+      "Application: Brush, roller, cloth, mop or pad",
+      "Drying time: ~1 hour, fully cures in 48 hours"
+    ],
+    "from": [
+      "Coverage: \"1 litre of sealer covers 30m²+ of surface area in one coat only!\"",
+      "How to use: \"Apply in one single application with a brush, roller, microfibre cloth/flat mop or a paint pad.\"",
+      "How to use: \"Black Limestone Restorer dries in approximately 1 hour but does not fully cure for 48 hours.\""
+    ]
+  },
+  "size_coverage": {
+    "value": {
+      "1 Litre": "covers 30 m²+",
+      "2 Litres": "covers 60 m²+",
+      "3 Litres": "covers 90 m²+",
+      "4 Litres": "covers 120 m²+"
+    },
+    "from": "Coverage: \"1 litre of sealer covers 30m²+ of surface area in one coat only!\" times the size"
+  },
+  "notes": [
+    "Size lines keep the source's \"30m²+\" (at least 30 m², not approximately 30), so they read \"covers 30 m²+\" rather than \"covers ~30 m²\". Switch to \"~\" if you prefer the standard wording.",
+    "One-coat product, so the per-litre rate covers the whole job; the 100ml Sample gets no line.",
+    "Coverage also depends on porosity (\"The individual level of porosity of each type of surface will dictate the overall coverage.\")."
+  ]
+}

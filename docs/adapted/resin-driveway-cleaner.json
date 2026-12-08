@@ -1,0 +1,24 @@
+{
+  "product": "Resin Driveway Cleaner",
+  "strapline": {
+    "value": "Cleans resin driveways & paths",
+    "from": "Summary: \"…cleaning solution for all resin driveways & paths.\""
+  },
+  "quick_facts": {
+    "value": [
+      "Coverage: ~5 m² per litre after dilution",
+      "Application: Diluted from 1:3, sprayer or watering can",
+      "Dwell time: At least 15 minutes"
+    ],
+    "from": [
+      "Coverage: \"1 litre of product (after dilution) covers approximately 5m²\"",
+      "How to use: \"Dilute Resin Driveway Cleaner from 1:3 with clean water\" and How to use: \"Apply with a sprayer or watering can.\"",
+      "How to use: \"…allow to dwell for at least 15 minutes.\""
+    ]
+  },
+  "notes": [
+    "Size coverage left out: the rate is per litre after dilution and the dilution varies (\"from 1:3\" in How to use; 1:1 or undiluted for spot-cleaning oil in the FAQ).",
+    "Strapline avoids the Intro heading's \"The best\" (superlative).",
+    "Audit point (order of pressure washing and Green Remover pre-treatment) not used in any field."
+  ]
+}

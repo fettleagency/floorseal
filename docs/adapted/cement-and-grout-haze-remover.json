@@ -1,0 +1,33 @@
+{
+  "product": "Cement & Grout Haze Remover",
+  "strapline": {
+    "value": "Removes grout haze and cement staining",
+    "from": "Summary: \"…for the rapid removal of grout haze and cement staining.\""
+  },
+  "quick_facts": {
+    "value": [
+      "Coverage: ~8 m² per litre undiluted",
+      "Application: Mop, brush, sprayer or watering can",
+      "Dwell time: A few minutes, then rinse"
+    ],
+    "from": [
+      "Coverage: \"Approximately 8m² per litre of solution when applied undiluted.\"",
+      "How to use: \"Apply with a mop or a brush on internal surfaces.\" and \"A hand sprayer can be used when treating vertical interior surfaces.\" and \"A low-pressure pump-sprayer or plastic watering can is suitable when applying to larger exterior areas.\"",
+      "How to use: \"…rinse away with liberal amounts of clean water (within a few minutes of application).\""
+    ]
+  },
+  "size_coverage": {
+    "value": {
+      "1 Litre": "covers ~8 m²",
+      "5 Litre": "covers ~40 m²",
+      "10 Litre": "covers ~80 m²",
+      "20 Litre": "covers ~160 m²"
+    },
+    "from": "Coverage: \"Approximately 8m² per litre of solution when applied undiluted.\" times the size"
+  },
+  "notes": [
+    "Size lines assume the product is used undiluted, as the Coverage field's figure does (\"Typically applied undiluted\"). Diluting for mild haze or repeating on heavy contamination will change real coverage; drop the size lines if you'd rather not show a figure that assumes full strength.",
+    "Application lists the tools only, not a dilution, because dilution is 'subject to testing' and only for mild contaminations.",
+    "Audit points (block pavers wording, differing do-not-use lists, no PPE in the directions) are not used by any of these fields, but the do-not-use list and PPE still need fixing in the page text."
+  ]
+}

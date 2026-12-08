@@ -1,0 +1,32 @@
+{
+  "product": "Outdoor Porcelain Tile Cleaner",
+  "strapline": {
+    "value": "Cleans just laid porcelain patios",
+    "from": "Key points: \"Perfect for cleaning just laid porcelain patios of cement, mortar, & cement-based grout haze\""
+  },
+  "quick_facts": {
+    "value": [
+      "Coverage: ~5 m² per litre of product",
+      "Application: Typically neat, sprayer or watering can",
+      "Dwell time: Rinse off within a few minutes"
+    ],
+    "from": [
+      "Coverage: \"Approximately 5m² per litre of product.\"",
+      "How to use: \"Typically applied undiluted, but can be diluted for mild hazing (subject to testing).\" and How to use: \"Apply liberally with a sprayer, plastic watering can, plastic bucket or directly from the container.\"",
+      "How to use: \"Agitate with a stiff brush & rinse off thoroughly within a few minutes.\""
+    ]
+  },
+  "size_coverage": {
+    "value": {
+      "1 Litre": "covers ~5 m²",
+      "5 Litre": "covers ~25 m²",
+      "10 Litre": "covers ~50 m²",
+      "20 Litre": "covers ~100 m²"
+    },
+    "from": "Coverage: \"Approximately 5m² per litre of product.\" times the size"
+  },
+  "notes": [
+    "Size coverage uses the Coverage field's rate per litre of product. What it does and the FAQ say \"5m2 per litre and upwards\" / \"or more\", and the product is typically used neat but can be diluted for mild hazing, so actual coverage may be higher.",
+    "Audit point (interior-porcelain wording in What it does) not used in any field."
+  ]
+}

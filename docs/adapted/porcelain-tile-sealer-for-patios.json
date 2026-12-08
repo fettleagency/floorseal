@@ -1,0 +1,31 @@
+{
+  "product": "Porcelain Tile Sealer For Patios",
+  "strapline": {
+    "value": "Seals most porcelain patio tiles",
+    "from": "Summary: \"…suitable for sealing most porcelain patio tiles.\""
+  },
+  "quick_facts": {
+    "value": [
+      "Coverage: ~30 m²+ per litre",
+      "Application: One thin coat, microfibre cloth or mop",
+      "Foot traffic: Light traffic after ~2 hours if not tacky"
+    ],
+    "from": [
+      "Coverage: \"1 litre of product will cover approximately 30m2+ of surface area.\"",
+      "How to use: \"For optimal results, apply with microfibre cloths. A flat microfibre mop can be used with care.\" and How to use: \"Only apply this product in one coat.\"",
+      "How to use: \"Typically, the surface will accept light traffic after 2 hours. Do not walk on the surface if it is still tacky.\""
+    ]
+  },
+  "size_coverage": {
+    "value": {
+      "1 Litre": "covers ~30 m²+",
+      "2 Litres": "covers ~60 m²+",
+      "5 Litre": "covers ~150 m²+"
+    },
+    "from": "Coverage: \"1 litre of product will cover approximately 30m2+ of surface area.\" times the size (one coat only, How to use: \"Only apply this product in one coat.\")"
+  },
+  "notes": [
+    "The source figure is approximately 30m2+ per litre, so the size lines keep the + (a minimum). No line for the 100ml Sample.",
+    "Finish not used as a fact: one FAQ says it creates a shine, elsewhere it is a low sheen/satin and not a gloss (audit point)."
+  ]
+}

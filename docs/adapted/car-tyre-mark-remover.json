@@ -1,0 +1,30 @@
+{
+  "product": "Car Tyre Mark Remover",
+  "strapline": {
+    "value": "Removes rubber tyre marks & scuff marks",
+    "from": "Summary: \"…effortlessly removes rubber tyre marks & scuff marks…\""
+  },
+  "quick_facts": {
+    "value": [
+      "Coverage: 10–15 m² per litre",
+      "Application: Undiluted, low-pressure pump-up sprayer",
+      "Dwell time: At least 15 minutes"
+    ],
+    "from": [
+      "Coverage: \"10m² - 15m² per litre dependent on the level of soiling & porosity of the surface\"",
+      "How to use: \"Apply the product undiluted.\" and Key points: \"Easy to apply via low-pressure pump-up sprayer.\"",
+      "How to use: \"Allow the product to dwell for at least 15 minutes (or more).\""
+    ]
+  },
+  "size_coverage": {
+    "value": {
+      "10 Litre": "covers ~100–150 m²",
+      "5 Litre": "covers ~50–75 m²"
+    },
+    "from": "Coverage: \"10m² - 15m² per litre\" times the size"
+  },
+  "notes": [
+    "Size lines assume the product is applied undiluted, as How to use directs. How to use also allows 1:4 for light contamination; the Coverage field does not say which it assumes.",
+    "The Coverage field gives the range without \"approximately\"; the size lines use ~ to fit the size line format."
+  ]
+}

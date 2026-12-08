@@ -1,0 +1,21 @@
+{
+  "product": "Everyday Porcelain Tile Cleaner",
+  "strapline": {
+    "value": "Daily cleaner for interior porcelain",
+    "from": "Intro text: \"Everyday Porcelain Tile Cleaner is for daily cleaning of interior porcelain tiles.\""
+  },
+  "quick_facts": {
+    "value": [
+      "Application: Mop on, 1:20 - 1:4 with warm water",
+      "Dwell time: Up to 10 minutes on very grimy tiles"
+    ],
+    "from": [
+      "Key points: \"Mop on to clean all porcelains…\" and Key points: \"Variable dilution rate 1:20 - 1:4 with warm water\"",
+      "How to use: \"When cleaning very grimy tiles, allow to dwell on the tiles for up to 10 minutes.\""
+    ]
+  },
+  "notes": [
+    "No coverage fact and no size coverage: the Coverage field has no figure (\"Dependant on the level of contamination & surface type.\").",
+    "Strapline avoids \"deep cleaner\": the Summary calls it a daily or weekly deep cleaner but elsewhere it is the daily cleaner (audit point)."
+  ]
+}

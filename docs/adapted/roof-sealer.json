@@ -1,0 +1,23 @@
+{
+  "product": "Roof Sealer",
+  "strapline": {
+    "value": "Breathable sealer for porous roof tiles",
+    "from": "Summary: \"Floorseal Roof Sealer is a breathable roof tile sealer. Suitable for porous roof tiles…\""
+  },
+  "quick_facts": {
+    "value": [
+      "Coverage: ~5 m² per litre per coat",
+      "Application: Pump-up sprayer, roller or brush",
+      "Drying time: ~1 hour, cures over 24 hours"
+    ],
+    "from": [
+      "Coverage: \"Approximately 5m2 per litre (per coat).\"",
+      "How to use: \"Apply with a low-pressure pump-up sprayer, roller, or brush.\"",
+      "How to use: \"The product dries in approximately 1 hour and cures over 24 hours.\""
+    ]
+  },
+  "notes": [
+    "No size coverage: the rate is per coat and highly porous tiles take a second light application (\"a second light application may be required approximately 40 minutes later\"); dense ones may need only one, so the number of coats varies.",
+    "Coverage fact gives the headline ~5 m² per litre per coat; the Coverage field adds 10 m² per litre on dense surfaces (key points: 5m2 - 10m2 per litre). Left out of the fact to keep it short."
+  ]
+}

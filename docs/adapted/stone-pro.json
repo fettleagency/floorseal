@@ -1,0 +1,21 @@
+{
+  "product": "Stone Pro",
+  "strapline": {
+    "value": "Removes organic growth from headstones",
+    "from": "Intro text: \"Stone Pro is perfect for removing organic growth from headstones or other exterior stone.\""
+  },
+  "quick_facts": {
+    "value": [
+      "Application: Typically diluted 1:1, sprayer provided",
+      "Works in: A few minutes on algae & mould"
+    ],
+    "from": [
+      "How to use: \"This product is (typically) applied diluted 1:1 with clean water, using the sprayer provided.\"",
+      "FAQs: \"Not long when applied to green algae and general mould - only a few minutes.\""
+    ]
+  },
+  "notes": [
+    "No coverage fact and no size coverage: the Coverage field has no figure and the sizes list is empty. The FAQs say a 5L container diluted 1:1 would cover up to 40m2, but the Coverage field does not point there, so it was not used.",
+    "Works in is limited to algae & mould: black spot lichens may take longer and need more than one application (How to use)."
+  ]
+}

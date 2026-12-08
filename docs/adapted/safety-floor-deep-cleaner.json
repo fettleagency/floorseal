@@ -1,0 +1,21 @@
+{
+  "product": "Safety Floor Deep Cleaner",
+  "strapline": {
+    "value": "Deep cleans & degreases safety flooring",
+    "from": "Key points: \"Deep cleans & degreases resilient flooring\" and Summary: \"…deep cleaning, degreasing & general cleaning of vinyl safety flooring.\""
+  },
+  "quick_facts": {
+    "value": [
+      "Application: Mop or machine, diluted 1:50 - 1:10",
+      "Dwell time: 10–15 minutes for best results"
+    ],
+    "from": [
+      "Key points: \"Can be used in conjunction with mop & bucket systems, rotary machines & scrubber driers\" and How to use: \"For routine cleaning dilute at 1:50…\" and How to use: \"For heavy duty cleaning/stripping dilute at 1:10…\"",
+      "How to use: \"For best results allow to dwell on the surface for 10-15 minutes…\""
+    ]
+  },
+  "notes": [
+    "No coverage fact and no size coverage: the Coverage field has no figure (\"Dependant on the level of contamination & surface type.\").",
+    "The middle 1:30 rate is not named: How to use gives it for medium soiling, the FAQs for heavy contaminations (audit point)."
+  ]
+}

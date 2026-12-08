@@ -1,0 +1,29 @@
+{
+  "product": "Intensive Tile Cleaner",
+  "strapline": {
+    "value": "Deep cleans interior tiled floors",
+    "from": "Key points: \"A powerful tile cleaner for deep cleaning interior tiled floors\""
+  },
+  "quick_facts": {
+    "value": [
+      "Coverage: ~10 m² per litre of product",
+      "Application: Mop or brush, typically diluted 1:5",
+      "Dwell time: 10–15 minutes"
+    ],
+    "from": [
+      "Coverage: \"1 Litre of product covers approximately 10m2.\"",
+      "How to use: \"This product is typically diluted at 1:5 with warm water\" and How to use: \"Apply with a mop or brush.\"",
+      "How to use: \"Allow to dwell for 10-15 minutes\""
+    ]
+  },
+  "size_coverage": {
+    "value": {
+      "5 Litre": "covers ~50 m²",
+      "1 Litre": "covers ~10 m²"
+    },
+    "from": "Coverage: \"1 Litre of product covers approximately 10m2.\" times the size"
+  },
+  "notes": [
+    "Size coverage computed because the Coverage field gives a rate per litre of product as sold. It also says to adjust the dilution to the contamination and that glazed and non-porous surfaces get more than 10 m² per litre, so treat the per-size lines as a guide; Floorseal to confirm."
+  ]
+}

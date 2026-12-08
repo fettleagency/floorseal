@@ -1,0 +1,31 @@
+{
+  "product": "Premium Impregnating Sealer",
+  "strapline": {
+    "value": "Breathable stone & tile sealer",
+    "from": "Intro text: \"This stone & tile sealer is suitable for sealing internal or external natural stone…\" and Key points: \"Natural unaltered breathable finish\""
+  },
+  "quick_facts": {
+    "value": [
+      "Coverage: 20–25 m² per 5 L over 2 applications",
+      "Application: Brush, roller, paint pad or sprayer",
+      "Drying time: ~1–2 hours, cures over 24 hours"
+    ],
+    "from": [
+      "Coverage: \"As a general guide, 5 litres of product will cover 20m2-25m² when applied in 2 consecutive applications.\"",
+      "How to use: \"Apply with a brush, masonry roller, paint pad or sprayer and allow to soak into the surface.\"",
+      "How to use: \"The product dries in approximately 1-2 hours and cures over 24 hours.\""
+    ]
+  },
+  "size_coverage": {
+    "value": {
+      "1 Litre": "covers ~4–5 m²",
+      "5 Litre": "covers ~20–25 m²",
+      "20 Litre": "covers ~80–100 m²"
+    },
+    "from": "Coverage: \"As a general guide, 5 litres of product will cover 20m2-25m² when applied in 2 consecutive applications.\" scaled by the litres in each size"
+  },
+  "notes": [
+    "Size coverage uses the 5-litre whole-job figure (two applications); it agrees with the per-application rates (6 m² then 12 m² per litre gives about 20 m² per 5 L). A single application on very dense surfaces would cover more.",
+    "Did not use \"most powerful\" (Summary) or the stove/hearth claim (audit point: no heat limit stated)."
+  ]
+}

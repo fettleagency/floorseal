@@ -1,0 +1,24 @@
+{
+  "product": "IK 3.2m Extendable Telescopic Sprayer Lance",
+  "strapline": {
+    "value": "Increases spraying reach",
+    "from": "Summary: \"…designed to increase spraying reach when applying cleaning products\""
+  },
+  "quick_facts": {
+    "value": [
+      "Length: Extends to ~3.2 metres",
+      "Fits: Basic 7, Industrial 7, IK Multi 9",
+      "Build: Lightweight fibreglass, folds down"
+    ],
+    "from": [
+      "Intro text: \"The lance extends to approximately 3.2 metres\"",
+      "Key points: \"Basic 7 Pump-Up Sprayer\" and Key points: \"Industrial 7 Pump-Up Sprayer\" and Key points: \"IK Multi 9 Pump-Up Sprayer\"",
+      "Intro text: \"Its lightweight fibreglass construction helps provide greater control and precision during application. The lance folds down in sections\""
+    ]
+  },
+  "notes": [
+    "No size coverage: accessory with no sizes and no Coverage text.",
+    "Strapline follows the Summary (\"cleaning products and compatible water-based treatments\"), not the Search description, which says \"cleaning & sealing products\".",
+    "The handle says 3m but the product name and text say 3.2m."
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "product": "Roof Cleaner Rapid",
+  "strapline": {
+    "value": "Intensive cleaner for roof tiles",
+    "from": "Summary: \"Floorseal Roof Cleaner Rapid is an intensive broad-spectrum cleaning solution for natural & man-made roof tiles.\""
+  },
+  "quick_facts": {
+    "value": [
+      "Coverage: ~8 m² per litre diluted 1:1",
+      "Application: Sprayer, typically diluted 1:1",
+      "Dwell time: 15 minutes to 1 hour, kept wet"
+    ],
+    "from": [
+      "Coverage: \"Approximately 8m² per litre (when diluted 1:1).\"",
+      "How to use: \"Typically dilute the product 1:1 with clean water.\" and \"Apply with a low pressure pump-up sprayer.\"",
+      "How to use: \"A typical dwell time is from 15 minutes to 1 hour.\" and \"Keep the entire surface saturated/wet during the entire length of the dwell time.\""
+    ]
+  },
+  "notes": [
+    "No size coverage: the rate is for a 1:1 dilution, the dilution varies (undiluted on severe black spot lichen), and it is per application (\"repeat as required\"). Intro text and FAQ give 5 litres as up to 40 m² for one application at 1:1. If Floorseal wants lines, that would be 5 Litre up to ~40 m², 10 Litre ~80 m², 20 Litre ~160 m².",
+    "The Coverage field does not say whether \"per litre\" means litre of product or of diluted solution; the 5-litre FAQ figure suggests per litre of product.",
+    "Key points name \"Roof Cleaner Bio Wash\" where everywhere else says Pro Wash (audit point); not used."
+  ]
+}

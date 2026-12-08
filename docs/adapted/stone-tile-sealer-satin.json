@@ -1,0 +1,23 @@
+{
+  "product": "Stone & Tile Sealer Satin",
+  "strapline": {
+    "value": "Satin sealer for internal stone & tiles",
+    "from": "Summary: \"Stone & Tile Sealer Satin is for sealing internal porous natural stone & clay based tiles. Produces an attractive satin finish in thin coats.\""
+  },
+  "quick_facts": {
+    "value": [
+      "Coverage: ~20 m² per litre per coat",
+      "Application: Roller, paint pad or microfibre cloths",
+      "Drying time: ~1 hour, fully cures in 24 hours"
+    ],
+    "from": [
+      "Coverage: \"Approximately 20m² per litre per coat.\"",
+      "How to use: \"Apply with a masonry style roller, paint pad or microfibre cloths.\"",
+      "How to use: \"The product dries in approximately 1 hour but does not fully cure for 24 hours.\""
+    ]
+  },
+  "notes": [
+    "No size coverage: the rate is per coat and the job takes at least two (\"We recommend applying a minimum of 2 coats\"), with more thin coats optional for extra sheen.",
+    "Interior use only (\"Do not apply to exterior surfaces or wet rooms/bathrooms.\"); the strapline says 'internal' to keep that condition."
+  ]
+}

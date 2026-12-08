@@ -1,0 +1,25 @@
+{
+  "product": "Porcelain Patio Spring Clean",
+  "strapline": {
+    "value": "Removes organic staining from porcelain",
+    "from": "Summary: \"Specifically for the removal of organic staining from exterior porcelain patio tiles.\""
+  },
+  "quick_facts": {
+    "value": [
+      "Coverage: ~5 m² per litre of diluted solution",
+      "Application: Diluted 1:3, sprayer or watering can",
+      "Dwell time: At least 15 minutes, kept wet"
+    ],
+    "from": [
+      "Coverage: \"Approximately 5m² per litre. *5 litres of product diluted at 1:3 with water will produce 20 litres of cleaning fluid. This could cover up to 100m²+ of porcelain tiling.\"",
+      "How to use: \"Dilute the product 1:3 with clean water (one part product to three parts water).\" and \"Apply via a sprayer, watering can or bucket.\"",
+      "How to use: \"Allow to dwell on the tiles for a minimum of 15 minutes.\" and \"Do not allow the product to dry during the dwell time.\""
+    ]
+  },
+  "notes": [
+    "Coverage fact says 'per litre of diluted solution', as the audit point asks: 5 m² per litre only matches the field's own 100 m²+ per 5 L when read as per litre of the 1:3 mix (20 L of fluid). Floorseal may want the Coverage field reworded the same way.",
+    "No size coverage: the rate is per litre of diluted solution and the dilution varies (1:3 normally, undiluted on severe staining), and the field's 'up to 100m²+' is not one clear figure.",
+    "Dwell time gives only the minimum; how far it can be extended is disputed (How to use says up to 12 hours, FAQ says 12 hours or more).",
+    "Strapline avoids the 'best porcelain patio cleaner on the market' claim."
+  ]
+}

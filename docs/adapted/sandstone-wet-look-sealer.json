@@ -1,0 +1,24 @@
+{
+  "product": "Sandstone Wet Look Sealer",
+  "strapline": {
+    "value": "Seals sandstone with a silk wet look",
+    "from": "Key points: \"Seals all sandstone…\" and \"Produces an attractive silk wet look finish\""
+  },
+  "quick_facts": {
+    "value": [
+      "Coverage: 12 m² per litre, depending on surface",
+      "Application: 2 thin coats by roller or sprayer",
+      "Finish: Silk wet look, deepens colour"
+    ],
+    "from": [
+      "Coverage: \"12m² per litre depending on the porosity & type of surface applied to.\"",
+      "How to use: \"Apply with a medium pile masonry roller, low-pressure sprayer or brush.\" and \"The application of two thin coats produces optimal performance.\"",
+      "Key points: \"Produces an attractive silk wet look finish\" and \"Deepens surface colours, enriching the appearance of the stone\""
+    ]
+  },
+  "notes": [
+    "No size coverage: the Coverage field does not say whether 12 m² per litre is per coat or for the whole job. The FAQ says \"Around 12m² per litre. Please remember you will be applying 2 thin coats\", which suggests per coat. Floorseal to confirm; if per coat, the coverage fact should say \"per coat\".",
+    "No recoat time: How to use says a minimum of 1 hour before the second coat, the FAQ says approximately 2 hours apart. Finish was used as the third fact instead.",
+    "Audit points: solvent-based for indoor use with no ventilation advice; \"modern\" vs \"traditional\" solvent-based. The Kandla Grey claim also conflicts with the Indian Sandstone Sealer page; the strapline avoids \"all sandstone\"."
+  ]
+}

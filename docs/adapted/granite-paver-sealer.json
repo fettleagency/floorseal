@@ -1,0 +1,23 @@
+{
+  "product": "Granite Paver Sealer",
+  "strapline": {
+    "value": "Invisible sealer for granite pavers",
+    "from": "Summary: \"…an invisible penetrating sealer perfect for sealing porous natural granite pavers.\""
+  },
+  "quick_facts": {
+    "value": [
+      "Coverage: ~6 m²/L 1st coat, ~12 m²/L 2nd coat",
+      "Application: Brush, roller, paint pad or sprayer",
+      "Recoat time: ~40 minutes between coats"
+    ],
+    "from": [
+      "Coverage: \"Approximately 6m² per litre and 12m² per litre for the 2nd application.\"",
+      "How to use: \"Apply with a brush, masonry roller, paint pad or sprayer.\"",
+      "Key points: \"Apply in two consecutive coats approximately 40 minutes apart\""
+    ]
+  },
+  "notes": [
+    "Size coverage left out: the rates are per coat and the job takes two coats, and the audit flags that the Coverage field's \"A 5 litre container will cover approximately 25m²\" doesn't match its own rates (6 then 12 m² per litre gives about 20 m² per 5 litres).",
+    "Recoat time applies to general use; How to use says that as a pre-grout sealer the 2nd application can be days or weeks later, and very dense granite may only need one application."
+  ]
+}

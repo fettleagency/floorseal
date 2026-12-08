@@ -1,0 +1,24 @@
+{
+  "product": "Rust Remover For Stone",
+  "strapline": {
+    "value": "Removes rust from stone and porcelain",
+    "from": "Intro heading: \"The easy way to remove rust from stone floors, tiles & porcelain\""
+  },
+  "quick_facts": {
+    "value": [
+      "Coverage: Up to 8 m² per litre",
+      "Application: Neat to a dry surface, do not dilute",
+      "Dwell time: A few minutes for less severe marks"
+    ],
+    "from": [
+      "Coverage: \"1 litre of product will cover up to a maximum of 8m².\"",
+      "After the key points: \"…apply neat to a dry surface, agitate and rinse away within a few minutes. Keep the product wet during the dwell time (use more product). Do not dilute with water.\"",
+      "How to use: \"Less severe marking will be removed within a few minutes of dwell time.\""
+    ]
+  },
+  "notes": [
+    "Size coverage left out: the product has no sizes listed in the batch (the text says it is \"Available in a 1 litre container\"). At the Coverage rate that would be \"covers up to 8 m²\" once a size exists.",
+    "Coverage fact has no \"~\": the text says \"up to a maximum of\", not approximately.",
+    "Audit point (coloured concretes / coloured renders) not used in any field; the strapline doesn't name render or concrete."
+  ]
+}

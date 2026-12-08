@@ -1,0 +1,23 @@
+{
+  "product": "Stabilising Solution",
+  "strapline": {
+    "value": "Primer & sealer for concrete and render",
+    "from": "Summary: \"Stabilising Solution is a primer & sealer suitable for priming concrete floors & renders prior to painting.\""
+  },
+  "quick_facts": {
+    "value": [
+      "Coverage: ~10 m² per litre per coat",
+      "Application: Undiluted by brush or roller",
+      "Drying time: At least 4 hours before overpainting"
+    ],
+    "from": [
+      "Coverage: \"Approximately 10m2 per litre per coat.\"",
+      "How to use: \"Apply via brush, roller or sprayer (on very porous surfaces).\" and \"Do not dilute.\"",
+      "How to use: \"Allow at least 4 hours to dry before overpainting or further treatment.\""
+    ]
+  },
+  "notes": [
+    "No size coverage: the figures disagree. Coverage says approximately 10 m² per litre per coat, What it does says \"1 litre covers up to 8m²\" (audit point). The coverage fact uses the Coverage field's figure, per the rules.",
+    "Left the coat count out of Application: Key points and How to use say one coat, the FAQ says two coats on highly porous surfaces (audit point). Left the sprayer out because it is only for very porous surfaces."
+  ]
+}

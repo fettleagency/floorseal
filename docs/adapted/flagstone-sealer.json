@@ -1,0 +1,25 @@
+{
+  "product": "Flagstone Sealer",
+  "strapline": {
+    "value": "Seals and enriches flagstones",
+    "from": "Summary: \"…designed for sealing interior or exterior natural stone flags, invigorating & enriching the appearance…\""
+  },
+  "quick_facts": {
+    "value": [
+      "Coverage: 12 m² per litre, varies with porosity",
+      "Application: Roller, brush, flat mop or paint pad",
+      "Drying time: 1–2 hours, fully cures in ~24 hours"
+    ],
+    "from": [
+      "Coverage: \"12m² per litre depending on the porosity & type of surface applied to.\"",
+      "How to use: \"Apply with a medium pile masonry roller, brush, microfibre flat mop or paint pad.\"",
+      "FAQs: \"In normal conditions this product dries within 1-2 hours, you may then apply a 2nd coat. The sealer will fully cure in approximately 24 hours.\""
+    ]
+  },
+  "notes": [
+    "No size coverage: the job takes more than one coat (\"We recommend applying a minimum of 2 coats\"), and the page disagrees with itself on coats (How to use says dense or previously treated surfaces may only need one; elsewhere 'at least x2 thin coats'). The Coverage field also doesn't say whether 12 m² is per coat or for the job.",
+    "Coverage fact does not say \"per coat\" because the Coverage field doesn't; Floorseal should confirm whether 12 m² per litre is per coat.",
+    "Drying time is from the FAQ (1–2 hours); How to use says allow 2 hours before the second coat, which fits inside that range.",
+    "Audit point on 'non-flammable' is not used here."
+  ]
+}

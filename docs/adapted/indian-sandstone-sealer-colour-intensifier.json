@@ -1,0 +1,24 @@
+{
+  "product": "Indian Sandstone Sealer & Colour Intensifier",
+  "strapline": {
+    "value": "Seals and enhances Indian sandstone",
+    "from": "Intro text: \"…specially formulated for sealing Indian sandstone patios and pavers.\" and What it does: \"Enhances all common Indian sandstone paving with deeper colours…\""
+  },
+  "quick_facts": {
+    "value": [
+      "Coverage: ~25 m² per 5 L over 2 applications",
+      "Application: Sprayer or roller, 2 coats wet on wet",
+      "Recoat time: ~40 minutes to an hour after 1st"
+    ],
+    "from": [
+      "Coverage: \"As a general guide 5 litres of product will cover 25m2 of surface when applied in 2 consecutive applications.\"",
+      "How to use: \"Apply with a masonry style roller or low-pressure garden sprayer.\" and \"Apply a 2nd lighter coat…\" and FAQs: \"This product is to be applied 'wet on wet'…\"",
+      "What it does: \"After 40 minutes to an hour have elapsed since the first application you can now apply more product.\""
+    ]
+  },
+  "notes": [
+    "No size coverage: the product's figures disagree. The Coverage field says 5 litres cover 25 m², the FAQ says \"approximately 20m2-25m2\", and the per-application rates (8 m² then 16 m² per litre) work out at about 27 m² per 5 L. If Floorseal confirms 25 m² per 5 L, the lines would be 1 Litre ~5 m², 5 Litre ~25 m², 10 Litre ~50 m², 20 Litre ~100 m².",
+    "Coverage fact uses the Coverage field's own 5-litre figure, per the rules; see the conflict above.",
+    "Did not use \"most popular\", the 'looks like slightly damp stone' guidance, or 'apply straight after laying' (audit points). Not suitable for Kandla Grey or monotone sandstone; the strapline does not claim all sandstone."
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "product": "Natural Stone Sealer Breathe",
+  "strapline": {
+    "value": "Breathable natural stone sealer",
+    "from": "Summary: \"Floorseal Natural Stone Sealer Breathe is a breathable impregnating natural stone sealer.\""
+  },
+  "quick_facts": {
+    "value": [
+      "Coverage: 20–25 m² per 5 L over 2 applications",
+      "Application: Undiluted by roller, pad or sprayer",
+      "Drying time: ~2 hours, fully cures in 24 hours"
+    ],
+    "from": [
+      "Coverage: \"Typically, a 5 litre container will cover 20m²-25m² of surface area accounting for both applications.\"",
+      "How to use: \"Apply with a masonry style roller, paint pad or sprayer.\" and \"Do not dilute.\"",
+      "How to use: \"The product dries in approximately 2 hours but does not fully cure for 24 hours.\""
+    ]
+  },
+  "size_coverage": {
+    "value": {
+      "1 Litre": "covers ~4–5 m²",
+      "5 Litre": "covers ~20–25 m²",
+      "10 Litre": "covers ~40–50 m²",
+      "20 Litre": "covers ~80–100 m²"
+    },
+    "from": "Coverage: \"Typically, a 5 litre container will cover 20m²-25m² of surface area accounting for both applications.\" scaled by the litres in each size"
+  },
+  "notes": [
+    "Size coverage uses the 5-litre whole-job figure (both applications), which the FAQ repeats. The per-application rates (8 m² then 16 m² per litre) work out slightly higher, about 27 m² per 5 L; the stated range was kept.",
+    "Coverage depends on porosity: the FAQ ties 20–25 m² to sandstone, so denser stone will cover more.",
+    "Strapline avoids floors-only or walls wording (audit point: the FAQ says horizontal surfaces, other text says walls)."
+  ]
+}

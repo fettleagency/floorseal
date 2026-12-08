@@ -1,0 +1,21 @@
+{
+  "product": "Hard Floor Cleaner & Degreaser",
+  "strapline": {
+    "value": "Cleans and degreases hard floors",
+    "from": "Summary: \"…suitable for general cleaning & degreasing of hard floors & general work surfaces.\""
+  },
+  "quick_facts": {
+    "value": [
+      "Application: Diluted 1:20 daily, 1:4 intensive",
+      "Dwell time: A few minutes, 10 if really grimy"
+    ],
+    "from": [
+      "How to use: \"For daily cleaning, dilute at 1:20 (200ml diluted into 4 litres of warm water).\" and \"For intensive cleaning, dilute at 1:4 (1 litre diluted into 4 litres of warm water).\"",
+      "How to use: \"Rinse away with clean water after a few minutes.\" and \"For really grimy surfaces, keep the surface wet (add more product) for 10 minutes.\""
+    ]
+  },
+  "notes": [
+    "No coverage fact and no size coverage: the Coverage field has no figure (\"Dependant on the level of contamination & surface type.\").",
+    "The Intro text also says it can be used undiluted; the Application fact gives the two ratios from How to use."
+  ]
+}

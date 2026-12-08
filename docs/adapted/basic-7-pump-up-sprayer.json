@@ -1,0 +1,23 @@
+{
+  "product": "Basic 7 Pump-Up Sprayer",
+  "strapline": {
+    "value": "Entry-level 5-litre pump-up sprayer",
+    "from": "Summary: \"The Basic 7 is a quality, entry-level pump-up sprayer with a 5-litre working capacity…\""
+  },
+  "quick_facts": {
+    "value": [
+      "Application: Adjustable nozzle, fine spray to stream",
+      "Capacity: 5 L working, 7 L total tank",
+      "Use on: Patios, driveways, render, roofs"
+    ],
+    "from": [
+      "Key points: \"Adjustable spray nozzle\" and Intro text: \"…from a finer spray to a more direct stream.\"",
+      "Key points: \"5-litre usable working capacity: 7-litre total tank capacity\"",
+      "Summary: \"…to patios, driveways, render, roofs, brickwork and masonry.\""
+    ]
+  },
+  "notes": [
+    "No size coverage: accessory with no sizes and no coverage.",
+    "Left out what it suits (cleaners and sealers): Key points say \"water-based sealers\" but Intro text says \"all Floorseal cleaners and sealers\" (audit point). Floorseal to confirm before adding a 'Suits' fact."
+  ]
+}

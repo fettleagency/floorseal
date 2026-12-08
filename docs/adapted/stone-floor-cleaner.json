@@ -1,0 +1,22 @@
+{
+  "product": "Stone Floor Cleaner",
+  "strapline": {
+    "value": "Deep cleans interior natural stone",
+    "from": "Summary: \"…deep cleaning solution for deep cleaning interior natural stone.\""
+  },
+  "quick_facts": {
+    "value": [
+      "Coverage: ~10 m² per litre after dilution",
+      "Application: Diluted 1:5 in warm water, mop or brush",
+      "Dwell time: 10–15 minutes"
+    ],
+    "from": [
+      "Coverage: \"1 Litre of product covers around 10m2 after dilution.\"",
+      "How to use: \"Dilute at 1:5 with warm water\" and How to use: \"Apply with a mop or brush.\"",
+      "How to use: \"Allow to dwell for 10-15 minutes\""
+    ]
+  },
+  "notes": [
+    "Size coverage left out: \"1 Litre of product covers around 10m2 after dilution\" can be read as per litre of product or per litre of diluted solution, and the dilution varies (\"can be increased or decreased\"). Floorseal to confirm which is meant before per-size lines are shown."
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "product": "Interior Porcelain Tile Deep Cleaner",
+  "strapline": {
+    "value": "Deep cleans interior porcelain floors",
+    "from": "Key points: \"Highly effective for deep cleaning modern interior porcelain tiled floors\""
+  },
+  "quick_facts": {
+    "value": [
+      "Application: Mop or machine, typically diluted 1:3",
+      "Dwell time: 10–15 minutes, keep it wet",
+      "Use on: Interior porcelain & ceramic floor tiles"
+    ],
+    "from": [
+      "How to use: \"This product is typically diluted at 1:3 with warm water…\" and Key points: \"Apply via mop and bucket or in conjunction with rotary machines…\"",
+      "How to use: \"Allow to dwell for 10-15 minutes…\" and \"Do not allow the product to dry out during the dwell time.\"",
+      "Key points: \"Suitable for porcelain & general ceramic floor tiles\" and FAQs: \"…is suitable for interior tiles only.\""
+    ]
+  },
+  "notes": [
+    "No coverage fact and no size coverage: the Coverage field has no figure (\"Dependant on dilution rate & level of soiling encountered.\").",
+    "The text also says dilution can be adjusted to the soiling; \"typically\" is kept for that reason. Not for spray or steam mops (FAQ)."
+  ]
+}

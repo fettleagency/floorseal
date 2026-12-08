@@ -1,0 +1,22 @@
+{
+  "product": "Wood Floor Cleaner Concentrate",
+  "strapline": {
+    "value": "Gentle wood & laminate floor cleaner",
+    "from": "Summary: \"…gentle Ph neutral cleaning solution suitable for all interior hard & soft wood floors & laminates.\""
+  },
+  "quick_facts": {
+    "value": [
+      "Application: Mop, diluted ~1:200 in warm water",
+      "Drying time: Starts within minutes if not over-wet"
+    ],
+    "from": [
+      "How to use: \"For general cleaning, add approximately 25ml into 5 litres of warm water (1:200).\" and How to use: \"Can be applied with a traditional mop & bucket system or flat microfibre mop.\"",
+      "How to use: \"When cleaning with the correct amount of water/product, the floor should start to dry within minutes.\" and How to use: \"Avoid saturating/over wetting the floor.\""
+    ]
+  },
+  "notes": [
+    "No coverage fact and no size coverage: the Coverage field has no figure (\"Variable, depending on dilution rate, contamination & substrate.\").",
+    "Application gives only the general 1:200 rate: the stronger 1:50 is for lacquered, varnished or laminate floors only and oiled or waxed floors must stay at 1:200 (audit point on the \"do not exceed\" wording).",
+    "\"Safe for children & pets\" not used: the key point drops the \"when dry\" condition (audit point)."
+  ]
+}

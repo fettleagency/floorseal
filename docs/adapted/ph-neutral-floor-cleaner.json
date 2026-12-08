@@ -1,0 +1,24 @@
+{
+  "product": "Ph Neutral Floor Cleaner",
+  "strapline": {
+    "value": "pH neutral cleaner for hard surfaces",
+    "from": "Search description: \"Ph Neutral Floor Cleaner is a neutral cleaner for hard surfaces.\" and Summary: \"…suitable for daily cleaning of almost any hard surface.\""
+  },
+  "quick_facts": {
+    "value": [
+      "Application: ~3–4 capfuls in 4 litres of warm water",
+      "Dwell time: 5–10 minutes, then agitate",
+      "Use on: Natural stone, tiles, vinyl & wood"
+    ],
+    "from": [
+      "How to use: \"Add approximately 3-4 capfuls into 4 litres of warm water.\"",
+      "How to use: \"Allow to dwell for 5-10 minutes and agitate to obtain the best results.\"",
+      "Key points: \"Use on natural stone, ceramic tiles, porcelain, glass, wood, concrete & granite worktops\" and \"Safe for use on vinyl flooring such as Amtico, Karndean…\""
+    ]
+  },
+  "notes": [
+    "No coverage fact and no size coverage: the Coverage field has no figure.",
+    "Strapline is our wording, so it uses \"pH\"; the product's own text (and name) says \"Ph\", which is copied as is and flagged in the audit.",
+    "Intro text says \"a few capfuls\" into 4 or 5 litres; How to use's 3-4 capfuls into 4 litres was used. Did not use the children and pets claim (audit point: the FAQ drops \"when dry\")."
+  ]
+}

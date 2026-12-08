@@ -1,0 +1,22 @@
+{
+  "product": "Cleaner Additive",
+  "strapline": {
+    "value": "Foaming & thickening agent",
+    "from": "Intro heading: \"Foaming & thickening agent to boost cleaning power\""
+  },
+  "quick_facts": {
+    "value": [
+      "Application: Diluted into the main cleaning product",
+      "Good for: Walls, roofs & lintels"
+    ],
+    "from": [
+      "What it does: \"Floorseal Cleaner Additive should be diluted into the main cleaning product in small amounts\"",
+      "Key points: \"Helps cleaners to cling to walls, roofs & lintels\""
+    ]
+  },
+  "notes": [
+    "No coverage fact or size coverage: the Coverage field has no figure (\"As per the coverage rate of the product this fluid is used in conjunction with.\").",
+    "Dose left out of Application: the audit flags 50ml–200ml per litre (Key points, What it does) against 50ml–200ml per 5 litres (How to use, FAQ), a fivefold difference. Floorseal to confirm before a dose is shown.",
+    "No \"Use with\" fact: the lists of compatible products disagree (audit) – Roof Cleaner Rapid only in Key points, Block Paving Intensive Cleaner only in the FAQ."
+  ]
+}

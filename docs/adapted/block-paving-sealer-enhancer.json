@@ -1,0 +1,25 @@
+{
+  "product": "Block Paving Sealer & Enhancer",
+  "strapline": {
+    "value": "Seals and enhances block paving",
+    "from": "Summary: \"Apply to old or new block pavers to seal blocks & solidify sanded joints. This wet look block paving sealer enhances colours…\""
+  },
+  "quick_facts": {
+    "value": [
+      "Coverage: 3 m² per litre 1st coat, 4 m² 2nd coat",
+      "Application: Sprayer or short pile roller",
+      "Drying time: ~2 hours, fully cures in 24 hours"
+    ],
+    "from": [
+      "Coverage: \"3m² per litre for 1st coat. 4m² per litre for 2nd coat.\"",
+      "How to use: \"Apply via a low pressure pump-up sprayer or short pile roller.\"",
+      "How to use: \"The product dries in approximately 2 hours and fully cures after 24 hours.\""
+    ]
+  },
+  "notes": [
+    "No size coverage: the rate is per coat and the job is a minimum of two coats (older or previously sealed blocks may need one), so it cannot be multiplied by the size. FAQ also gives 5 litres as 7.5–10 m² on sanded joints.",
+    "Coverage fact leaves out that coverage is \"significantly higher\" on pavers with solid non-sanded joints (length).",
+    "Left out the coat count and recoat time: How to use says the 2nd coat about 2 hours later \"(if required)\", the FAQ says a minimum of 2 coats about one hour apart (audit point).",
+    "Did not use 'non-flammable' or 'low odour' (audit point: solvent-based, to be checked against the SDS)."
+  ]
+}

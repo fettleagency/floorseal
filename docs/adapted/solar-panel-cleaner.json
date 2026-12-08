@@ -1,0 +1,21 @@
+{
+  "product": "Solar Panel Cleaner",
+  "strapline": {
+    "value": "Cleans & degreases solar panels",
+    "from": "Summary: \"…suitable for cleaning & degreasing solar panels\""
+  },
+  "quick_facts": {
+    "value": [
+      "Application: Diluted 1:20–1:10; pole, sprayer or hand",
+      "Dwell time: A few minutes, then rinse; don't let dry"
+    ],
+    "from": [
+      "How to use: \"General cleaning - dilute at 1:20…\" and How to use: \"Intensive cleaning - dilute at 1:10…\" and Key points: \"Apply via water-fed pole systems, sprayers, light pressure washing, or by hand/sponge\"",
+      "How to use: \"Always rinse away with clean water after a few minutes.\" and How to use: \"…do not allow the solution to dry on the surface.\""
+    ]
+  },
+  "notes": [
+    "No coverage fact and no size coverage: the Coverage field has no figure (\"Dependent on the level of contamination & dilution.\").",
+    "Also worth keeping near the dwell time: only apply when the panels are cool, not in direct sunlight (How to use)."
+  ]
+}

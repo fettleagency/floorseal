@@ -1,0 +1,24 @@
+{
+  "product": "Render & Masonry Sealer",
+  "strapline": {
+    "value": "Seals porous render and masonry",
+    "from": "Summary: \"…suitable for sealing porous render & masonry\""
+  },
+  "quick_facts": {
+    "value": [
+      "Coverage: 5 m² per litre per coat",
+      "Application: Low-pressure sprayer, roller or brush",
+      "Drying time: ~1 hour, cures over 24 hours"
+    ],
+    "from": [
+      "Coverage: \"5m2 per litre (per coat).\"",
+      "How to use: \"Apply with a low-pressure pump-up sprayer, roller, or brush.\"",
+      "How to use: \"The product dries in approximately 1 hour and cures over 24 hours.\""
+    ]
+  },
+  "notes": [
+    "No size coverage: the rate is per coat, and the number of coats is disputed. What it does says always two applications; How to use says a second only on highly porous surfaces (audit point).",
+    "Coverage fact leaves out the 10 m² per litre per coat \"on some dense surfaces\" for length.",
+    "Did not use the 10-year lifespan. Not overpaintable."
+  ]
+}

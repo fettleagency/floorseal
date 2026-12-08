@@ -1,0 +1,23 @@
+{
+  "product": "Caravan & Motorhome Cleaner",
+  "strapline": {
+    "value": "Deep cleans caravans & motorhomes",
+    "from": "Intro text: \"Caravan Cleaner is a powerful cleaner, suitable for deep cleaning caravans & motorhomes.\""
+  },
+  "quick_facts": {
+    "value": [
+      "Application: Diluted 1:20 daily, 1:4 intensive",
+      "Dwell time: Few minutes; up to 10, kept wet, if grimy",
+      "Removes: Algae, grease, black streaks & grime"
+    ],
+    "from": [
+      "How to use: \"For daily cleaning, dilute at a ratio of 1:20…\" and \"For intensive cleaning, dilute at a ratio of 1:4…\"",
+      "How to use: \"Rinse away with clean water after a few minutes.\" and \"For really grimy surfaces, keep the product wet on the surface for up to 10 minutes…\"",
+      "Key points: \"Removes algae, oils, grease, bird droppings, traffic film & general grime\" and \"Great for the removal of black streaking\""
+    ]
+  },
+  "notes": [
+    "No coverage fact and no size coverage: the Coverage field has no figure (\"Dependant on the level of contamination & surface type.\").",
+    "Application gives the two dilutions How to use names; Intro text also says the dilution can range from 1:100 to undiluted."
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "product": "Concrete Floor Sealer",
+  "strapline": {
+    "value": "Seals and dustproofs concrete floors",
+    "from": "Key points: \"A simple and effective way of dustproofing and sealing concrete floors…\""
+  },
+  "quick_facts": {
+    "value": [
+      "Coverage: ~10 m² per litre per coat",
+      "Application: Neat, 2 thin coats by roller or sprayer",
+      "Full cure: 24 hours"
+    ],
+    "from": [
+      "Coverage: \"Approximately 10m2 per litre per coat .\"",
+      "How to use: \"Do not dilute.\" and How to use: \"Apply with a masonry style roller or sprayer.\" and FAQs: \"Apply in 2 thin coats…\"",
+      "How to use: \"Fully cures in 24 hours.\" and How to use: \"Do not place furniture/vehicles back on the surface for 24 hours.\""
+    ]
+  },
+  "notes": [
+    "Size coverage left out: the rate is per coat and the job is 2 coats (one coat for dustproofing only, more on very porous concrete), and the FAQs say the 1st coat uses more than the 2nd.",
+    "Recoat time not used as the third fact: How to use says a minimum of 1 hour, What it does says approximately 1 hour apart."
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "product": "Remover Plus",
+  "strapline": {
+    "value": "Removes water-based acrylic coatings",
+    "from": "Intro text: \"Floorseal Remover Plus is for the removal of water-based acrylic coatings…\""
+  },
+  "quick_facts": {
+    "value": [
+      "Coverage: 4 m² per litre, depends on porosity",
+      "Application: Undiluted; keep wet, agitate with brush",
+      "Dwell time: At least 30 minutes"
+    ],
+    "from": [
+      "Coverage: \"4m2 per litre dependant on the porosity of the surface treated.\"",
+      "Intro text: \"Apply undiluted, keep wet on the surface by adding more product (or a little water).\" and How to use: \"Agitate the gel periodically with a stiff brush.\"",
+      "How to use: \"Apply a liberal coating and allow to dwell for AT LEAST 30 minutes.\""
+    ]
+  },
+  "notes": [
+    "No size coverage: the sizes list is empty (the text says it comes in a 5 litre container; at 4m2 per litre that would be ~20 m², but How to use says the process often needs repeating and coverage is for general guidance only).",
+    "Nothing about solvent-based acrylics used: How to use says \"certain\" ones, the rest of the text says none (audit point)."
+  ]
+}

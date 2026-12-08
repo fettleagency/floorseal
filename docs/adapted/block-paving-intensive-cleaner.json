@@ -1,0 +1,32 @@
+{
+  "product": "Block Paving Intensive Cleaner",
+  "strapline": {
+    "value": "Removes dirt, grime & black spot lichen",
+    "from": "Key points: \"Removes dirt, grime & black spot lichen\""
+  },
+  "quick_facts": {
+    "value": [
+      "Coverage: ~8 m² per litre diluted 1:1",
+      "Application: Diluted 1:1, sprayer or watering can",
+      "Use on: Clay and concrete block pavers"
+    ],
+    "from": [
+      "Coverage: \"Approximately 8m² per litre (when diluted 1:1 ).\"",
+      "How to use: \"Dilute the product with water at a rate of 1:1…\" and How to use: \"Apply with a sprayer or watering can.\"",
+      "Key points: \"Suitable for clay and concrete based block pavers\""
+    ]
+  },
+  "size_coverage": {
+    "value": {
+      "5 Litre": "covers ~40 m²",
+      "10 Litre": "covers ~80 m²",
+      "20 Litre": "covers ~160 m²"
+    },
+    "from": "Coverage: \"Approximately 8m² per litre (when diluted 1:1 ).\" and \"5 litres of product will cover approximately 40m² in a single application when diluted 1:1\" times the size"
+  },
+  "notes": [
+    "Dwell time left out: the Intro text says at least 1 hour, How to use and FAQs say 15 minutes to 1 hour (audit point).",
+    "Size lines assume the standard 1:1 dilution. The text allows undiluted use on severe black spot lichen, which would cover less.",
+    "Nothing about white spot used: How to use and FAQs disagree on mild white spot (audit point)."
+  ]
+}

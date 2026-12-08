@@ -1,0 +1,25 @@
+{
+  "product": "Natural Stone Sealer Wet Look",
+  "strapline": {
+    "value": "Wet look sealer for natural stone",
+    "from": "Summary: \"Natural Stone Sealer Wet Look is a water-based wet look natural stone sealer…\""
+  },
+  "quick_facts": {
+    "value": [
+      "Coverage: ~25 m² per litre, 2 thin coats outside",
+      "Application: Microfibre mop, cloth or paint pad",
+      "Drying time: ~1 hour, cures over 24 hours"
+    ],
+    "from": [
+      "Coverage: \"Approximately 25m² per litre, this product should be applied in 2 thin coats only to exterior surfaces.\"",
+      "How to use: \"This product can be applied with a flat microfibre mop, microfibre cloths or paint pad in 2 consecutive thin applications.\"",
+      "How to use: \"The product dries in approximately one hour & cures for 24 hours.\""
+    ]
+  },
+  "notes": [
+    "No size coverage: the job takes several coats (2 outside, up to 4 inside) and the Coverage field doesn't say whether 25 m² per litre is per coat or for the job.",
+    "Coverage fact keeps the 2-coat exterior qualifier; interior surfaces can take up to 4 thin coats, which isn't in the fact.",
+    "The text says the finish is satin, not glossy; 'wet look' in the strapline is the product's own name and wording.",
+    "Drying times may extend in colder conditions (How to use)."
+  ]
+}

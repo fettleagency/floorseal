@@ -1,0 +1,31 @@
+{
+  "product": "Patio Cleaner Plus",
+  "strapline": {
+    "value": "Removes green algae & black spot lichen",
+    "from": "Key points: \"Effortlessly removes green algae, black spot lichen, slimes…\""
+  },
+  "quick_facts": {
+    "value": [
+      "Coverage: ~8 m² per litre diluted 1:1",
+      "Application: Diluted 1:1, sprayer or watering can",
+      "Dwell time: Typically 15 minutes to 1 hour"
+    ],
+    "from": [
+      "Coverage: \"Approximately 8m² per litre (when diluted 1:1 )\"",
+      "How to use: \"Typically dilute the product 1:1 with clean water.\" and How to use: \"Apply with a sprayer or watering can.\"",
+      "How to use: \"Typically dwell times are from 15 minutes to 1 hour.\""
+    ]
+  },
+  "size_coverage": {
+    "value": {
+      "5 Litre": "covers up to 40 m²",
+      "10 Litre": "covers up to 80 m²",
+      "20 Litre": "covers up to 160 m²"
+    },
+    "from": "Coverage: \"Approximately 8m² per litre (when diluted 1:1 )\" and \"a 5 litre container of concentrate will cover up to 40m² in a single application\" times the size, and FAQs: \"20 litre container which covers up to 160m2\""
+  },
+  "notes": [
+    "Size lines assume the standard 1:1 dilution and keep the source's \"up to\" (5 litres up to 40m², 20 litres up to 160m2; 10 litres scaled). The text allows undiluted use on severe black spot lichen, which would cover less.",
+    "No superlatives used (\"The best patio cleaner on the market\" is in the key points)."
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "product": "Natural Stone Colour Enhancer",
+  "strapline": {
+    "value": "Seals & colour enhances natural stone",
+    "from": "Intro text: \"Natural Stone Colour Enhancer seals & colour enhances natural stone & tiles…\""
+  },
+  "quick_facts": {
+    "value": [
+      "Coverage: ~8 m² per litre 1st coat, ~16 m² 2nd",
+      "Application: Roller, pad or sprayer; wipe off excess",
+      "Drying time: Touch dry within 2 hours, cures 24 hours"
+    ],
+    "from": [
+      "Coverage: \"Approximately 8m2 per litre for the first application & 16m2 for a 2nd application.\"",
+      "How to use: \"Apply with a masonry style roller, paint pad or low-pressure garden sprayer.\" and How to use: \"Excess product can be removed with microfibre cloths or a dry masonry roller.\"",
+      "FAQs: \"In 2 hours (or less) the stone will be touch dry, the full cure time is 24 hours.\""
+    ]
+  },
+  "size_coverage": {
+    "value": {
+      "1 Litre": "covers up to 5 m²",
+      "5 Litre": "covers up to 25 m²",
+      "20 Litre": "covers up to 100 m²"
+    },
+    "from": "Coverage: \"As a general guide 5 litres covers up to 25m2 in total, when applied in 2 consecutive applications.\" scaled to the size"
+  },
+  "notes": [
+    "Size lines use the Coverage field's whole-job figure for the 2 applications (5 litres covers up to 25m2 in total), scaled to each size, keeping its \"up to\". No line for the 100ml Sample.",
+    "Recoat time left out: How to use says the 2nd coat approximately 40 minutes after the first, the FAQs say approximately one hour apart (audit point).",
+    "Strapline says natural stone, not all natural stone: How to use excludes Kandla Grey and monotone/plain sandstone (audit point)."
+  ]
+}

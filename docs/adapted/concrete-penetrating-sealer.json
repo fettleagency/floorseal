@@ -1,0 +1,24 @@
+{
+  "product": "Concrete Penetrating Sealer",
+  "strapline": {
+    "value": "Seals interior or exterior concrete",
+    "from": "Key points: \"Seals interior or exterior concrete\""
+  },
+  "quick_facts": {
+    "value": [
+      "Coverage: ~5 m² per litre per coat",
+      "Application: Brush, roller, paint pad or sprayer",
+      "Drying time: ~2 hours, cures over 24 hours"
+    ],
+    "from": [
+      "Coverage: \"Approximately 5m² per litre (per coat).\"",
+      "How to use: \"Apply with a brush, masonry roller, paint pad or sprayer and allow to soak into the surface.\"",
+      "How to use: \"The product dries in approximately 2 hours and cures over 24 hours.\""
+    ]
+  },
+  "notes": [
+    "No size coverage: the rate is per coat and How to use has a second application about 40 minutes after the first (only very dense surfaces may need one).",
+    "Coverage fact leaves out the higher rate on polished or floated concrete (8–10 m²) for length; Floorseal could add it.",
+    "Did not use the stove/hearth claim (audit point: no heat limit stated)."
+  ]
+}
