@@ -81,7 +81,18 @@
     border-radius: 4px;
   }
 
+  // A YouTube video in a guide: the column's width at 16:9, spaced like an image
+  iframe {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    border: 0;
+    border-radius: 4px;
+  }
+
   > p:has(> img),
+  > p:has(> iframe),
   > figure,
   > img {
     margin-top: var(--block-gap);

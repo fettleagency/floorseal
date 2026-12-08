@@ -94,7 +94,7 @@ TEST_HANDLE = 'test-full-%s'
 DETAIL_KEYS = ('what_it_does', 'where_to_use')
 
 # Fields the theme shows that the export has no source for
-NO_SOURCE = ('strapline', 'quick_facts', 'user_guide', 'coverage on each size')
+NO_SOURCE = ('strapline', 'quick_facts', 'coverage on each size')
 
 
 def surface_rows():
@@ -309,6 +309,7 @@ def map_product(site, post, surfaces):
         'technical_data_sheet': data_sheet or '',
         'safety_data_sheet': link_in(meta.get('product_safety_data')) or '',
         'seo_description': seo,
+        'user_guide': user_guide_handle(site, post),
         'notes': notes,
         'general': general,
     }
@@ -330,6 +331,7 @@ def show(item):
     print('  video: %s' % (item['video'] or 'none'))
     print('  technical data sheet: %s' % (item['technical_data_sheet'] or 'none'))
     print('  search description: %s' % (item['seo_description'] or 'none'))
+    print('  user guide: %s' % ('/blogs/guides/%s' % item['user_guide'] if item['user_guide'] else 'none in the export'))
     print('  no source in the export: %s' % ', '.join(NO_SOURCE))
     print('  to look at:' if item['notes'] else '  nothing to look at')
     for note in item['notes']:
@@ -456,13 +458,24 @@ def test_copy(item):
     return [node for node in data['products']['nodes'] if node['handle'] == TEST_HANDLE % item['handle']]
 
 
-def user_guide(title):
-    """The guide "How to use <product>" in the store, if it is there."""
-    from shopify_admin import graphql
-    wanted = 'How to use %s' % title
-    nodes = graphql('query($q: String!) { articles(first: 10, query: $q) { nodes { id title } } }',
-                    {'q': 'title:"%s"' % wanted})['articles']['nodes']
-    return next((node['id'] for node in nodes if node['title'].lower() == wanted.lower()), None)
+_PRODUCT_GUIDES = {}
+
+
+def user_guide_handle(site, post):
+    """The handle of the product's own guide ("How to use Floorseal ..."), as the guides
+    importer matches them (tools/import_guides.py), or None."""
+    if site not in _PRODUCT_GUIDES:
+        from import_guides import product_guides
+        _PRODUCT_GUIDES.clear()
+        _PRODUCT_GUIDES[site] = product_guides(site)
+    return _PRODUCT_GUIDES[site].get(post['post_name'])
+
+
+def user_guide(handle):
+    """The id of the product's guide in the guides blog, if it has been imported."""
+    from import_guides import in_store as guide_in_store
+    article = guide_in_store(handle) if handle else None
+    return article['id'] if article else None
 
 
 def image_plan(item, folder):
@@ -660,7 +673,7 @@ def write_product(item, folder=None, test=False, dry_run=False):
             fields['technical_data_sheet'] = ('file_reference', now['value'])
         else:
             fields['technical_data_sheet'] = ('file_reference', data_sheet(item['technical_data_sheet'], dry_run))
-    guide = user_guide(item['title'])
+    guide = user_guide(item['user_guide'])
     if guide:
         fields['user_guide'] = ('article_reference', guide)
 
@@ -719,7 +732,8 @@ def write_product(item, folder=None, test=False, dry_run=False):
             print('  fields in Shopify but empty in the source, left as they are: %s' % ', '.join(left))
     print('  fields: %s' % ('%s %s' % (', '.join(changed), 'to update' if store else '') if changed else 'unchanged'))
     if 'user_guide' not in fields and 'user_guide' not in current:
-        print('  no guide "How to use %s" in the store yet, so no user guide button' % item['title'])
+        print('  %s, so no user guide button' % ('its guide (/blogs/guides/%s) is not in the store yet' % item['user_guide']
+                                               if item['user_guide'] else 'no guide of its own in the export'))
     if plan:
         print('  images: %d from the folder%s' % (len(plan), ', replacing the current ones' if store else ''))
     elif not store:

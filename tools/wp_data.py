@@ -31,8 +31,11 @@ class Site:
 
         self.posts = {row['ID']: row for row in table('_posts')}
         self.meta = collections.defaultdict(dict)
+        self.old_slugs = {}  # a slug a post had before, which WordPress still redirects -> post ID
         for row in table('_postmeta'):
             self.meta[row['post_id']][row['meta_key']] = row['meta_value']
+            if row['meta_key'] == '_wp_old_slug' and row['meta_value']:
+                self.old_slugs[row['meta_value']] = row['post_id']
         self.terms = {row['term_id']: row for row in table('_terms')}
         self.taxonomy = {row['term_taxonomy_id']: row for row in table('_term_taxonomy')}
         self.relationships = collections.defaultdict(list)
