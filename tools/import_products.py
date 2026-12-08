@@ -34,6 +34,9 @@ The mapping
   main image and gallery     -> product media, with their alt text
   variations                 -> sizes: name, price, SKU, barcode, weight, in stock or not
   SEO description            -> search engine description
+  "You may also like" (upsells) -> "The complete job" and the basket's "Complete the job": the
+                                product's complementary products (Search & Discovery's field),
+                                a size mapped to its product, drafts left out
   links in the text          -> rewritten to their new address by tools/links.py (the same rules
                                 as the guides and the redirects); a link to a product that won't
                                 be in the shop is taken out and its text kept. Each one is noted.
@@ -62,6 +65,12 @@ refreshes the text, fields, prices, SKUs, barcodes, weights and size coverage, a
 sizes and the video, and deletes nothing: anything in Shopify the source lacks is reported and
 left. Status and stock settings are only set when a product is created. A data sheet already in
 Files under the same file name is reused, not uploaded again.
+
+"The complete job" points at other products, so it can only hold the ones already in the store.
+--import --all sets it again after every product is written, and any single run fills in what is
+new. The collection defaults (the products chosen most often across each of Cleaners, Sealers and
+Accessories) are shown by a summary run and written with --defaults (add --dry-run to check):
+    python3 tools/import_products.py --defaults --dry-run
 
 Images from a delivered folder (docs/image-delivery.md) in place of the current site's:
     python3 tools/import_products.py --only "Black Spot Remover Plus" --images DIR            show the plan
@@ -154,6 +163,22 @@ def sizes(site, post, meta):
             'weight_kg': meta.get('_weight') or '', 'in_stock': meta.get('_stock_status') != 'outofstock',
         })
     return rows
+
+
+def linked_products(site, value, own):
+    """Product handles from a WooCommerce upsell or cross-sell list (a PHP array of ids), in its
+    order: a size counts as its product, and the product itself and repeats are skipped. Also
+    returns what was left out because it isn't a live product."""
+    handles, left_out = [], []
+    for post_id in re.findall(r'i:\d+;i:(\d+);', value or ''):
+        post = site.posts.get(post_id)
+        if post and post['post_type'] == 'product_variation':
+            post = site.posts.get(post['post_parent'])
+        if not post or post['post_type'] != 'product' or post['post_status'] != 'publish':
+            left_out.append('%s (%s)' % (post['post_title'], post['post_status']) if post else 'id %s (not in the export)' % post_id)
+        elif post['post_name'] != own and post['post_name'] not in handles:
+            handles.append(post['post_name'])
+    return handles, left_out
 
 
 def map_product(site, post, surfaces):
@@ -306,6 +331,18 @@ def map_product(site, post, surfaces):
 
     seo = meta.get('_yoast_wpseo_metadesc') or ''
 
+    # The complete job: "You may also like", a size mapped to its product
+    complete_job, left_out = linked_products(site, meta.get('_upsell_ids'), post['post_name'])
+    if left_out:
+        notes.append('complete job: left out of "You may also like": %s' % ', '.join(left_out))
+    basket, _ = linked_products(site, meta.get('_crosssell_ids'), post['post_name'])
+    if set(basket) != set(complete_job):
+        differences = ['basket adds %s' % ', '.join(h for h in basket if h not in complete_job)] if set(basket) - set(complete_job) else []
+        if set(complete_job) - set(basket):
+            differences.append('basket lacks %s' % ', '.join(h for h in complete_job if h not in basket))
+        notes.append('complete job: the basket cross-sells differ from "You may also like" (%s); '
+                     '"You may also like" is used for both' % '; '.join(differences))
+
     found = collections.Counter('%s: %s' % (old, why) for _, old, why in links.problems[before:])
     for text, count in sorted(found.items()):
         notes.append('link to %s%s' % (text, ' (%d times)' % count if count > 1 else ''))
@@ -324,6 +361,7 @@ def map_product(site, post, surfaces):
         'safety_data_sheet': link_in(meta.get('product_safety_data')) or '',
         'seo_description': seo,
         'user_guide': user_guide_handle(site, post),
+        'complete_job': complete_job,
         'notes': notes,
         'general': general,
     }
@@ -346,6 +384,7 @@ def show(item):
     print('  technical data sheet: %s' % (item['technical_data_sheet'] or 'none'))
     print('  search description: %s' % (item['seo_description'] or 'none'))
     print('  user guide: %s' % ('/blogs/guides/%s' % item['user_guide'] if item['user_guide'] else 'none in the export'))
+    print('  the complete job: %s' % (', '.join(item['complete_job']) or 'none'))
     print('  no source in the export: %s' % ', '.join(NO_SOURCE))
     print('  to look at:' if item['notes'] else '  nothing to look at')
     for note in item['notes']:
@@ -375,13 +414,14 @@ def write_report(items):
     with open(REPORT, 'w', newline='', encoding='utf-8-sig') as handle:
         writer = csv.writer(handle)
         writer.writerow(['Product', 'Handle', 'Status', 'Type'] + keys
-                        + ['Sizes', 'Images', 'Video', 'Technical data sheet', 'Things to look at', 'Notes'])
+                        + ['Sizes', 'Images', 'Video', 'Technical data sheet', 'The complete job', 'Things to look at', 'Notes'])
         for item in items:
             writer.writerow(
                 [item['title'], item['handle'], item['status'], item['type']]
                 + ['yes' if key in item['fields'] else '' for key in keys]
                 + [len(item['sizes']), len(item['images']), 'yes' if item['video'] else '',
-                   'yes' if item['technical_data_sheet'] else '', len(item['notes']), ' | '.join(item['notes'])])
+                   'yes' if item['technical_data_sheet'] else '', '; '.join(item['complete_job']),
+                   len(item['notes']), ' | '.join(item['notes'])])
 
 
 def summary(items):
@@ -416,6 +456,10 @@ def summary(items):
     print('\nTrue of the source as a whole:')
     for kind, count in collections.Counter(note for item in items for note in item['general']).items():
         print('  %3d  %s' % (count, kind))
+    print('\nThe complete job: set on %d products. Collection defaults (the products chosen most often, '
+          'written with --defaults):' % sum(1 for i in items if i['complete_job']))
+    for collection, handles in collection_defaults(items).items():
+        print('  %-12s %s' % (collection, ', '.join(handles)))
     clean = [item['title'] for item in items if not item['notes']]
     print('\n%d products have nothing to look at.' % len(clean))
     print('Full list: %s' % os.path.relpath(REPORT, ROOT))
@@ -661,6 +705,105 @@ def check(result, what):
     return result
 
 
+COMPLETE_JOB = ('shopify--discovery--product_recommendation', 'complementary_products')
+PRODUCT_IDS = 'query($q: String!) { products(first: 250, query: $q) { nodes { id handle } } }'
+COMPLETE_JOB_NOW = '''
+query($q: String!) {
+  products(first: 5, query: $q) { nodes { id handle
+    metafield(namespace: "shopify--discovery--product_recommendation", key: "complementary_products") { value } } }
+}'''
+SET_FIELDS = '''
+mutation($fields: [MetafieldsSetInput!]!) {
+  metafieldsSet(metafields: $fields) { metafields { id } userErrors { field message } }
+}'''
+COLLECTION_DEFAULT = '''
+query($q: String!) {
+  collections(first: 5, query: $q) { nodes { id handle metafield(namespace: "custom", key: "complete_the_job") { value } } }
+}'''
+
+
+def product_ids(handles, test=False):
+    """{handle: id} for those of these products in the store. For a TEST product, the TEST copy of
+    each where there is one."""
+    from shopify_admin import graphql
+    found = {}
+    # A TEST product's copies: test-full-… (this script's --apply), then test-… (create_test_product.py)
+    copies = (TEST_HANDLE, 'test-%s') if test else ()
+    wanted = list(handles) + [copy % h for copy in copies for h in handles]
+    for start in range(0, len(wanted), 40):
+        query = ' OR '.join('handle:%s' % h for h in wanted[start:start + 40])
+        for node in graphql(PRODUCT_IDS, {'q': query})['products']['nodes']:
+            found[node['handle']] = node['id']
+    out = {}
+    for h in handles:
+        match = next((found[c % h] for c in copies if c % h in found), None) or found.get(h)
+        if match:
+            out[h] = match
+    return out
+
+
+def set_complete_job(item, test=False, dry_run=False, quiet=False):
+    """Writes the product's complementary products: those of item['complete_job'] in the store,
+    in order. Reports the rest. quiet: say nothing when nothing changes."""
+    from shopify_admin import graphql
+    handle = TEST_HANDLE % item['handle'] if test else item['handle']
+    nodes = graphql(COMPLETE_JOB_NOW, {'q': 'handle:%s' % handle})['products']['nodes']
+    product = next((n for n in nodes if n['handle'] == handle), None)
+    if not product or not item['complete_job']:
+        return
+    ids = product_ids(item['complete_job'], test)
+    value = json.dumps([ids[h] for h in item['complete_job'] if h in ids])
+    waiting = [h for h in item['complete_job'] if h not in ids]
+    now = (product['metafield'] or {}).get('value')
+    same = now is not None and json.loads(now) == json.loads(value)
+    if quiet and (same or not ids):
+        return
+    print('  the complete job: %d of %d in the store%s%s' % (
+        len(ids), len(item['complete_job']), ' (not yet: %s)' % ', '.join(waiting) if waiting else '',
+        '' if not ids else ', unchanged' if same else ', to set' if dry_run else ', set'))
+    if same or not ids or dry_run:
+        return
+    namespace, key = COMPLETE_JOB
+    result = graphql(SET_FIELDS, {'fields': [{'ownerId': product['id'], 'namespace': namespace, 'key': key,
+                                               'type': 'list.product_reference', 'value': value}]})['metafieldsSet']
+    check(result, 'Setting the complete job')
+
+
+def collection_defaults(items, size=4):
+    """{collection handle: product handles}: for Cleaners, Sealers and Accessories, the products
+    their products choose most often for the complete job (ties in name order)."""
+    defaults = {}
+    for kind in TYPES:
+        counts = collections.Counter(h for item in items if item['type'] == kind for h in item['complete_job'])
+        defaults[kind.lower()] = [h for h, _ in sorted(counts.items(), key=lambda pair: (-pair[1], pair[0]))[:size]]
+    return defaults
+
+
+def write_defaults(items, dry_run=False):
+    """Sets custom.complete_the_job on Cleaners, Sealers and Accessories, for a product that has no
+    complete job of its own (a new product, say)."""
+    from shopify_admin import graphql
+    for handle, handles in collection_defaults(items).items():
+        collection = next((n for n in graphql(COLLECTION_DEFAULT, {'q': 'handle:%s' % handle})['collections']['nodes']
+                           if n['handle'] == handle), None)
+        if not collection:
+            print('  %-12s no collection with this handle' % handle)
+            continue
+        ids = product_ids(handles)
+        value = json.dumps([ids[h] for h in handles if h in ids])
+        now = (collection['metafield'] or {}).get('value')
+        same = now is not None and json.loads(now) == json.loads(value)
+        waiting = [h for h in handles if h not in ids]
+        print('  %-12s %s%s: %s' % (handle, ', '.join(handles),
+                                    ' (not in the store yet: %s)' % ', '.join(waiting) if waiting else '',
+                                    'unchanged' if same else 'nothing to set yet' if not ids else 'to set' if dry_run else 'set'))
+        if same or not ids or dry_run:
+            continue
+        check(graphql(SET_FIELDS, {'fields': [{'ownerId': collection['id'], 'namespace': 'custom', 'key': 'complete_the_job',
+                                                'type': 'list.product_reference', 'value': value}]})['metafieldsSet'],
+              'Setting the collection default')
+
+
 def write_product(item, folder=None, test=False, dry_run=False):
     """Creates the product, or updates it when its handle is already in the store.
 
@@ -764,6 +907,11 @@ def write_product(item, folder=None, test=False, dry_run=False):
     if item['video'] and not has_video:
         print('  video: added')
     if dry_run:
+        if store:
+            set_complete_job(item, test, dry_run=True)
+        elif item['complete_job']:
+            count = len(item['complete_job'])
+            print('  the complete job: %d product%s, set once this one exists' % (count, '' if count == 1 else 's'))
         return
 
     # Write
@@ -811,10 +959,19 @@ def write_product(item, folder=None, test=False, dry_run=False):
         strategy = 'REMOVE_STANDALONE_VARIANT' if not store else None
         check(graphql(SIZES_CREATE, {'id': product_id, 'variants': creates, 'strategy': strategy})['productVariantsBulkCreate'],
               'Adding sizes')
+    set_complete_job(item, test)
     print('  done' if publish([product_id]) else '  done, but not published: see above')
 
 
 def main():
+    if '--defaults' in sys.argv:
+        site = load(argument('--export') or DEFAULT)
+        surfaces = surface_rows()
+        items = [map_product(site, post, surfaces) for post in site.of_type('product') if post['post_status'] == 'publish']
+        print('The complete job, collection defaults%s:' % (' [dry run]' if '--dry-run' in sys.argv else ''))
+        write_defaults(items, dry_run='--dry-run' in sys.argv)
+        return
+
     writing = [flag for flag in ('--apply', '--import', '--delete') if flag in sys.argv]
     if len(writing) > 1:
         sys.exit('Use one of --apply, --import and --delete at a time.')
@@ -842,11 +999,17 @@ def main():
                                  {'id': node['id']})['productDelete']['userErrors']
                 print('Deleted %s' % node['title'] if not errors else 'FAILED: %s' % errors)
             return
+        items = []
         for number, post in enumerate(posts, 1):
             if len(posts) > 1:
                 print('\n[%d/%d]' % (number, len(posts)), end=' ')
-            write_product(map_product(site, post, surfaces), argument('--images'),
-                          test=flag == '--apply', dry_run='--dry-run' in sys.argv)
+            items.append(map_product(site, post, surfaces))
+            write_product(items[-1], argument('--images'), test=flag == '--apply', dry_run='--dry-run' in sys.argv)
+        if len(items) > 1 and '--dry-run' not in sys.argv:
+            # The complete job again, now that every product exists
+            print('\nThe complete job, for products written before the ones they point at:')
+            for item in items:
+                set_complete_job(item, test=flag == '--apply', quiet=True)
         return
 
     site = load(argument('--export') or DEFAULT)
