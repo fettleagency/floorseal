@@ -24,7 +24,8 @@ The mapping
                                   first heading and its text -> custom.intro_heading, description
                                   next two sections          -> custom.what_it_does, custom.where_to_use
                                   (only one: "Where to use it" is left empty, as decided)
-                                  any further sections       -> left out and reported
+                                  any further sections       -> on in custom.where_to_use, each
+                                                                under its own heading
   directions for use         -> custom.how_to_use
   FAQ repeater               -> custom.faqs (each question a heading)
   coverage                   -> custom.coverage (on the product; no page shows it yet)
@@ -61,7 +62,8 @@ there, so it can be run again after a fresh export. Add --dry-run to see what wo
 The TEST copy is titled "TEST full – …", with handle test-full-… and SKUs prefixed TEST-.
 The real product has the export's title, handle (so old URLs redirect cleanly) and SKUs.
 Creating adds everything mapped, the adapted text, images (Shopify fetches the current site's,
-or see --images), the video, data sheet, sizes and prices, with stock not tracked. Updating
+or see --images), the video, data sheet, sizes and prices, with stock not tracked (a size sold
+out on the current site is tracked with none in stock, so it shows as sold out). Updating
 refreshes the text, fields, prices, SKUs, barcodes, weights and size coverage, adds missing
 sizes and the video, and deletes nothing: anything in Shopify the source lacks is reported and
 left. Status and stock settings are only set when a product is created. A data sheet already in
@@ -262,11 +264,15 @@ def map_product(site, post, surfaces):
         field('intro_heading', 'single_line_text_field', intro_heading or '')
         # Clean paragraphs, as WordPress shows them: its line breaks kept, old styles dropped
         description = to_html(from_html(intro_body, line_breaks=True))
-        details = sections[1:3]
-        for key, (detail_heading, body) in zip(DETAIL_KEYS, details):
-            blocks = [heading(detail_heading, 3)] + from_html(body, min_level=4, line_breaks=True)
-            if not plain(body):
-                notes.append('%s: the heading "%s" has no text under it' % (key, detail_heading))
+        # Decided by Charlie, 8 December 2026: nothing is left out, so any section after the
+        # second detail block goes on in that block, under its own heading
+        details = [part for part in (sections[1:2], sections[2:]) if part]
+        for key, parts in zip(DETAIL_KEYS, details):
+            blocks = []
+            for detail_heading, body in parts:
+                blocks += [heading(detail_heading, 3)] + from_html(body, min_level=4, line_breaks=True)
+                if not plain(body):
+                    notes.append('%s: the heading "%s" has no text under it' % (key, detail_heading))
             field(key, 'rich_text_field', document(blocks))
         if len(details) == 1:
             # Decided by Charlie, 3 December 2026: one section fills "What it does"; "Where to
@@ -276,7 +282,7 @@ def map_product(site, post, surfaces):
             notes.append('detail blocks: neither filled (the description has no headed section after the intro)')
         extra = sections[3:]
         if extra:
-            notes.append('description: %d further section%s left out: %s'
+            notes.append('description: %d further section%s added to "Where to use it": %s'
                          % (len(extra), '' if len(extra) == 1 else 's', '; '.join('"%s"' % name for name, _ in extra)))
         if re.search(r'<(table|img|iframe|video)\b|\[[a-z_]+[ \]]', post['post_content'] or ''):
             notes.append('description: contains a table, image, embed or shortcode that rich text cannot hold')
@@ -676,9 +682,11 @@ def same_value(kind, a, b):
     return (a or '').strip() == (b or '').strip()
 
 
-def size_rows(item, sku_for, adapted, packshot_media, existing):
+def size_rows(item, sku_for, adapted, packshot_media, existing, fresh=False):
     """Variant rows for each size, split into new sizes and sizes already in the store (matched
-    on the size name). New sizes have stock untracked; existing ones keep their stock settings."""
+    on the size name). New sizes have stock untracked, except a size sold out on the current site,
+    which is tracked with none in stock so it can't be bought; existing ones keep their stock
+    settings. fresh: the product was just created, so its one placeholder size is new too."""
     coverage = adapted.get('size_coverage') or {}
     creates, updates = [], []
     for size in item['sizes']:
@@ -695,11 +703,15 @@ def size_rows(item, sku_for, adapted, packshot_media, existing):
             row['metafields'] = [{'namespace': 'custom', 'key': 'coverage', 'type': 'single_line_text_field',
                                   'value': coverage[size['name']]}]
         variant = existing.get(size['name'] or '')
+        if not variant or fresh:
+            # Decided by Charlie, 8 December 2026: a size sold out on the current site stays sold out
+            row['inventoryItem']['tracked'] = not size['in_stock']
+            if not size['in_stock']:
+                row['inventoryPolicy'] = 'DENY'
         if variant:
             row['id'] = variant['id']
             updates.append(row)
         else:
-            row['inventoryItem']['tracked'] = False
             if size['name']:
                 row['optionValues'] = [{'optionName': 'Size', 'name': size['name']}]
             creates.append(row)
@@ -913,6 +925,10 @@ def write_product(item, folder=None, test=False, dry_run=False):
         print('  images: %d from the current site%s' % (len(item['images']), ' (nothing in the folder)' if folder else ''))
     if item['video'] and not has_video:
         print('  video: added')
+    sold_out = [size['name'] or 'one size' for size in item['sizes']
+                if not size['in_stock'] and (not store or (size['name'] or '') not in existing)]
+    if sold_out:
+        print('  sold out, so added with none in stock: %s' % ', '.join(sold_out))
     if dry_run:
         if store:
             set_complete_job(item, test, dry_run=True)
@@ -958,7 +974,7 @@ def write_product(item, folder=None, test=False, dry_run=False):
         if videos and all_media[-len(videos):] != [node for node in all_media if node['id'] in videos]:
             moves = [{'id': media_id, 'newPosition': str(len(all_media) - len(videos) + i)} for i, media_id in enumerate(videos)]
             check(graphql(REORDER, {'id': product_id, 'moves': moves})['productReorderMedia'], 'Moving the video last')
-    creates, updates = size_rows(item, sku_for, adapted, packshot_media, existing)
+    creates, updates = size_rows(item, sku_for, adapted, packshot_media, existing, fresh=not store)
     if updates:
         check(graphql(SIZES_UPDATE, {'id': product_id, 'variants': updates})['productVariantsBulkUpdate'], 'Updating sizes')
     if creates:
