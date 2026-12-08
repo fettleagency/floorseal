@@ -211,8 +211,12 @@ class Links:
             return '/products/%s' % self.titles[named[0]]
         renamed = self.renamed.get(('product', slug))
         if slug not in self.products and renamed and renamed['post_name'] in self.products:
-            self.problems.append((where, url, 'an old address the current site sends to /product/%s/ (%s); check it fits'
-                                  % (renamed['post_name'], html.unescape(renamed['post_title']))))
+            if ('product', slug) in OLD_SLUG_FIXES:
+                why = 'an old address, sent to /products/%s, the live product with the same name (OLD_SLUG_FIXES)'
+            else:
+                why = 'an old address the current site sends to /product/%s/ (%s); check it fits'
+            self.problems.append((where, url, why % ((renamed['post_name'],) if '%s/ (' not in why else
+                                                     (renamed['post_name'], html.unescape(renamed['post_title'])))))
             return '/products/%s' % renamed['post_name']
         if slug not in self.products:
             self.problems.append((where, url, 'a product that is %s; the link is taken out and its text kept'

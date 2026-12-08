@@ -34,6 +34,9 @@ The mapping
   main image and gallery     -> product media, with their alt text
   variations                 -> sizes: name, price, SKU, barcode, weight, in stock or not
   SEO description            -> search engine description
+  links in the text          -> rewritten to their new address by tools/links.py (the same rules
+                                as the guides and the redirects); a link to a product that won't
+                                be in the shop is taken out and its text kept. Each one is noted.
 
 Not in the export, so not filled in: strapline, quick facts, the coverage line on each size,
 the user guide, the before/after and detail block images.
@@ -197,6 +200,13 @@ def map_product(site, post, surfaces):
             notes.append('surfaces: flagged for review in the mapping')
         field('surface', 'list.single_line_text_field', [name for name in chosen if name in SURFACES])
 
+    # Links in the text point at the new site (see tools/links.py)
+    links = links_for(site)
+    before = len(links.problems)
+
+    def rewrite(text):
+        return links.rewrite(text or '', where=title)
+
     # Short description: a paragraph, then bullets
     excerpt = post['post_excerpt'] or ''
     summary = plain(excerpt.split('<ul')[0])
@@ -210,7 +220,7 @@ def map_product(site, post, surfaces):
     field('key_points', 'list.single_line_text_field', points)
 
     # Long description, split at its headings
-    sections = split_sections(post['post_content'])
+    sections = split_sections(rewrite(post['post_content']))
     description = ''
     if not sections:
         notes.append('description: empty')
@@ -240,7 +250,7 @@ def map_product(site, post, surfaces):
             notes.append('description: contains a table, image, embed or shortcode that rich text cannot hold')
 
     # Guidance
-    directions = meta.get('directions_for_use') or ''
+    directions = rewrite(meta.get('directions_for_use'))
     sorting = adapted_for(post['post_name']).get('how_to_use')
     if not plain(directions):
         notes.append('how to use: empty')
@@ -255,7 +265,7 @@ def map_product(site, post, surfaces):
     faq_blocks = []
     for question, answer in faqs:
         faq_blocks.append(heading(question, 3))
-        faq_blocks.extend(from_html(answer, min_level=4))
+        faq_blocks.extend(from_html(rewrite(answer), min_level=4))
         if not plain(answer):
             notes.append('faqs: "%s" has no answer' % question)
     if not faqs:
@@ -295,6 +305,10 @@ def map_product(site, post, surfaces):
         notes.append('sizes: %d sizes (the size picker is designed for up to three, four is undesigned)' % len(size_rows))
 
     seo = meta.get('_yoast_wpseo_metadesc') or ''
+
+    found = collections.Counter('%s: %s' % (old, why) for _, old, why in links.problems[before:])
+    for text, count in sorted(found.items()):
+        notes.append('link to %s%s' % (text, ' (%d times)' % count if count > 1 else ''))
 
     return {
         'title': title,
@@ -424,8 +438,8 @@ def sorted_directions(directions, sorting, title):
     """The How To Use bullet list rebuilt as an intro paragraph, numbered steps and a notes
     paragraph, the shape the How to use section shows as steps. `sorting` (docs/adapted) gives
     bullet numbers, counted from 1: "intro", "steps" (a list of lists), "notes" and "button" (the
-    user guide link, which is a button and not text). The bullets keep their wording; bold is
-    dropped and product links point at /products/. Every bullet must be used exactly once."""
+    user guide link, which is a button and not text). The bullets keep their wording and bold is
+    dropped (links are already rewritten by map_product). Every bullet must be used exactly once."""
     bullets = [item.strip() for item in re.findall(r'<li[^>]*>(.*?)</li>', directions, re.S)]
     used = (sorting.get('intro', []) + [n for step in sorting['steps'] for n in step]
             + sorting.get('notes', []) + sorting.get('button', []))
@@ -439,8 +453,7 @@ def sorted_directions(directions, sorting, title):
 
     def join(numbers):
         text = ' '.join(bullets[n - 1] for n in numbers)
-        text = re.sub(r'</?(?:strong|b)\b[^>]*>', '', text)
-        return re.sub(r'https?://(?:www\.)?floorseal\.co\.uk/product/([^/"#?]+)/?', r'/products/\1', text)
+        return re.sub(r'</?(?:strong|b)\b[^>]*>', '', text)
 
     html_out = ''
     if sorting.get('intro'):
@@ -459,6 +472,16 @@ def test_copy(item):
 
 
 _PRODUCT_GUIDES = {}
+_LINKS = {}
+
+
+def links_for(site):
+    """One tools/links.py Links for the export, shared by every product."""
+    if site not in _LINKS:
+        from links import Links
+        _LINKS.clear()
+        _LINKS[site] = Links(site)
+    return _LINKS[site]
 
 
 def user_guide_handle(site, post):
