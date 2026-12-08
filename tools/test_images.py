@@ -61,7 +61,7 @@ def main():
         check('notes.txt' in problems, 'non-image reported')
         check('-cover.jpg' in problems, 'guide name without -main or a number reported')
         check('numbered 1, 2, 10' in problems, 'gap in gallery numbers reported')
-        check('gallery-9' in problems, 'caption row for a missing file reported')
+        check(delivery.captions_waiting == ['black-spot-remover-plus-gallery-9'], 'caption for an image not delivered yet')
         check(delivery.guides['how-to-use-black-spot-remover-plus'].keys() == {'main', 1}, 'guide images')
         check('yorkstone-and-flagstone' in delivery.surfaces, 'surface')
 
@@ -80,6 +80,19 @@ def main():
         check(names[4][1] == 'A clean patio', 'alt column when there is no caption')
         check(names[5][1] == 'Black Spot Remover Plus', 'product name when there is no row')
         check(len(plan) == 6, 'the 15 litre packshot is not used')
+
+        # The layout the caption list arrived in: "image" for "file", a note, extra columns, and
+        # rows for images that aren't in the delivery
+        with open(os.path.join(root, 'captions.csv'), 'w', encoding='utf-8') as handle:
+            handle.write('product,image,caption,note,client source file\n'
+                         'black-spot-remover-plus,black-spot-remover-plus-gallery-2,Removes black spot,Check: wording,a.psd\n'
+                         'black-spot-remover-plus,,Not in Figma,Not in Figma: duplicate,b.psd\n')
+        other = Delivery(root)
+        check(other.caption(os.path.join(root, 'products', 'black-spot-remover-plus-gallery-2.jpg'))[0] == 'Removes black spot',
+              '"image" column read as the file')
+        check(other.caption_notes == [('black-spot-remover-plus-gallery-2', 'Check: wording')], 'note kept')
+        check(other.caption_rows_without_file == 1, 'row with no image counted, not an error')
+        check(not any('captions.csv' in problem for problem in other.problems), 'no caption problems: %s' % other.problems)
     print('All checks passed.')
 
 

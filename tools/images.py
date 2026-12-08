@@ -9,7 +9,8 @@ The folder:
     products/   <product>-<sku>.png packshots, <product>-gallery-<n>.jpg gallery photos
     guides/     <guide>-main.jpg, <guide>-<n>.jpg (images in the guide's text, in order)
     surfaces/   <surface>.jpg (one texture photo per surface)
-    captions.csv   file,caption,alt (file without its extension)
+    captions.csv   file,caption,alt (file without its extension). "image" works in place of
+                   "file", a "note" column is shown in the report, and other columns are ignored.
 
 Packshots are matched on the SKU at the end of the name, so the product part of the name only
 has to be close. Anything that matches nothing is reported, never guessed.
@@ -48,6 +49,9 @@ class Delivery:
         self.guides = collections.defaultdict(dict)   # guide slug -> {'main' or n: path}
         self.surfaces = {}                           # surface slug -> path
         self.captions = {}                           # file name -> (caption, alt)
+        self.caption_notes = []                      # (file name, note) from a "note" column
+        self.caption_rows_without_file = 0
+        self.captions_waiting = []                   # captions for images not in the folder (yet)
 
         for stem, path in self._files('products'):
             match = GALLERY.match(stem)
@@ -111,10 +115,12 @@ class Delivery:
         if not rows:
             return
         header = [cell.strip().lower() for cell in rows[0]]
+        if 'file' not in header and 'image' in header:
+            header[header.index('image')] = 'file'
         if 'file' not in header:
             self.problems.append('captions.csv: the first row should be the headings file,caption,alt')
             return
-        column = {name: header.index(name) for name in ('file', 'caption', 'alt') if name in header}
+        column = {name: header.index(name) for name in ('file', 'caption', 'alt', 'note') if name in header}
 
         def cell(row, name):
             index = column.get(name)
@@ -124,12 +130,16 @@ class Delivery:
         for number, row in enumerate(rows[1:], 2):
             name = os.path.splitext(cell(row, 'file'))[0]
             if not name:
+                if any(cell.strip() for cell in row):
+                    self.caption_rows_without_file += 1
                 continue
+            if cell(row, 'note'):
+                self.caption_notes.append((name, cell(row, 'note')))
             if name in self.captions:
                 self.problems.append('captions.csv row %d: %s is listed twice; the first row is used' % (number, name))
                 continue
             if name not in known:
-                self.problems.append('captions.csv row %d: no image called %s in the folder' % (number, name))
+                self.captions_waiting.append(name)
             self.captions[name] = (cell(row, 'caption'), cell(row, 'alt'))
 
     def all_names(self):
@@ -258,6 +268,13 @@ def report(delivery, site):
     section('Surfaces with no photo yet', missing_surfaces)
     section('Surface files that match no surface', unknown_surfaces)
     section('Problems with names or captions', delivery.problems)
+    if delivery.caption_rows_without_file:
+        print('\ncaptions.csv: %d row%s with no file name, left out (a record of images not in the delivery)'
+              % (delivery.caption_rows_without_file, '' if delivery.caption_rows_without_file == 1 else 's'))
+    if delivery.captions_waiting:
+        print('\ncaptions.csv: %d caption%s for images not in this folder (yet), kept for when they arrive'
+              % (len(delivery.captions_waiting), '' if len(delivery.captions_waiting) == 1 else 's'))
+    section('Caption notes to check', ['%s: %s' % pair for pair in delivery.caption_notes])
 
 
 def main():

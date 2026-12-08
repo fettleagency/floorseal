@@ -70,7 +70,7 @@ how-to-use-black-spot-remover-plus-2,,Black spot lichen on a sandstone slab
 - **`caption`** is the text shown over a gallery photo. Leave it empty for no caption.
 - **`alt`** is for screen readers. It's only needed when there is no caption, because a caption already describes the photo.
 
-A spreadsheet saved as CSV is fine. In Shopify the caption is kept in the image's alt text, starting with "Caption:", which is what the theme reads. The script does that, so nobody types "Caption:" by hand.
+A spreadsheet saved as CSV is fine. The caption list from 8 December (`product,image,caption,note,client source file`) also works as it is: `image` is read as `file`, notes show in the report, and rows with no image name are skipped. In Shopify the caption is kept in the image's alt text, starting with "Caption:", which is what the theme reads. The script does that, so nobody types "Caption:" by hand.
 
 ## Guide images
 
