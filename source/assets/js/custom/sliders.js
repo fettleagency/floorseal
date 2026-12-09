@@ -57,8 +57,31 @@
                 // order, and that includes the copies of the slides it makes to loop. So the
                 // tiles that can be tabbed to are the ones on screen, in the order they appear,
                 // and the strip stops while one has focus (pauseOnFocus).
+                //
+                // Only when the tiles are wider than the row. A product ticked for fewer
+                // surfaces than fit across (four from md, three from sm, two on mobile) shows
+                // them once, as a still row centred under the heading (_product.scss): looping would fill the row with
+                // copies of the same tile. Checked again when the window is resized.
                 selector: '.splide.surfaces-slider',
                 extensions: true,
+                still: function (el) {
+                    var list = el.querySelector('.splide__list');
+                    var slides = el.querySelectorAll('.splide__slide:not(.splide__slide--clone)');
+
+                    if (!list || !slides.length) {
+                        return true;
+                    }
+
+                    return slides.length * slides[0].getBoundingClientRect().width
+                        <= list.getBoundingClientRect().width + 1;
+                },
+                stillOptions: {
+                    type: 'slide',
+                    drag: false,
+                    autoWidth: true,
+                    pagination: false,
+                    arrows: false
+                },
                 options: function (el) {
                     return {
                         type: 'loop',
@@ -79,17 +102,47 @@
 
         sliders.forEach(function (slider) {
             document.querySelectorAll(slider.selector).forEach(function (el) {
-                var options = typeof slider.options === 'function' ? slider.options(el) : slider.options;
-                var splide = new Splide(el, options);
+                var splide;
+                var isStill;
 
-                if (slider.extensions) {
-                    splide.mount(window.splide.Extensions);
-                } else {
-                    splide.mount();
+                function mount() {
+                    isStill = slider.still ? slider.still(el) : false;
+
+                    var options = isStill
+                        ? slider.stillOptions
+                        : (typeof slider.options === 'function' ? slider.options(el) : slider.options);
+
+                    splide = new Splide(el, options);
+
+                    if (slider.extensions && !isStill) {
+                        splide.mount(window.splide.Extensions);
+                    } else {
+                        splide.mount();
+                    }
+
+                    el.classList.toggle('is-still', isStill);
                 }
+
+                mount();
 
                 if (slider.ready) {
                     slider.ready(el, splide);
+                }
+
+                // A slider that can be still is mounted again only when a resize changes whether
+                // its tiles fit (the check leaves out Splide's copies of the slides)
+                if (slider.still) {
+                    var timer;
+
+                    window.addEventListener('resize', function () {
+                        clearTimeout(timer);
+                        timer = setTimeout(function () {
+                            if (slider.still(el) !== isStill) {
+                                splide.destroy(true);
+                                mount();
+                            }
+                        }, 200);
+                    });
                 }
             });
         });
