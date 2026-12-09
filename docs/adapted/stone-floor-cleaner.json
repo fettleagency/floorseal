@@ -18,5 +18,45 @@
   },
   "notes": [
     "Size coverage left out: \"1 Litre of product covers around 10m2 after dilution\" can be read as per litre of product or per litre of diluted solution, and the dilution varies (\"can be increased or decreased\"). Floorseal to confirm which is meant before per-size lines are shown."
-  ]
+  ],
+  "how_to_use": {
+    "value": {
+      "intro": [
+        1,
+        2,
+        3
+      ],
+      "steps": [
+        [
+          4,
+          13,
+          14
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          7,
+          8,
+          16
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          11,
+          12
+        ]
+      ],
+      "notes": [
+        15
+      ],
+      "button": [
+        17
+      ]
+    },
+    "from": "The How To Use bullets, by their number in the current list, sorted by the rules in the product migration guide (8 December 2026, section 3): before-you-start lines as the intro; one step per stage of the job with each caution moved to the step it is about; what is true of the whole job as the notes. Wording is not changed, bold is dropped, product links point at the new site. A user guide bullet is the \"Read full user guide\" button. Drafted 9 December 2026 for Floorseal to approve."
+  }
 }

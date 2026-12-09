@@ -19,5 +19,39 @@
   "notes": [
     "No size coverage: the figures disagree (audit point). Coverage says 2-3 m² per litre per coat and 5–6 m² per 5 L over two coats; the FAQ says 2-3 m² per litre for both coats and 40–60 m² per 20 L; What it does says up to 60 m² per 20 L. The coverage fact uses the Coverage field's figure, per the rules.",
     "Rough worn tarmac takes more product than smooth new tarmac."
-  ]
+  ],
+  "how_to_use": {
+    "value": {
+      "intro": [
+        2
+      ],
+      "steps": [
+        [
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        [
+          1,
+          8,
+          9,
+          15
+        ],
+        [
+          10
+        ],
+        [
+          11,
+          12
+        ]
+      ],
+      "notes": [
+        13,
+        14
+      ]
+    },
+    "from": "The How To Use bullets, by their number in the current list, sorted by the rules in the product migration guide (8 December 2026, section 3): before-you-start lines as the intro; one step per stage of the job with each caution moved to the step it is about; what is true of the whole job as the notes. Wording is not changed, bold is dropped, product links point at the new site. A user guide bullet is the \"Read full user guide\" button. Drafted 9 December 2026 for Floorseal to approve."
+  }
 }

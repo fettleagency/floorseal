@@ -19,5 +19,35 @@
   "notes": [
     "No size coverage: the figures disagree. Coverage says approximately 10 m² per litre per coat, What it does says \"1 litre covers up to 8m²\" (audit point). The coverage fact uses the Coverage field's figure, per the rules.",
     "Left the coat count out of Application: Key points and How to use say one coat, the FAQ says two coats on highly porous surfaces (audit point). Left the sprayer out because it is only for very porous surfaces."
-  ]
+  ],
+  "how_to_use": {
+    "value": {
+      "intro": [
+        1,
+        2
+      ],
+      "steps": [
+        [
+          3,
+          4,
+          5,
+          9
+        ],
+        [
+          6,
+          13,
+          7,
+          11
+        ],
+        [
+          8
+        ]
+      ],
+      "notes": [
+        10,
+        12
+      ]
+    },
+    "from": "The How To Use bullets, by their number in the current list, sorted by the rules in the product migration guide (8 December 2026, section 3): before-you-start lines as the intro; one step per stage of the job with each caution moved to the step it is about; what is true of the whole job as the notes. Wording is not changed, bold is dropped, product links point at the new site. A user guide bullet is the \"Read full user guide\" button. Drafted 9 December 2026 for Floorseal to approve."
+  }
 }

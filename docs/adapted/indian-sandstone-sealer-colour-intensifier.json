@@ -20,5 +20,46 @@
     "No size coverage: the product's figures disagree. The Coverage field says 5 litres cover 25 m², the FAQ says \"approximately 20m2-25m2\", and the per-application rates (8 m² then 16 m² per litre) work out at about 27 m² per 5 L. If Floorseal confirms 25 m² per 5 L, the lines would be 1 Litre ~5 m², 5 Litre ~25 m², 10 Litre ~50 m², 20 Litre ~100 m².",
     "Coverage fact uses the Coverage field's own 5-litre figure, per the rules; see the conflict above.",
     "Did not use \"most popular\", the 'looks like slightly damp stone' guidance, or 'apply straight after laying' (audit points). Not suitable for Kandla Grey or monotone sandstone; the strapline does not claim all sandstone."
-  ]
+  ],
+  "how_to_use": {
+    "value": {
+      "intro": [
+        1,
+        2,
+        3
+      ],
+      "steps": [
+        [
+          4,
+          5,
+          6
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          11
+        ],
+        [
+          12
+        ]
+      ],
+      "notes": [
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "button": [
+        18
+      ]
+    },
+    "from": "The How To Use bullets, by their number in the current list, sorted by the rules in the product migration guide (8 December 2026, section 3): before-you-start lines as the intro; one step per stage of the job with each caution moved to the step it is about; what is true of the whole job as the notes. Wording is not changed, bold is dropped, product links point at the new site. A user guide bullet is the \"Read full user guide\" button. Drafted 9 December 2026 for Floorseal to approve."
+  }
 }

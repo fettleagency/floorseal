@@ -20,5 +20,37 @@
     "No size coverage: the Coverage field does not say whether 12 m² per litre is per coat or for the whole job. The FAQ says \"Around 12m² per litre. Please remember you will be applying 2 thin coats\", which suggests per coat. Floorseal to confirm; if per coat, the coverage fact should say \"per coat\".",
     "No recoat time: How to use says a minimum of 1 hour before the second coat, the FAQ says approximately 2 hours apart. Finish was used as the third fact instead.",
     "Audit points: solvent-based for indoor use with no ventilation advice; \"modern\" vs \"traditional\" solvent-based. The Kandla Grey claim also conflicts with the Indian Sandstone Sealer page; the strapline avoids \"all sandstone\"."
-  ]
+  ],
+  "how_to_use": {
+    "value": {
+      "intro": [
+        1,
+        2
+      ],
+      "steps": [
+        [
+          3,
+          4,
+          5,
+          6,
+          14,
+          13
+        ],
+        [
+          7,
+          11,
+          9,
+          10
+        ],
+        [
+          8
+        ]
+      ],
+      "notes": [
+        12,
+        15
+      ]
+    },
+    "from": "The How To Use bullets, by their number in the current list, sorted by the rules in the product migration guide (8 December 2026, section 3): before-you-start lines as the intro; one step per stage of the job with each caution moved to the step it is about; what is true of the whole job as the notes. Wording is not changed, bold is dropped, product links point at the new site. A user guide bullet is the \"Read full user guide\" button. Drafted 9 December 2026 for Floorseal to approve."
+  }
 }

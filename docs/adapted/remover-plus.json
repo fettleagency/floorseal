@@ -19,5 +19,40 @@
   "notes": [
     "No size coverage: the sizes list is empty (the text says it comes in a 5 litre container; at 4m2 per litre that would be ~20 m², but How to use says the process often needs repeating and coverage is for general guidance only).",
     "Nothing about solvent-based acrylics used: How to use says \"certain\" ones, the rest of the text says none (audit point)."
-  ]
+  ],
+  "how_to_use": {
+    "value": {
+      "intro": [
+        1,
+        2
+      ],
+      "steps": [
+        [
+          3
+        ],
+        [
+          4,
+          16
+        ],
+        [
+          5,
+          6,
+          7
+        ],
+        [
+          8,
+          9,
+          15
+        ]
+      ],
+      "notes": [
+        14,
+        10,
+        11,
+        12,
+        13
+      ]
+    },
+    "from": "The How To Use bullets, by their number in the current list, sorted by the rules in the product migration guide (8 December 2026, section 3): before-you-start lines as the intro; one step per stage of the job with each caution moved to the step it is about; what is true of the whole job as the notes. Wording is not changed, bold is dropped, product links point at the new site. A user guide bullet is the \"Read full user guide\" button. Drafted 9 December 2026 for Floorseal to approve."
+  }
 }

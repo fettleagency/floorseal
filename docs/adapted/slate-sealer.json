@@ -20,5 +20,44 @@
     "Size coverage left out: the job takes 2 thin coats outside and up to 4 inside, and the 15 m² per litre is effectively per coat (the FAQ's \"40m2+ per 5 litre container\" only fits that reading). The FAQ's 5-litre figure isn't in the Coverage field and covers only one size.",
     "Coverage fact keeps \"2–4 thin coats\" (2 exterior, up to 4 interior) rather than adding \"per coat\", which the Coverage field doesn't say outright.",
     "Recoat time: How to use says approximately one hour; the FAQ says \"60-90 minutes apart\" for exterior coats. Floorseal may prefer the range."
-  ]
+  ],
+  "how_to_use": {
+    "value": {
+      "intro": [
+        1,
+        2
+      ],
+      "steps": [
+        [
+          4,
+          3,
+          17,
+          15,
+          16,
+          5,
+          13
+        ],
+        [
+          6,
+          7,
+          8,
+          9
+        ],
+        [
+          10
+        ],
+        [
+          11,
+          12,
+          14
+        ]
+      ],
+      "notes": [
+        18,
+        19,
+        20
+      ]
+    },
+    "from": "The How To Use bullets, by their number in the current list, sorted by the rules in the product migration guide (8 December 2026, section 3): before-you-start lines as the intro; one step per stage of the job with each caution moved to the step it is about; what is true of the whole job as the notes. Wording is not changed, bold is dropped, product links point at the new site. A user guide bullet is the \"Read full user guide\" button. Drafted 9 December 2026 for Floorseal to approve."
+  }
 }

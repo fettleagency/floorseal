@@ -27,5 +27,37 @@
   "notes": [
     "Size lines use the ~30 m² per litre for most porcelains and assume one thin coat on existing tiles (How to use). The up to 50m² on some smoother porcelains is kept in the coverage fact, not the size lines, so they don't overstate for most tiles. As a pre-grout sealer it is applied twice (before grouting and again 24 hours later), which roughly halves these figures.",
     "Audit point (wipe away excess vs allow to dry) not used in any field; Application says only \"thin coat\"."
-  ]
+  ],
+  "how_to_use": {
+    "value": {
+      "intro": [
+        1,
+        2
+      ],
+      "steps": [
+        [
+          3
+        ],
+        [
+          4,
+          5,
+          6,
+          7,
+          12
+        ],
+        [
+          8,
+          13
+        ]
+      ],
+      "notes": [
+        15,
+        14,
+        9,
+        10,
+        11
+      ]
+    },
+    "from": "The How To Use bullets, by their number in the current list, sorted by the rules in the product migration guide (8 December 2026, section 3): before-you-start lines as the intro; one step per stage of the job with each caution moved to the step it is about; what is true of the whole job as the notes. Wording is not changed, bold is dropped, product links point at the new site. A user guide bullet is the \"Read full user guide\" button. Drafted 9 December 2026 for Floorseal to approve."
+  }
 }

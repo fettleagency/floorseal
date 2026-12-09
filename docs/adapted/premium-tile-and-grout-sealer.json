@@ -21,5 +21,36 @@
     "The Coverage field doesn't say the 5–25 m² is per can (only the 500 linear metres is stated per 500ml can), so the fact doesn't say \"per can\".",
     "Drying fact leaves out the 24-hour wait for shower enclosures and fully wet areas (How to use); Floorseal may want that on the page.",
     "Audit point (ceramic/porcelain listed as porous) not used in any field."
-  ]
+  ],
+  "how_to_use": {
+    "value": {
+      "intro": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "steps": [
+        [
+          5,
+          6,
+          7
+        ],
+        [
+          8,
+          9,
+          10
+        ],
+        [
+          11,
+          12
+        ],
+        [
+          13,
+          14
+        ]
+      ]
+    },
+    "from": "The How To Use bullets, by their number in the current list, sorted by the rules in the product migration guide (8 December 2026, section 3): before-you-start lines as the intro; one step per stage of the job with each caution moved to the step it is about; what is true of the whole job as the notes. Wording is not changed, bold is dropped, product links point at the new site. A user guide bullet is the \"Read full user guide\" button. Drafted 9 December 2026 for Floorseal to approve."
+  }
 }

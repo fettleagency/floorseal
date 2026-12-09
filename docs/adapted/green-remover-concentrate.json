@@ -19,5 +19,40 @@
   "notes": [
     "Size coverage left out: the Coverage field's rate is per litre of diluted solution (\"Apply 1 litre of product (after dilution) to approximately 5m²\") and the dilution varies from 1:5 to 1:3, so a 5 litre container covers less at 1:3. If Floorseal wants lines based on 1:5 only, they would be 5 Litre ~120–150 m², 10 Litre ~240–300 m², 20 Litre ~480–600 m².",
     "Works over: What it does says days/weeks/months and the FAQs say larger clumps may take 5 - 20 days; the After the key points wording was used."
-  ]
+  ],
+  "how_to_use": {
+    "value": {
+      "intro": [
+        1,
+        2,
+        3
+      ],
+      "steps": [
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7,
+          8,
+          13,
+          14
+        ],
+        [
+          9,
+          10
+        ]
+      ],
+      "notes": [
+        11,
+        12,
+        15
+      ],
+      "button": [
+        16
+      ]
+    },
+    "from": "The How To Use bullets, by their number in the current list, sorted by the rules in the product migration guide (8 December 2026, section 3): before-you-start lines as the intro; one step per stage of the job with each caution moved to the step it is about; what is true of the whole job as the notes. Wording is not changed, bold is dropped, product links point at the new site. A user guide bullet is the \"Read full user guide\" button. Drafted 9 December 2026 for Floorseal to approve."
+  }
 }

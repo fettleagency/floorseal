@@ -21,5 +21,42 @@
     "Coverage fact does not say \"per coat\" because the Coverage field doesn't; Floorseal should confirm whether 12 m² per litre is per coat.",
     "Drying time is from the FAQ (1–2 hours); How to use says allow 2 hours before the second coat, which fits inside that range.",
     "Audit point on 'non-flammable' is not used here."
-  ]
+  ],
+  "how_to_use": {
+    "value": {
+      "intro": [
+        1,
+        2
+      ],
+      "steps": [
+        [
+          3,
+          4,
+          5,
+          17,
+          18
+        ],
+        [
+          6,
+          7,
+          8,
+          13,
+          12,
+          15
+        ],
+        [
+          9,
+          10,
+          11
+        ]
+      ],
+      "notes": [
+        14,
+        16,
+        19,
+        20
+      ]
+    },
+    "from": "The How To Use bullets, by their number in the current list, sorted by the rules in the product migration guide (8 December 2026, section 3): before-you-start lines as the intro; one step per stage of the job with each caution moved to the step it is about; what is true of the whole job as the notes. Wording is not changed, bold is dropped, product links point at the new site. A user guide bullet is the \"Read full user guide\" button. Drafted 9 December 2026 for Floorseal to approve."
+  }
 }

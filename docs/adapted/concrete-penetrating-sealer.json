@@ -20,5 +20,40 @@
     "No size coverage: the rate is per coat and How to use has a second application about 40 minutes after the first (only very dense surfaces may need one).",
     "Coverage fact leaves out the higher rate on polished or floated concrete (8–10 m²) for length; Floorseal could add it.",
     "Did not use the stove/hearth claim (audit point: no heat limit stated)."
-  ]
+  ],
+  "how_to_use": {
+    "value": {
+      "intro": [
+        1
+      ],
+      "steps": [
+        [
+          2,
+          3,
+          4
+        ],
+        [
+          5
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          10
+        ]
+      ],
+      "notes": [
+        11
+      ],
+      "button": [
+        12
+      ]
+    },
+    "from": "The How To Use bullets, by their number in the current list, sorted by the rules in the product migration guide (8 December 2026, section 3): before-you-start lines as the intro; one step per stage of the job with each caution moved to the step it is about; what is true of the whole job as the notes. Wording is not changed, bold is dropped, product links point at the new site. A user guide bullet is the \"Read full user guide\" button. Drafted 9 December 2026 for Floorseal to approve."
+  }
 }

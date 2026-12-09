@@ -21,5 +21,47 @@
     "Coverage fact leaves out that coverage is \"significantly higher\" on pavers with solid non-sanded joints (length).",
     "Left out the coat count and recoat time: How to use says the 2nd coat about 2 hours later \"(if required)\", the FAQ says a minimum of 2 coats about one hour apart (audit point).",
     "Did not use 'non-flammable' or 'low odour' (audit point: solvent-based, to be checked against the SDS)."
-  ]
+  ],
+  "how_to_use": {
+    "value": {
+      "intro": [
+        1,
+        2
+      ],
+      "steps": [
+        [
+          18,
+          3,
+          4
+        ],
+        [
+          21,
+          20
+        ],
+        [
+          5,
+          6,
+          7,
+          8,
+          13,
+          12,
+          11
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          15,
+          14
+        ]
+      ],
+      "notes": [
+        16,
+        17,
+        19
+      ]
+    },
+    "from": "The How To Use bullets, by their number in the current list, sorted by the rules in the product migration guide (8 December 2026, section 3): before-you-start lines as the intro; one step per stage of the job with each caution moved to the step it is about; what is true of the whole job as the notes. Wording is not changed, bold is dropped, product links point at the new site. A user guide bullet is the \"Read full user guide\" button. Drafted 9 December 2026 for Floorseal to approve."
+  }
 }

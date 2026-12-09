@@ -18,5 +18,28 @@
     "No coverage fact or size coverage: the Coverage field has no figure (\"As per the coverage rate of the product this fluid is used in conjunction with.\").",
     "Dose left out of Application: the audit flags 50ml–200ml per litre (Key points, What it does) against 50ml–200ml per 5 litres (How to use, FAQ), a fivefold difference. Floorseal to confirm before a dose is shown.",
     "No \"Use with\" fact: the lists of compatible products disagree (audit) – Roof Cleaner Rapid only in Key points, Block Paving Intensive Cleaner only in the FAQ."
-  ]
+  ],
+  "how_to_use": {
+    "value": {
+      "intro": [
+        1,
+        2,
+        3
+      ],
+      "steps": [
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "notes": [
+        8
+      ]
+    },
+    "from": "The How To Use bullets, by their number in the current list, sorted by the rules in the product migration guide (8 December 2026, section 3): before-you-start lines as the intro; one step per stage of the job with each caution moved to the step it is about; what is true of the whole job as the notes. Wording is not changed, bold is dropped, product links point at the new site. A user guide bullet is the \"Read full user guide\" button. Drafted 9 December 2026 for Floorseal to approve."
+  }
 }

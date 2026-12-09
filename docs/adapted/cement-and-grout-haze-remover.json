@@ -29,5 +29,41 @@
     "Size lines assume the product is used undiluted, as the Coverage field's figure does (\"Typically applied undiluted\"). Diluting for mild haze or repeating on heavy contamination will change real coverage; drop the size lines if you'd rather not show a figure that assumes full strength.",
     "Application lists the tools only, not a dilution, because dilution is 'subject to testing' and only for mild contaminations.",
     "Audit points (block pavers wording, differing do-not-use lists, no PPE in the directions) are not used by any of these fields, but the do-not-use list and PPE still need fixing in the page text."
-  ]
+  ],
+  "how_to_use": {
+    "value": {
+      "intro": [
+        1,
+        2,
+        3
+      ],
+      "steps": [
+        [
+          12
+        ],
+        [
+          4
+        ],
+        [
+          5,
+          6,
+          7,
+          17,
+          8,
+          10
+        ],
+        [
+          9,
+          11
+        ]
+      ],
+      "notes": [
+        13,
+        14,
+        15,
+        16
+      ]
+    },
+    "from": "The How To Use bullets, by their number in the current list, sorted by the rules in the product migration guide (8 December 2026, section 3): before-you-start lines as the intro; one step per stage of the job with each caution moved to the step it is about; what is true of the whole job as the notes. Wording is not changed, bold is dropped, product links point at the new site. A user guide bullet is the \"Read full user guide\" button. Drafted 9 December 2026 for Floorseal to approve."
+  }
 }

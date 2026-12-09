@@ -29,5 +29,47 @@
     "Size coverage uses the 5-litre whole-job figure (both applications), which the FAQ repeats. The per-application rates (8 m² then 16 m² per litre) work out slightly higher, about 27 m² per 5 L; the stated range was kept.",
     "Coverage depends on porosity: the FAQ ties 20–25 m² to sandstone, so denser stone will cover more.",
     "Strapline avoids floors-only or walls wording (audit point: the FAQ says horizontal surfaces, other text says walls)."
-  ]
+  ],
+  "how_to_use": {
+    "value": {
+      "intro": [
+        1,
+        2
+      ],
+      "steps": [
+        [
+          3,
+          5,
+          4
+        ],
+        [
+          6,
+          18,
+          7
+        ],
+        [
+          8,
+          10
+        ],
+        [
+          9
+        ],
+        [
+          11
+        ]
+      ],
+      "notes": [
+        14,
+        17,
+        12,
+        13,
+        16,
+        15
+      ],
+      "button": [
+        19
+      ]
+    },
+    "from": "The How To Use bullets, by their number in the current list, sorted by the rules in the product migration guide (8 December 2026, section 3): before-you-start lines as the intro; one step per stage of the job with each caution moved to the step it is about; what is true of the whole job as the notes. Wording is not changed, bold is dropped, product links point at the new site. A user guide bullet is the \"Read full user guide\" button. Drafted 9 December 2026 for Floorseal to approve."
+  }
 }

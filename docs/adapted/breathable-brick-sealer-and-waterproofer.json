@@ -20,5 +20,39 @@
     "No size coverage: the rate is per coat and porous brick takes a second light application (\"For highly porous surfaces, such as sandblasted brickwork, lightly reapply the sealer approximately 40 minutes after the first application.\"); dense surfaces may need only one, so the number of coats varies.",
     "Coverage fact gives the headline 5 m² per litre per coat; the Coverage field adds that up to 10 m² per litre per coat may be possible on dense brickwork. Left out of the fact to keep it short.",
     "Coverage field gives 5m2 without \"approximately\", so no \"~\" was added."
-  ]
+  ],
+  "how_to_use": {
+    "value": {
+      "intro": [
+        1,
+        2
+      ],
+      "steps": [
+        [
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          8,
+          9,
+          10
+        ],
+        [
+          11
+        ]
+      ],
+      "notes": [
+        12,
+        13
+      ]
+    },
+    "from": "The How To Use bullets, by their number in the current list, sorted by the rules in the product migration guide (8 December 2026, section 3): before-you-start lines as the intro; one step per stage of the job with each caution moved to the step it is about; what is true of the whole job as the notes. Wording is not changed, bold is dropped, product links point at the new site. A user guide bullet is the \"Read full user guide\" button. Drafted 9 December 2026 for Floorseal to approve."
+  }
 }

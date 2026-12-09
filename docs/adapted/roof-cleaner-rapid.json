@@ -20,5 +20,48 @@
     "No size coverage: the rate is for a 1:1 dilution, the dilution varies (undiluted on severe black spot lichen), and it is per application (\"repeat as required\"). Intro text and FAQ give 5 litres as up to 40 m² for one application at 1:1. If Floorseal wants lines, that would be 5 Litre up to ~40 m², 10 Litre ~80 m², 20 Litre ~160 m².",
     "The Coverage field does not say whether \"per litre\" means litre of product or of diluted solution; the 5-litre FAQ figure suggests per litre of product.",
     "Key points name \"Roof Cleaner Bio Wash\" where everywhere else says Pro Wash (audit point); not used."
-  ]
+  ],
+  "how_to_use": {
+    "value": {
+      "intro": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "steps": [
+        [
+          5,
+          19
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          8,
+          12,
+          17
+        ],
+        [
+          9,
+          10,
+          11,
+          13,
+          14
+        ],
+        [
+          15,
+          16
+        ]
+      ],
+      "notes": [
+        21,
+        20,
+        18,
+        22
+      ]
+    },
+    "from": "The How To Use bullets, by their number in the current list, sorted by the rules in the product migration guide (8 December 2026, section 3): before-you-start lines as the intro; one step per stage of the job with each caution moved to the step it is about; what is true of the whole job as the notes. Wording is not changed, bold is dropped, product links point at the new site. A user guide bullet is the \"Read full user guide\" button. Drafted 9 December 2026 for Floorseal to approve."
+  }
 }

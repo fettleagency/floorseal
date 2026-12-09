@@ -20,5 +20,39 @@
     "Size coverage left out: the product has no sizes listed in the batch (the text says it is \"Available in a 1 litre container\"). At the Coverage rate that would be \"covers up to 8 m²\" once a size exists.",
     "Coverage fact has no \"~\": the text says \"up to a maximum of\", not approximately.",
     "Audit point (coloured concretes / coloured renders) not used in any field; the strapline doesn't name render or concrete."
-  ]
+  ],
+  "how_to_use": {
+    "value": {
+      "intro": [
+        1,
+        2
+      ],
+      "steps": [
+        [
+          3,
+          4
+        ],
+        [
+          5,
+          14
+        ],
+        [
+          6,
+          7,
+          8,
+          9,
+          13
+        ],
+        [
+          10,
+          11,
+          12
+        ]
+      ],
+      "notes": [
+        15
+      ]
+    },
+    "from": "The How To Use bullets, by their number in the current list, sorted by the rules in the product migration guide (8 December 2026, section 3): before-you-start lines as the intro; one step per stage of the job with each caution moved to the step it is about; what is true of the whole job as the notes. Wording is not changed, bold is dropped, product links point at the new site. A user guide bullet is the \"Read full user guide\" button. Drafted 9 December 2026 for Floorseal to approve."
+  }
 }

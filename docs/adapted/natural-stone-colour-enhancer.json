@@ -28,5 +28,44 @@
     "Size lines use the Coverage field's whole-job figure for the 2 applications (5 litres covers up to 25m2 in total), scaled to each size, keeping its \"up to\". No line for the 100ml Sample.",
     "Recoat time left out: How to use says the 2nd coat approximately 40 minutes after the first, the FAQs say approximately one hour apart (audit point).",
     "Strapline says natural stone, not all natural stone: How to use excludes Kandla Grey and monotone/plain sandstone (audit point)."
-  ]
+  ],
+  "how_to_use": {
+    "value": {
+      "intro": [
+        1,
+        2,
+        3
+      ],
+      "steps": [
+        [
+          4,
+          5,
+          6,
+          7
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          12
+        ],
+        [
+          13
+        ]
+      ],
+      "notes": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ]
+    },
+    "from": "The How To Use bullets, by their number in the current list, sorted by the rules in the product migration guide (8 December 2026, section 3): before-you-start lines as the intro; one step per stage of the job with each caution moved to the step it is about; what is true of the whole job as the notes. Wording is not changed, bold is dropped, product links point at the new site. A user guide bullet is the \"Read full user guide\" button. Drafted 9 December 2026 for Floorseal to approve."
+  }
 }

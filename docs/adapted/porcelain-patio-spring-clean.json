@@ -21,5 +21,49 @@
     "No size coverage: the rate is per litre of diluted solution and the dilution varies (1:3 normally, undiluted on severe staining), and the field's 'up to 100m²+' is not one clear figure.",
     "Dwell time gives only the minimum; how far it can be extended is disputed (How to use says up to 12 hours, FAQ says 12 hours or more).",
     "Strapline avoids the 'best porcelain patio cleaner on the market' claim."
-  ]
+  ],
+  "how_to_use": {
+    "value": {
+      "intro": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "steps": [
+        [
+          5,
+          16,
+          17
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          8
+        ],
+        [
+          9,
+          10,
+          11,
+          12,
+          13
+        ],
+        [
+          14,
+          15
+        ]
+      ],
+      "notes": [
+        19,
+        18,
+        20
+      ],
+      "button": [
+        21
+      ]
+    },
+    "from": "The How To Use bullets, by their number in the current list, sorted by the rules in the product migration guide (8 December 2026, section 3): before-you-start lines as the intro; one step per stage of the job with each caution moved to the step it is about; what is true of the whole job as the notes. Wording is not changed, bold is dropped, product links point at the new site. A user guide bullet is the \"Read full user guide\" button. Drafted 9 December 2026 for Floorseal to approve."
+  }
 }

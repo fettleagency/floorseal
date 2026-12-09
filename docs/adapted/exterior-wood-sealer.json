@@ -20,5 +20,35 @@
     "No size coverage: the rate is per coat and the job is two coats. Softwoods also take more than hardwoods.",
     "Left the roller out of Application: How to use lists a roller generally, but the FAQ says a masonry roller only \"on very porous surfaces\".",
     "Strapline keeps to exterior wood; the FAQ's indoor use is not approved yet (audit point). Did not use \"Up to 10 years protection\"."
-  ]
+  ],
+  "how_to_use": {
+    "value": {
+      "intro": [
+        1,
+        2
+      ],
+      "steps": [
+        [
+          8,
+          7
+        ],
+        [
+          3,
+          9,
+          5
+        ],
+        [
+          4
+        ]
+      ],
+      "notes": [
+        6,
+        10
+      ],
+      "button": [
+        11
+      ]
+    },
+    "from": "The How To Use bullets, by their number in the current list, sorted by the rules in the product migration guide (8 December 2026, section 3): before-you-start lines as the intro; one step per stage of the job with each caution moved to the step it is about; what is true of the whole job as the notes. Wording is not changed, bold is dropped, product links point at the new site. A user guide bullet is the \"Read full user guide\" button. Drafted 9 December 2026 for Floorseal to approve."
+  }
 }

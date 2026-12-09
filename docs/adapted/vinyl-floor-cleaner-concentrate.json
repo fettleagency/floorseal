@@ -17,5 +17,29 @@
   "notes": [
     "No coverage fact or size coverage: the Coverage field has no figure (\"Varies depending on dilution rate.\"). The FAQ's \"approximately 200 litres of cleaning solution\" per litre is a yield, not an area, so it isn't used.",
     "Audit point: the FAQ answers \"Will this product remove or damage existing floor polishes?\" with \"Yes\", against the key points. No field relies on the polish claim."
-  ]
+  ],
+  "how_to_use": {
+    "value": {
+      "intro": [
+        1,
+        2
+      ],
+      "steps": [
+        [
+          3,
+          4
+        ],
+        [
+          5,
+          6,
+          8
+        ]
+      ],
+      "notes": [
+        7,
+        9
+      ]
+    },
+    "from": "The How To Use bullets, by their number in the current list, sorted by the rules in the product migration guide (8 December 2026, section 3): before-you-start lines as the intro; one step per stage of the job with each caution moved to the step it is about; what is true of the whole job as the notes. Wording is not changed, bold is dropped, product links point at the new site. A user guide bullet is the \"Read full user guide\" button. Drafted 9 December 2026 for Floorseal to approve."
+  }
 }

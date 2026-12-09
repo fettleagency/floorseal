@@ -27,5 +27,52 @@
   "notes": [
     "Size lines assume the standard 1:1 dilution and keep the source's \"up to\" (5 litres up to 40m², 20 litres up to 160m2; 10 litres scaled). The text allows undiluted use on severe black spot lichen, which would cover less.",
     "No superlatives used (\"The best patio cleaner on the market\" is in the key points)."
-  ]
+  ],
+  "how_to_use": {
+    "value": {
+      "intro": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "steps": [
+        [
+          5,
+          19,
+          20
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          8,
+          13,
+          18
+        ],
+        [
+          9,
+          10,
+          11,
+          12,
+          14,
+          15
+        ],
+        [
+          16,
+          17
+        ]
+      ],
+      "notes": [
+        22,
+        21,
+        23
+      ],
+      "button": [
+        24
+      ]
+    },
+    "from": "The How To Use bullets, by their number in the current list, sorted by the rules in the product migration guide (8 December 2026, section 3): before-you-start lines as the intro; one step per stage of the job with each caution moved to the step it is about; what is true of the whole job as the notes. Wording is not changed, bold is dropped, product links point at the new site. A user guide bullet is the \"Read full user guide\" button. Drafted 9 December 2026 for Floorseal to approve."
+  }
 }

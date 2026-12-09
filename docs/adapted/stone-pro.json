@@ -17,5 +17,42 @@
   "notes": [
     "No coverage fact and no size coverage: the Coverage field has no figure and the sizes list is empty. The FAQs say a 5L container diluted 1:1 would cover up to 40m2, but the Coverage field does not point there, so it was not used.",
     "Works in is limited to algae & mould: black spot lichens may take longer and need more than one application (How to use)."
-  ]
+  ],
+  "how_to_use": {
+    "value": {
+      "intro": [
+        1,
+        2,
+        3,
+        4,
+        13
+      ],
+      "steps": [
+        [
+          5
+        ],
+        [
+          6,
+          14,
+          15,
+          12
+        ],
+        [
+          7,
+          9,
+          10
+        ],
+        [
+          8,
+          11
+        ]
+      ],
+      "notes": [
+        16,
+        17,
+        18
+      ]
+    },
+    "from": "The How To Use bullets, by their number in the current list, sorted by the rules in the product migration guide (8 December 2026, section 3): before-you-start lines as the intro; one step per stage of the job with each caution moved to the step it is about; what is true of the whole job as the notes. Wording is not changed, bold is dropped, product links point at the new site. A user guide bullet is the \"Read full user guide\" button. Drafted 9 December 2026 for Floorseal to approve."
+  }
 }

@@ -20,5 +20,43 @@
     "Size coverage left out: the rate is per litre after dilution and the dilution varies (\"from 1:3\" in How to use; 1:1 or undiluted for spot-cleaning oil in the FAQ).",
     "Strapline avoids the Intro heading's \"The best\" (superlative).",
     "Audit point (order of pressure washing and Green Remover pre-treatment) not used in any field."
-  ]
+  ],
+  "how_to_use": {
+    "value": {
+      "intro": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "steps": [
+        [
+          7,
+          6
+        ],
+        [
+          8
+        ],
+        [
+          9
+        ],
+        [
+          10,
+          11,
+          12
+        ],
+        [
+          13,
+          14,
+          15
+        ]
+      ],
+      "notes": [
+        16,
+        17
+      ]
+    },
+    "from": "The How To Use bullets, by their number in the current list, sorted by the rules in the product migration guide (8 December 2026, section 3): before-you-start lines as the intro; one step per stage of the job with each caution moved to the step it is about; what is true of the whole job as the notes. Wording is not changed, bold is dropped, product links point at the new site. A user guide bullet is the \"Read full user guide\" button. Drafted 9 December 2026 for Floorseal to approve."
+  }
 }

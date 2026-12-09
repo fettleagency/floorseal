@@ -19,5 +19,41 @@
   "notes": [
     "No size coverage: the rate is per coat and highly porous tiles take a second light application (\"a second light application may be required approximately 40 minutes later\"); dense ones may need only one, so the number of coats varies.",
     "Coverage fact gives the headline ~5 m² per litre per coat; the Coverage field adds 10 m² per litre on dense surfaces (key points: 5m2 - 10m2 per litre). Left out of the fact to keep it short."
-  ]
+  ],
+  "how_to_use": {
+    "value": {
+      "intro": [
+        1,
+        2
+      ],
+      "steps": [
+        [
+          11,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          9
+        ]
+      ],
+      "notes": [
+        10,
+        12
+      ],
+      "button": [
+        13
+      ]
+    },
+    "from": "The How To Use bullets, by their number in the current list, sorted by the rules in the product migration guide (8 December 2026, section 3): before-you-start lines as the intro; one step per stage of the job with each caution moved to the step it is about; what is true of the whole job as the notes. Wording is not changed, bold is dropped, product links point at the new site. A user guide bullet is the \"Read full user guide\" button. Drafted 9 December 2026 for Floorseal to approve."
+  }
 }

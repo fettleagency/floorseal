@@ -22,5 +22,47 @@
     "Coverage is higher on pavers jointed with brush-in compounds (FAQ: approximately 5–8 m² per litre). Not shown in the quick fact, which uses the Coverage field's sanded-joint figures.",
     "Drying time (\"Dries in approximately 4 hours\") not used: the audit flags that the 2nd coat goes on two hours after the 1st, before it is said to be dry. Used the 24-hour full cure instead.",
     "Application doesn't say \"thin\" or \"liberal\" coats: the audit flags that the 1st coat is called liberal in How to use but the FAQ says two thin coats."
-  ]
+  ],
+  "how_to_use": {
+    "value": {
+      "intro": [
+        1,
+        2
+      ],
+      "steps": [
+        [
+          3,
+          4
+        ],
+        [
+          20,
+          18,
+          19
+        ],
+        [
+          5,
+          6,
+          21,
+          7,
+          8
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          12,
+          11
+        ]
+      ],
+      "notes": [
+        13,
+        15,
+        14,
+        16,
+        17
+      ]
+    },
+    "from": "The How To Use bullets, by their number in the current list, sorted by the rules in the product migration guide (8 December 2026, section 3): before-you-start lines as the intro; one step per stage of the job with each caution moved to the step it is about; what is true of the whole job as the notes. Wording is not changed, bold is dropped, product links point at the new site. A user guide bullet is the \"Read full user guide\" button. Drafted 9 December 2026 for Floorseal to approve."
+  }
 }
