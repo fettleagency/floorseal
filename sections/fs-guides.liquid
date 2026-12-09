@@ -7,8 +7,9 @@
 
   Which guides show:
   1. on a collection page, the collection's own list (collection metafield custom.guides),
-     when it is filled in;
-  2. otherwise the newest guides from the blog chosen in the section settings.
+     when it is filled in (tools/link_surface_guides.py fills the surfaces' from the guide tags);
+  2. on a sub-surface with an empty list, its group's list (Resin bound shows Driveways');
+  3. otherwise the newest guides from the blog chosen in the section settings.
   The section is left out when there are none.
 
   Category buttons (Help & advice and Contact pages): one "Category button" block each, between the heading
@@ -21,6 +22,14 @@
 
 {%- liquid
   assign guides = collection.metafields.custom.guides.value
+  if guides == blank and collection != blank
+    capture parent_handle
+      render 'fs-surface-parent-handle', collection: collection
+    endcapture
+    if parent_handle != blank
+      assign guides = collections[parent_handle].metafields.custom.guides.value
+    endif
+  endif
   if guides == blank and section.settings.blog != blank
     assign guides = section.settings.blog.articles
   endif
