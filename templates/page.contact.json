@@ -1,7 +1,6 @@
 /*
  * Contact page, on the Floorseal layout. Assign this template to the page.
  * The hero's intro is a section setting; add the photo in the theme editor.
- * Under the form: How-to guides with the same category buttons as Help & advice.
  */
 {
   "layout": "floorseal",
@@ -14,16 +13,7 @@
         "parent": "help-advice"
       }
     },
-    "form": { "type": "fs-contact-form", "settings": {} },
-    "guides": {
-      "type": "fs-guides",
-      "blocks": {
-        "cleaning": { "type": "category", "settings": { "label": "Cleaning guides", "tag": "Cleaning" } },
-        "sealing": { "type": "category", "settings": { "label": "Sealing guides", "tag": "Sealing" } }
-      },
-      "block_order": ["cleaning", "sealing"],
-      "settings": { "heading": "How-to guides", "blog": "guides", "link_label": "All how-to guides" }
-    }
+    "form": { "type": "fs-contact-form", "settings": {} }
   },
-  "order": ["hero", "form", "guides"]
+  "order": ["hero", "form"]
 }
