@@ -3,17 +3,18 @@
   of points with chevrons and a link), and the before/after slider on the right.
   Markup and classes are from source/assets/static/index.html ("See the difference"); the copy
   uses the product page's .product-detail__* classes and the slider is the product page's
-  .compare (js/custom/product.js). Styles: _product.scss and .why-floorseal in _home.scss.
+  .compare (js/custom/product.js). Styles: _product-details.scss (.product-details--band: the block on a grey band, open at every size).
 
   One "Point" block per list item. With only one photo it shows on its own, without the slider.
 {%- endcomment -%}
 
 {%- assign points = section.blocks | where: 'type', 'point' -%}
 
-<section class="why-floorseal">
+<section class="product-details product-details--band">
   <div class="container-fluid">
-    <div class="row align-items-center why-floorseal__row">
-      <div class="col-lg-5">
+    <div class="product-detail">
+    <div class="row align-items-center product-detail__row">
+      <div class="col-md-6 col-lg-5">
         <div class="product-detail__copy">
           {%- if section.settings.overline != blank -%}
             <p class="overline product-detail__label">{{ section.settings.overline }}</p>
@@ -37,14 +38,15 @@
           {%- endif -%}
         </div>
       </div>
-      <div class="col-lg-6 offset-lg-1">
+      <div class="col-md-6 offset-lg-1">
+        <div class="product-detail__media">
         {%- assign after = section.settings.after_image -%}
         {%- assign before = section.settings.before_image -%}
         {%- if after != blank and before != blank -%}
           <div class="compare" data-compare>
-            {{ after | image_url: width: 1500 | image_tag: class: 'compare__image', widths: '500, 800, 1100, 1500', sizes: '(min-width: 992px) 50vw, 100vw', alt: 'After cleaning', loading: 'lazy' }}
+            {{ after | image_url: width: 1500 | image_tag: class: 'compare__image', widths: '500, 800, 1100, 1500', sizes: '(min-width: 768px) 50vw, 100vw', alt: 'After cleaning', loading: 'lazy' }}
             <div class="compare__before">
-              {{ before | image_url: width: 1500 | image_tag: class: 'compare__image', widths: '500, 800, 1100, 1500', sizes: '(min-width: 992px) 50vw, 100vw', alt: 'Before cleaning', loading: 'lazy' }}
+              {{ before | image_url: width: 1500 | image_tag: class: 'compare__image', widths: '500, 800, 1100, 1500', sizes: '(min-width: 768px) 50vw, 100vw', alt: 'Before cleaning', loading: 'lazy' }}
             </div>
             <span class="overline compare__label compare__label--before">Before</span>
             <span class="overline compare__label compare__label--after">After</span>
@@ -58,9 +60,11 @@
           </div>
         {%- elsif after != blank or before != blank -%}
           {%- assign photo = after | default: before -%}
-          {{ photo | image_url: width: 1500 | image_tag: class: 'product-detail__image', widths: '500, 800, 1100, 1500', sizes: '(min-width: 992px) 50vw, 100vw', alt: '', loading: 'lazy' }}
+          {{ photo | image_url: width: 1500 | image_tag: class: 'product-detail__image', widths: '500, 800, 1100, 1500', sizes: '(min-width: 768px) 50vw, 100vw', alt: '', loading: 'lazy' }}
         {%- endif -%}
+        </div>
       </div>
+    </div>
     </div>
   </div>
 </section>

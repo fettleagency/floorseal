@@ -1,14 +1,14 @@
 {%- comment -%}
-  Home page: the product selector in a navy box on a photo ("Find the right product").
+  Home page: the product selector in a panel ("Find the right product").
   The two questions are the Help & advice page's (sections/fs-product-selector.liquid), with the
   same options from the Surfaces menu. The form is a plain GET form to the Help & advice page's
   selector (…/pages/help-and-advice?job=Sealing&surface=Block+paving#product-selector): that page
   reads both answers from the address, keeps them in its selects and shows the results there.
-  Markup and classes are from source/assets/static/index.html ("Product selector, boxed");
-  styles are _help-advice.scss and .product-selector--boxed in _home.scss.
-
-  Below lg there is no photo: the box is the usual navy band. On mobile the link is just its
-  short label ("Upload a photo"), as drawn.
+  Markup and classes are from source/assets/static/index.html ("Product selector"); styles are
+  .product-selector--panel in _help-advice.scss: centred, with the icon, and from lg a navy panel
+  over the photo. Below lg there is no photo.
+  The link reads "Not sure what your surface is? Upload a photo" from md and "Upload a photo"
+  below it: the lead-in is its own setting.
 {%- endcomment -%}
 
 {%- liquid
@@ -22,17 +22,15 @@
   assign surface_id = 'homeSelectorSurface-' | append: section.id
 -%}
 
-<section class="product-selector product-selector--boxed">
-  <div class="product-selector__media d-none d-lg-block">
-    {%- if section.settings.image != blank -%}
-      {{ section.settings.image | image_url: width: 2400 | image_tag: widths: '1100, 1500, 1920, 2400', sizes: '100vw', alt: '', loading: 'lazy' }}
-    {%- endif -%}
-  </div>
+<section class="product-selector product-selector--panel">
+  {%- if section.settings.image != blank -%}
+    {{ section.settings.image | image_url: width: 2880 | image_tag: class: 'product-selector__photo d-none d-lg-block', widths: '1100, 1500, 1920, 2400, 2880', sizes: '100vw', alt: '', loading: 'lazy' }}
+  {%- endif -%}
   <div class="container-fluid">
-    <div class="row">
-      <div class="col-lg-8 offset-lg-2">
-        <div class="product-selector__box">
-          <svg class="product-selector__icon" aria-hidden="true"><use href="#icon-find-product"></use></svg>
+    <div class="row justify-content-center">
+      <div class="col-lg-10 col-xl-8">
+        <div class="product-selector__panel">
+          <img class="product-selector__icon" src="{{ 'icon-find-product.svg' | asset_url }}" width="80" height="80" alt="">
           <h2 class="product-selector__title">{{ section.settings.heading }}</h2>
           {%- if section.settings.text != blank -%}
             <p class="product-selector__text">{{ section.settings.text }}</p>
@@ -69,12 +67,12 @@
           </form>
           {%- if section.settings.link_label != blank -%}
             <a class="section-header__link product-selector__link" href="{{ section.settings.photo_link | default: '#' }}">
-              {%- if section.settings.link_label_mobile != blank -%}
-                <span class="d-lg-none">{{ section.settings.link_label_mobile }}</span>
-                <span class="d-none d-lg-inline">{{ section.settings.link_label }}</span>
-              {%- else -%}
-                {{ section.settings.link_label }}
-              {%- endif %}
+              <span>
+                {%- if section.settings.link_lead != blank -%}
+                  <span class="d-none d-md-inline">{{ section.settings.link_lead }} </span>
+                {%- endif -%}
+                {{- section.settings.link_label -}}
+              </span>
               <svg class="icon icon--14" aria-hidden="true"><use href="#icon-arrow"></use></svg>
             </a>
           {%- endif -%}
@@ -141,14 +139,15 @@
     },
     {
       "type": "text",
-      "id": "link_label",
-      "label": "Label",
-      "default": "Not sure what your surface is? Upload a photo"
+      "id": "link_lead",
+      "label": "Lead-in",
+      "info": "Shown before the label from tablet width up.",
+      "default": "Not sure what your surface is?"
     },
     {
       "type": "text",
-      "id": "link_label_mobile",
-      "label": "Label on mobile",
+      "id": "link_label",
+      "label": "Label",
       "default": "Upload a photo"
     }
   ]

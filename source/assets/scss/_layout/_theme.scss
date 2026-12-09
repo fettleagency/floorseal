@@ -9,9 +9,9 @@
   display: none;
 }
 
-// The surface page's "Help choosing" has LG on top when it comes straight after the promo
-// banner (_help-choosing.scss). Here each sits in its own section wrapper.
-.shopify-section:has(> .promo-banner) + .shopify-section > .help-choosing {
+// "Help choosing" has LG on top when it comes straight after the accessories band
+// (.aftercare--plain, _help-choosing.scss). Here each sits in its own section wrapper.
+.shopify-section:has(> .aftercare--plain) + .shopify-section > .help-choosing {
   @include media-breakpoint-up(lg) {
     padding-top: var(--lg-space);
   }

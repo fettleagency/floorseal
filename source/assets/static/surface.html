@@ -341,7 +341,7 @@
                                                                     </a>
                                                                 </li>
                                                                 <li>
-                                                                    <a class="mobile-menu__item mobile-menu__item--lg" href="#">
+                                                                    <a class="mobile-menu__item mobile-menu__item--lg" href="contact.html">
                                                                         Contact us
                                                                         <svg class="icon d-lg-none" aria-hidden="true"><use href="#icon-chevron"></use></svg>
                                                                     </a>
@@ -1142,25 +1142,26 @@
                 </div>
             </section>
             <!--
-                Promo banner (Figma "section/accessories – in-use image, applying with sprayer"): a photo across
-                the section with a white card on it (overline, heading, a line of text, a button).
-                Mobile is not designed: the photo, then the text under it. See _promo-banner.scss.
-                Shopify: a theme section; the photo, overline, heading, text, button label and link are settings.
-                It is in the surface template, so it shows on every surface and sub-surface page (the
-                sub-surface mock in Figma does not have it; the section can be removed there if so).
+                Accessories: a white card over a full-width in-use photo, with a button to the accessories.
+                This is the product page's aftercare block (product.html, _product-details.scss) in its plain
+                version, .aftercare--plain: the same photo, card, text styles and button, without the
+                product cut-out on the card and without the accordion the product page wraps it in on
+                mobile. The card is as tall as its text and sits in the middle of the band.
+                Shopify: the same section as aftercare, with the product image left empty. One image,
+                overline, heading, text and link, all section settings.
+                Desktop only in the design. Below md it is laid out like the aftercare block's open state:
+                the photo (200px tall), then the text and a full-width button.
             -->
-            <section class="promo-banner">
-                <div class="promo-banner__media">
-                    <img src="https://placehold.co/1920x940/D9DBE0/6B7380/png" width="1920" height="940" alt="" loading="lazy">
-                </div>
+            <section class="aftercare aftercare--plain">
                 <div class="container-fluid">
+                    <img class="aftercare__photo" src="https://placehold.co/2880x1440/D9DBE0/6B7380/png" width="2880" height="1440" alt="" loading="lazy">
                     <div class="row">
-                        <div class="col-lg-6">
-                            <div class="promo-banner__card">
-                                <p class="overline promo-banner__label">Accessories</p>
-                                <h2 class="promo-banner__title">Finish the job with our range of accessories</h2>
-                                <p class="label promo-banner__text">Professional-grade accessories for all your cleaning and sealing projects.</p>
-                                <a class="btn btn-outline-yellow" href="collection.html">
+                        <div class="col-md-8 col-lg-7 col-xl-6 offset-lg-1">
+                            <div class="aftercare__card">
+                                <p class="overline aftercare__label">Accessories</p>
+                                <h2 class="display aftercare__title">Finish the job with our range of accessories</h2>
+                                <p class="aftercare__text">Professional-grade accessories for all your cleaning and sealing projects.</p>
+                                <a class="btn btn-outline-yellow aftercare__link" href="#">
                                     Shop accessories
                                     <svg class="icon icon--14" aria-hidden="true"><use href="#icon-arrow"></use></svg>
                                 </a>
@@ -1169,6 +1170,7 @@
                     </div>
                 </div>
             </section>
+
             <!--
                 Help choosing: heading, copy and two links beside a photo.
                 Shopify: a theme section; the heading, copy, both links and the image are section settings.

@@ -23,9 +23,9 @@
 -%}
 
 {%- if first_tab != nil -%}
-  <section class="shop-range">
+  <section class="range">
     <div class="container-fluid">
-      <div class="row align-items-start section-header">
+      <div class="row align-items-end section-header">
         <div class="col-lg">
           <h2 class="section-header__title">{{ section.settings.heading }}</h2>
         </div>
@@ -35,12 +35,12 @@
           </div>
         {%- endif -%}
       </div>
-      <ul class="row shop-range__tabs" role="tablist">
+      <ul class="row range__tabs" role="tablist" aria-label="{{ section.settings.heading | escape }}">
         {%- for block in tabs -%}
           {%- if block.settings.collection == blank or block.settings.collection.products_count == 0 or block.settings.label == blank -%}{%- continue -%}{%- endif -%}
           {%- assign active = false -%}
           {%- if block.id == first_tab -%}{%- assign active = true -%}{%- endif -%}
-          <li class="col-12 col-md-auto" role="presentation" {{ block.shopify_attributes }}>
+          <li class="col-12 col-md-4 col-lg-3 col-xxl-2" role="presentation" {{ block.shopify_attributes }}>
             <button class="btn btn-outline-navy{% if active %} active{% endif %}" id="rangeTab-{{ block.id }}" type="button" role="tab" data-bs-toggle="tab" data-bs-target="#rangePane-{{ block.id }}" aria-controls="rangePane-{{ block.id }}" aria-selected="{{ active }}"{% unless active %} tabindex="-1"{% endunless %}>{{ block.settings.label | escape }}</button>
           </li>
         {%- endfor -%}
@@ -50,16 +50,20 @@
           {%- if block.settings.collection == blank or block.settings.collection.products_count == 0 or block.settings.label == blank -%}{%- continue -%}{%- endif -%}
           {%- assign active = false -%}
           {%- if block.id == first_tab -%}{%- assign active = true -%}{%- endif -%}
-          <div class="tab-pane fade{% if active %} show active{% endif %}" id="rangePane-{{ block.id }}" role="tabpanel" aria-labelledby="rangeTab-{{ block.id }}" tabindex="0">
+          <div class="tab-pane{% if active %} active{% endif %}" id="rangePane-{{ block.id }}" role="tabpanel" aria-labelledby="rangeTab-{{ block.id }}">
+            <div class="row">
+              <div class="col-12">
             <div class="splide products-slider" role="group" aria-label="{{ block.settings.label | escape }}">
               <div class="splide__track">
                 <ul class="splide__list row">
                   {%- for product in block.settings.collection.products limit: section.settings.limit -%}
-                    <li class="splide__slide col-6 col-lg-3">
+                    <li class="splide__slide col-6 col-md-4 col-lg-3">
                       {%- render 'fs-product-card', product: product, heading_tag: 'h3' -%}
                     </li>
                   {%- endfor -%}
                 </ul>
+              </div>
+            </div>
               </div>
             </div>
           </div>

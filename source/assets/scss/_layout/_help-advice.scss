@@ -180,6 +180,12 @@
     }
   }
 
+  // With XXXLG above it as well, where it is a section of its own rather than the part under
+  // a hero (the home page). Its header has an "All problems" link, as other sections do.
+  &--spaced {
+    padding-top: var(--xxxl-space);
+  }
+
   // The button under the tiles: full width on mobile, with its arrow at the far end;
   // centred at its own width from md
   &__action {
@@ -444,6 +450,70 @@
   }
 }
 
+// Panel version, on the home page (Figma home "section/product selector"): a window onto the
+// selector above. The same heading, text, form and link, centred, with an icon over them. It
+// shows no results: the form sends its two answers to the Help & advice page.
+// Mobile and tablet: the navy band, as above, with everything centred.
+// From lg: a photo fills the band and the content sits in a navy panel in the middle of it,
+// ten columns wide at lg and eight from xl (864px at 1440), with 4px corners. The panel has
+// 40px of padding, and the 64px drawn from xxl, so the selects and button fit three across.
+.product-selector--panel {
+  position: relative;
+  isolation: isolate; // keeps the photo's negative z-index inside the band
+  text-align: center;
+
+  // The photo (.d-none .d-lg-block in the markup)
+  .product-selector__photo {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .product-selector__panel {
+    @include media-breakpoint-up(lg) {
+      padding: 40px;
+      border-radius: 4px;
+      background-color: $brand-navy;
+    }
+
+    @include media-breakpoint-up(xxl) {
+      padding: 64px;
+    }
+  }
+
+  // 64px on mobile and 80px on desktop, the same distance over the heading as the heading
+  // is over the text
+  .product-selector__icon {
+    display: block;
+    width: 64px;
+    height: 64px;
+    margin: 0 auto 16px;
+
+    @include media-breakpoint-up(lg) {
+      width: 80px;
+      height: 80px;
+      margin-bottom: 24px;
+    }
+  }
+
+  // The two lines are kept about the same length (the frame breaks them by hand)
+  .product-selector__text {
+    text-wrap: balance;
+  }
+
+  .product-selector__select {
+    text-align: left;
+  }
+
+  .product-selector__link {
+    margin-right: auto;
+    margin-left: auto;
+  }
+}
+
 // ----- Get help (Figma "section/get help") -----
 // Heading, a line of text and four cards (one across on mobile, two from md, four from lg).
 // Neutral/Grey band, XXXLG padding.
@@ -490,7 +560,8 @@
     outline-offset: 2px;
   }
 
-  // Navy at 8% with a 28px navy icon
+  // Yellow with a navy icon, centred. The camera is the shared symbol at 28px; the other
+  // three are drawn on a 32px box (icon--32), which keeps their line weights the same.
   &__icon {
     display: flex;
     align-items: center;
@@ -499,12 +570,17 @@
     height: 56px;
     margin-bottom: 32px;
     border-radius: 4px;
-    background-color: rgba($brand-navy, .08);
+    background-color: $brand-yellow;
     color: $brand-navy;
 
     .icon {
       width: 28px;
       height: 28px;
+    }
+
+    .icon--32 {
+      width: 32px;
+      height: 32px;
     }
   }
 

@@ -25,7 +25,7 @@
             <a class="help-card" href="{{ block.settings.link | default: '#' }}">
               <span class="help-card__icon">
                 {%- if block.settings.icon != 'none' -%}
-                  <svg class="icon" aria-hidden="true"><use href="#icon-{{ block.settings.icon }}"></use></svg>
+                  <svg class="icon{% unless block.settings.icon == 'photo' %} icon--32{% endunless %}" aria-hidden="true"><use href="#icon-{{ block.settings.icon }}"></use></svg>
                 {%- endif -%}
               </span>
               <h3 class="help-card__title">{{ block.settings.title }}</h3>
@@ -58,7 +58,10 @@
           "label": "Icon",
           "options": [
             { "value": "none", "label": "None" },
-            { "value": "photo", "label": "Camera" }
+            { "value": "photo", "label": "Camera" },
+            { "value": "datasheet", "label": "Data sheet" },
+            { "value": "faqs", "label": "Questions" },
+            { "value": "email", "label": "Email" }
           ],
           "default": "none"
         },

@@ -63,7 +63,7 @@
       </div>
     </form>
     {%- if section.settings.prompt_label != blank -%}
-      <a class="section-header__link product-selector__link" href="{{ section.settings.photo_link | default: '#' }}" data-selector-prompt>{{ section.settings.prompt_label }} <svg class="icon icon--14" aria-hidden="true"><use href="#icon-arrow"></use></svg></a>
+      <a class="section-header__link product-selector__link" href="{{ section.settings.photo_link | default: '#' }}" data-selector-prompt><span>{% if section.settings.prompt_lead != blank %}<span class="d-none d-md-inline">{{ section.settings.prompt_lead }} </span>{% endif %}{{ section.settings.prompt_label }}</span> <svg class="icon icon--14" aria-hidden="true"><use href="#icon-arrow"></use></svg></a>
     {%- else -%}
       <span data-selector-prompt hidden></span>
     {%- endif -%}
@@ -131,9 +131,16 @@
     },
     {
       "type": "text",
+      "id": "prompt_lead",
+      "label": "Lead-in before any results",
+      "info": "Shown before the label from tablet width up.",
+      "default": "Not sure what your surface is?"
+    },
+    {
+      "type": "text",
       "id": "prompt_label",
       "label": "Label before any results",
-      "default": "Not sure what your surface is? Upload a photo and we’ll provide advice and guidance"
+      "default": "Upload a photo"
     },
     {
       "type": "text",

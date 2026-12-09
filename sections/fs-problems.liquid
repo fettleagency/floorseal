@@ -14,7 +14,7 @@
 
   Home page: four problems, an "All problems" link in the header (link label and link
   settings) and "Space above" switched on, because the section is not straight under a hero
-  there (.problems--padded, _home.scss).
+  there (.problems--spaced, _help-advice.scss).
 {%- endcomment -%}
 
 {%- liquid
@@ -51,7 +51,7 @@
 {%- assign tile_items = tile_items | split: '§' -%}
 
 {%- if tiles.size > 0 or chips.size > 0 -%}
-  <section class="problems{% if section.settings.padded %} problems--padded{% endif %}">
+  <section class="problems{% if section.settings.padded %} problems--spaced{% endif %}"{% unless section.settings.padded %} id="solve-a-problem"{% endunless %}>
     <div class="container-fluid">
       <div class="row{% if section.settings.link_label != blank %} align-items-lg-end{% endif %} section-header">
         <div class="{% if section.settings.link_label != blank %}col-lg{% else %}col-lg-8{% endif %}">

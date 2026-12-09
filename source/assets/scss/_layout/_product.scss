@@ -845,24 +845,30 @@ $product-border-desktop: #C2C2C2;
   }
 }
 
-// ----- Suitable for -----
+// ----- Suitable for (and the home page's "Shop by surface") -----
 // A strip of surface tiles (texture photo, name underneath) in a Splide slider, set up like the
 // guides slider: the list is a Bootstrap .row, the slides are .col-*, the track's overflow is
 // visible and the section clips it.
 // The strip is a ticker tape: it loops, runs edge to edge across the window and scrolls slowly
 // to the left on its own (js/custom/sliders.js).
-// Mobile (below md): a small label, left aligned. From md: a centred heading.
-// Like the intro and video it has no bottom padding.
+// Mobile (below md): the heading on the left margin and the tiles on the two-up product card
+// columns (163px with 16px between at 390), starting on the margin and running off the right,
+// so the third tile just shows. From md: a centred heading and wider tiles.
+//
+// One widget, two pages. The product page is the plain version: a small label for a heading on
+// mobile and a 64px one on wide screens, tiles that are not links, and no bottom padding (like
+// the intro and video above it). The home page adds .suitable-for--shop (below).
 
 .suitable-for {
   padding-top: var(--xxxl-space);
   overflow-x: clip;
   background-color: #FFF;
 
-  // Label S in capitals on mobile. From md an H2 in capitals, which steps up to 64/72 at xl
-  // as the other large section headings do.
+  // Label S in navy capitals on mobile. From md an H2 in capitals, which steps up to 64/72 at
+  // xl as the other large section headings do.
   &__title {
     margin: 0 0 16px;
+    color: $brand-navy;
     font-size: 14px;
     font-weight: 500;
     line-height: 20px;
@@ -870,7 +876,6 @@ $product-border-desktop: #C2C2C2;
 
     @include media-breakpoint-up(md) {
       margin-bottom: 32px;
-      color: $brand-navy;
       font-size: 32px;
       font-weight: 600;
       line-height: 40px;
@@ -911,17 +916,43 @@ $product-border-desktop: #C2C2C2;
     --bs-gutter-x: var(--surfaces-gutter);
     flex-wrap: nowrap;
   }
+
+  // "Shop by surface" on the home page (Figma "section/shop by surface"): the same strip with
+  // XXXLG under it as well as over it, and the heading at the section heading's sizes (H2:
+  // 28/32, 32/40, 40/48), 24px over the tiles on mobile. Its tiles are links.
+  &--shop {
+    padding-bottom: var(--xxxl-space);
+
+    .suitable-for__title {
+      margin-bottom: 24px;
+      font-size: 28px;
+      font-weight: 600;
+      line-height: 32px;
+
+      @include media-breakpoint-up(md) {
+        margin-bottom: 32px;
+        font-size: 32px;
+        line-height: 40px;
+      }
+
+      @include media-breakpoint-up(lg) {
+        margin-bottom: 48px;
+        font-size: 40px;
+        line-height: 48px;
+      }
+    }
+  }
 }
 
 // Surface tile: a 4:5 photo with a soft shadow and the surface's name centred underneath.
-// On the home page each tile is a link (an <a class="surface-tile">) to that surface's page.
-// Not designed: the hover state. The name underlines, as on the surface page's cards.
+// A <figure> on the product page; on the home page an <a>, so the whole tile is the link.
 .surface-tile {
   display: flex;
   flex-direction: column;
   gap: 12px;
   margin: 0;
   text-align: center;
+  text-decoration: none;
 
   @include media-breakpoint-up(md) {
     gap: 24px;
@@ -929,6 +960,20 @@ $product-border-desktop: #C2C2C2;
 
   @include media-breakpoint-up(lg) {
     gap: 40px;
+  }
+
+  // As a link. Not designed: the hover state. The name underlines, as on the surface page's
+  // cards; the transition is the standard 0.2s.
+  @at-root a#{&} {
+    &:hover .surface-tile__label,
+    &:focus-visible .surface-tile__label {
+      text-decoration-color: currentcolor;
+    }
+
+    &:focus-visible {
+      outline: 2px solid $brand-navy;
+      outline-offset: 4px;
+    }
   }
 
   &__image {
@@ -943,27 +988,17 @@ $product-border-desktop: #C2C2C2;
     }
   }
 
-  @at-root a#{&} {
-    text-decoration: none;
-
-    &:hover .surface-tile__label,
-    &:focus-visible .surface-tile__label {
-      text-decoration: underline;
-    }
-
-    &:focus-visible {
-      outline: 2px solid $brand-navy;
-      outline-offset: 4px;
-    }
-  }
-
-  // Label caption on mobile, Label S from md, Label L from lg; in capitals
+  // Label caption on mobile, Label S from md, Label L from lg; in capitals.
+  // (The underline is always there but clear, so it can fade in on a linked tile.)
   &__label {
     color: $brand-navy;
     font-size: 12px;
     font-weight: 500;
     line-height: 16px;
+    text-decoration: underline;
+    text-decoration-color: transparent;
     text-transform: uppercase;
+    transition: text-decoration-color $hover-duration ease-in-out;
 
     @include media-breakpoint-up(md) {
       font-size: 14px;

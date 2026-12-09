@@ -69,7 +69,9 @@ let bases = {
             'node_modules/@fontsource/rubik/files/rubik-latin-500-normal.woff2',
             'node_modules/@fontsource/rubik/files/rubik-latin-600-normal.woff2'
         ],
-        images: ['images/**/*.*', '!images/**/index.html']
+        // Images. In the theme the assets folder is flat, so only the top level is copied: the
+        // home page video and its poster (images/home) go in the store's Files, as section settings.
+        images: theme ? ['images/*.*', '!images/index.html'] : ['images/**/*.*', '!images/**/index.html']
     };
 
 // Custom js lint (rules in eslint.config.js). Reports problems, never stops the build.

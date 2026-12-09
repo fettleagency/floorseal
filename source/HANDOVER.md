@@ -1,6 +1,6 @@
 # Floorseal front-end: handover notes
 
-For Charlie, and for Claude working with him. Written 30 November 2026, at commit `0c2ec64` on `main`.
+For Charlie, and for Claude working with him. Written 30 November 2026, at commit `0c2ec64` on `main`. Updated 7 December 2026: the home page and the contact page are built, and the smaller changes are listed under "Changes since 30 November".
 
 The static front-end for the new Floorseal site is built and reviewed page by page against the Figma designs. The next job is to move it into the Shopify theme. These notes say what exists, how it is put together, what each part needs from Shopify, and what is still undecided.
 
@@ -15,11 +15,11 @@ Nothing in `source/` reaches the store today. The theme folders (`sections/`, `s
 
 ## What is built
 
-Twelve static pages. The header, menu, footer and icon sprite are the same markup in all of them (only the highlighted menu item changes).
+Thirteen static pages. The header, menu and footer are the same markup in all of them (only the highlighted menu item changes). The icon sprite at the top of each page is the same core set, plus a few symbols on the pages that need them (product, basket, Help & advice, contact and home), so a page-specific icon goes only on the page that uses it.
 
 | Static page | What it is | Shopify template | Figma frame |
 |---|---|---|---|
-| `index.html` | Header and footer only. **The home page is not built.** | `index.json` | none |
+| `index.html` | Home page: video hero, Shop by surface, Shop the range, product selector, Solve a problem, guides, Why Floorseal, reviews | `index.json` | Home page |
 | `collection.html` | Cleaners collection: hero, filters, product grid, help choosing, guides, reviews | `collection.json` | Collection page |
 | `surface.html` | Parent surface (Patio & paving) | a collection template of its own | Surface page |
 | `sub-surface.html` | Sub-surface (Indian sandstone) | the same template as the parent | Surface page – Indian sandstone (sub-surface mock) |
@@ -29,12 +29,13 @@ Twelve static pages. The header, menu, footer and icon sprite are the same marku
 | `help-advice.html` | Help & advice, with the product selector | a page template | Help & advice page |
 | `basket.html` | Basket, filled and empty (`basket.html?empty`) | `cart.json` | Basket page |
 | `request-sds.html` | Request a safety data sheet (contact form) | a page template | Request SDS |
+| `contact.html` | Contact us: image hero, contact form, email and address cards | a page template | Contact page (desktop only) |
 | `page.html` | Default text page (delivery, legal) | `page.json` | none (built from the hero) |
 | `404.html` | Not found | `404.json` | none (built from a mock-up) |
 
 The designs are in the Figma file `OVMSEtYao6571J057kmJ00`, page "Web designs v2". Each frame has a desktop (1440) and usually a mobile (390) version.
 
-**Not built yet:** the home page, search results, account and login pages, trade sign-in, the Technical Datasheets page, the "Upload a photo" destination, a contact page and the list-collections page.
+**Not built yet:** search results, account and login pages, trade sign-in and the trade account page, the Technical Datasheets page, the "Upload a photo" destination and the list-collections page.
 
 ## How the front-end is put together
 
@@ -52,10 +53,11 @@ Keep to these when theming. Matt set each of them.
 - **Spacing** comes from the scale in `_layout/_main.scss` (`--xxxxs-space` to `--xxxl-space`), which resizes itself per breakpoint. Each edge of a section takes its own step.
 - **Type** follows the scale in `_layout/_typography.scss`, not the one-off sizes drawn in individual frames.
 - **Sizes sit on an 8px grid.** "Square" corners are a 4px radius.
-- **Buttons** are 56px tall. Hover rules are on the button variants in `_layout/_buttons.scss`: yellow goes navy, navy goes yellow with navy text, and a yellow button on a dark band goes white. Every hover takes 0.2s.
+- **Buttons** are 56px tall. Hover rules are on the button variants in `_layout/_buttons.scss`: yellow goes navy, navy goes yellow with navy text, and a yellow button on a dark band goes white. Every hover takes 0.2s. `.btn-outline-white` (the home hero's second button) is the newest variant.
 - **Rich text is styled by tag** inside `.rte` (`_layout/_rte.scss`), because the Shopify editor outputs no classes. `.rte` is also the class Horizon puts on rich text.
 - **Markup follows Horizon where Shopify drives it:** form actions, field names and class names such as `.product-grid`, `.product-card` and `.product-card__link`, so the markup should carry into Liquid without restructuring.
-- **Shared widgets stay identical everywhere.** The guides slider, product card, problem tile, section header and help-choosing block are each one widget reused across pages. Change the widget, not a copy of it.
+- **Shared widgets stay identical everywhere.** The guides slider, product card, problem tile, section header and help-choosing block are each one widget reused across pages. Change the widget, not a copy of it. The home page is built almost entirely this way: the surface ticker, the selector form, the problem tiles, the guides band and the text and before-and-after block are the other pages' widgets, with a modifier class at most (see the table below).
+- **No phone support.** Floorseal do not take calls. No phone number, phone or headset icon, or "call us" wording anywhere. Contact is by email. (The contact form does ask for the customer's own number.)
 - **No breadcrumb below md.** Desktop trails include Home. The surface pages have no breadcrumb for now. The how-to guide has a "Back to how-to guides" link at every size, as drawn; whether it stays on mobile is not settled.
 
 ### Where things live
@@ -67,6 +69,7 @@ Keep to these when theming. Matt set each of them.
 | Site search | `_site-search.scss` | |
 | Footer | `_footer.scss` | |
 | Buttons, breadcrumb, form fields | `_buttons.scss`, `_breadcrumb.scss`, `_forms.scss` | |
+| Page forms (Request SDS, contact) and the contact cards | `_forms.scss` (`.page-form`, `.contact-card`) | |
 | Collection hero, listing, product grid and card | `_collection.scss` | |
 | Filters (dropdowns and slide-in panel) | `_filters.scss` | `collection-filters.js` |
 | Section header (heading plus "see all" link) | `_section-header.scss` | |
@@ -74,10 +77,15 @@ Keep to these when theming. Matt set each of them.
 | Help choosing | `_help-choosing.scss` | |
 | Reviews heading row | `_reviews.scss` | |
 | Product page (gallery, buy box, quantity) | `_product.scss` | `product.js` |
+| Surface ticker: "Suitable for" on the product page, "Shop by surface" on the home page (`.suitable-for--shop`) | `_product.scss` | `sliders.js` |
 | Product details, how to use, aftercare | `_product-details.scss` | `product.js` |
+| Why Floorseal on the home page: the product details block on a grey band (`.product-details--band`) | `_product-details.scss` | `product.js` |
+| Accessories block on the surface pages: the aftercare block without a product image (`.aftercare--plain`) | `_product-details.scss` | |
 | FAQs | `_faqs.scss` | |
 | Guide article | `_guide-article.scss`, `_rte.scss` | |
 | Page hero, problem tiles, product selector, help cards | `_help-advice.scss` | `product-selector.js` |
+| Home page selector panel (`.product-selector--panel`) and problems section (`.problems--spaced`) | `_help-advice.scss` | `product-selector.js` (keyboard focus only) |
+| Home hero with its video, and Shop the range (tabs and product slider) | `_home.scss` | `hero-video.js`, `sliders.js`, Bootstrap's tab plugin |
 | Surface hero, surface cards, step sections, "More about" | `_surface.scss` | |
 | Basket page, order summary, basket drawer | `_basket.scss` | `basket.js` |
 
@@ -89,13 +97,16 @@ Some scripts only exist so the static pages can be tried. They stand in for Shop
 
 | Script | Keep in the theme? |
 |---|---|
-| `sliders.js`, `guide-cards.js`, `mobile-menu.js` | Yes. Pure front-end behaviour. |
+| `sliders.js`, `guide-cards.js`, `mobile-menu.js` | Yes. Pure front-end behaviour. `sliders.js` runs three sliders: guides, the surface ticker and the Shop the range products. |
+| `hero-video.js` | Yes. It starts the home hero's video (marked `data-autoplay`, with no `autoplay` attribute), leaves it on its poster when reduced motion is on, and pauses it while it is scrolled out of view. |
 | `product.js` | Yes for the gallery, the quantity buttons and the before-and-after slider. The size choice (which updates the amount shown) needs joining to Shopify's variant logic. |
 | `collection-filters.js` | Yes, except the last block, marked "Static pages only". It ticks the boxes and draws the applied-filter chips from the URL, which Shopify renders itself. |
-| `product-selector.js` | The show-in-place and URL behaviour stays. The results are one fixed example and need loading for real. |
+| `product-selector.js` | The show-in-place and URL behaviour stays. The results are one fixed example and need loading for real. The home page's selector has no `data-product-selector`: it is a plain GET form that opens the Help & advice page with `?job=&surface=#product-selector`, and that page's script fills in the answers and shows the results. |
 | `basket.js` | No. It fakes line totals, the item count, removing lines, the empty state and opening the drawer. The theme's cart script does all of this. |
 
 The hooks these scripts use are `data-` attributes (`data-basket`, `data-basket-item`, `data-collection-filters`, `data-product-selector` and so on), not classes, so they can be found and removed cleanly.
+
+Two behaviours are set in the markup rather than the script. The surface ticker pauses on hover only where the slider has `data-pause-on-hover` (the home page, where the tiles are links; never on touch screens). The Shop the range tabs are Bootstrap's tab plugin (`data-bs-toggle="tab"`), and each tab's slider is measured again when its tab opens.
 
 ## Moving it into the theme
 
@@ -121,6 +132,7 @@ The section comments in the static pages go into more detail. This is the summar
 - **Basket:** one form posting to `/cart`, quantities as `updates[]`, the checkout button with `name="checkout"`, "Remove" as the line's change URL with quantity 0. The header badge is `cart.item_count`, hidden at 0.
 - **Blog and article:** `blog.articles`, `article.title`, `article.image`, `article.excerpt`, `article.content`, `article.published_at`.
 - **Request SDS:** `{% form 'contact' %}`, posting to `/contact#contact_form`. `contact[name]`, `contact[email]` and `contact[body]` are standard. `contact[Product]` and `contact[Order number]` are extra fields that Shopify adds to the email.
+- **Contact page:** the same form. `contact[name]`, `contact[email]`, `contact[phone]` (as in Horizon's contact form, not required) and `contact[body]`, plus `contact[Product]` as an optional extra field.
 - **Footer sign-up:** `{% form 'customer' %}` with `contact[email]`, as in Horizon's email-signup block.
 - **Menus:** footer columns and shop links are linklists. Social links are theme settings.
 
@@ -135,12 +147,18 @@ The section comments in the static pages go into more detail. This is the summar
 | Product page | Coverage per size | Variant metafield |
 | Product page | Gallery image captions | The design overlays text on gallery images; built as an image plus heading, so the text stays editable |
 | Product page | Video | A YouTube URL. The section only shows when there is one. |
-| Product page | "Suitable for" surfaces | A list of surfaces, each a photo and a name (metaobject references) |
+| Product page | "Suitable for" surfaces | A list of surfaces, each a photo and a name (metaobject references). Not links. |
+| Home page | Hero | Section settings: the video (a file in Shopify Files) and its poster image, title, text and two buttons |
+| Home page | "Shop by surface" tiles | The six parent surfaces, each a photo, a name and a URL. The same widget as "Suitable for", with links. |
+| Home page | "Shop the range" tabs | One block per tab: a label and its products |
+| Home page | Selector photo; "Why Floorseal" copy, points, link and photo pair | Section settings |
+| Contact page | Email address and postal address cards | Section settings, or the shop's own details |
 | Product page | Product detail blocks, how-to-use steps, aftercare, FAQs | Repeatable blocks, or metaobject lists on the product |
 | Product page | Related guides, "The complete job" products | Lists chosen on the product. Complementary products from Search & Discovery would also work for the second. |
 | Surface pages | Hero colour and tint | Two colours per surface, set on the section as `--surface-colour` and `--surface-tint` |
 | Surface pages | Three hero points | Placeholder copy at the moment |
 | Surface pages | Step heading, text and link; the two "More about" columns | Section settings or collection metafields |
+| Surface pages | Accessories block: photo, overline, heading, text and button | Section settings. The same on the parent and sub-surface pages. |
 | Guide | Category tag, products used, related guides | An article tag and two metafield lists |
 | Guide | Reading time | Worked out from the word count of `article.content` |
 | Guides archive | Intro text and hero image | A blog has no description or image field |
@@ -157,15 +175,20 @@ These are data and platform questions that the front-end could not settle.
 6. **Product selector results.** Two answers (cleaning or sealing, and a surface) return the first three products of that collection filtered by the surface, a link to the full filtered collection, and one guide tagged with the surface. It needs to load without a page reload and work from a URL (`?job=&surface=`).
 7. **Basket drawer.** It is only on the product page in the static build. In Shopify it belongs in the layout so it is on every page.
 8. **reviews.io.** The app's widgets go in four places: the rating badge in the breadcrumb row, the rating line in the buy box, the product reviews block and the site-wide "What customers say" block. The badge and the two blocks are empty temporary spaces in the static pages (marked with a comment); the buy box rating is static text. "Read all reviews" has no destination yet.
-9. **Request SDS product list.** The select lists products by name. It should be the shop's products, and the form may need to say which SDS was asked for more reliably than a free-text name.
+9. **Request SDS product list.** The select lists products by name. It should be the shop's products, and the form may need to say which SDS was asked for more reliably than a free-text name. The contact page has the same select, so the answer covers both.
+10. **Home surface tiles.** Where the six parent surfaces come from (photo, name, URL). This is the same question as number 2: one list of parent surfaces should feed both.
+11. **Shop the range tabs.** What feeds each tab: a collection sorted by sales, or a hand-picked list. Popular cleaners was picked from 12 months of revenue to 3 December 2026.
+12. **Home selector.** It needs the same job and surface values as the Help & advice selector, from one source (see numbers 1 and 6). The two forms use the same field names and options on purpose.
+13. **Hero video.** The mp4 and its still are in `source/assets/images/home/` so the static page can play them. In the theme the video should be a Shopify-hosted file chosen in a section setting. If it is output with `video_tag`, leave the `autoplay` attribute off so `hero-video.js` can respect reduced motion.
 
 ## Placeholders and gaps
 
-- **Images.** Every photo and packshot is a `placehold.co` placeholder, and the label on it is **the size to output in that slot**, not the size of the master file. A product card reads 800 × 800 and the gallery 1500 × 1500, though both come from the same product image, so use `image_url` with that width. Packshots fill their box with no CSS padding: the white space is part of the image file. Icons and logos are real SVG.
-- **Links.** Most links are `href="#"`. A few go between static pages so the flow can be tried (the Indian sandstone tile, the product selector buttons, the basket).
-- **Placeholder copy:** the three hero points on the surface pages, FAQ answers, some guide summaries, the 404 wording, the Request SDS "sent" message, and the rest of the product description under "Read more". The "More about" text on the sub-surface page is the parent's patio text, as drawn.
+- **Images.** Every photo and packshot is a `placehold.co` placeholder, and the label on it is **the size to output in that slot**, not the size of the master file. A product card reads 800 × 800 and the gallery 1500 × 1500, though both come from the same product image, so use `image_url` with that width. Packshots fill their box with no CSS padding: the white space is part of the image file. Icons and logos are real SVG. The home hero's video and poster are the real files from the live site.
+- **Links.** Most links are `href="#"`. A few go between static pages so the flow can be tried (the Indian sandstone tile, the product selector buttons, the basket, the home selector, "All problems" and every "Contact" link).
+- **Shop the range products.** Only the Popular cleaners tab is designed. Popular sealers is the four best sellers known from the sales data plus four stand-ins, and two of its prices (Concrete Floor Sealer, Interior Brick Sealer & Dustproofer) are invented. Accessories is the three sprayers from the product page.
+- **Placeholder copy:** the three hero points on the surface pages, FAQ answers, some guide summaries, the 404 wording, the Request SDS and contact "sent" messages, and the rest of the product description under "Read more". The "More about" text on the sub-surface page is the parent's patio text, as drawn. On the home page, the "Why Floorseal" overline, text and points are not signed off (the heading is), and its photo pair is a stand-in.
 - **Counts** in the filters are placeholders, apart from Patio & paving and Location.
-- **Not designed:** hover states for cards and tiles (the build has simple ones), sold-out sizes, form error and success messages, the product selector results on mobile, an empty basket drawer, three of the four help-card icons, and mobile versions of the sub-surface and Request SDS pages (both follow the nearest designed page).
+- **Not designed:** hover states for cards and tiles (the build has simple ones), sold-out sizes, form error and success messages, the product selector results on mobile, an empty basket drawer, and mobile versions of the sub-surface and Request SDS pages (both follow the nearest designed page). Added on 7 December: how the hero video plays (the build's behaviour is a suggestion, and there is no pause button), switching the Shop the range tabs, the hover state of the home surface tiles (the name underlines), the contact page below desktop (it follows Request SDS, with the cards under the form) and the accessories block on mobile and on the sub-surface page.
 
 ## Where the build differs from Figma
 
@@ -177,6 +200,26 @@ The build is the source of truth where the two disagree. These were agreed with 
 - Menu and drawer overlays are navy at 60%, not black.
 - The Help & advice menu has no Product guides or Surface guides links, and "Technical information" is now "Technical Datasheets" everywhere.
 - Columns that were drawn off-grid are aligned to the grid.
+- The surface ticker's tiles are sized by grid columns, not the 279px drawn, and its desktop tile was not redrawn for the home page.
+
+Built on 7 December and **not yet confirmed by Matt**, so treat these as open rather than agreed:
+
+- Home page section headings are all the H2 step (40px on desktop), because the widgets are shared with Help & advice. The frame draws 40px for "Shop by surface" and "Shop the range" and 32px for the others, including "Find the right product".
+- The home page guides band has two category buttons (Cleaning and Sealing), as on Help & advice. The frame draws four.
+- The home hero title is 28px on mobile, 40px from md and 48px from xl. The frame draws 28 and 48, which are not one row of the type scale.
+- The home hero text ends "walls and roofs". The mobile frame says "brick and roofs".
+- "Get in touch" on the contact page is the H3 step, and its intro runs the width of the form column.
+
+## Changes since 30 November
+
+All on 7 December 2026, from the design notes of that date.
+
+- **Home page** (`index.html`): built. See the comment above each section.
+- **Contact page** (`contact.html`): new. The menu, footer and Help & advice links to it are in on every page.
+- **Surface ticker:** now one widget on two pages. The mobile tiles sit on the two-up product card columns (`col-6` in place of `col-5`). On the home page the tiles are links and the strip pauses on hover.
+- **Surface pages:** the accessories block, between "More about" and help choosing, on both the parent and the sub-surface page.
+- **Help & advice:** all four help card icons are in (the contact one is an envelope). The selector's link now reads "Not sure what your surface is? Upload a photo", shortened to "Upload a photo" below md. The problems section has `id="solve-a-problem"` for the home page's link.
+- **Product page:** the "Suitable for" label is navy at every size.
 
 ## For Claude
 

@@ -1,51 +1,44 @@
 // Home page (Figma "Home page – desktop 1440" and "– mobile 390").
-// New here: the hero, "Shop by surface", "Shop the range", the boxed product selector and
-// "See the difference". The rest is shared: problem tiles and the product selector form
-// (_help-advice.scss), the guides slider, the product card (_collection.scss), the surface
-// tile (_product.scss), the product detail text and the before and after slider
-// (_product-details.scss) and the reviews.
+// New here: the hero and "Shop the range". Everything else on the page is a widget from
+// another page with a modifier at most:
+//   Shop by surface      the product page's "Suitable for" strip (_product.scss, .suitable-for--shop)
+//   Product selector     the Help & advice selector in a panel (_help-advice.scss, .product-selector--panel)
+//   Solve a problem      the problem tiles (_help-advice.scss, .problems--spaced)
+//   How-to guides        the guides band with its category buttons (_guides.scss)
+//   Why Floorseal        the product page's text and image block (_product-details.scss, .product-details--band)
+//   Reviews              the shared reviews section
 
 // ----- Hero (Figma "section/hero") -----
-// A photo across the whole section with the heading, a line of text and two buttons on it,
-// in white. XXXLG padding top and bottom (64, 96, 112).
-// Title: 28/32 on mobile, 40/48 from md and 48/56 from lg, SemiBold in capitals, no wider than
-// eight columns (864px at 1440, as drawn). These are the frames' sizes: the H1 scale (40, 48, 64)
-// was too big for a sentence this long on a phone.
-// Text: Body (16/24) on mobile, Body L (18/28) in Medium from lg, no wider than 539px.
-// 16px from title to text and 32px to the buttons on mobile; 40px apart from lg.
-// Buttons: one across and 16px apart on mobile, side by side from md.
-// Not drawn: a darkening layer. The photo in the frame is already dark; any photo chosen in
-// Shopify gets a 40% black layer so the white text can be read on it.
+// A navy band with a video playing behind the text: title, a line of text and two buttons in
+// the first eight columns. XXXLG padding top and bottom (64, 96, 112), which with the text
+// gives the 528px and 580px drawn.
+// The video fills the band, cropped to it, and sits behind the content. Nothing is drawn over
+// the footage; navy shows until it loads (and its poster image shows before it plays).
+// It plays muted and looped, started by js/custom/hero-video.js, and stays on the poster
+// when reduced motion is switched on.
 
 .home-hero {
   position: relative;
+  isolation: isolate; // keeps the video's negative z-index inside the band
   padding: var(--xxxl-space) 0;
+  overflow: hidden;
   background-color: $brand-navy;
   color: #FFF;
 
-  &__media {
+  &__video {
     position: absolute;
     inset: 0;
-    overflow: hidden;
-
-    img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    &::after {
-      position: absolute;
-      inset: 0;
-      background-color: rgba(#000, .4);
-      content: "";
-    }
+    z-index: -1;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    pointer-events: none;
   }
 
-  .container-fluid {
-    position: relative;
-  }
-
+  // An h1 in capitals at the sizes drawn: 28/32 on mobile and 48/56 on desktop (from xl),
+  // with 40/48 between them from md. These are steps on the type scale (H2 on mobile, the
+  // tablet H1 on desktop) but not one row of it: the full H1 (64/72) would run this title
+  // to five lines.
   &__title {
     margin: 0;
     font-size: 28px;
@@ -57,12 +50,14 @@
       line-height: 48px;
     }
 
-    @include media-breakpoint-up(lg) {
+    @include media-breakpoint-up(xl) {
       font-size: 48px;
       line-height: 56px;
     }
   }
 
+  // Body on mobile, 16px under the title. Body L (18/28) in Medium from lg, 40px under the
+  // title and no wider than the 539px drawn (the same as the collection hero's description).
   &__text {
     margin: 16px 0 0;
 
@@ -75,64 +70,52 @@
     }
   }
 
+  // Buttons: full width and stacked on mobile, side by side from md, 16px apart either way.
+  // 24px under the text on mobile and 40px on desktop.
   &__actions {
     display: flex;
     flex-direction: column;
     gap: 16px;
-    margin-top: 32px;
+    margin-top: 24px;
 
     @include media-breakpoint-up(md) {
-      flex-direction: row;
+      flex-flow: row wrap;
     }
 
     @include media-breakpoint-up(lg) {
       margin-top: 40px;
     }
-  }
-}
 
-// ----- Shop by surface (Figma "section/shop by surface") -----
-// The heading over a strip of surface tiles, one per surface group, each a link to that
-// surface's page. The strip is the product page's "Suitable for" ticker (.surfaces-slider):
-// it loops and scrolls slowly to the left on its own.
-// On white, XXXLG padding. Heading: H2 (28/32, 32/40, 40/48) in capitals, on the left on mobile
-// and centred from md; 24px above the tiles on mobile, 32px from md and 48px from lg.
-// The tiles' names are the shared tile's (Label L from lg). The frame draws them at 24px with
-// 8% letter spacing; one size of tile is kept everywhere.
-
-.shop-surfaces {
-  padding: var(--xxxl-space) 0;
-  overflow-x: clip;
-  background-color: #FFF;
-
-  &__title {
-    margin: 0 0 24px;
-    color: $brand-navy;
-    text-transform: uppercase;
-
-    @include media-breakpoint-up(md) {
-      margin-bottom: 32px;
-      text-align: center;
+    // Over the footage the yellow button goes white on hover (it can't go navy on a dark band)
+    .btn-yellow {
+      @include btn-hover(#FFF, $brand-navy);
     }
 
-    @include media-breakpoint-up(lg) {
-      margin-bottom: 48px;
+    // The arrow is a 14px glyph in a 20px box, as in Figma
+    .icon--14 {
+      box-sizing: content-box;
+      padding: 3px;
     }
   }
 }
 
 // ----- Shop the range (Figma "section/shop the range") -----
-// The shared section header ("All products"), a row of tabs and, under them, a slider of
-// product cards for the chosen tab. Neutral/Grey band, XXXLG padding.
-// Tabs: Bootstrap tabs drawn as navy outline buttons; the chosen one is filled navy (the
-// button's own pressed colours, through .active). One across and 16px apart on mobile; from md
-// side by side, 32px apart (the grid gutter) and at least 192px wide, as drawn.
-// 24px from the tabs to the cards on mobile, 32px on desktop.
-// Cards: the collection page's product card, two across on mobile and four from lg, with the
-// next one showing at the edge. Dragged by hand, like the guides slider; the track's overflow
-// is visible and the section clips it.
+// Neutral/Grey band, XXXLG padding. The shared section header (heading with "All products",
+// level with the bottom of the heading on desktop), three tabs, then the tab's products.
+// Header, tabs and products are 24px apart on mobile and 32px on desktop.
+//
+// Tabs: buttons, in a Bootstrap .row (columns are in the markup): full width and stacked 16px
+// apart on mobile, three across from md and two columns each from xxl (192px at 1440).
+// The selected tab is navy with white text; the others have the navy outline. Switching is
+// Bootstrap's tab plugin (data-bs-toggle="tab"), which also gives the arrow keys.
+//
+// Products: the collection page's product card in a Splide slider (js/custom/sliders.js),
+// set up like the guides slider: the list is a Bootstrap .row, the slides are .col-* (two
+// across on mobile, three from md, four from lg), the track's overflow is visible and the
+// section clips it, so the next card shows at the right-hand edge. Dragged or swiped: there
+// are no arrows or dots in the design.
 
-.shop-range {
+.range {
   padding: var(--xxxl-space) 0;
   overflow-x: clip;
   background-color: $neutral-grey;
@@ -143,149 +126,37 @@
     padding-left: 0;
     list-style: none;
 
-    @include media-breakpoint-up(md) {
-      --bs-gutter-y: 0px; // stylelint-disable-line length-zero-no-unit
-    }
-
     @include media-breakpoint-up(lg) {
       margin-bottom: 32px;
     }
 
+    // 16px of side padding rather than the usual 24px, so "Popular cleaners" fits two
+    // columns down to 1400px. The label is centred, so it looks the same.
     .btn {
+      --bs-btn-padding-x: 16px;
       width: 100%;
-
-      @include media-breakpoint-up(md) {
-        min-width: 192px;
-      }
     }
   }
 
-  // The cards' tops line up with the heading: Splide sets the list's margins to 0, so the
-  // slider is pulled out by half a gutter instead (as in _guides.scss)
-  .products-slider {
-    --products-gutter: 16px;
-    margin-right: calc(var(--products-gutter) / -2);
-    margin-left: calc(var(--products-gutter) / -2);
+  // Cards are 16px apart on mobile and a grid gutter (32px) apart on desktop. Splide sets the
+  // list's margin to 0, which removes the row's negative side margins, so the slider itself
+  // is pulled out by half a gutter to line the first card up with the heading.
+  .splide {
+    --range-gutter: 16px;
+    margin-right: calc(var(--range-gutter) / -2);
+    margin-left: calc(var(--range-gutter) / -2);
 
     @include media-breakpoint-up(lg) {
-      --products-gutter: #{$grid-gutter-width};
-    }
-
-    .splide__track {
-      overflow: visible;
-    }
-
-    .splide__list {
-      --bs-gutter-x: var(--products-gutter);
-      flex-wrap: nowrap;
-    }
-  }
-}
-
-// ----- Product selector, boxed (Figma "section/product selector" on the home page) -----
-// The Help & advice page's selector (.product-selector) in a navy box on a photo, centred.
-// The answers open the Help & advice page, which shows the results.
-// Mobile and tablet (below lg): the usual navy band, with everything centred and no photo.
-// Desktop: the photo fills the section (XXXLG padding); the box is eight columns wide and
-// centred, with 64px padding and 4px corners.
-// Above the heading, the "find the right product" icon: 64px on mobile, 80px from lg, 24px
-// above the heading. The heading is the H3 size (32/40 on desktop), as drawn here.
-// The link under the form is centred; on mobile it is just "Upload a photo", as drawn.
-// The icon's top layer is a flat grey: the frame's grey gradient does not draw from a hidden
-// sprite (the same symbol goes into the theme's snippets/fs-icons.liquid).
-
-.product-selector--boxed {
-  position: relative;
-  text-align: center;
-
-  @include media-breakpoint-up(lg) {
-    background-color: transparent;
-  }
-
-  .product-selector__media {
-    position: absolute;
-    inset: 0;
-    overflow: hidden;
-
-    img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
+      --range-gutter: #{$grid-gutter-width};
     }
   }
 
-  .container-fluid {
-    position: relative;
+  .splide__track {
+    overflow: visible;
   }
 
-  .product-selector__box {
-    @include media-breakpoint-up(lg) {
-      padding: 64px;
-      border-radius: 4px;
-      background-color: $brand-navy;
-    }
+  .splide__list {
+    --bs-gutter-x: var(--range-gutter);
+    flex-wrap: nowrap;
   }
-
-  .product-selector__icon {
-    display: block;
-    width: 64px;
-    height: 64px;
-    margin: 0 auto 24px;
-
-    @include media-breakpoint-up(lg) {
-      width: 80px;
-      height: 80px;
-    }
-  }
-
-  .product-selector__title {
-    @extend .h3;
-  }
-
-  // Two lines at 1440, as drawn
-  .product-selector__text {
-    @include media-breakpoint-up(lg) {
-      max-width: 520px;
-      margin-right: auto;
-      margin-left: auto;
-    }
-  }
-
-  .product-selector__link {
-    margin-right: auto;
-    margin-left: auto;
-  }
-}
-
-// ----- See the difference (Figma "section/why floorseal") -----
-// The product page's detail block, standing on its own: an overline, heading, lead text and
-// points (.product-detail__*), a link, and the before and after slider (.compare).
-// Neutral/Grey band, XXXLG padding. Desktop: the text in five columns and the slider in six,
-// with an empty column between, centred on each other. Mobile: the text, then the slider 40px
-// under it. Unlike the product page, the overline shows on mobile too.
-
-.why-floorseal {
-  padding: var(--xxxl-space) 0;
-  background-color: $neutral-grey;
-
-  &__row {
-    --bs-gutter-y: 40px;
-
-    @include media-breakpoint-up(lg) {
-      --bs-gutter-y: 0px; // stylelint-disable-line length-zero-no-unit
-    }
-  }
-
-  .section-header__link {
-    margin-top: 8px;
-    color: $brand-navy;
-  }
-}
-
-// ----- Solve a problem, on the home page -----
-// The Help & advice page's section, four tiles and an "All problems" link in the header. It is
-// not straight under a hero here, so it has XXXLG padding on top as well.
-
-.problems--padded {
-  padding-top: var(--xxxl-space);
 }

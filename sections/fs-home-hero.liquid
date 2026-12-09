@@ -1,16 +1,35 @@
 {%- comment -%}
-  Home page hero: a photo across the section with the heading, a line of text and two buttons
-  on it, in white. The photo gets a 40% black layer so the text can be read on any photo.
-  Markup and classes are from source/assets/static/index.html ("Hero"); styles are _home.scss.
-  Everything is a section setting.
+  Home page hero: the heading, a line of text and two buttons, in white, over a video.
+  Markup and classes are from source/assets/static/index.html ("Hero"); styles are _home.scss;
+  js/custom/hero-video.js starts the video.
+  The video is muted, looped, played inline and decorative (hidden from screen readers, out of
+  the tab order). It has data-autoplay in place of the autoplay attribute: the script starts it,
+  and with reduced motion switched on, or without JavaScript, the poster shows instead.
+  Everything is a section setting. The video is a file in Content > Files (the live site's
+  banner is source/assets/images/home/floorseal-banner.mp4); the poster is the "Poster" image
+  (the still from 0:07 is images/home/floorseal-banner-still-7s.jpg). With no video, the
+  poster shows on its own.
+  Not designed: a pause button.
 {%- endcomment -%}
 
+{%- liquid
+  assign video = section.settings.video
+  assign poster = section.settings.image | default: video.preview_image
+  assign poster_url = ''
+  if poster != blank
+    assign poster_url = poster | image_url: width: 1920
+  endif
+-%}
+
 <section class="home-hero">
-  <div class="home-hero__media">
-    {%- if section.settings.image != blank -%}
-      {{ section.settings.image | image_url: width: 2400 | image_tag: widths: '750, 1100, 1500, 1920, 2400', sizes: '100vw', alt: '', fetchpriority: 'high' }}
-    {%- endif -%}
-  </div>
+  {%- if video != blank -%}
+    {%- assign source = video.sources | where: 'mime_type', 'video/mp4' | first | default: video.sources.first -%}
+    <video class="home-hero__video" muted loop playsinline preload="none"{% if poster_url != blank %} poster="{{ poster_url }}"{% endif %} aria-hidden="true" tabindex="-1" disablepictureinpicture data-autoplay>
+      <source src="{{ source.url }}" type="{{ source.mime_type }}">
+    </video>
+  {%- elsif poster != blank -%}
+    {{ poster | image_url: width: 2400 | image_tag: class: 'home-hero__video', widths: '750, 1100, 1500, 1920, 2400', sizes: '100vw', alt: '', fetchpriority: 'high' }}
+  {%- endif -%}
   <div class="container-fluid">
     <div class="row">
       <div class="col-lg-8">
@@ -44,9 +63,16 @@
   "name": "Home hero",
   "settings": [
     {
+      "type": "video",
+      "id": "video",
+      "label": "Video",
+      "info": "Muted and looped behind the text. Upload it in Content > Files."
+    },
+    {
       "type": "image_picker",
       "id": "image",
-      "label": "Photo"
+      "label": "Poster",
+      "info": "Shown before the video plays, with reduced motion switched on, or on its own when there is no video."
     },
     {
       "type": "text",

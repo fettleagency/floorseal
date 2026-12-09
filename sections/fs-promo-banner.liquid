@@ -1,17 +1,19 @@
 {%- comment -%}
-  Promo banner: a photo across the section with a white card on it (overline, heading, a line
-  of text and a button). On the surface pages it is "Finish the job with our range of
-  accessories", between "More about" and "Help choosing". On the collection pages (Cleaners,
-  Sealers, Accessories) it sits between the product grid and "Help choosing".
-  Markup and classes are from source/assets/static/surface.html ("Promo banner"); styles are
-  _promo-banner.scss. Mobile is not designed: the photo, then the text under it.
+  Accessories band: a white card over a full-width in-use photo, with a button to the
+  accessories. On the surface pages it is between "More about" and "Help choosing"; on the
+  collection pages (Cleaners, Sealers) between the product grid and "Help choosing".
+  This is the product page's aftercare block in its plain version (.aftercare--plain, from
+  source/assets/static/surface.html "Accessories"; styles _product-details.scss): the same photo,
+  card, text styles and button, without the accordion the product page wraps it in on mobile.
+  Below md: the photo, then the text and a full-width button.
 
-  Optional product cut-out (newer Figma frames): a transparent packshot over the card's right
-  edge, shown from xxl. It is decoration beside the button, so its alt text is empty.
+  Optional product cut-out: the newer Figma frames (collection and surface pages, "Industrial-7")
+  stand a packshot over the card's edge. It uses the aftercare card's cut-out (.aftercare__products,
+  from md). Matt's static band has none, so it is left empty unless an image is chosen.
 
   Everything is a section setting. NOTE: section settings are shared by every page that uses
-  the same template, so it shows on every surface and sub-surface page. (The sub-surface mock
-  in Figma does not have it; it can be removed from a template of its own if so.)
+  the same template. It leaves itself out on the page its button links to (the Accessories
+  collection).
 {%- endcomment -%}
 
 {%- liquid
@@ -24,33 +26,31 @@
 -%}
 
 {%- unless skip -%}
-<section class="promo-banner">
-  <div class="promo-banner__media">
-    {%- if section.settings.image != blank -%}
-      {{ section.settings.image | image_url: width: 2400 | image_tag: widths: '750, 1100, 1500, 1920, 2400', sizes: '100vw', alt: section.settings.image.alt | default: '', loading: 'lazy' }}
-    {%- endif -%}
-  </div>
+<section class="aftercare aftercare--plain">
   <div class="container-fluid">
+    {%- if section.settings.image != blank -%}
+      {{ section.settings.image | image_url: width: 2880 | image_tag: class: 'aftercare__photo', widths: '800, 1440, 2160, 2880', sizes: '100vw', alt: section.settings.image.alt | default: '', loading: 'lazy' }}
+    {%- endif -%}
     <div class="row">
-      <div class="col-lg-6">
-        <div class="promo-banner__card">
+      <div class="col-md-8 col-lg-7 col-xl-6 offset-lg-1">
+        <div class="aftercare__card">
           {%- if section.settings.overline != blank -%}
-            <p class="overline promo-banner__label">{{ section.settings.overline }}</p>
+            <p class="overline aftercare__label">{{ section.settings.overline }}</p>
           {%- endif -%}
           {%- if section.settings.heading != blank -%}
-            <h2 class="promo-banner__title">{{ section.settings.heading }}</h2>
+            <h2 class="display aftercare__title">{{ section.settings.heading }}</h2>
           {%- endif -%}
           {%- if section.settings.text != blank -%}
-            <p class="label promo-banner__text">{{ section.settings.text }}</p>
+            <p class="aftercare__text">{{ section.settings.text }}</p>
           {%- endif -%}
           {%- if section.settings.button_label != blank -%}
-            <a class="btn btn-outline-yellow" href="{{ button_link }}">
+            <a class="btn btn-outline-yellow aftercare__link" href="{{ button_link }}">
               {{ section.settings.button_label }}
               <svg class="icon icon--14" aria-hidden="true"><use href="#icon-arrow"></use></svg>
             </a>
           {%- endif -%}
           {%- if section.settings.product_image != blank -%}
-            {{ section.settings.product_image | image_url: width: 400 | image_tag: class: 'promo-banner__product', widths: '200, 400', sizes: '199px', alt: '', loading: 'lazy' }}
+            {{ section.settings.product_image | image_url: width: 560 | image_tag: class: 'aftercare__products d-none d-md-block', alt: '', loading: 'lazy' }}
           {%- endif -%}
         </div>
       </div>
@@ -67,13 +67,13 @@
       "type": "image_picker",
       "id": "image",
       "label": "Photo",
-      "info": "Fills the section on desktop; keep the subject on the right, clear of the card."
+      "info": "Runs the full width behind the card; keep the subject on the right, clear of the card."
     },
     {
       "type": "image_picker",
       "id": "product_image",
       "label": "Product cut-out",
-      "info": "Optional. A packshot with a transparent background, standing over the card's right edge. Shown on wide screens (1400px and up) only."
+      "info": "Optional. A packshot with a transparent background, standing at the card's edge (tablet width and up)."
     },
     {
       "type": "text",

@@ -96,7 +96,7 @@
       ],
       "settings": {
         "link_label": "All problems",
-        "link": "/pages/help-advice",
+        "link": "/pages/help-advice#solve-a-problem",
         "padded": true
       }
     },

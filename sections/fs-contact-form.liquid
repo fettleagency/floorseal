@@ -2,10 +2,10 @@
   Contact page: "Get in touch". A heading and intro over the form in eight columns, and the
   contact cards (email, address) in four from lg, stacked below.
   Markup and classes are from source/assets/static/contact.html ("Get in touch"); styles are
-  _forms.scss (the Request SDS form layout, .page-form__header and the navy note cards).
+  _forms.scss (the Request SDS form layout, .page-form--spaced and the navy .contact-card).
 
   - The form is Shopify's contact form, so it emails the shop's sender address. Name, email
-    and message are the standard fields; Phone and Product are extra fields, which Shopify adds
+    and message are the standard fields, plus contact[phone] as in Horizon; Product is an extra field, which Shopify adds
     to the email under those names, along with "Form: Contact" so the email says which form
     it came from.
   - Products: every product in the collection chosen in the section (left empty, every
@@ -22,19 +22,15 @@
   assign email = section.settings.email | strip
 -%}
 
-<section class="page-form page-form--padded">
+<section class="page-form page-form--spaced">
   <div class="container-fluid">
     <div class="row page-form__row">
       <div class="col-lg-8">
-        {%- if section.settings.heading != blank or section.settings.intro != blank -%}
-          <div class="page-form__header">
-            {%- if section.settings.heading != blank -%}
-              <h2 class="h3 page-form__title">{{ section.settings.heading }}</h2>
-            {%- endif -%}
-            {%- if section.settings.intro != blank -%}
-              <p class="page-form__intro">{{ section.settings.intro }}</p>
-            {%- endif -%}
-          </div>
+        {%- if section.settings.heading != blank -%}
+          <h2 class="h3 page-form__title">{{ section.settings.heading }}</h2>
+        {%- endif -%}
+        {%- if section.settings.intro != blank -%}
+          <p class="page-form__intro">{{ section.settings.intro }}</p>
         {%- endif -%}
         {%- form 'contact', id: 'contact_form' -%}
           {%- if form.posted_successfully? -%}
@@ -60,7 +56,7 @@
               <div class="col-12 col-md-6">
                 <div class="field">
                   <label class="field__label" for="contactPhone">Contact telephone number</label>
-                  <input class="form-control" id="contactPhone" type="tel" name="contact[Phone]" placeholder="e.g. 07700 900123" autocomplete="tel">
+                  <input class="form-control" id="contactPhone" type="tel" name="contact[phone]" placeholder="e.g. 07700 900123" autocomplete="tel">
                 </div>
               </div>
               <div class="col-12 col-md-6">
@@ -93,26 +89,20 @@
       </div>
       {%- if email != blank or section.settings.address != blank -%}
         <div class="col-lg-4">
-          <div class="contact-cards">
+          <aside class="contact-cards" aria-label="Contact details">
             {%- if email != blank -%}
-              <div class="note-card note-card--navy">
-                <h2 class="note-card__title">
-                  <svg class="icon icon--20" aria-hidden="true"><use href="#icon-mail"></use></svg>
-                  {{ section.settings.email_heading }}
-                </h2>
-                <p class="note-card__lead"><a href="mailto:{{ email }}">{{ email }}</a></p>
+              <div class="contact-card">
+                <h2 class="contact-card__title"><svg class="icon contact-card__icon" aria-hidden="true"><use href="#icon-mail"></use></svg> {{ section.settings.email_heading }}</h2>
+                <a class="contact-card__email" href="mailto:{{ email }}">{{ email }}</a>
               </div>
             {%- endif -%}
             {%- if section.settings.address != blank -%}
-              <div class="note-card note-card--navy">
-                <h2 class="note-card__title">
-                  <svg class="icon icon--20" aria-hidden="true"><use href="#icon-location"></use></svg>
-                  {{ section.settings.address_heading }}
-                </h2>
-                <address class="note-card__address">{{ section.settings.address | strip | escape | newline_to_br }}</address>
+              <div class="contact-card">
+                <h2 class="contact-card__title"><svg class="icon contact-card__icon" aria-hidden="true"><use href="#icon-location"></use></svg> {{ section.settings.address_heading }}</h2>
+                <address class="contact-card__address">{{ section.settings.address | strip | escape | newline_to_br }}</address>
               </div>
             {%- endif -%}
-          </div>
+          </aside>
         </div>
       {%- endif -%}
     </div>

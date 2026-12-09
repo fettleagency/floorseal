@@ -1,9 +1,13 @@
 {%- comment -%}
-  Home page: "Shop by surface". One tile per surface group, each a link to that surface's page,
-  in the product page's "Suitable for" ticker strip (it loops and scrolls slowly on its own).
-  Markup and classes are from source/assets/static/index.html ("Shop by surface"); styles are
-  _home.scss and _product.scss (.surfaces-slider, .surface-tile); the slider is
-  js/custom/sliders.js.
+  Home page: "Shop by surface". One tile per surface group, each a link to that surface's page.
+  This is the product page's "Suitable for" strip with different content: the same markup,
+  classes, styles (_product.scss) and script (js/custom/sliders.js), a ticker tape that loops and
+  scrolls slowly to the left on its own. Markup is from source/assets/static/index.html
+  ("Shop by surface"). As there:
+  - .suitable-for--shop on the section: the heading is a section heading, with space under the strip;
+  - each tile is a link;
+  - data-pause-on-hover on the slider: the strip stops while a mouse is over it, so a tile can
+    be clicked (not on touch screens, where a tap would leave it stopped).
 
   The tiles are the top level of the Surfaces menu (theme setting, "Floorseal" group), in menu
   order: the menu item's name, its link, and the photo of the collection it links to. A group
@@ -13,14 +17,14 @@
 {%- assign surfaces_menu = settings.fs_surfaces_menu | default: linklists.surfaces -%}
 
 {%- if surfaces_menu.links.size > 0 -%}
-  <section class="shop-surfaces">
+  <section class="suitable-for suitable-for--shop">
     <div class="container-fluid">
       <div class="row">
         <div class="col-12">
           {%- if section.settings.heading != blank -%}
-            <h2 class="shop-surfaces__title">{{ section.settings.heading }}</h2>
+            <h2 class="suitable-for__title">{{ section.settings.heading }}</h2>
           {%- endif -%}
-          <div class="splide surfaces-slider" role="group" aria-label="{{ section.settings.heading | default: 'Surfaces' | escape }}">
+          <div class="splide surfaces-slider" role="group" aria-label="{{ section.settings.heading | default: 'Surfaces' | escape }}" data-pause-on-hover>
             <div class="splide__track">
               <ul class="splide__list row">
                 {%- for link in surfaces_menu.links -%}
@@ -28,13 +32,13 @@
                   {%- if link.type == 'collection_link' -%}
                     {%- assign image = link.object.image -%}
                   {%- endif -%}
-                  <li class="splide__slide col-5 col-sm-4 col-md-3">
+                  <li class="splide__slide col-6 col-sm-4 col-md-3">
                     <a class="surface-tile" href="{{ link.url }}">
-                      <span class="surface-tile__image">
+                      <div class="surface-tile__image">
                         {%- if image != blank -%}
-                          {{ image | image_url: width: 672, height: 840, crop: 'center' | image_tag: widths: '300, 450, 672', sizes: '(min-width: 768px) 25vw, 40vw', alt: '', loading: 'lazy' }}
+                          {{ image | image_url: width: 672, height: 840, crop: 'center' | image_tag: widths: '300, 450, 672', sizes: '(min-width: 768px) 25vw, (min-width: 576px) 33vw, 50vw', alt: '', loading: 'lazy' }}
                         {%- endif -%}
-                      </span>
+                      </div>
                       <span class="surface-tile__label">{{ link.title | escape }}</span>
                     </a>
                   </li>
