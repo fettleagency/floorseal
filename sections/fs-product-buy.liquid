@@ -293,6 +293,29 @@
       </div>
     </div>
   </div>
+
+  {%- comment -%}
+    Sticky basket bar (Figma "Product page – mobile 390 · sticky basket bar"): below lg, fixed to
+    the bottom of the window once the main Add to basket button has scrolled out of view.
+    It holds no form of its own: js/custom/buy-bar.js copies the price, the chosen size and the
+    button's state from the panel above, and its button presses the main one, so the basket
+    logic stays in one place. Styles are in _product.scss.
+  {%- endcomment -%}
+  <div class="buy-bar d-lg-none" data-buy-bar hidden>
+    <div class="buy-bar__price">
+      <span class="buy-bar__amount" data-buy-bar-amount>{{ current_variant.price | money }}</span>
+      <span class="buy-bar__note">
+        {%- unless product.has_only_default_variant -%}
+          <span data-buy-bar-size>{{ current_variant.title | escape }}</span>
+          {%- if section.settings.price_note != blank %} · {% endif -%}
+        {%- endunless -%}
+        {{- section.settings.price_note -}}
+      </span>
+    </div>
+    <button class="btn btn-yellow buy-bar__add" type="button" data-buy-bar-add {% unless can_add %}disabled{% endunless %}>
+      {{- add_text -}}
+    </button>
+  </div>
 </section>
 
 {% schema %}

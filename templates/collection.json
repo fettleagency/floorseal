@@ -2,15 +2,17 @@
  * Collection page (Cleaners, Sealers, Accessories), on the Floorseal layout.
  * The surface collections will get a template of their own.
  * Section settings here are shared by every collection that uses this template.
+ * The promo banner leaves itself out on the collection its button links to (Accessories).
  */
 {
   "layout": "floorseal",
   "sections": {
     "hero": { "type": "fs-collection-hero", "settings": {} },
     "listing": { "type": "fs-collection-listing", "settings": {} },
+    "promo": { "type": "fs-promo-banner", "settings": {} },
     "help-choosing": { "type": "fs-help-choosing", "settings": { "button_1_link": "/pages/help-advice#product-selector", "button_2_link": "/pages/upload-a-photo" } },
     "guides": { "type": "fs-guides", "settings": { "blog": "guides" } },
     "reviews": { "type": "fs-reviews", "settings": {} }
   },
-  "order": ["hero", "listing", "help-choosing", "guides", "reviews"]
+  "order": ["hero", "listing", "promo", "help-choosing", "guides", "reviews"]
 }

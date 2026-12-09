@@ -82,4 +82,25 @@
     max-width: 312px;
     margin: 0;
   }
+
+  // Product cut-out (added in the newer frames: "Industrial-7", 199 × 411 at 1440): a packshot
+  // with a transparent background standing over the card's right edge, its foot level with
+  // the card's bottom, 130px inside the card and 69px beyond it. Drawn from xxl only: below
+  // that the card is too narrow for it to clear the heading. Not designed on mobile.
+  &__card {
+    position: relative;
+  }
+
+  &__product {
+    display: none;
+
+    @include media-breakpoint-up(xxl) {
+      position: absolute;
+      right: -69px;
+      bottom: 0;
+      display: block;
+      width: 199px;
+      height: auto;
+    }
+  }
 }

@@ -1,15 +1,29 @@
 {%- comment -%}
   Promo banner: a photo across the section with a white card on it (overline, heading, a line
   of text and a button). On the surface pages it is "Finish the job with our range of
-  accessories", between "More about" and "Help choosing".
+  accessories", between "More about" and "Help choosing". On the collection pages (Cleaners,
+  Sealers, Accessories) it sits between the product grid and "Help choosing".
   Markup and classes are from source/assets/static/surface.html ("Promo banner"); styles are
   _promo-banner.scss. Mobile is not designed: the photo, then the text under it.
+
+  Optional product cut-out (newer Figma frames): a transparent packshot over the card's right
+  edge, shown from xxl. It is decoration beside the button, so its alt text is empty.
 
   Everything is a section setting. NOTE: section settings are shared by every page that uses
   the same template, so it shows on every surface and sub-surface page. (The sub-surface mock
   in Figma does not have it; it can be removed from a template of its own if so.)
 {%- endcomment -%}
 
+{%- liquid
+  assign button_link = section.settings.button_link | default: '/collections/accessories'
+  # Left out on the page its button links to (the Accessories collection)
+  assign skip = false
+  if collection and collection.url == button_link
+    assign skip = true
+  endif
+-%}
+
+{%- unless skip -%}
 <section class="promo-banner">
   <div class="promo-banner__media">
     {%- if section.settings.image != blank -%}
@@ -30,16 +44,20 @@
             <p class="label promo-banner__text">{{ section.settings.text }}</p>
           {%- endif -%}
           {%- if section.settings.button_label != blank -%}
-            <a class="btn btn-outline-yellow" href="{{ section.settings.button_link | default: '/collections/accessories' }}">
+            <a class="btn btn-outline-yellow" href="{{ button_link }}">
               {{ section.settings.button_label }}
               <svg class="icon icon--14" aria-hidden="true"><use href="#icon-arrow"></use></svg>
             </a>
+          {%- endif -%}
+          {%- if section.settings.product_image != blank -%}
+            {{ section.settings.product_image | image_url: width: 400 | image_tag: class: 'promo-banner__product', widths: '200, 400', sizes: '199px', alt: '', loading: 'lazy' }}
           {%- endif -%}
         </div>
       </div>
     </div>
   </div>
 </section>
+{%- endunless -%}
 
 {% schema %}
 {
@@ -50,6 +68,12 @@
       "id": "image",
       "label": "Photo",
       "info": "Fills the section on desktop; keep the subject on the right, clear of the card."
+    },
+    {
+      "type": "image_picker",
+      "id": "product_image",
+      "label": "Product cut-out",
+      "info": "Optional. A packshot with a transparent background, standing over the card's right edge. Shown on wide screens (1400px and up) only."
     },
     {
       "type": "text",

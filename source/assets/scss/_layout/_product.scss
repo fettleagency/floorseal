@@ -991,3 +991,62 @@ $product-border-desktop: #C2C2C2;
   --section-header-link: #{$brand-navy};
 }
 
+
+// Sticky basket bar (Figma "Product page – mobile 390 · sticky basket bar (fixed to viewport
+// bottom)"). Below lg only; js/custom/buy-bar.js shows it once the main Add to basket button
+// has scrolled up out of view.
+// White, 80px tall under a 1px line, 24px in from each side. On the left the price
+// (SemiBold 18/24) over the size and "inc. VAT" (12/16); on the right the yellow button,
+// 56px tall (173px wide at 390, as drawn). While it shows, the page gets the bar's height
+// of space at the bottom, so the end of the footer is not hidden under it.
+.buy-bar {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: $zindex-fixed;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 81px;
+  padding: 12px 24px;
+  border-top: 1px solid $neutral-line;
+  background-color: #FFF;
+  color: $brand-navy;
+
+  &[hidden] {
+    display: none;
+  }
+
+  &__price {
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__amount {
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 24px;
+  }
+
+  &__note {
+    color: $text-dark;
+    font-size: 12px;
+    line-height: 16px;
+  }
+
+  &__add {
+    --bs-btn-font-size: 16px;
+    --bs-btn-font-weight: 600;
+    --bs-btn-line-height: 24px;
+    flex: 0 0 auto;
+    min-width: 173px;
+  }
+}
+
+body.has-buy-bar {
+  @include media-breakpoint-down(lg) {
+    padding-bottom: 81px;
+  }
+}
