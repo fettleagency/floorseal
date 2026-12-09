@@ -1,0 +1,16 @@
+{
+  "surface": "Limestone tiles",
+  "short_name": {
+    "value": "limestone floor",
+    "from": "Drafted to read in \"Clean your limestone floor\" and \"View all limestone floor cleaners\"."
+  },
+  "clean_text": {
+    "value": "Stone Floor Cleaner deep cleans interior limestone floors, and its non-acidic formula is safe on limestone.",
+    "from": "WordPress tag text, cleaning section"
+  },
+  "seal_text": {
+    "value": "Natural Stone Sealer Breathe is our 'go to' sealer for honed, porous limestone. Premium Impregnating Sealer suits polished or denser limestone.",
+    "from": "WordPress tag text, sealing section"
+  },
+  "note": "Drafted 9 December 2026 for Floorseal to approve."
+}

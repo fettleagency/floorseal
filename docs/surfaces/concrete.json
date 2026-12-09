@@ -1,0 +1,16 @@
+{
+  "surface": "Concrete",
+  "short_name": {
+    "value": "concrete",
+    "from": "Drafted to read in \"Clean your concrete\" and \"View all concrete cleaners\"."
+  },
+  "clean_text": {
+    "value": "Stone Floor Cleaner is a non-acidic deep cleaner for interior concrete. Outside, use Black Spot Remover Plus for lichens or Green Remover Concentrate for green algae.",
+    "from": "WordPress tag text, cleaning section"
+  },
+  "seal_text": {
+    "value": "Concrete Floor Sealer seals and dustproofs most interior concrete floors. Concrete Penetrating Sealer seals interior or exterior concrete and repels rain water.",
+    "from": "WordPress tag text, sealing section"
+  },
+  "note": "Drafted 9 December 2026 for Floorseal to approve."
+}

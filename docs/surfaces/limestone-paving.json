@@ -1,0 +1,16 @@
+{
+  "surface": "Limestone paving",
+  "short_name": {
+    "value": "limestone paving",
+    "from": "Drafted to read in \"Clean your limestone paving\" and \"View all limestone paving cleaners\"."
+  },
+  "clean_text": {
+    "value": "Patio Cleaner Plus deep cleans organic contamination from limestone patios. Sealer Residue Remover is a non-acidic cleaner for dirt, oils and resin hazing after laying.",
+    "from": "WordPress tag text, cleaning section"
+  },
+  "seal_text": {
+    "value": "Natural Stone Sealer Breathe is our 'go to' sealer for honed, porous limestone. Premium Impregnating Sealer suits denser stone.",
+    "from": "WordPress tag text, sealing section"
+  },
+  "note": "Drafted 9 December 2026 for Floorseal to approve."
+}

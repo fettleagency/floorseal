@@ -1,0 +1,16 @@
+{
+  "surface": "Wood & decking",
+  "short_name": {
+    "value": "wood",
+    "from": "Drafted to read in \"Clean your wood\" and \"View all wood cleaners\"."
+  },
+  "clean_text": {
+    "value": "Ph Neutral Floor Cleaner gently cleans interior wood floors without affecting polish, oil or lacquer. Outside, Green Remover Concentrate removes algae & lichen from decking, fences and sheds.",
+    "from": "WordPress tag text, cleaning section"
+  },
+  "seal_text": {
+    "value": "Exterior Wood Sealer seals sheds, fences, decking & furniture without altering their appearance, and lasts up to 10 years.",
+    "from": "WordPress tag text, \"How do I seal Exterior Wood?\" (inside the exterior wood section)"
+  },
+  "note": "Drafted 9 December 2026 for Floorseal to approve."
+}

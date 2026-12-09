@@ -1,0 +1,28 @@
+{
+  "surface": "Brick, render & masonry",
+  "short_name": {
+    "value": "masonry",
+    "from": "Drafted to read in \"Clean your masonry\" and \"View all masonry cleaners\"."
+  },
+  "description": {
+    "value": "<p>Floorseal has cleaning, sealing and dustproofing products for brick walls, render and masonry.</p>",
+    "from": "No WordPress tag. Adapted from the Brick and Render & masonry intros (\"various cleaning, sealing and dustproofing products for brick walls, masonry walls and brick floors\")."
+  },
+  "hero_points": {
+    "value": [
+      "Clean interior & exterior brick, render & masonry",
+      "Remove algae, lichen, cement & mortar staining",
+      "Seal, waterproof & dustproof walls"
+    ],
+    "from": "No WordPress tag. Adapted from the Brick and Render & masonry tag bullets."
+  },
+  "clean_text": {
+    "value": "Render Cleaner Softwash Solution, mixed with Cleaner Additive, deep cleans lichens & organic growth from walls. Cement & Grout Haze Remover removes cement & mortar residues.",
+    "from": "No WordPress tag. Adapted from the Brick and Render & masonry cleaning sections."
+  },
+  "seal_text": {
+    "value": "Breathable Brick Sealer & Waterproofer and Render & Masonry Sealer repel rain water and are fully breathable. Indoors, Interior Brick Sealer & Dustproofer stops bricks shedding dust.",
+    "from": "No WordPress tag. Adapted from the Brick and Render & masonry sealing sections."
+  },
+  "note": "Drafted 9 December 2026 for Floorseal to approve."
+}

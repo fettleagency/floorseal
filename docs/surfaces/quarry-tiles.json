@@ -1,0 +1,16 @@
+{
+  "surface": "Quarry tiles",
+  "short_name": {
+    "value": "quarry tile floor",
+    "from": "Drafted to read in \"Clean your quarry tile floor\" and \"View all quarry tile floor cleaners\"."
+  },
+  "clean_text": {
+    "value": "Intensive Tile Cleaner deep cleans old and new quarry tiles. Cement & Grout Haze Remover removes cement staining and efflorescence.",
+    "from": "WordPress tag text, cleaning section"
+  },
+  "seal_text": {
+    "value": "Terracotta & Quarry Tile Sealer revives faded tiles with a low sheen satin finish. For wet areas, use Premium Impregnating Sealer.",
+    "from": "WordPress tag text, sealing section"
+  },
+  "note": "Drafted 9 December 2026 for Floorseal to approve."
+}

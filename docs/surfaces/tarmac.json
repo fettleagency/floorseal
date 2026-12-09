@@ -1,0 +1,16 @@
+{
+  "surface": "Tarmac",
+  "short_name": {
+    "value": "tarmac",
+    "from": "Drafted to read in \"Clean your tarmac\" and \"View all tarmac cleaners\"."
+  },
+  "clean_text": {
+    "value": "Lightly pressure wash, then use Green Remover Concentrate to remove moss, algae & lichen, before sealing and for ongoing maintenance.",
+    "from": "WordPress tag text, cleaning section"
+  },
+  "seal_text": {
+    "value": "Tarmac Restorer for Driveways seals and recolours faded tarmac back to a deep black, without blistering or peeling.",
+    "from": "WordPress tag text, sealing section"
+  },
+  "note": "Drafted 9 December 2026 for Floorseal to approve."
+}

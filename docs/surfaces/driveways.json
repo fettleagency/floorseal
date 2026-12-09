@@ -1,0 +1,28 @@
+{
+  "surface": "Driveways",
+  "short_name": {
+    "value": "driveway",
+    "from": "Drafted to read in \"Clean your driveway\" and \"View all driveway cleaners\"."
+  },
+  "description": {
+    "value": "<p>Floorseal has cleaners and sealers for block paved, tarmac, resin bound and concrete driveways.</p>",
+    "from": "No WordPress tag. Adapted from the Block paving and Tarmac intros (\"cleaning, and sealing products for block paved driveways\", \"cleaners and sealers for tarmac driveways\")."
+  },
+  "hero_points": {
+    "value": [
+      "Clean block paving, tarmac, resin & concrete driveways",
+      "Remove moss, algae and organic growth",
+      "Seal, protect and restore driveway surfaces"
+    ],
+    "from": "No WordPress tag. Adapted from the Block paving, Tarmac and Concrete tag bullets."
+  },
+  "clean_text": {
+    "value": "Green Remover Concentrate removes moss, algae & lichen from tarmac, block paving, resin and concrete. For an intensive clean use Block Paving Intensive Cleaner or Resin Driveway Cleaner.",
+    "from": "No WordPress tag. Adapted from the Tarmac and Block paving cleaning sections and the Resin Driveway Cleaner product text."
+  },
+  "seal_text": {
+    "value": "Block Paving Sealer & Enhancer and Block Paving Eco Seal protect block paving. Tarmac Restorer for Driveways seals and restores faded tarmac to a deep black.",
+    "from": "No WordPress tag. Adapted from the Block paving and Tarmac sealing sections."
+  },
+  "note": "Drafted 9 December 2026 for Floorseal to approve."
+}

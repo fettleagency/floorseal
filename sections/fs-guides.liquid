@@ -24,9 +24,14 @@
   if guides == blank and section.settings.blog != blank
     assign guides = section.settings.blog.articles
   endif
+  # A list of articles from a metafield (ArticleListDrop) has no size, but loops, so count it
+  assign guide_count = 0
+  for guide in guides limit: 1
+    assign guide_count = guide_count | plus: 1
+  endfor
 -%}
 
-{%- if guides != blank and guides.size > 0 -%}
+{%- if guide_count > 0 -%}
   <section class="guides{% if section.blocks.size > 0 and section.settings.blog != blank %} guides--categories{% endif %}">
     <div class="container-fluid">
       <div class="row align-items-start section-header">

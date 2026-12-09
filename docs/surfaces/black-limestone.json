@@ -1,0 +1,16 @@
+{
+  "surface": "Black limestone",
+  "short_name": {
+    "value": "black limestone",
+    "from": "Drafted to read in \"Clean your black limestone\" and \"View all black limestone cleaners\"."
+  },
+  "clean_text": {
+    "value": "Sealer Residue Remover deep cleans exterior black limestone patios of dirt, grime, oils and resin residues. Stone Floor Cleaner has a non-acidic formula that is safe on black limestone tiles.",
+    "from": "WordPress tag text, cleaning section"
+  },
+  "seal_text": {
+    "value": "Black Limestone Restorer seals and deepens the colour of faded black limestone without a sheen. For a subtle satin finish indoors, use Stone & Tile Sealer Satin.",
+    "from": "WordPress tag text, sealing section"
+  },
+  "note": "Drafted 9 December 2026 for Floorseal to approve."
+}

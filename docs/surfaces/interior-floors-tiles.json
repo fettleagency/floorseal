@@ -1,0 +1,28 @@
+{
+  "surface": "Interior floors & tiles",
+  "short_name": {
+    "value": "floor",
+    "from": "Drafted to read in \"Clean your floor\" and \"View all floor cleaners\"."
+  },
+  "description": {
+    "value": "<p>Floorseal has a wide range of cleaning and sealing products for interior stone, tiled and vinyl floors.</p>",
+    "from": "No WordPress tag. Adapted from the Natural stone intro (\"a wide range of cleaning and sealing products for interior or exterior stone floors and walls\")."
+  },
+  "hero_points": {
+    "value": [
+      "Clean natural stone, tiled & vinyl floors",
+      "Remove dirt, grime, stains and grout haze",
+      "Seal, enhance and protect interior floors"
+    ],
+    "from": "No WordPress tag. Adapted from the Natural stone, Quarry tile, Ceramic and Vinyl tag bullets."
+  },
+  "clean_text": {
+    "value": "Stone Floor Cleaner deep cleans stone and tiled floors with a non-acidic formula. For gentle everyday cleaning, use Ph Neutral Floor Cleaner.",
+    "from": "No WordPress tag. Adapted from the Natural stone, Travertine and Vinyl cleaning sections."
+  },
+  "seal_text": {
+    "value": "Natural Stone Sealer Breathe is a fully breathable sealer for stone floors. Stone & Tile Sealer Satin and Terracotta & Quarry Tile Sealer give a low sheen satin finish.",
+    "from": "No WordPress tag. Adapted from the Natural stone, Quarry tile and Victorian tile sealing sections."
+  },
+  "note": "Drafted 9 December 2026 for Floorseal to approve."
+}

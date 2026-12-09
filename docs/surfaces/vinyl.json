@@ -1,0 +1,12 @@
+{
+  "surface": "Vinyl",
+  "short_name": {
+    "value": "vinyl floor",
+    "from": "Drafted to read in \"Clean your vinyl floor\" and \"View all vinyl floor cleaners\"."
+  },
+  "clean_text": {
+    "value": "Ph Neutral Floor Cleaner is safe for everyday cleaning of Amtico, Karndean, LVT & Altro flooring. For deep cleaning and degreasing safety flooring, use Safety Floor Deep Cleaner.",
+    "from": "WordPress tag text, cleaning section"
+  },
+  "note": "Drafted 9 December 2026 for Floorseal to approve."
+}

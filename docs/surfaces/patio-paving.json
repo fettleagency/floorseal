@@ -1,0 +1,20 @@
+{
+  "surface": "Patio & paving",
+  "short_name": {
+    "value": "patio",
+    "from": "Drafted to read in \"Clean your patio\" and \"View all patio cleaners\"."
+  },
+  "description": {
+    "value": "<p>Floorseal has the best range of patio cleaners to suit all your patio cleaning requirements, and a wide range of patio sealers to choose from.</p>",
+    "from": "WordPress patio tag has no intro. Adapted from its sections: \"Floorseal has the best range of patio cleaners to suit all your patio cleaning requirements.\" and \"We have a wide range of patio sealers in our sealers section to choose from.\""
+  },
+  "clean_text": {
+    "value": "For general & deep cleaning use Patio Cleaner Plus. For ingrained black spot use Black Spot Remover Plus, and for annual maintenance of algae & green growth use Green Remover Concentrate.",
+    "from": "WordPress tag text, cleaning section"
+  },
+  "seal_text": {
+    "value": "Natural Stone Sealer Breathe keeps the natural appearance of sandstone & porous stone. Indian Sandstone Sealer & Colour Intensifier enhances colourful sandstones, and Porcelain Tile Sealer for Patios protects porcelain.",
+    "from": "WordPress tag text, sealing section"
+  },
+  "note": "Drafted 9 December 2026 for Floorseal to approve."
+}

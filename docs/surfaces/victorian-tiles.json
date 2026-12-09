@@ -1,0 +1,16 @@
+{
+  "surface": "Victorian tiles",
+  "short_name": {
+    "value": "Victorian tile floor",
+    "from": "Drafted to read in \"Clean your Victorian tile floor\" and \"View all Victorian tile floor cleaners\"."
+  },
+  "clean_text": {
+    "value": "Intensive Tile Cleaner deep cleans geometric & encaustic tiles. Cement & Grout Haze Remover removes efflorescence and cement staining, and Rust Remover for Stone lifts rust stains.",
+    "from": "WordPress tag text, cleaning section"
+  },
+  "seal_text": {
+    "value": "Terracotta & Quarry Tile Sealer revives faded tiles with a low sheen satin finish. For wet areas, Premium Impregnating Sealer leaves an unaltered look.",
+    "from": "WordPress tag text, sealing section"
+  },
+  "note": "Drafted 9 December 2026 for Floorseal to approve."
+}

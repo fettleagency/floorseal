@@ -1,0 +1,20 @@
+{
+  "surface": "Ceramic",
+  "short_name": {
+    "value": "ceramic tile",
+    "from": "Drafted to read in \"Clean your ceramic tile\" and \"View all ceramic tile cleaners\"."
+  },
+  "description": {
+    "value": "<p>Clean, degrease and protect ceramic tiled floors and walls.</p>",
+    "from": "WordPress ceramic tag has bullets only. Adapted from its bullets."
+  },
+  "clean_text": {
+    "value": "Intensive Tile Cleaner deep cleans ceramic tiles, and Cement & Grout Haze Remover removes cement and grout haze. For everyday cleaning, use Ph Neutral Floor Cleaner.",
+    "from": "WordPress ceramic tag has bullets only. Adapted from Intensive Tile Cleaner, Cement & Grout Haze Remover and Ph Neutral Floor Cleaner, which each name ceramic tiles."
+  },
+  "seal_text": {
+    "value": "Premium Tile & Grout Sealer seals and protects grout lines.",
+    "from": "WordPress ceramic tag has bullets only. Adapted from its bullet \"Protect & seal grout lines\"."
+  },
+  "note": "Drafted 9 December 2026 for Floorseal to approve."
+}

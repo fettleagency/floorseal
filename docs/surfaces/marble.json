@@ -1,0 +1,20 @@
+{
+  "surface": "Marble",
+  "short_name": {
+    "value": "marble",
+    "from": "Drafted to read in \"Clean your marble\" and \"View all marble cleaners\"."
+  },
+  "description": {
+    "value": "<p>Clean, maintain and seal interior & exterior marble.</p>",
+    "from": "WordPress marble tag has bullets only. Adapted from its bullets."
+  },
+  "clean_text": {
+    "value": "Ph Neutral Floor Cleaner is safe on acid sensitive surfaces like marble, for everyday maintenance cleaning.",
+    "from": "WordPress marble tag has bullets only. Adapted from Ph Neutral Floor Cleaner (\"Safe to use on acid sensitive surfaces like marble\")."
+  },
+  "seal_text": {
+    "value": "Premium Impregnating Sealer seals marble against water and staining.",
+    "from": "WordPress marble tag has bullets only. Adapted from Premium Impregnating Sealer (\"Seals ... marble\") and the bullet \"Seal and protect marble from water and staining\"."
+  },
+  "note": "Drafted 9 December 2026 for Floorseal to approve."
+}

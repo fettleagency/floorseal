@@ -1,0 +1,16 @@
+{
+  "surface": "Outdoor porcelain",
+  "short_name": {
+    "value": "porcelain patio",
+    "from": "Drafted to read in \"Clean your porcelain patio\" and \"View all porcelain patio cleaners\"."
+  },
+  "clean_text": {
+    "value": "Outdoor Porcelain Tile Cleaner removes cement, grout and builders' mess from newly laid tiles. For a spring deep clean of existing tiles, use Porcelain Patio Spring Clean.",
+    "from": "WordPress tag text, cleaning section"
+  },
+  "seal_text": {
+    "value": "Porcelain Tile Sealer for Patios protects porcelain and deepens darker colours in one thin coat. For a natural matt, unaltered finish, use Porcelain Tile Eco Seal.",
+    "from": "WordPress tag text, sealing section"
+  },
+  "note": "Drafted 9 December 2026 for Floorseal to approve."
+}

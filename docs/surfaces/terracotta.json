@@ -1,0 +1,20 @@
+{
+  "surface": "Terracotta",
+  "short_name": {
+    "value": "terracotta",
+    "from": "Drafted to read in \"Clean your terracotta\" and \"View all terracotta cleaners\"."
+  },
+  "description": {
+    "value": "<p>Clean, restore and seal interior & exterior terracotta tiles.</p>",
+    "from": "WordPress terracotta tag has bullets only. Adapted from its bullets."
+  },
+  "clean_text": {
+    "value": "Intensive Tile Cleaner is suitable for clay-based tiles like terracotta. For general cleaning, use Ph Neutral Floor Cleaner.",
+    "from": "WordPress terracotta tag has bullets only. Adapted from Intensive Tile Cleaner (\"suitable for use on ... clay based tiles like terracotta\")."
+  },
+  "seal_text": {
+    "value": "Terracotta & Quarry Tile Sealer is a specialist sealer for terracotta and very porous tiles. Premium Stone Enhancer also suits terracotta.",
+    "from": "WordPress terracotta tag has bullets only. Adapted from Terracotta & Quarry Tile Sealer (\"Specialist tile sealer for terracotta, quarry tile and very porous types of tile\") and Premium Stone Enhancer (\"Suitable for use on ... terracotta\")."
+  },
+  "note": "Drafted 9 December 2026 for Floorseal to approve."
+}

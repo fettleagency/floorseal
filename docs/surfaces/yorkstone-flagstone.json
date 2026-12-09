@@ -1,0 +1,16 @@
+{
+  "surface": "Yorkstone & flagstone",
+  "short_name": {
+    "value": "Yorkstone & flagstone",
+    "from": "Drafted to read in \"Clean your Yorkstone & flagstone\" and \"View all Yorkstone & flagstone cleaners\"."
+  },
+  "clean_text": {
+    "value": "Black Spot Remover Plus removes black & white spot lichens from exterior Yorkstone, and Cement & Grout Haze Remover removes cement staining. Rust Remover for Stone lifts rust and fertiliser marks.",
+    "from": "WordPress tag text, cleaning section"
+  },
+  "seal_text": {
+    "value": "Natural Stone Sealer Breathe seals interior or exterior Yorkstone, including historic floors with no damp proof membrane. Natural Stone Colour Enhancer suits more colourful exterior Yorkstone.",
+    "from": "WordPress tag text, sealing section"
+  },
+  "note": "Drafted 9 December 2026 for Floorseal to approve."
+}

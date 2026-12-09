@@ -1,0 +1,16 @@
+{
+  "surface": "Render & masonry",
+  "short_name": {
+    "value": "render",
+    "from": "Drafted to read in \"Clean your render\" and \"View all render cleaners\"."
+  },
+  "clean_text": {
+    "value": "Green Remover Concentrate removes moss and green & red algae over days & weeks. For a deeper clean, use Render Cleaner Softwash Solution with Cleaner Additive.",
+    "from": "WordPress tag text, cleaning section"
+  },
+  "seal_text": {
+    "value": "Render & Masonry Sealer repels rain water and is fully breathable. To seal render and then overpaint, use Stabilising Solution.",
+    "from": "WordPress tag text, sealing section"
+  },
+  "note": "Drafted 9 December 2026 for Floorseal to approve."
+}

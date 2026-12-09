@@ -1,0 +1,20 @@
+{
+  "surface": "Terrazzo",
+  "short_name": {
+    "value": "terrazzo",
+    "from": "Drafted to read in \"Clean your terrazzo\" and \"View all terrazzo cleaners\"."
+  },
+  "description": {
+    "value": "<p>Clean and seal interior & exterior terrazzo floors.</p>",
+    "from": "WordPress terrazzo tag has bullets only. Adapted from its bullets."
+  },
+  "clean_text": {
+    "value": "Intensive Tile Cleaner and Ph Neutral Floor Cleaner are acid free and safe to use on terrazzo.",
+    "from": "WordPress terrazzo tag has bullets only. Adapted from Intensive Tile Cleaner (\"Acid free, safe to use on ... terrazzo\") and Ph Neutral Floor Cleaner (\"Safe to use on ... terrazzo\")."
+  },
+  "seal_text": {
+    "value": "Stone & Tile Sealer Satin is suitable for sealing terrazzo and other porous surfaces.",
+    "from": "WordPress terrazzo tag has bullets only. Adapted from Stone & Tile Sealer Satin (\"suitable for sealing ... terrazzo and other porous surfaces\")."
+  },
+  "note": "Drafted 9 December 2026 for Floorseal to approve."
+}

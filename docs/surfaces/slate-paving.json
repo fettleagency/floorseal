@@ -1,0 +1,16 @@
+{
+  "surface": "Slate paving",
+  "short_name": {
+    "value": "slate paving",
+    "from": "Drafted to read in \"Clean your slate paving\" and \"View all slate paving cleaners\"."
+  },
+  "clean_text": {
+    "value": "Patio Cleaner Plus deep cleans organic contamination from slate patios & pavers. Cement & Grout Haze Remover removes cement and mortar staining from any type of slate.",
+    "from": "WordPress tag text, cleaning section"
+  },
+  "seal_text": {
+    "value": "Slate Sealer deepens colour and leaves a satin finish. Premium Impregnating Sealer protects slate with a totally unaltered, matt finish.",
+    "from": "WordPress tag text, sealing section"
+  },
+  "note": "Drafted 9 December 2026 for Floorseal to approve."
+}

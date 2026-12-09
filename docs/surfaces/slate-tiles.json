@@ -1,0 +1,16 @@
+{
+  "surface": "Slate tiles",
+  "short_name": {
+    "value": "slate floor",
+    "from": "Drafted to read in \"Clean your slate floor\" and \"View all slate floor cleaners\"."
+  },
+  "clean_text": {
+    "value": "Stone Floor Cleaner deep cleans interior slate floors. Cement & Grout Haze Remover removes cement and grout staining.",
+    "from": "WordPress tag text, cleaning section"
+  },
+  "seal_text": {
+    "value": "Slate Sealer deepens colour and leaves a satin finish. Premium Impregnating Sealer protects slate with an unaltered, matt finish.",
+    "from": "WordPress tag text, sealing section"
+  },
+  "note": "Drafted 9 December 2026 for Floorseal to approve."
+}

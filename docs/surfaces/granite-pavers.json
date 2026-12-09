@@ -1,0 +1,16 @@
+{
+  "surface": "Granite pavers",
+  "short_name": {
+    "value": "granite paving",
+    "from": "Drafted to read in \"Clean your granite paving\" and \"View all granite paving cleaners\"."
+  },
+  "clean_text": {
+    "value": "Patio Cleaner Plus removes algae, lichen, bird droppings & leaf staining from granite pavers. Rust Remover for Stone is non-acidic and lifts rust and fertiliser stains.",
+    "from": "WordPress tag text, cleaning section"
+  },
+  "seal_text": {
+    "value": "Granite Paver Sealer seals granite without altering its appearance, repelling water & oil with a natural matt finish.",
+    "from": "WordPress tag text, sealing section"
+  },
+  "note": "Drafted 9 December 2026 for Floorseal to approve."
+}

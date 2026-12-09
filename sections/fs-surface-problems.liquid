@@ -21,7 +21,15 @@
   assign short_name = collection.metafields.custom.short_name.value | default: collection.title
 -%}
 
-{%- if problems != blank and problems.size > 0 -%}
+{%- liquid
+  # A list of articles from a metafield (ArticleListDrop) has no size or first, but loops, so count it
+  assign problem_count = 0
+  for article in problems
+    assign problem_count = problem_count | plus: 1
+  endfor
+-%}
+
+{%- if problem_count > 0 -%}
   <section class="problems problems--centred">
     <div class="container-fluid">
       <div class="row section-header">

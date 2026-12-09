@@ -1,0 +1,16 @@
+{
+  "surface": "Natural stone floors",
+  "short_name": {
+    "value": "natural stone floor",
+    "from": "Drafted to read in \"Clean your natural stone floor\" and \"View all natural stone floor cleaners\"."
+  },
+  "clean_text": {
+    "value": "Stone Floor Cleaner deep cleans interior sandstone, slate, limestone and Yorkstone floors.",
+    "from": "WordPress tag text, cleaning section"
+  },
+  "seal_text": {
+    "value": "Natural Stone Sealer Breathe is a fully breathable impregnator. Natural Stone Colour Enhancer subtly enhances colour, and Natural Stone Sealer Wet Look creates a low sheen.",
+    "from": "WordPress tag text, sealing section"
+  },
+  "note": "Drafted 9 December 2026 for Floorseal to approve."
+}

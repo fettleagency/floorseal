@@ -1,0 +1,16 @@
+{
+  "surface": "Roofs",
+  "short_name": {
+    "value": "roof",
+    "from": "Drafted to read in \"Clean your roof\" and \"View all roof cleaners\"."
+  },
+  "clean_text": {
+    "value": "Roof Cleaner Pro Wash is sprayed on and left to work for up to 12 months. Roof Cleaner Rapid is a contact cleaner for fast results on black spot lichen.",
+    "from": "WordPress tag text, cleaning section"
+  },
+  "seal_text": {
+    "value": "Roof Sealer is a penetrating sealer that increases water repellence without forming a skin, inhibiting organic growth & damp.",
+    "from": "WordPress tag text, sealing section"
+  },
+  "note": "Drafted 9 December 2026 for Floorseal to approve."
+}

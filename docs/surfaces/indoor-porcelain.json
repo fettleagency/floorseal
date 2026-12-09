@@ -1,0 +1,16 @@
+{
+  "surface": "Indoor porcelain",
+  "short_name": {
+    "value": "porcelain floor",
+    "from": "Drafted to read in \"Clean your porcelain floor\" and \"View all porcelain floor cleaners\"."
+  },
+  "clean_text": {
+    "value": "Everyday Porcelain Tile Cleaner is for daily cleaning of interior floors. Interior Porcelain Tile Deep Cleaner is for occasional deep cleaning.",
+    "from": "WordPress tag text, cleaning section"
+  },
+  "seal_text": {
+    "value": "Porcelain Tile Eco Seal seals with a natural matt, unaltered finish. Premium Tile & Grout Sealer seals grout lines on smaller floors or walls.",
+    "from": "WordPress tag text, sealing section"
+  },
+  "note": "Drafted 9 December 2026 for Floorseal to approve."
+}

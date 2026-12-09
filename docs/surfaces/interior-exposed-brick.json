@@ -1,0 +1,16 @@
+{
+  "surface": "Interior exposed brick",
+  "short_name": {
+    "value": "exposed brick",
+    "from": "Drafted to read in \"Clean your exposed brick\" and \"View all exposed brick cleaners\"."
+  },
+  "clean_text": {
+    "value": "Cement & Grout Haze Remover removes old plaster, lime mortar, cement staining, soot and waxes from interior brick.",
+    "from": "WordPress tag text, cleaning section"
+  },
+  "seal_text": {
+    "value": "Interior Brick Sealer & Dustproofer stops bricks dusting and seals them in one application, with a matt finish.",
+    "from": "WordPress tag text, sealing section"
+  },
+  "note": "Drafted 9 December 2026 for Floorseal to approve."
+}

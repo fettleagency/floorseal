@@ -1,0 +1,16 @@
+{
+  "surface": "Travertine tiles",
+  "short_name": {
+    "value": "travertine",
+    "from": "Drafted to read in \"Clean your travertine\" and \"View all travertine cleaners\"."
+  },
+  "clean_text": {
+    "value": "Stone Floor Cleaner deep cleans travertine floors & walls. For everyday cleaning of interior tiles, use Ph Neutral Floor Cleaner.",
+    "from": "WordPress tag text, cleaning section"
+  },
+  "seal_text": {
+    "value": "Premium Impregnating Sealer is our main sealer for honed, porous travertine, including in wet rooms and bathrooms.",
+    "from": "WordPress tag text, sealing section"
+  },
+  "note": "Drafted 9 December 2026 for Floorseal to approve."
+}

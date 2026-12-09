@@ -1,0 +1,16 @@
+{
+  "surface": "Exterior brick",
+  "short_name": {
+    "value": "brickwork",
+    "from": "Drafted to read in \"Clean your brickwork\" and \"View all brickwork cleaners\"."
+  },
+  "clean_text": {
+    "value": "Render Cleaner Softwash Solution, mixed with Cleaner Additive, deep cleans lichens and organic growth from brickwork. Cement & Grout Haze Remover removes cement & mortar residues.",
+    "from": "WordPress tag text, cleaning section"
+  },
+  "seal_text": {
+    "value": "Breathable Brick Sealer & Waterproofer repels rain water and damp, is fully breathable and resists UV.",
+    "from": "WordPress tag text, sealing section"
+  },
+  "note": "Drafted 9 December 2026 for Floorseal to approve."
+}

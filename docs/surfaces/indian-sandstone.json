@@ -1,0 +1,16 @@
+{
+  "surface": "Indian sandstone",
+  "short_name": {
+    "value": "Indian sandstone",
+    "from": "Drafted to read in \"Clean your Indian sandstone\" and \"View all Indian sandstone cleaners\"."
+  },
+  "clean_text": {
+    "value": "Use Patio Cleaner Plus for periodic cleaning and Black Spot Remover Plus to deep clean black spot lichen. Cement & Grout Haze Remover removes cement and mortar staining.",
+    "from": "WordPress tag text, cleaning section"
+  },
+  "seal_text": {
+    "value": "For colourful sandstone patios & pavers, Indian Sandstone Sealer & Colour Intensifier is ideal. For grey or monotone sandstones like Kandla Grey, use Natural Stone Sealer Breathe.",
+    "from": "WordPress tag text, sealing section"
+  },
+  "note": "Drafted 9 December 2026 for Floorseal to approve."
+}

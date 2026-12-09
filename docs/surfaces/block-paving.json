@@ -1,0 +1,16 @@
+{
+  "surface": "Block paving",
+  "short_name": {
+    "value": "block paving",
+    "from": "Drafted to read in \"Clean your block paving\" and \"View all block paving cleaners\"."
+  },
+  "clean_text": {
+    "value": "Block Paving Intensive Cleaner deep cleans lichen, algae and other organic growth. Green Remover Concentrate is for general annual cleaning.",
+    "from": "WordPress tag text, cleaning section"
+  },
+  "seal_text": {
+    "value": "Block Paving Eco Seal seals concrete block pavers with a natural matt finish. Block Paving Sealer & Enhancer deepens colour with a silk wet look.",
+    "from": "WordPress tag text, sealing section"
+  },
+  "note": "Drafted 9 December 2026 for Floorseal to approve."
+}

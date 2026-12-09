@@ -1,0 +1,24 @@
+{
+  "surface": "Resin bound",
+  "short_name": {
+    "value": "resin driveway",
+    "from": "Drafted to read in \"Clean your resin driveway\" and \"View all resin driveway cleaners\"."
+  },
+  "description": {
+    "value": "<p>Clean resin bound driveways of dirt, grime, oils & organic contamination.</p>",
+    "from": "No WordPress tag. Adapted from Resin Driveway Cleaner: \"The best resin driveway cleaner for dirt, grime, oils & organic contaminations\"."
+  },
+  "hero_points": {
+    "value": [
+      "Clean resin bound driveways",
+      "Remove dirt, grime, oils & organic contamination",
+      "Maintain with Green Remover Concentrate"
+    ],
+    "from": "No WordPress tag. Adapted from the Resin Driveway Cleaner product text and its How to use (\"A general maintenance clean can be carried out with Floorseal Green Remover Concentrate\")."
+  },
+  "clean_text": {
+    "value": "Resin Driveway Cleaner removes dirt, grime, oils & organic contamination. Maintain once or twice a year with Green Remover Concentrate.",
+    "from": "No WordPress tag. Adapted from the Resin Driveway Cleaner product text and How to use."
+  },
+  "note": "Drafted 9 December 2026 for Floorseal to approve."
+}
