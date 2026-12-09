@@ -6,8 +6,9 @@
   the basket link and count, the Cleaners / Sealers / Accessories links and the search form.
 
   The Surfaces panel is built from the Surfaces menu (snippets/fs-surfaces-menu.liquid). Its
-  "All surfaces" and "Upload a photo" links are section settings. NOTE: "All surfaces" is "#"
-  until the Surfaces page exists and is chosen in the setting.
+  "All surfaces" and "Upload a photo" links are section settings; "Upload a photo" falls back
+  to the upload-a-photo page. NOTE: "All surfaces" is "#" until the Surfaces page exists and
+  is chosen in the setting.
 
   The Help & advice panel is built from the Help & advice menu
   (snippets/fs-help-menu.liquid); its product selector card and link labels are section
@@ -135,7 +136,7 @@
                                         <svg class="icon icon--14" aria-hidden="true"><use href="#icon-arrow"></use></svg>
                                     </a>
                                     {%- if section.settings.photo_label != blank -%}
-                                    <a class="nav-submenu__footer-link nav-submenu__footer-link--dark" href="{{ section.settings.photo_link | default: '#' }}">
+                                    <a class="nav-submenu__footer-link nav-submenu__footer-link--dark" href="{{ section.settings.photo_link | default: pages['upload-a-photo'].url | default: '#' }}">
                                         <svg class="icon icon--28" aria-hidden="true"><use href="#icon-photo"></use></svg>
                                         {{ section.settings.photo_label }}
                                         <svg class="icon icon--14" aria-hidden="true"><use href="#icon-arrow"></use></svg>
@@ -178,7 +179,7 @@
                                         <svg class="icon icon--14" aria-hidden="true"><use href="#icon-arrow"></use></svg>
                                     </a>
                                     {%- if section.settings.photo_label != blank -%}
-                                    <a class="nav-submenu__footer-link nav-submenu__footer-link--dark" href="{{ section.settings.photo_link | default: '#' }}">
+                                    <a class="nav-submenu__footer-link nav-submenu__footer-link--dark" href="{{ section.settings.photo_link | default: pages['upload-a-photo'].url | default: '#' }}">
                                         <svg class="icon icon--28" aria-hidden="true"><use href="#icon-photo"></use></svg>
                                         {{ section.settings.photo_label }}
                                         <svg class="icon icon--14" aria-hidden="true"><use href="#icon-arrow"></use></svg>

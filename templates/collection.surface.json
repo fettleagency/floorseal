@@ -7,7 +7,7 @@
   "layout": "floorseal",
   "sections": {
     "hero": { "type": "fs-surface-hero", "settings": {} },
-    "children": { "type": "fs-surface-children", "settings": {} },
+    "children": { "type": "fs-surface-children", "settings": { "help_button_link": "/pages/upload-a-photo" } },
     "clean": {
       "type": "fs-surface-step",
       "settings": {
@@ -27,11 +27,11 @@
         "navy": true
       }
     },
-    "problems": { "type": "fs-surface-problems", "settings": {} },
+    "problems": { "type": "fs-surface-problems", "settings": { "button_link": "/pages/help-advice#product-selector" } },
     "guides": { "type": "fs-guides", "settings": { "blog": "guides" } },
     "more-info": { "type": "fs-surface-more-info", "settings": {} },
     "promo": { "type": "fs-promo-banner", "settings": {} },
-    "help-choosing": { "type": "fs-help-choosing", "settings": {} },
+    "help-choosing": { "type": "fs-help-choosing", "settings": { "button_1_link": "/pages/help-advice#product-selector", "button_2_link": "/pages/upload-a-photo" } },
     "reviews": { "type": "fs-reviews", "settings": {} }
   },
   "order": ["hero", "children", "clean", "seal", "problems", "guides", "more-info", "promo", "help-choosing", "reviews"]

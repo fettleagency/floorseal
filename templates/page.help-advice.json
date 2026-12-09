@@ -10,7 +10,7 @@
     "hero": {
       "type": "fs-page-hero",
       "blocks": {
-        "contact": { "type": "button", "settings": { "label": "Contact us" } }
+        "contact": { "type": "button", "settings": { "label": "Contact us", "link": "/pages/contact" } }
       },
       "block_order": ["contact"],
       "settings": {
@@ -40,7 +40,7 @@
       "block_order": ["p1", "p2", "p3", "p4", "p5", "p6", "p7", "p8", "l1", "l2", "l3", "l4", "l5", "l6", "l7", "l8"],
       "settings": {}
     },
-    "selector": { "type": "fs-product-selector", "settings": {} },
+    "selector": { "type": "fs-product-selector", "settings": { "photo_link": "/pages/upload-a-photo" } },
     "guides": {
       "type": "fs-guides",
       "blocks": {
@@ -57,10 +57,10 @@
     "get-help": {
       "type": "fs-get-help",
       "blocks": {
-        "photo": { "type": "card", "settings": { "icon": "photo", "title": "Upload a photo", "text": "Send a picture of your surface and we’ll recommend the right cleaner or sealer.", "link_label": "Upload a photo" } },
+        "photo": { "type": "card", "settings": { "icon": "photo", "title": "Upload a photo", "text": "Send a picture of your surface and we’ll recommend the right cleaner or sealer.", "link_label": "Upload a photo", "link": "/pages/upload-a-photo" } },
         "datasheets": { "type": "card", "settings": { "title": "Technical Datasheets", "text": "Technical data sheets for every product. Safety data sheets on request.", "link_label": "Technical Datasheets" } },
-        "faqs": { "type": "card", "settings": { "title": "Frequently asked questions", "text": "Delivery, returns, coverage and the most common product questions.", "link_label": "Read the FAQs" } },
-        "contact": { "type": "card", "settings": { "title": "Contact us", "text": "Email the team with your question. We reply within one working day.", "link_label": "Get in touch" } }
+        "faqs": { "type": "card", "settings": { "title": "Frequently asked questions", "text": "Delivery, returns, coverage and the most common product questions.", "link_label": "Read the FAQs", "link": "/pages/faqs" } },
+        "contact": { "type": "card", "settings": { "title": "Contact us", "text": "Email the team with your question. We reply within one working day.", "link_label": "Get in touch", "link": "/pages/contact" } }
       },
       "block_order": ["photo", "datasheets", "faqs", "contact"],
       "settings": {}

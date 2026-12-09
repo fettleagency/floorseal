@@ -8,7 +8,7 @@
   "sections": {
     "hero": { "type": "fs-collection-hero", "settings": {} },
     "listing": { "type": "fs-collection-listing", "settings": {} },
-    "help-choosing": { "type": "fs-help-choosing", "settings": {} },
+    "help-choosing": { "type": "fs-help-choosing", "settings": { "button_1_link": "/pages/help-advice#product-selector", "button_2_link": "/pages/upload-a-photo" } },
     "guides": { "type": "fs-guides", "settings": { "blog": "guides" } },
     "reviews": { "type": "fs-reviews", "settings": {} }
   },
