@@ -876,7 +876,8 @@ def write_product(item, folder=None, test=False, dry_run=False):
     if plan:
         media = [{'path': path, 'alt': alt, 'mediaContentType': 'IMAGE'} for path, alt, _ in plan]
     elif not store:
-        media = [{'originalSource': image['url'], 'alt': image['alt'], 'mediaContentType': 'IMAGE'} for image in item['images']]
+        media = [{'originalSource': image['url'], 'alt': image['alt'] or item['title'], 'mediaContentType': 'IMAGE'}
+                 for image in item['images']]
     has_video = bool(store) and any(node['mediaContentType'] == 'EXTERNAL_VIDEO' for node in store['media']['nodes'])
     if item['video'] and not has_video:
         media.append({'originalSource': item['video'], 'alt': '%s video' % item['title'], 'mediaContentType': 'EXTERNAL_VIDEO'})

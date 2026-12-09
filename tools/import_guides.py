@@ -546,7 +546,7 @@ def image_plan(item, folder):
     delivered image replaces the current one in the same place; extra ones go at the end."""
     main, inline = item['image'], [dict(image) for image in item['inline']]
     if not folder:
-        return main, inline, []
+        return with_alt(main, item['title']), inline, []
     from images import Delivery
     delivery = Delivery(folder)
     delivered = delivery.guides.get(item['handle'], {})
@@ -564,7 +564,15 @@ def image_plan(item, folder):
             inline[number - 1] = {'path': path, 'alt': alt_for(path, inline[number - 1]['alt'])}
         else:
             extra.append({'path': path, 'alt': alt_for(path, '')})
-    return main, inline, extra
+    return with_alt(main, item['title']), inline, extra
+
+
+def with_alt(image, title):
+    """The main image, with the guide's title as its alt text when it has none (most current
+    guides have none)."""
+    if image and not (image.get('alt') or '').strip():
+        return dict(image, alt=title)
+    return image
 
 
 def test_copy(item):
