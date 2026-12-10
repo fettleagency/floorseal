@@ -7,7 +7,7 @@
   "layout": "floorseal",
   "sections": {
     "hero": { "type": "fs-surface-hero", "settings": {} },
-    "children": { "type": "fs-surface-children", "settings": { "help_button_link": "/pages/upload-a-photo" } },
+    "children": { "type": "fs-surface-children", "settings": { "help_button_link": "/pages/upload-a-photo", "help_image": "shopify://shop_images/help-choosing-photo.png" } },
     "clean": {
       "type": "fs-surface-step",
       "settings": {
