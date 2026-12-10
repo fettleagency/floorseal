@@ -7,13 +7,11 @@
   "quick_facts": {
     "value": [
       "Application: Typically diluted 1:1, sprayer provided",
-      "Works in: A few minutes on algae & mould",
-      "Coverage: Up to 40 m² per 5 L at 1:1"
+      "Works in: A few minutes on algae & mould"
     ],
     "from": [
       "How to use: \"This product is (typically) applied diluted 1:1 with clean water, using the sprayer provided.\"",
-      "FAQs: \"Not long when applied to green algae and general mould - only a few minutes.\"",
-      "FAQs: \"The coverage is variable, but as a general idea if the full 5L container was diluted at 1:1 with water it would cover up to 40m2.\""
+      "FAQs: \"Not long when applied to green algae and general mould - only a few minutes.\""
     ]
   },
   "notes": [
@@ -69,24 +67,18 @@
         "heading_from": {
           "sentence": 8
         },
-        "units": [8, 9, 10, 12]
+        "units": [8, 9, 10, 11, 12]
       },
       "where_to_use": {
         "heading": "headstones or other exterior stone",
         "heading_from": {
           "sentence": 5
         },
-        "units": [5, 6, 7, 13, 14, 15, 16]
+        "units": [4, 5, 6, 7, 13, 14, 15, 16]
       },
-      "how_to_use": {
-        "heading": null,
-        "heading_from": null,
-        "units": [4, 11]
-      },
-      "more": [],
       "closing": [17, 18, 19]
     },
-    "from": "The old site's long description, numbered by tools/description_units.py: each heading, each sentence of a paragraph and each bullet is one unit, counted from 1. Every unit is placed once, whole, in the part of the page it is about. The placing was done by reading each description, not by rule; wording is not changed. A block's heading is either one of the description's own headings (heading_from.old_heading) or words lifted from one of its sentences (heading_from.sentence). Reviewed 10 December 2026 for Charlie to approve. The importer does not use this yet.",
+    "from": "The old site's long description, numbered by tools/description_units.py: each heading, each sentence of a paragraph and each bullet is one unit, counted from 1. Every unit is placed once, whole, in the part of the page it is about. The placing was done by reading each description, not by rule; wording is not changed. A block's heading is either one of the description's own headings (heading_from.old_heading) or words lifted from one of its sentences (heading_from.sentence). Reviewed 10 December 2026 for Charlie to approve. On 10 December 2026 Charlie ruled that description text shows only in the intro and the two detail blocks, never in How to use, so the sentences first placed there were moved: back into the detail block the rest of their paragraph sits in where they were lifted from one, otherwise into the intro (behind Read more), under their own heading where the description gave them one.",
     "note": "No headings after the first on the old site. Both block headings are lifted from the text."
   },
   "detail_images": {

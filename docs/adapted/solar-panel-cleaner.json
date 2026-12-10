@@ -7,13 +7,11 @@
   "quick_facts": {
     "value": [
       "Application: Diluted 1:20–1:10; pole, sprayer or hand",
-      "Dwell time: A few minutes, then rinse; don't let dry",
-      "Safe on: Glass, aluminium, rubber & plastics"
+      "Dwell time: A few minutes, then rinse; don't let dry"
     ],
     "from": [
       "How to use: \"General cleaning - dilute at 1:20…\" and How to use: \"Intensive cleaning - dilute at 1:10…\" and Key points: \"Apply via water-fed pole systems, sprayers, light pressure washing, or by hand/sponge\"",
-      "How to use: \"Always rinse away with clean water after a few minutes.\" and How to use: \"…do not allow the solution to dry on the surface.\"",
-      "Key points: \"Suitable for cleaning glass, plastics, rubber, acrylics, aluminium, paintwork, & general metals\""
+      "How to use: \"Always rinse away with clean water after a few minutes.\" and How to use: \"…do not allow the solution to dry on the surface.\""
     ]
   },
   "notes": [
@@ -55,15 +53,10 @@
         "checksum": "b316c417fe90"
       },
       "lead": [2, 3, 4, 7, 11],
-      "how_to_use": {
-        "heading": null,
-        "heading_from": null,
-        "units": [5, 6, 8, 9, 10, 12]
-      },
-      "more": [],
+      "more": [5, 6, 8, 9, 10, 12],
       "closing": [13, 14, 15]
     },
-    "from": "The old site's long description, numbered by tools/description_units.py: each heading, each sentence of a paragraph and each bullet is one unit, counted from 1. Every unit is placed once, whole, in the part of the page it is about. The placing was done by reading each description, not by rule; wording is not changed. A block's heading is either one of the description's own headings (heading_from.old_heading) or words lifted from one of its sentences (heading_from.sentence). Reviewed 10 December 2026 for Charlie to approve. The importer does not use this yet.",
+    "from": "The old site's long description, numbered by tools/description_units.py: each heading, each sentence of a paragraph and each bullet is one unit, counted from 1. Every unit is placed once, whole, in the part of the page it is about. The placing was done by reading each description, not by rule; wording is not changed. A block's heading is either one of the description's own headings (heading_from.old_heading) or words lifted from one of its sentences (heading_from.sentence). Reviewed 10 December 2026 for Charlie to approve. On 10 December 2026 Charlie ruled that description text shows only in the intro and the two detail blocks, never in How to use, so the sentences first placed there were moved: back into the detail block the rest of their paragraph sits in where they were lifted from one, otherwise into the intro (behind Read more), under their own heading where the description gave them one.",
     "note": "216 words: half describes the cleaner and half is the method. No details block."
   }
 }

@@ -7,13 +7,11 @@
   "quick_facts": {
     "value": [
       "Application: Mop, diluted ~1:200 in warm water",
-      "Drying time: Starts within minutes if not over-wet",
-      "Makes: ~200 L of solution per litre"
+      "Drying time: Starts within minutes if not over-wet"
     ],
     "from": [
       "How to use: \"For general cleaning, add approximately 25ml into 5 litres of warm water (1:200).\" and How to use: \"Can be applied with a traditional mop & bucket system or flat microfibre mop.\"",
-      "How to use: \"When cleaning with the correct amount of water/product, the floor should start to dry within minutes.\" and How to use: \"Avoid saturating/over wetting the floor.\"",
-      "FAQs: \"At the recommended maintenance dilution rate of 1:200, one litre of concentrate produces approximately 200 litres of cleaning solution\""
+      "How to use: \"When cleaning with the correct amount of water/product, the floor should start to dry within minutes.\" and How to use: \"Avoid saturating/over wetting the floor.\""
     ]
   },
   "notes": [
@@ -66,17 +64,10 @@
         },
         "units": [4, 5]
       },
-      "how_to_use": {
-        "heading": "Dilute into warm water for economical cleaning power.",
-        "heading_from": {
-          "old_heading": 12
-        },
-        "units": [13, 14, 7, 8, 9, 10, 11]
-      },
-      "more": [],
+      "more": [7, 8, 9, 10, 11, 12, 13, 14],
       "closing": [15, 16, 17, 18]
     },
-    "from": "The old site's long description, numbered by tools/description_units.py: each heading, each sentence of a paragraph and each bullet is one unit, counted from 1. Every unit is placed once, whole, in the part of the page it is about. The placing was done by reading each description, not by rule; wording is not changed. A block's heading is either one of the description's own headings (heading_from.old_heading) or words lifted from one of its sentences (heading_from.sentence). Reviewed 10 December 2026 for Charlie to approve. The importer does not use this yet.",
+    "from": "The old site's long description, numbered by tools/description_units.py: each heading, each sentence of a paragraph and each bullet is one unit, counted from 1. Every unit is placed once, whole, in the part of the page it is about. The placing was done by reading each description, not by rule; wording is not changed. A block's heading is either one of the description's own headings (heading_from.old_heading) or words lifted from one of its sentences (heading_from.sentence). Reviewed 10 December 2026 for Charlie to approve. On 10 December 2026 Charlie ruled that description text shows only in the intro and the two detail blocks, never in How to use, so the sentences first placed there were moved: back into the detail block the rest of their paragraph sits in where they were lifted from one, otherwise into the intro (behind Read more), under their own heading where the description gave them one.",
     "note": "The one place where order inside a block changes: the dilution paragraph moves ahead of the mopping paragraphs so that it sits under its own heading, \"Dilute into warm water…\"."
   },
   "detail_images": {

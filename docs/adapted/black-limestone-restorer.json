@@ -90,15 +90,10 @@
         },
         "units": [4, 5, 40, 41, 42, 43]
       },
-      "how_to_use": {
-        "heading": null,
-        "heading_from": null,
-        "units": [12, 13, 14, 15, 16, 17, 18, 19, 20, 21]
-      },
-      "more": [23, 24, 25, 26, 27, 28, 29, 31, 32, 33, 34, 35, 36, 37, 38, 39, 44, 45, 46, 47, 48, 49, 50],
+      "more": [12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 23, 24, 25, 26, 27, 28, 29, 31, 32, 33, 34, 35, 36, 37, 38, 39, 44, 45, 46, 47, 48, 49, 50],
       "closing": [51, 52, 53, 54]
     },
-    "from": "The old site's long description, numbered by tools/description_units.py: each heading, each sentence of a paragraph and each bullet is one unit, counted from 1. Every unit is placed once, whole, in the part of the page it is about. The placing was done by reading each description, not by rule; wording is not changed. A block's heading is either one of the description's own headings (heading_from.old_heading) or words lifted from one of its sentences (heading_from.sentence). Reviewed 10 December 2026 for Charlie to approve. The importer does not use this yet.",
+    "from": "The old site's long description, numbered by tools/description_units.py: each heading, each sentence of a paragraph and each bullet is one unit, counted from 1. Every unit is placed once, whole, in the part of the page it is about. The placing was done by reading each description, not by rule; wording is not changed. A block's heading is either one of the description's own headings (heading_from.old_heading) or words lifted from one of its sentences (heading_from.sentence). Reviewed 10 December 2026 for Charlie to approve. On 10 December 2026 Charlie ruled that description text shows only in the intro and the two detail blocks, never in How to use, so the sentences first placed there were moved: back into the detail block the rest of their paragraph sits in where they were lifted from one, otherwise into the intro (behind Read more), under their own heading where the description gave them one.",
     "note": "The 459-word paragraph under the second heading is split: the claims go to What it does, which limestones to Where, and the background on why limestone fades plus the acid warnings stay behind Read more."
   },
   "detail_images": {

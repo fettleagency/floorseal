@@ -7,13 +7,11 @@
   "quick_facts": {
     "value": [
       "Application: Diluted into the main cleaning product",
-      "Good for: Walls, roofs & lintels",
-      "Use with: Black Spot Remover Plus, Patio Cleaner Plus & Render Cleaner"
+      "Good for: Walls, roofs & lintels"
     ],
     "from": [
       "What it does: \"Floorseal Cleaner Additive should be diluted into the main cleaning product in small amounts\"",
-      "Key points: \"Helps cleaners to cling to walls, roofs & lintels\"",
-      "Summary: \"Cleaner Additive can be used in conjunction with Floorseal Black Spot Remover, Floorseal Patio Cleaner Plus & Render Cleaner Softwash Solution.\""
+      "Key points: \"Helps cleaners to cling to walls, roofs & lintels\""
     ]
   },
   "notes": [
@@ -57,7 +55,7 @@
         "heading_from": {
           "old_heading": 8
         },
-        "units": [4, 5, 10, 11, 13]
+        "units": [4, 5, 9, 10, 11, 13]
       },
       "where_to_use": {
         "heading": "walls, lintels or roofs",
@@ -66,15 +64,9 @@
         },
         "units": [6, 7, 12]
       },
-      "how_to_use": {
-        "heading": null,
-        "heading_from": null,
-        "units": [9]
-      },
-      "more": [],
       "closing": [14, 15, 16]
     },
-    "from": "The old site's long description, numbered by tools/description_units.py: each heading, each sentence of a paragraph and each bullet is one unit, counted from 1. Every unit is placed once, whole, in the part of the page it is about. The placing was done by reading each description, not by rule; wording is not changed. A block's heading is either one of the description's own headings (heading_from.old_heading) or words lifted from one of its sentences (heading_from.sentence). Reviewed 10 December 2026 for Charlie to approve. The importer does not use this yet.",
+    "from": "The old site's long description, numbered by tools/description_units.py: each heading, each sentence of a paragraph and each bullet is one unit, counted from 1. Every unit is placed once, whole, in the part of the page it is about. The placing was done by reading each description, not by rule; wording is not changed. A block's heading is either one of the description's own headings (heading_from.old_heading) or words lifted from one of its sentences (heading_from.sentence). Reviewed 10 December 2026 for Charlie to approve. On 10 December 2026 Charlie ruled that description text shows only in the intro and the two detail blocks, never in How to use, so the sentences first placed there were moved: back into the detail block the rest of their paragraph sits in where they were lifted from one, otherwise into the intro (behind Read more), under their own heading where the description gave them one.",
     "note": "Sentence 9 gives the dose as 50ml to 200ml per litre; How to use and the FAQs say per 5 litres. Floorseal to confirm."
   }
 }

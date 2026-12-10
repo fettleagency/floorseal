@@ -71,7 +71,7 @@
         "heading_from": {
           "old_heading": 10
         },
-        "units": [8, 11, 15]
+        "units": [8, 11, 12, 13, 14, 15]
       },
       "where_to_use": {
         "heading": "most natural stone or concrete replica flagstones",
@@ -80,15 +80,10 @@
         },
         "units": [2, 3, 4, 9]
       },
-      "how_to_use": {
-        "heading": null,
-        "heading_from": null,
-        "units": [12, 13, 14, 27, 28]
-      },
-      "more": [16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26],
+      "more": [16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28],
       "closing": [29, 30, 31, 32]
     },
-    "from": "The old site's long description, numbered by tools/description_units.py: each heading, each sentence of a paragraph and each bullet is one unit, counted from 1. Every unit is placed once, whole, in the part of the page it is about. The placing was done by reading each description, not by rule; wording is not changed. A block's heading is either one of the description's own headings (heading_from.old_heading) or words lifted from one of its sentences (heading_from.sentence). Reviewed 10 December 2026 for Charlie to approve. The importer does not use this yet.",
+    "from": "The old site's long description, numbered by tools/description_units.py: each heading, each sentence of a paragraph and each bullet is one unit, counted from 1. Every unit is placed once, whole, in the part of the page it is about. The placing was done by reading each description, not by rule; wording is not changed. A block's heading is either one of the description's own headings (heading_from.old_heading) or words lifted from one of its sentences (heading_from.sentence). Reviewed 10 December 2026 for Charlie to approve. On 10 December 2026 Charlie ruled that description text shows only in the intro and the two detail blocks, never in How to use, so the sentences first placed there were moved: back into the detail block the rest of their paragraph sits in where they were lifted from one, otherwise into the intro (behind Read more), under their own heading where the description gave them one.",
     "note": "The old \"Pre-cleaning your Flagstones\" section is a list of other Floorseal products. It keeps its heading and moves behind Read more; its closing note on drying times goes to How to use."
   },
   "detail_images": {

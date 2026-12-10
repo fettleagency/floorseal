@@ -7,13 +7,11 @@
   "quick_facts": {
     "value": [
       "Application: 1:20 general, 1:4 intensive, 1:1 severe",
-      "Dwell time: A few minutes, up to 10 if grimy",
-      "Removes: Algae, black streaks, bird droppings & grime"
+      "Dwell time: A few minutes, up to 10 if grimy"
     ],
     "from": [
       "How to use: \"For general cleaning, dilute at 1:20\" and How to use: \"For intensive cleaning, dilute at 1:4\" and How to use: \"Can be applied at 1:1 for severe marks.\"",
-      "How to use: \"Rinse away with clean water after a few minutes.\" and How to use: \"For really grimy surfaces, keep the product wet on the surface for up to 10 minutes\"",
-      "Key points: \"Removes algae, oils, grease, bird droppings, traffic film & general grime\" and \"Perfect for the removal of black streaking\""
+      "How to use: \"Rinse away with clean water after a few minutes.\" and How to use: \"For really grimy surfaces, keep the product wet on the surface for up to 10 minutes\""
     ]
   },
   "notes": [
@@ -56,17 +54,12 @@
         "heading_from": {
           "sentence": 9
         },
-        "units": [4, 5, 9, 12]
+        "units": [4, 5, 9, 10, 11, 12, 13]
       },
-      "how_to_use": {
-        "heading": null,
-        "heading_from": null,
-        "units": [6, 7, 8, 10, 11, 13]
-      },
-      "more": [],
+      "more": [6, 7, 8],
       "closing": [14, 15, 16]
     },
-    "from": "The old site's long description, numbered by tools/description_units.py: each heading, each sentence of a paragraph and each bullet is one unit, counted from 1. Every unit is placed once, whole, in the part of the page it is about. The placing was done by reading each description, not by rule; wording is not changed. A block's heading is either one of the description's own headings (heading_from.old_heading) or words lifted from one of its sentences (heading_from.sentence). Reviewed 10 December 2026 for Charlie to approve. The importer does not use this yet."
+    "from": "The old site's long description, numbered by tools/description_units.py: each heading, each sentence of a paragraph and each bullet is one unit, counted from 1. Every unit is placed once, whole, in the part of the page it is about. The placing was done by reading each description, not by rule; wording is not changed. A block's heading is either one of the description's own headings (heading_from.old_heading) or words lifted from one of its sentences (heading_from.sentence). Reviewed 10 December 2026 for Charlie to approve. On 10 December 2026 Charlie ruled that description text shows only in the intro and the two detail blocks, never in How to use, so the sentences first placed there were moved: back into the detail block the rest of their paragraph sits in where they were lifted from one, otherwise into the intro (behind Read more), under their own heading where the description gave them one."
   },
   "detail_images": {
     "value": {

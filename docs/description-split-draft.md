@@ -1,5 +1,7 @@
 # Product descriptions: read-through split
 
+> **Superseded in part, 10 December 2026.** Charlie ruled that description text shows only in the intro and the two detail blocks, never in How to use. Every "How to use, lead-in" below was moved: back into the detail block the rest of its paragraph sits in, or into the intro behind Read more. The current placing is in `docs/adapted/<handle>.json`.
+
 Reviewed 10 December 2026 for Charlie. Nothing here is in the store and the importer does not use it yet.
 
 Every one of the 65 descriptions was read and each sentence placed by hand in the part of the page it is about. Whole sentences and whole bullets move; no wording is changed, and inside a block the sentences keep their original order (one exception, noted on Wood Floor Cleaner Concentrate). Every sentence is placed exactly once.

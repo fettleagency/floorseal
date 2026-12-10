@@ -27,14 +27,16 @@ The mapping
                                   what it does, where to use -> custom.what_it_does, custom.where_to_use,
                                                                 each under a heading; left empty when
                                                                 the text has too little on the subject
-                                  application, preparation   -> the start of custom.how_to_use
-                                  background, other products,
-                                  the closing lines          -> description, after the first paragraph
+                                  application, background,
+                                  other products, the
+                                  closing lines              -> description, after the first paragraph
                                                                 (behind "Read more" on the page)
+                                Description text shows only in the intro and the two detail blocks,
+                                never in How to use (decided by Charlie, 10 December 2026).
                                 A product with no split in docs/adapted is split at its headings:
                                 first heading and its text -> custom.intro_heading, description; the
                                 next section -> custom.what_it_does; any others -> custom.where_to_use.
-  directions for use         -> custom.how_to_use, after any text from the description
+  directions for use         -> custom.how_to_use
   FAQ repeater               -> custom.faqs (each question a heading)
   coverage                   -> custom.coverage (on the product; no page shows it yet)
   technical data sheet link  -> custom.technical_data_sheet (the PDF is uploaded to Files)
@@ -52,16 +54,18 @@ The mapping
                                 be in the shop is taken out and its text kept. Each one is noted.
 
 Not in the export, so not filled in: strapline, quick facts, the coverage line on each size,
-the user guide, the before/after and detail block images.
+the user guide, the before/after and detail block images (the last two are named in docs/adapted).
 Not imported: the safety data sheet link (customers request it through the Request SDS page).
 
 Adapted text: what has no field of its own in the export (strapline, quick facts, the coverage
 of each size) is adapted from the product's own text and kept in docs/adapted/<handle>.json,
 each value with the text it came from, so it can be reviewed. The same file places the long
 description on the page ("description_split": sentence numbers from tools/description_units.py;
-the wording is the product's own and every sentence must be used once), names the gallery photo
-shown beside each detail block ("detail_images": file names, found among the product's images in
-the store; a block with none shows the product's main image) and can sort the How To
+the wording is the product's own and every sentence must be used once), names the photo shown
+beside each detail block ("detail_images": file names, found among the product's images in the
+store, then in Files, then in data/detail-images/, from where a new one is added to Files; a
+"<block>_before" photo turns the block's photo into a before and after slider; a block with no
+photo shows the product's main image) and can sort the How To
 Use bullets into an intro, numbered steps and notes ("how_to_use": bullet numbers, see
 sorted_directions); the wording is the product's own and every bullet must be used once.
 
@@ -273,7 +277,6 @@ def map_product(site, post, surfaces):
     content = rewrite(post['post_content'])
     placing = adapted_for(post['post_name']).get('description_split')
     description = ''
-    lead_in = []
     if placing and plain(content):
         placed = placed_description(content, placing, title)
         if not placed['intro_heading']:
@@ -283,7 +286,6 @@ def map_product(site, post, surfaces):
         for key in DETAIL_KEYS:
             if placed[key]:
                 field(key, 'rich_text_field', document(placed[key]))
-        lead_in = placed['how_to_use']
         general.append('description: placed sentence by sentence (docs/adapted)')
         if not any(placed[key] for key in DETAIL_KEYS):
             general.append('detail blocks: neither filled (too little text on either subject)')
@@ -333,7 +335,8 @@ def map_product(site, post, surfaces):
         directions = sorted_directions(directions, sorting, title)
     elif '<ol' not in directions:
         general.append('how to use: no numbered list, so it shows as text and bullets, not as numbered steps')
-    how_to_use = lead_in + (from_html(directions, line_breaks=True) if plain(directions) else [])
+    # Only the product's own directions: description text never goes here (see the top of the file)
+    how_to_use = from_html(directions, line_breaks=True) if plain(directions) else []
     field('how_to_use', 'rich_text_field', document(how_to_use) if how_to_use else '')
 
     faqs = site.faqs(post['ID'])
@@ -533,22 +536,26 @@ def placed_description(content, placing, title):
 
     The description is numbered by tools/description_units.py: each heading, each sentence of a
     paragraph and each bullet is one unit. `placing` gives unit numbers: "lead" (what the
-    product is: the description's first paragraph, which the page always shows), "what_it_does",
-    "where_to_use" and "how_to_use" (each {"heading", "heading_from", "units"}; a heading is one
-    of the description's own, or words from one of its sentences), "more" and "closing" (the rest
-    of the description, behind "Read more") and "unused_headings". Units keep their wording, bold
+    product is: the description's first paragraph, which the page always shows), "what_it_does"
+    and "where_to_use" (each {"heading", "heading_from", "units"}; a heading is one of the
+    description's own, or words from one of its sentences), "more" and "closing" (the rest of
+    the description, behind "Read more") and "unused_headings". There is no "how_to_use": the
+    description shows only in the intro and the two detail blocks. Units keep their wording, bold
     and links. Sentences from one original paragraph that are placed together stay one paragraph;
     in "more", which can be long, a new paragraph starts wherever sentences were taken out.
     Every unit must be used exactly once, and the text must be the text the split was made for.
 
-    Returns intro_heading, description (HTML), what_it_does, where_to_use and how_to_use (rich
+    Returns intro_heading, description (HTML), what_it_does and where_to_use (rich
     text blocks, [] when there are none) and unused_headings (their text)."""
     units = units_of(content)
     by = {unit['n']: unit for unit in units}
     if placing.get('units', {}).get('checksum') != checksum(units):
         sys.exit('Description for %s: its text has changed since it was split in docs/adapted, so the split '
                  'needs redoing (python3 tools/description_units.py <handle> shows the new numbering).' % title)
-    blocks_in = [key for key in DETAIL_KEYS + ('how_to_use',) if key in placing]
+    if 'how_to_use' in placing:
+        sys.exit('Description for %s: docs/adapted places sentences in How to use. Description text shows only '
+                 'in the intro and the two detail blocks, so move them to "more", "what_it_does" or "where_to_use".' % title)
+    blocks_in = [key for key in DETAIL_KEYS if key in placing]
     used = [1] if units[0]['kind'] == 'H' else []
     used += placing['lead'] + placing.get('more', []) + placing.get('closing', []) + placing.get('unused_headings', [])
     for key in blocks_in:
@@ -589,7 +596,7 @@ def placed_description(content, placing, title):
 
     placed = {'intro_heading': by[1]['text'] if units[0]['kind'] == 'H' else '',
               'unused_headings': [by[n]['text'] for n in placing.get('unused_headings', [])]}
-    for key in DETAIL_KEYS + ('how_to_use',):
+    for key in DETAIL_KEYS:
         placed[key] = []
         if key not in placing:
             continue
@@ -766,6 +773,30 @@ def in_store(handle):
     from shopify_admin import graphql
     nodes = graphql(STORE_PRODUCT, {'q': 'handle:%s' % handle})['products']['nodes']
     return next((node for node in nodes if node['handle'] == handle), None)
+
+
+FIND_FILE = '''query($q: String!) { files(first: 10, query: $q) { nodes { id
+  ... on MediaImage { image { url } } } } }'''
+DETAIL_FOLDER = os.path.join(ROOT, 'data', 'detail-images')
+
+
+def detail_photo(name, dry_run):
+    """The id of a detail block photo that is not one of the product's own images: the file of
+    that name in Files, or the one in data/detail-images/, which is added to Files first. On a
+    dry run a file that would be added gives 'upload'. None when it is in neither place."""
+    from shopify_admin import graphql
+    for node in graphql(FIND_FILE, {'q': 'filename:%s*' % name})['files']['nodes']:
+        url = (node.get('image') or {}).get('url')
+        if url and os.path.splitext(file_name(url))[0].lower() == name.lower():
+            return node['id']
+    local = [f for f in (os.listdir(DETAIL_FOLDER) if os.path.isdir(DETAIL_FOLDER) else [])
+             if os.path.splitext(f)[0].lower() == name.lower()]
+    if not local:
+        return None
+    if dry_run:
+        return 'upload'
+    from shopify_files import upload_local
+    return upload_local(os.path.join(DETAIL_FOLDER, local[0]), alt='')[0]
 
 
 def file_name(url):
@@ -989,19 +1020,35 @@ def write_product(item, folder=None, test=False, dry_run=False):
     if guide:
         fields['user_guide'] = ('article_reference', guide)
 
-    # The photo beside each detail block: the gallery photo docs/adapted names for it, found by
-    # file name among the images the product has in the store. A new product gets them on the
-    # next run, once its images are there; so does one whose images are being replaced.
+    # The photo beside each detail block: the photo docs/adapted names for it, found by file name
+    # among the images the product has in the store, then in Files, then in data/detail-images/
+    # (from where it is added to Files). "<block>_before" names a second photo: with it the page
+    # shows a before and after slider, the block's own photo being the "after". A new product
+    # gets its gallery photos on the next run, once its images are there.
     detail_images = adapted.get('detail_images') or {}
     not_found = []
+    to_upload = []
+    with_photo = set()
     if store and not plan:
         in_gallery = {os.path.splitext(file_name(node['image']['url']))[0].lower(): node['id']
                       for node in store['media']['nodes'] if node['mediaContentType'] == 'IMAGE' and node.get('image')}
         for key in DETAIL_KEYS:
-            name = detail_images.get(key)
-            if name and key in fields:
-                if name.lower() in in_gallery:
-                    fields[key + '_image'] = ('file_reference', in_gallery[name.lower()])
+            if key not in fields:
+                continue
+            for field_key, name in ((key + '_image', detail_images.get(key)),
+                                    (key + '_before', detail_images.get(key + '_before'))):
+                if not name:
+                    continue
+                if field_key.endswith('_before') and key not in with_photo:
+                    not_found.append('%s (no "after" photo to pair it with)' % name)
+                    continue
+                found = in_gallery.get(name.lower()) or detail_photo(name, dry_run)
+                if found:
+                    with_photo.add(key)
+                if found == 'upload':
+                    to_upload.append(name)
+                elif found:
+                    fields[field_key] = ('file_reference', found)
                 else:
                     not_found.append(name)
 
@@ -1067,8 +1114,11 @@ def write_product(item, folder=None, test=False, dry_run=False):
         if cleared:
             print('  fields to clear (the description split gives them no text): %s' % ', '.join(cleared))
     print('  fields: %s' % ('%s %s' % (', '.join(changed), 'to update' if store else '') if changed else 'unchanged'))
+    if to_upload:
+        print('  detail block photos to add to Files from data/detail-images/ and set: %s' % ', '.join(to_upload))
     if not_found:
-        print('  detail block photos not among the product\'s images, so not set: %s' % ', '.join(not_found))
+        print('  detail block photos not found (the product\'s images, Files, data/detail-images/), so not set: %s'
+              % ', '.join(not_found))
     elif detail_images and not (store and not plan):
         print('  detail block photos: set on the next run, once the images are in the store')
     if 'user_guide' not in fields and 'user_guide' not in current:

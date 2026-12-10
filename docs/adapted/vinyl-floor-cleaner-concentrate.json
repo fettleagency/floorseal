@@ -7,13 +7,11 @@
   "quick_facts": {
     "value": [
       "Application: 1:200 (~25ml in 5 L) for general cleaning",
-      "Use on: Karndean, Amtico, LVT & safety floors",
-      "Makes: ~200 L of solution per litre"
+      "Use on: Karndean, Amtico, LVT & safety floors"
     ],
     "from": [
       "How to use: \"For general cleaning, add a dash to your mop bucket or sprayer (approximately 25ml into 5 litres of warm water) (1:200).\"",
-      "Key points: \"Suitable for cleaning Karndean, Amtico, LVT, safety & general vinyl floors\"",
-      "FAQs: \"When diluted at the recommended ratio of 1:200, one litre of concentrate will produce approximately 200 litres of cleaning solution\""
+      "Key points: \"Suitable for cleaning Karndean, Amtico, LVT, safety & general vinyl floors\""
     ]
   },
   "notes": [
@@ -56,17 +54,11 @@
         "heading_from": {
           "old_heading": 4
         },
-        "units": [5, 6, 7]
+        "units": [5, 6, 7, 8]
       },
-      "how_to_use": {
-        "heading": null,
-        "heading_from": null,
-        "units": [8]
-      },
-      "more": [],
       "closing": [9, 10, 11, 12]
     },
-    "from": "The old site's long description, numbered by tools/description_units.py: each heading, each sentence of a paragraph and each bullet is one unit, counted from 1. Every unit is placed once, whole, in the part of the page it is about. The placing was done by reading each description, not by rule; wording is not changed. A block's heading is either one of the description's own headings (heading_from.old_heading) or words lifted from one of its sentences (heading_from.sentence). Reviewed 10 December 2026 for Charlie to approve. The importer does not use this yet."
+    "from": "The old site's long description, numbered by tools/description_units.py: each heading, each sentence of a paragraph and each bullet is one unit, counted from 1. Every unit is placed once, whole, in the part of the page it is about. The placing was done by reading each description, not by rule; wording is not changed. A block's heading is either one of the description's own headings (heading_from.old_heading) or words lifted from one of its sentences (heading_from.sentence). Reviewed 10 December 2026 for Charlie to approve. On 10 December 2026 Charlie ruled that description text shows only in the intro and the two detail blocks, never in How to use, so the sentences first placed there were moved: back into the detail block the rest of their paragraph sits in where they were lifted from one, otherwise into the intro (behind Read more), under their own heading where the description gave them one."
   },
   "detail_images": {
     "value": {

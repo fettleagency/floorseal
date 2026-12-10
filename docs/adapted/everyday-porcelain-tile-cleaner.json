@@ -7,13 +7,11 @@
   "quick_facts": {
     "value": [
       "Application: Mop on, 1:20 - 1:4 with warm water",
-      "Dwell time: Up to 10 minutes on very grimy tiles",
-      "Use on: Matt, glazed & polished porcelain"
+      "Dwell time: Up to 10 minutes on very grimy tiles"
     ],
     "from": [
       "Key points: \"Mop on to clean all porcelains…\" and Key points: \"Variable dilution rate 1:20 - 1:4 with warm water\"",
-      "How to use: \"When cleaning very grimy tiles, allow to dwell on the tiles for up to 10 minutes.\"",
-      "Key points: \"Suitable for all porcelain tiles, matt, glazed or polished tiles\""
+      "How to use: \"When cleaning very grimy tiles, allow to dwell on the tiles for up to 10 minutes.\""
     ]
   },
   "notes": [
@@ -59,17 +57,11 @@
         "heading_from": {
           "old_heading": 9
         },
-        "units": [5, 8, 10, 11]
+        "units": [5, 7, 8, 10, 11, 12]
       },
-      "how_to_use": {
-        "heading": null,
-        "heading_from": null,
-        "units": [7, 12]
-      },
-      "more": [],
       "closing": [13, 14, 15]
     },
-    "from": "The old site's long description, numbered by tools/description_units.py: each heading, each sentence of a paragraph and each bullet is one unit, counted from 1. Every unit is placed once, whole, in the part of the page it is about. The placing was done by reading each description, not by rule; wording is not changed. A block's heading is either one of the description's own headings (heading_from.old_heading) or words lifted from one of its sentences (heading_from.sentence). Reviewed 10 December 2026 for Charlie to approve. The importer does not use this yet."
+    "from": "The old site's long description, numbered by tools/description_units.py: each heading, each sentence of a paragraph and each bullet is one unit, counted from 1. Every unit is placed once, whole, in the part of the page it is about. The placing was done by reading each description, not by rule; wording is not changed. A block's heading is either one of the description's own headings (heading_from.old_heading) or words lifted from one of its sentences (heading_from.sentence). Reviewed 10 December 2026 for Charlie to approve. On 10 December 2026 Charlie ruled that description text shows only in the intro and the two detail blocks, never in How to use, so the sentences first placed there were moved: back into the detail block the rest of their paragraph sits in where they were lifted from one, otherwise into the intro (behind Read more), under their own heading where the description gave them one."
   },
   "detail_images": {
     "value": {
