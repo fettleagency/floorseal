@@ -59,7 +59,9 @@ Adapted text: what has no field of its own in the export (strapline, quick facts
 of each size) is adapted from the product's own text and kept in docs/adapted/<handle>.json,
 each value with the text it came from, so it can be reviewed. The same file places the long
 description on the page ("description_split": sentence numbers from tools/description_units.py;
-the wording is the product's own and every sentence must be used once) and can sort the How To
+the wording is the product's own and every sentence must be used once), names the gallery photo
+shown beside each detail block ("detail_images": file names, found among the product's images in
+the store; a block with none shows the product's main image) and can sort the How To
 Use bullets into an intro, numbered steps and notes ("how_to_use": bullet numbers, see
 sorted_directions); the wording is the product's own and every bullet must be used once.
 
@@ -713,7 +715,7 @@ STORE_PRODUCT = '''
 query($q: String!) {
   products(first: 5, query: $q) { nodes {
     id handle title status descriptionHtml productType seo { description }
-    media(first: 100) { nodes { id mediaContentType } }
+    media(first: 100) { nodes { id mediaContentType ... on MediaImage { image { url } } } }
     variants(first: 100) { nodes { id sku price barcode selectedOptions { name value } } }
     metafields(first: 50, namespace: "custom") { nodes { key type value
       reference { ... on GenericFile { url } ... on Article { id } } } }
@@ -987,6 +989,22 @@ def write_product(item, folder=None, test=False, dry_run=False):
     if guide:
         fields['user_guide'] = ('article_reference', guide)
 
+    # The photo beside each detail block: the gallery photo docs/adapted names for it, found by
+    # file name among the images the product has in the store. A new product gets them on the
+    # next run, once its images are there; so does one whose images are being replaced.
+    detail_images = adapted.get('detail_images') or {}
+    not_found = []
+    if store and not plan:
+        in_gallery = {os.path.splitext(file_name(node['image']['url']))[0].lower(): node['id']
+                      for node in store['media']['nodes'] if node['mediaContentType'] == 'IMAGE' and node.get('image')}
+        for key in DETAIL_KEYS:
+            name = detail_images.get(key)
+            if name and key in fields:
+                if name.lower() in in_gallery:
+                    fields[key + '_image'] = ('file_reference', in_gallery[name.lower()])
+                else:
+                    not_found.append(name)
+
     changed = [key for key, (kind, value) in fields.items()
                if key not in current or not same_value(kind, current[key]['value'], value)]
     metafields = [{'namespace': 'custom', 'key': key, 'type': kind, 'value': value}
@@ -1049,6 +1067,10 @@ def write_product(item, folder=None, test=False, dry_run=False):
         if cleared:
             print('  fields to clear (the description split gives them no text): %s' % ', '.join(cleared))
     print('  fields: %s' % ('%s %s' % (', '.join(changed), 'to update' if store else '') if changed else 'unchanged'))
+    if not_found:
+        print('  detail block photos not among the product\'s images, so not set: %s' % ', '.join(not_found))
+    elif detail_images and not (store and not plan):
+        print('  detail block photos: set on the next run, once the images are in the store')
     if 'user_guide' not in fields and 'user_guide' not in current:
         print('  %s, so no user guide button' % ('its guide (/blogs/guides/%s) is not in the store yet' % item['user_guide']
                                                if item['user_guide'] else 'no guide of its own in the export'))

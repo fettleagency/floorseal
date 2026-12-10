@@ -12,8 +12,8 @@
   and the same again as custom.where_to_use...
 
   A block with no text is left out, and the section is left out when both are empty.
-  A block with text but no image of its own borrows one from the product gallery (the second
-  image for the first block, the third for the second, falling back to the main image).
+  A block with text but no image of its own shows the product's main image. The importer sets
+  the image from the gallery photo that suits the block (docs/adapted, "detail_images").
 
   The text is the product's own rich text, so it has no classes: the heading, paragraphs and
   bullet list are styled by tag, to match the title, lead and points in the static page
@@ -22,7 +22,6 @@
 
 {%- liquid
   assign keys = 'what_it_does,where_to_use' | split: ','
-  assign images = product.media | where: 'media_type', 'image'
   assign has_any = false
   for key in keys
     if product.metafields.custom[key] != blank
@@ -53,7 +52,7 @@
           assign before = product.metafields.custom[before_key].value
           if image == blank
             assign before = nil
-            assign image = images[forloop.index].preview_image | default: product.featured_image
+            assign image = product.featured_image
           endif
 
           assign copy_id = 'detailCopy-' | append: section.id | append: '-' | append: forloop.index

@@ -84,5 +84,16 @@
     },
     "from": "The old site's long description, numbered by tools/description_units.py: each heading, each sentence of a paragraph and each bullet is one unit, counted from 1. Every unit is placed once, whole, in the part of the page it is about. The placing was done by reading each description, not by rule; wording is not changed. A block's heading is either one of the description's own headings (heading_from.old_heading) or words lifted from one of its sentences (heading_from.sentence). Reviewed 10 December 2026 for Charlie to approve. The importer does not use this yet.",
     "note": "The How to use lead-in is long (about 150 words): it carries the timing advice (4-8 weeks after laying, 3-5 days after cleaning), which belongs before the steps."
+  },
+  "detail_images": {
+    "value": {
+      "what_it_does": "sandstone-wet-look-sealer-gallery-1",
+      "where_to_use": "sandstone-wet-look-sealer-gallery-4"
+    },
+    "from": {
+      "what_it_does": "The photo's caption: \"Penetrates deep into the stone to enrich natural colours & tones\"",
+      "where_to_use": "The photo's caption: \"For Kandla Grey, Indian, York, Riven, Sawn or Honed Sandstones\""
+    },
+    "note": "The gallery photo shown beside each detail block, by file name (without the extension). Chosen for Charlie on 10 December 2026 by reading each gallery photo's caption against the block's text and then looking at the photos. A block with no photo named here shows the product's main image."
   }
 }

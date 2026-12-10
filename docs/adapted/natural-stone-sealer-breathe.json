@@ -105,5 +105,16 @@
     },
     "from": "The old site's long description, numbered by tools/description_units.py: each heading, each sentence of a paragraph and each bullet is one unit, counted from 1. Every unit is placed once, whole, in the part of the page it is about. The placing was done by reading each description, not by rule; wording is not changed. A block's heading is either one of the description's own headings (heading_from.old_heading) or words lifted from one of its sentences (heading_from.sentence). Reviewed 10 December 2026 for Charlie to approve. The importer does not use this yet.",
     "note": "The old second heading (\"Easy to apply stone sealer…\") sat over a paragraph that is three sentences of application and eight of everything else. The heading now goes with the application sentences."
+  },
+  "detail_images": {
+    "value": {
+      "what_it_does": "natural-stone-sealer-breathe-gallery-2",
+      "where_to_use": "natural-stone-sealer-breathe-gallery-3"
+    },
+    "from": {
+      "what_it_does": "The photo's caption: \"Natural unaltered matt finish with oil and water resistance\"",
+      "where_to_use": "The photo's caption: \"Seals sandstone, slate limestone, granite, masonry & brick\""
+    },
+    "note": "The gallery photo shown beside each detail block, by file name (without the extension). Chosen for Charlie on 10 December 2026 by reading each gallery photo's caption against the block's text and then looking at the photos. A block with no photo named here shows the product's main image."
   }
 }

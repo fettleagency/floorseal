@@ -86,5 +86,14 @@
     },
     "from": "The old site's long description, numbered by tools/description_units.py: each heading, each sentence of a paragraph and each bullet is one unit, counted from 1. Every unit is placed once, whole, in the part of the page it is about. The placing was done by reading each description, not by rule; wording is not changed. A block's heading is either one of the description's own headings (heading_from.old_heading) or words lifted from one of its sentences (heading_from.sentence). Reviewed 10 December 2026 for Charlie to approve. The importer does not use this yet.",
     "note": "844 words on the old site. What it does takes the eight sentences about the finish. Behind Read more: the formula claims, 191 words on other products, and the last paragraph (44-50), which repeats 22-30 almost word for word and could be dropped."
+  },
+  "detail_images": {
+    "value": {
+      "what_it_does": "indian-sandstone-sealer-and-colour-intensifier-gallery-2"
+    },
+    "from": {
+      "what_it_does": "The photo's caption: \"Increases depth of colour and highlights warmer tones\""
+    },
+    "note": "The gallery photo shown beside each detail block, by file name (without the extension). Chosen for Charlie on 10 December 2026 by reading each gallery photo's caption against the block's text and then looking at the photos. A block with no photo named here shows the product's main image."
   }
 }
