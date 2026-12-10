@@ -7,16 +7,18 @@
   "quick_facts": {
     "value": [
       "Application: Typically diluted 1:1, sprayer provided",
-      "Works in: A few minutes on algae & mould"
+      "Works in: A few minutes on algae & mould",
+      "Coverage: Up to 40 m² per 5 L at 1:1"
     ],
     "from": [
       "How to use: \"This product is (typically) applied diluted 1:1 with clean water, using the sprayer provided.\"",
-      "FAQs: \"Not long when applied to green algae and general mould - only a few minutes.\""
+      "FAQs: \"Not long when applied to green algae and general mould - only a few minutes.\"",
+      "FAQs: \"The coverage is variable, but as a general idea if the full 5L container was diluted at 1:1 with water it would cover up to 40m2.\""
     ]
   },
   "notes": [
-    "No coverage fact and no size coverage: the Coverage field has no figure and the sizes list is empty. The FAQs say a 5L container diluted 1:1 would cover up to 40m2, but the Coverage field does not point there, so it was not used.",
-    "Works in is limited to algae & mould: black spot lichens may take longer and need more than one application (How to use)."
+    "Works in is limited to algae & mould: black spot lichens may take longer and need more than one application (How to use).",
+    "Coverage fact from the FAQs (10 December 2026, agreed with Charlie): the Coverage field has no figure, and the FAQ figure (up to 40 m² for a 5 L container diluted 1:1) contradicts nothing. Still no size coverage: the sizes list is empty."
   ],
   "how_to_use": {
     "value": {
@@ -54,5 +56,37 @@
       ]
     },
     "from": "The How To Use bullets, by their number in the current list, sorted by the rules in the product migration guide (8 December 2026, section 3): before-you-start lines as the intro; one step per stage of the job with each caution moved to the step it is about; what is true of the whole job as the notes. Wording is not changed, bold is dropped, product links point at the new site. A user guide bullet is the \"Read full user guide\" button. Drafted 9 December 2026 for Floorseal to approve."
+  },
+  "description_split": {
+    "value": {
+      "units": {
+        "count": 19,
+        "checksum": "5660b5b8b150"
+      },
+      "lead": [2, 3],
+      "what_it_does": {
+        "heading": "the sort of organic growth which builds up in cold damp conditions",
+        "heading_from": {
+          "sentence": 8
+        },
+        "units": [8, 9, 10, 12]
+      },
+      "where_to_use": {
+        "heading": "headstones or other exterior stone",
+        "heading_from": {
+          "sentence": 5
+        },
+        "units": [5, 6, 7, 13, 14, 15, 16]
+      },
+      "how_to_use": {
+        "heading": null,
+        "heading_from": null,
+        "units": [4, 11]
+      },
+      "more": [],
+      "closing": [17, 18, 19]
+    },
+    "from": "The old site's long description, numbered by tools/description_units.py: each heading, each sentence of a paragraph and each bullet is one unit, counted from 1. Every unit is placed once, whole, in the part of the page it is about. The placing was done by reading each description, not by rule; wording is not changed. A block's heading is either one of the description's own headings (heading_from.old_heading) or words lifted from one of its sentences (heading_from.sentence). Reviewed 10 December 2026 for Charlie to approve. The importer does not use this yet.",
+    "note": "No headings after the first on the old site. Both block headings are lifted from the text."
   }
 }

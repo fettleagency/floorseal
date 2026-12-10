@@ -54,5 +54,24 @@
       ]
     },
     "from": "The How To Use bullets, by their number in the current list, sorted by the rules in the product migration guide (8 December 2026, section 3): before-you-start lines as the intro; one step per stage of the job with each caution moved to the step it is about; what is true of the whole job as the notes. Wording is not changed, bold is dropped, product links point at the new site. A user guide bullet is the \"Read full user guide\" button. Drafted 9 December 2026 for Floorseal to approve."
+  },
+  "description_split": {
+    "value": {
+      "units": {
+        "count": 12,
+        "checksum": "9d580f1e0be8"
+      },
+      "lead": [2, 3, 4, 5],
+      "how_to_use": {
+        "heading": null,
+        "heading_from": null,
+        "units": [7, 8, 9, 10]
+      },
+      "more": [],
+      "closing": [11, 12],
+      "unused_headings": [6]
+    },
+    "from": "The old site's long description, numbered by tools/description_units.py: each heading, each sentence of a paragraph and each bullet is one unit, counted from 1. Every unit is placed once, whole, in the part of the page it is about. The placing was done by reading each description, not by rule; wording is not changed. A block's heading is either one of the description's own headings (heading_from.old_heading) or words lifted from one of its sentences (heading_from.sentence). Reviewed 10 December 2026 for Charlie to approve. The importer does not use this yet.",
+    "note": "Everything under the second heading is application. That heading (\"Perfect occasional use deep cleaning solution…\") describes the product, not the method, and repeats the intro, so it is not used. No details block: there are only 66 words that are not application."
   }
 }

@@ -20,5 +20,18 @@
     "No size coverage: accessory with no sizes and no Coverage text.",
     "The text says it applies \"some of sealers\" / \"certain sealers such as Porcelain Tile Eco Seal\", not all sealers; the strapline uses the key point's own wording.",
     "Handle is called \"metal\" only in After the key points; left out of the contents fact."
-  ]
+  ],
+  "description_split": {
+    "value": {
+      "units": {
+        "count": 6,
+        "checksum": "e39096f11d14"
+      },
+      "lead": [1],
+      "more": [2, 3, 4, 5],
+      "closing": [6]
+    },
+    "from": "The old site's long description, numbered by tools/description_units.py: each heading, each sentence of a paragraph and each bullet is one unit, counted from 1. Every unit is placed once, whole, in the part of the page it is about. The placing was done by reading each description, not by rule; wording is not changed. A block's heading is either one of the description's own headings (heading_from.old_heading) or words lifted from one of its sentences (heading_from.sentence). Reviewed 10 December 2026 for Charlie to approve. The importer does not use this yet.",
+    "note": "Accessory: 98 words. No details blocks."
+  }
 }

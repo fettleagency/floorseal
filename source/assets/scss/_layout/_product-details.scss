@@ -433,7 +433,9 @@
     }
   }
 
-  // Body S on mobile; Label (Medium 16/24) from md
+  // Body S on mobile; Label (Medium 16/24) from md. One or more paragraphs, sometimes under a
+  // heading of their own (application text placed here from the product's description).
+  // TODO (Matt): the heading and the spacing between paragraphs are not in the frames.
   &__intro {
     margin: 0 0 24px;
     font-size: 14px;
@@ -444,6 +446,30 @@
       font-size: 16px;
       font-weight: 500;
       line-height: 24px;
+    }
+
+    p {
+      margin: 0 0 12px;
+
+      &:last-child {
+        margin-bottom: 0;
+      }
+    }
+
+    h3 {
+      margin: 0 0 8px;
+      font-size: 18px;
+      font-weight: 600;
+      line-height: 24px;
+
+      @include media-breakpoint-up(md) {
+        font-size: 20px;
+        line-height: 28px;
+      }
+    }
+
+    a {
+      color: inherit;
     }
   }
 

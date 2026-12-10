@@ -7,11 +7,13 @@
   "quick_facts": {
     "value": [
       "Application: Mop or machine, diluted 1:50 - 1:10",
-      "Dwell time: 10–15 minutes for best results"
+      "Dwell time: 10–15 minutes for best results",
+      "Use on: Altro & non-slip vinyl safety floors"
     ],
     "from": [
       "Key points: \"Can be used in conjunction with mop & bucket systems, rotary machines & scrubber driers\" and How to use: \"For routine cleaning dilute at 1:50…\" and How to use: \"For heavy duty cleaning/stripping dilute at 1:10…\"",
-      "How to use: \"For best results allow to dwell on the surface for 10-15 minutes…\""
+      "How to use: \"For best results allow to dwell on the surface for 10-15 minutes…\"",
+      "Key points: \"Suitable for Altro safety flooring\" and \"Perfect for deep cleaning all non-slip vinyl textured safety floors\""
     ]
   },
   "notes": [
@@ -52,5 +54,31 @@
       ]
     },
     "from": "The How To Use bullets, by their number in the current list, sorted by the rules in the product migration guide (8 December 2026, section 3): before-you-start lines as the intro; one step per stage of the job with each caution moved to the step it is about; what is true of the whole job as the notes. Wording is not changed, bold is dropped, product links point at the new site. A user guide bullet is the \"Read full user guide\" button. Drafted 9 December 2026 for Floorseal to approve."
+  },
+  "description_split": {
+    "value": {
+      "units": {
+        "count": 18,
+        "checksum": "a03215d137d2"
+      },
+      "lead": [2, 5, 6],
+      "where_to_use": {
+        "heading": "non-slip vinyl safety flooring in commercial & domestic situations",
+        "heading_from": {
+          "sentence": 3
+        },
+        "units": [3, 4, 7, 14, 15]
+      },
+      "how_to_use": {
+        "heading": "Simple to apply, excellent cleaning results",
+        "heading_from": {
+          "old_heading": 8
+        },
+        "units": [9, 10, 11, 12, 13]
+      },
+      "more": [],
+      "closing": [16, 17, 18]
+    },
+    "from": "The old site's long description, numbered by tools/description_units.py: each heading, each sentence of a paragraph and each bullet is one unit, counted from 1. Every unit is placed once, whole, in the part of the page it is about. The placing was done by reading each description, not by rule; wording is not changed. A block's heading is either one of the description's own headings (heading_from.old_heading) or words lifted from one of its sentences (heading_from.sentence). Reviewed 10 December 2026 for Charlie to approve. The importer does not use this yet."
   }
 }

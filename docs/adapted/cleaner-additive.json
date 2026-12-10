@@ -7,17 +7,20 @@
   "quick_facts": {
     "value": [
       "Application: Diluted into the main cleaning product",
-      "Good for: Walls, roofs & lintels"
+      "Good for: Walls, roofs & lintels",
+      "Use with: Black Spot Remover Plus, Patio Cleaner Plus & Render Cleaner"
     ],
     "from": [
       "What it does: \"Floorseal Cleaner Additive should be diluted into the main cleaning product in small amounts\"",
-      "Key points: \"Helps cleaners to cling to walls, roofs & lintels\""
+      "Key points: \"Helps cleaners to cling to walls, roofs & lintels\"",
+      "Summary: \"Cleaner Additive can be used in conjunction with Floorseal Black Spot Remover, Floorseal Patio Cleaner Plus & Render Cleaner Softwash Solution.\""
     ]
   },
   "notes": [
     "No coverage fact or size coverage: the Coverage field has no figure (\"As per the coverage rate of the product this fluid is used in conjunction with.\").",
     "Dose left out of Application: the audit flags 50ml–200ml per litre (Key points, What it does) against 50ml–200ml per 5 litres (How to use, FAQ), a fivefold difference. Floorseal to confirm before a dose is shown.",
-    "No \"Use with\" fact: the lists of compatible products disagree (audit) – Roof Cleaner Rapid only in Key points, Block Paving Intensive Cleaner only in the FAQ."
+    "No \"Use with\" fact: the lists of compatible products disagree (audit) – Roof Cleaner Rapid only in Key points, Block Paving Intensive Cleaner only in the FAQ.",
+    "No dosage fact: the text disagrees on the dose. Key points and What it does say 50–200ml per litre of cleaning fluid; How to use and the FAQs say per 5 litres. Floorseal to confirm."
   ],
   "how_to_use": {
     "value": {
@@ -41,5 +44,37 @@
       ]
     },
     "from": "The How To Use bullets, by their number in the current list, sorted by the rules in the product migration guide (8 December 2026, section 3): before-you-start lines as the intro; one step per stage of the job with each caution moved to the step it is about; what is true of the whole job as the notes. Wording is not changed, bold is dropped, product links point at the new site. A user guide bullet is the \"Read full user guide\" button. Drafted 9 December 2026 for Floorseal to approve."
+  },
+  "description_split": {
+    "value": {
+      "units": {
+        "count": 16,
+        "checksum": "957a84266a8e"
+      },
+      "lead": [2, 3],
+      "what_it_does": {
+        "heading": "Helps our patio cleaning products cling to surfaces and prevent premature drying",
+        "heading_from": {
+          "old_heading": 8
+        },
+        "units": [4, 5, 10, 11, 13]
+      },
+      "where_to_use": {
+        "heading": "walls, lintels or roofs",
+        "heading_from": {
+          "sentence": 7
+        },
+        "units": [6, 7, 12]
+      },
+      "how_to_use": {
+        "heading": null,
+        "heading_from": null,
+        "units": [9]
+      },
+      "more": [],
+      "closing": [14, 15, 16]
+    },
+    "from": "The old site's long description, numbered by tools/description_units.py: each heading, each sentence of a paragraph and each bullet is one unit, counted from 1. Every unit is placed once, whole, in the part of the page it is about. The placing was done by reading each description, not by rule; wording is not changed. A block's heading is either one of the description's own headings (heading_from.old_heading) or words lifted from one of its sentences (heading_from.sentence). Reviewed 10 December 2026 for Charlie to approve. The importer does not use this yet.",
+    "note": "Sentence 9 gives the dose as 50ml to 200ml per litre; How to use and the FAQs say per 5 litres. Floorseal to confirm."
   }
 }

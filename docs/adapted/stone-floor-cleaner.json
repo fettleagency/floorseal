@@ -58,5 +58,38 @@
       ]
     },
     "from": "The How To Use bullets, by their number in the current list, sorted by the rules in the product migration guide (8 December 2026, section 3): before-you-start lines as the intro; one step per stage of the job with each caution moved to the step it is about; what is true of the whole job as the notes. Wording is not changed, bold is dropped, product links point at the new site. A user guide bullet is the \"Read full user guide\" button. Drafted 9 December 2026 for Floorseal to approve."
+  },
+  "description_split": {
+    "value": {
+      "units": {
+        "count": 21,
+        "checksum": "4a8e623ebd36"
+      },
+      "lead": [2, 3],
+      "what_it_does": {
+        "heading": "remove dirt, grime, oils, waxes & light grout/cement hazes",
+        "heading_from": {
+          "sentence": 6
+        },
+        "units": [5, 6, 7]
+      },
+      "where_to_use": {
+        "heading": "any natural stone flooring",
+        "heading_from": {
+          "sentence": 4
+        },
+        "units": [4, 8, 9]
+      },
+      "how_to_use": {
+        "heading": "Simple to apply, excellent cleaning results",
+        "heading_from": {
+          "old_heading": 10
+        },
+        "units": [11, 12, 13, 14, 15]
+      },
+      "more": [16, 17],
+      "closing": [18, 19, 20, 21]
+    },
+    "from": "The old site's long description, numbered by tools/description_units.py: each heading, each sentence of a paragraph and each bullet is one unit, counted from 1. Every unit is placed once, whole, in the part of the page it is about. The placing was done by reading each description, not by rule; wording is not changed. A block's heading is either one of the description's own headings (heading_from.old_heading) or words lifted from one of its sentences (heading_from.sentence). Reviewed 10 December 2026 for Charlie to approve. The importer does not use this yet."
   }
 }

@@ -19,5 +19,18 @@
   "notes": [
     "No size coverage: the sizes are pack counts (x1, x3, x5), not litres.",
     "Did not use \"Resists attack by chemicals\": elsewhere the text says only \"some\" of the stronger cleaning agents (audit points)."
-  ]
+  ],
+  "description_split": {
+    "value": {
+      "units": {
+        "count": 7,
+        "checksum": "92c809665366"
+      },
+      "lead": [1, 2],
+      "more": [3, 4, 5],
+      "closing": [6, 7]
+    },
+    "from": "The old site's long description, numbered by tools/description_units.py: each heading, each sentence of a paragraph and each bullet is one unit, counted from 1. Every unit is placed once, whole, in the part of the page it is about. The placing was done by reading each description, not by rule; wording is not changed. A block's heading is either one of the description's own headings (heading_from.old_heading) or words lifted from one of its sentences (heading_from.sentence). Reviewed 10 December 2026 for Charlie to approve. The importer does not use this yet.",
+    "note": "Accessory: 68 words. No details blocks."
+  }
 }

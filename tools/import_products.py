@@ -20,13 +20,21 @@ The mapping
   category                   -> product type: Cleaners, Sealers or Accessories
   short description          -> custom.summary (the text) and custom.key_points (the bullets);
                                 any text after the bullets -> custom.after_key_points, shown under them
-  long description           -> split at its headings:
-                                  first heading and its text -> custom.intro_heading, description
-                                  next two sections          -> custom.what_it_does, custom.where_to_use
-                                  (only one: "Where to use it" is left empty, as decided)
-                                  any further sections       -> on in custom.where_to_use, each
-                                                                under its own heading
-  directions for use         -> custom.how_to_use
+  long description           -> placed sentence by sentence, as docs/adapted/<handle>.json says
+                                ("description_split", see placed_description):
+                                  first heading              -> custom.intro_heading
+                                  what the product is        -> description, its first paragraph
+                                  what it does, where to use -> custom.what_it_does, custom.where_to_use,
+                                                                each under a heading; left empty when
+                                                                the text has too little on the subject
+                                  application, preparation   -> the start of custom.how_to_use
+                                  background, other products,
+                                  the closing lines          -> description, after the first paragraph
+                                                                (behind "Read more" on the page)
+                                A product with no split in docs/adapted is split at its headings:
+                                first heading and its text -> custom.intro_heading, description; the
+                                next section -> custom.what_it_does; any others -> custom.where_to_use.
+  directions for use         -> custom.how_to_use, after any text from the description
   FAQ repeater               -> custom.faqs (each question a heading)
   coverage                   -> custom.coverage (on the product; no page shows it yet)
   technical data sheet link  -> custom.technical_data_sheet (the PDF is uploaded to Files)
@@ -49,7 +57,9 @@ Not imported: the safety data sheet link (customers request it through the Reque
 
 Adapted text: what has no field of its own in the export (strapline, quick facts, the coverage
 of each size) is adapted from the product's own text and kept in docs/adapted/<handle>.json,
-each value with the text it came from, so it can be reviewed. The same file can sort the How To
+each value with the text it came from, so it can be reviewed. The same file places the long
+description on the page ("description_split": sentence numbers from tools/description_units.py;
+the wording is the product's own and every sentence must be used once) and can sort the How To
 Use bullets into an intro, numbered steps and notes ("how_to_use": bullet numbers, see
 sorted_directions); the wording is the product's own and every bullet must be used once.
 
@@ -66,7 +76,9 @@ or see --images), the video, data sheet, sizes and prices, with stock not tracke
 out on the current site is tracked with none in stock, so it shows as sold out). Updating
 refreshes the text, fields, prices, SKUs, barcodes, weights and size coverage, adds missing
 sizes and the video, and deletes nothing: anything in Shopify the source lacks is reported and
-left. Status and stock settings are only set when a product is created. A data sheet already in
+left. One exception: when docs/adapted places the description and gives a product no "What it
+does" or "Where to use it", that field is cleared in the store, because its old text now shows
+elsewhere on the page. Status and stock settings are only set when a product is created. A data sheet already in
 Files under the same file name is reused, not uploaded again.
 
 "The complete job" points at other products, so it can only hold the ones already in the store.
@@ -85,6 +97,7 @@ created, gets the current site's.
 """
 
 import collections
+import copy
 import csv
 import json
 import os
@@ -93,7 +106,8 @@ import sys
 import time
 import urllib.parse
 
-from richtext import document, from_html, heading, plain, to_html
+from description_units import checksum, units_of
+from richtext import document, from_html, heading, plain, text, to_html
 from wp_data import DEFAULT, ROOT, load, split_sections
 
 from surfaces import SURFACES
@@ -252,40 +266,60 @@ def map_product(site, post, surfaces):
     if '<ul' in excerpt and plain(after):
         field('after_key_points', 'rich_text_field', document(from_html(rewrite(after), line_breaks=True)))
 
-    # Long description, split at its headings
-    sections = split_sections(rewrite(post['post_content']))
+    # Long description: placed sentence by sentence where docs/adapted has a split for it,
+    # otherwise split at its headings
+    content = rewrite(post['post_content'])
+    placing = adapted_for(post['post_name']).get('description_split')
     description = ''
-    if not sections:
-        notes.append('description: empty')
-    else:
-        intro_heading, intro_body = sections[0]
-        if intro_heading is None:
+    lead_in = []
+    if placing and plain(content):
+        placed = placed_description(content, placing, title)
+        if not placed['intro_heading']:
             notes.append('description: starts with text, not a heading, so there is no intro heading')
-        field('intro_heading', 'single_line_text_field', intro_heading or '')
-        # Clean paragraphs, as WordPress shows them: its line breaks kept, old styles dropped
-        description = to_html(from_html(intro_body, line_breaks=True))
-        # Decided by Charlie, 8 December 2026: nothing is left out, so any section after the
-        # second detail block goes on in that block, under its own heading
-        details = [part for part in (sections[1:2], sections[2:]) if part]
-        for key, parts in zip(DETAIL_KEYS, details):
-            blocks = []
-            for detail_heading, body in parts:
-                blocks += [heading(detail_heading, 3)] + from_html(body, min_level=4, line_breaks=True)
-                if not plain(body):
-                    notes.append('%s: the heading "%s" has no text under it' % (key, detail_heading))
-            field(key, 'rich_text_field', document(blocks))
-        if len(details) == 1:
-            # Decided by Charlie, 3 December 2026: one section fills "What it does"; "Where to
-            # use it" is left empty and the page hides it.
-            general.append('detail blocks: one section after the intro, so "Where to use it" is left empty')
-        elif not details:
-            notes.append('detail blocks: neither filled (the description has no headed section after the intro)')
-        extra = sections[3:]
-        if extra:
-            notes.append('description: %d further section%s added to "Where to use it": %s'
-                         % (len(extra), '' if len(extra) == 1 else 's', '; '.join('"%s"' % name for name, _ in extra)))
-        if re.search(r'<(table|img|iframe|video)\b|\[[a-z_]+[ \]]', post['post_content'] or ''):
-            notes.append('description: contains a table, image, embed or shortcode that rich text cannot hold')
+        field('intro_heading', 'single_line_text_field', placed['intro_heading'])
+        description = placed['description']
+        for key in DETAIL_KEYS:
+            if placed[key]:
+                field(key, 'rich_text_field', document(placed[key]))
+        lead_in = placed['how_to_use']
+        general.append('description: placed sentence by sentence (docs/adapted)')
+        if not any(placed[key] for key in DETAIL_KEYS):
+            general.append('detail blocks: neither filled (too little text on either subject)')
+        for unused in placed['unused_headings']:
+            notes.append('description: the heading "%s" is not used anywhere' % unused)
+    else:
+        sections = split_sections(content)
+        if not sections:
+            notes.append('description: empty')
+        else:
+            intro_heading, intro_body = sections[0]
+            if intro_heading is None:
+                notes.append('description: starts with text, not a heading, so there is no intro heading')
+            field('intro_heading', 'single_line_text_field', intro_heading or '')
+            # Clean paragraphs, as WordPress shows them: its line breaks kept, old styles dropped
+            description = to_html(from_html(intro_body, line_breaks=True))
+            # Decided by Charlie, 8 December 2026: nothing is left out, so any section after the
+            # second detail block goes on in that block, under its own heading
+            details = [part for part in (sections[1:2], sections[2:]) if part]
+            for key, parts in zip(DETAIL_KEYS, details):
+                blocks = []
+                for detail_heading, body in parts:
+                    blocks += [heading(detail_heading, 3)] + from_html(body, min_level=4, line_breaks=True)
+                    if not plain(body):
+                        notes.append('%s: the heading "%s" has no text under it' % (key, detail_heading))
+                field(key, 'rich_text_field', document(blocks))
+            if len(details) == 1:
+                # Decided by Charlie, 3 December 2026: one section fills "What it does"; "Where to
+                # use it" is left empty and the page hides it.
+                general.append('detail blocks: one section after the intro, so "Where to use it" is left empty')
+            elif not details:
+                notes.append('detail blocks: neither filled (the description has no headed section after the intro)')
+            extra = sections[3:]
+            if extra:
+                notes.append('description: %d further section%s added to "Where to use it": %s'
+                             % (len(extra), '' if len(extra) == 1 else 's', '; '.join('"%s"' % name for name, _ in extra)))
+    if re.search(r'<(table|img|iframe|video)\b|\[[a-z_]+[ \]]', post['post_content'] or ''):
+        notes.append('description: contains a table, image, embed or shortcode that rich text cannot hold')
 
     # Guidance
     directions = rewrite(meta.get('directions_for_use'))
@@ -297,7 +331,8 @@ def map_product(site, post, surfaces):
         directions = sorted_directions(directions, sorting, title)
     elif '<ol' not in directions:
         general.append('how to use: no numbered list, so it shows as text and bullets, not as numbered steps')
-    field('how_to_use', 'rich_text_field', document(from_html(directions, line_breaks=True)) if plain(directions) else '')
+    how_to_use = lead_in + (from_html(directions, line_breaks=True) if plain(directions) else [])
+    field('how_to_use', 'rich_text_field', document(how_to_use) if how_to_use else '')
 
     faqs = site.faqs(post['ID'])
     faq_blocks = []
@@ -489,6 +524,85 @@ def adapted_for(handle):
         return {}
     with open(path, encoding='utf-8') as handle_file:
         return {key: entry['value'] for key, entry in json.load(handle_file).items() if isinstance(entry, dict)}
+
+
+def placed_description(content, placing, title):
+    """The long description placed on the page as docs/adapted says ("description_split").
+
+    The description is numbered by tools/description_units.py: each heading, each sentence of a
+    paragraph and each bullet is one unit. `placing` gives unit numbers: "lead" (what the
+    product is: the description's first paragraph, which the page always shows), "what_it_does",
+    "where_to_use" and "how_to_use" (each {"heading", "heading_from", "units"}; a heading is one
+    of the description's own, or words from one of its sentences), "more" and "closing" (the rest
+    of the description, behind "Read more") and "unused_headings". Units keep their wording, bold
+    and links. Sentences from one original paragraph that are placed together stay one paragraph;
+    in "more", which can be long, a new paragraph starts wherever sentences were taken out.
+    Every unit must be used exactly once, and the text must be the text the split was made for.
+
+    Returns intro_heading, description (HTML), what_it_does, where_to_use and how_to_use (rich
+    text blocks, [] when there are none) and unused_headings (their text)."""
+    units = units_of(content)
+    by = {unit['n']: unit for unit in units}
+    if placing.get('units', {}).get('checksum') != checksum(units):
+        sys.exit('Description for %s: its text has changed since it was split in docs/adapted, so the split '
+                 'needs redoing (python3 tools/description_units.py <handle> shows the new numbering).' % title)
+    blocks_in = [key for key in DETAIL_KEYS + ('how_to_use',) if key in placing]
+    used = [1] if units[0]['kind'] == 'H' else []
+    used += placing['lead'] + placing.get('more', []) + placing.get('closing', []) + placing.get('unused_headings', [])
+    for key in blocks_in:
+        used += placing[key]['units'] + [n for name, n in (placing[key]['heading_from'] or {}).items() if name == 'old_heading']
+    counts = collections.Counter(used)
+    missing = [n for n in by if not counts[n]]
+    twice = sorted(n for n, count in counts.items() if count > 1)
+    unknown = sorted(n for n in counts if n not in by)
+    if missing or twice or unknown:
+        sys.exit('Description for %s: units not used %s, used twice %s, not in the text %s (it has %d).'
+                 % (title, missing, twice, unknown, len(units)))
+
+    def blocks(numbers, one_paragraph=False, break_at_gaps=False):
+        out = []
+        last = None
+        before = None
+        for n in numbers:
+            if break_at_gaps and before is not None and n != before + 1:
+                last = None
+            before = n
+            unit = by[n]
+            inline = copy.deepcopy(unit['inline'])
+            if unit['kind'] == 'H':
+                out.append({'type': 'heading', 'level': 3, 'children': inline})
+                last = None
+            elif unit['kind'] == 'L':
+                if last != ('L', unit['para']):
+                    out.append({'type': 'list', 'listType': 'ordered' if unit['ordered'] else 'unordered', 'children': []})
+                out[-1]['children'].append({'type': 'list-item', 'children': inline})
+                last = ('L', unit['para'])
+            else:
+                if out and out[-1]['type'] == 'paragraph' and (one_paragraph or last == ('S', unit['para'])):
+                    out[-1]['children'] += [text(' ')] + inline
+                else:
+                    out.append({'type': 'paragraph', 'children': inline})
+                last = ('S', unit['para'])
+        return out
+
+    placed = {'intro_heading': by[1]['text'] if units[0]['kind'] == 'H' else '',
+              'unused_headings': [by[n]['text'] for n in placing.get('unused_headings', [])]}
+    for key in DETAIL_KEYS + ('how_to_use',):
+        placed[key] = []
+        if key not in placing:
+            continue
+        title_of = placing[key]['heading']
+        source = placing[key]['heading_from'] or {}
+        if 'sentence' in source and title_of not in by[source['sentence']]['text']:
+            sys.exit('Description for %s: the %s heading "%s" is not in sentence %d.' % (title, key, title_of, source['sentence']))
+        if 'old_heading' in source:
+            title_of = by[source['old_heading']]['text']
+        placed[key] = ([heading(title_of, 3)] if title_of else []) + blocks(placing[key]['units'])
+    # The page shows the first paragraph and puts the rest behind "Read more", so the lead is
+    # one paragraph
+    placed['description'] = to_html(blocks(placing['lead'], one_paragraph=True)
+                                    + blocks(placing.get('more', []), break_at_gaps=True) + blocks(placing.get('closing', [])))
+    return placed
 
 
 def sorted_directions(directions, sorting, title):
@@ -735,6 +849,10 @@ SET_FIELDS = '''
 mutation($fields: [MetafieldsSetInput!]!) {
   metafieldsSet(metafields: $fields) { metafields { id } userErrors { field message } }
 }'''
+CLEAR_FIELDS = '''
+mutation($fields: [MetafieldIdentifierInput!]!) {
+  metafieldsDelete(metafields: $fields) { deletedMetafields { key } userErrors { field message } }
+}'''
 COLLECTION_DEFAULT = '''
 query($q: String!) {
   collections(first: 5, query: $q) { nodes { id handle metafield(namespace: "custom", key: "complete_the_job") { value } } }
@@ -830,7 +948,8 @@ def write_product(item, folder=None, test=False, dry_run=False):
     tracked; the status the source has, or active for the TEST copy).
     Updating: the text, fields, prices, SKUs, barcodes, weights and size coverage are refreshed
     from the export; sizes the store lacks are added; the video is added if missing. Nothing is
-    deleted: a size or field in Shopify that the source doesn't have is reported and left. The
+    deleted: a size or field in Shopify that the source doesn't have is reported and left (but a
+    detail block the description split no longer fills is cleared, see `cleared` below). The
     images are replaced only when an image folder is given and has something for the product
     (the old ones are detached from the product, not deleted from Files). Status and stock
     settings are never changed on an update.
@@ -866,6 +985,11 @@ def write_product(item, folder=None, test=False, dry_run=False):
                if key not in current or not same_value(kind, current[key]['value'], value)]
     metafields = [{'namespace': 'custom', 'key': key, 'type': kind, 'value': value}
                   for key, (kind, value) in fields.items() if key in changed]
+    # Where docs/adapted places the description, a detail block exists only when the split gives
+    # it text. One the store still holds from the old split at headings repeats sentences that
+    # now show elsewhere on the page, so it is cleared.
+    cleared = [key for key in DETAIL_KEYS
+               if store and adapted.get('description_split') and key in current and key not in fields]
     product = {'title': title, 'descriptionHtml': item['description'], 'vendor': 'Floorseal',
                'productType': item['type'], 'metafields': metafields}
     if item['seo_description']:
@@ -913,9 +1037,11 @@ def write_product(item, folder=None, test=False, dry_run=False):
         extra = sorted(name or 'one size' for name in existing if name not in wanted)
         if extra:
             print('  sizes in Shopify but not in the source, left as they are: %s' % ', '.join(extra))
-        left = sorted(key for key in current if key in IMPORTED_FIELDS and key not in fields)
+        left = sorted(key for key in current if key in IMPORTED_FIELDS and key not in fields and key not in cleared)
         if left:
             print('  fields in Shopify but empty in the source, left as they are: %s' % ', '.join(left))
+        if cleared:
+            print('  fields to clear (the description split gives them no text): %s' % ', '.join(cleared))
     print('  fields: %s' % ('%s %s' % (', '.join(changed), 'to update' if store else '') if changed else 'unchanged'))
     if 'user_guide' not in fields and 'user_guide' not in current:
         print('  %s, so no user guide button' % ('its guide (/blogs/guides/%s) is not in the store yet' % item['user_guide']
@@ -953,6 +1079,9 @@ def write_product(item, folder=None, test=False, dry_run=False):
                   'Detaching the old images')
         product['id'] = product_id
         check(graphql(UPDATE, {'product': product, 'media': media or None})['productUpdate'], 'productUpdate')
+        if cleared:
+            check(graphql(CLEAR_FIELDS, {'fields': [{'ownerId': product_id, 'namespace': 'custom', 'key': key}
+                                                    for key in cleared]})['metafieldsDelete'], 'Clearing fields')
     else:
         product['handle'] = handle
         product['status'] = 'ACTIVE' if test else item['status']

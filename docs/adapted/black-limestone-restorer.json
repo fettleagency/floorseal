@@ -68,5 +68,37 @@
       ]
     },
     "from": "The How To Use bullets, by their number in the current list, sorted by the rules in the product migration guide (8 December 2026, section 3): before-you-start lines as the intro; one step per stage of the job with each caution moved to the step it is about; what is true of the whole job as the notes. Wording is not changed, bold is dropped, product links point at the new site. A user guide bullet is the \"Read full user guide\" button. Drafted 9 December 2026 for Floorseal to approve."
+  },
+  "description_split": {
+    "value": {
+      "units": {
+        "count": 54,
+        "checksum": "2460ec7b03da"
+      },
+      "lead": [2, 3],
+      "what_it_does": {
+        "heading": "Black Limestone Restorer sealer will revive limestone that has faded to a dull finish",
+        "heading_from": {
+          "old_heading": 22
+        },
+        "units": [6, 7, 8, 9, 10, 11, 30]
+      },
+      "where_to_use": {
+        "heading": "all black & grey limestones",
+        "heading_from": {
+          "sentence": 2
+        },
+        "units": [4, 5, 40, 41, 42, 43]
+      },
+      "how_to_use": {
+        "heading": null,
+        "heading_from": null,
+        "units": [12, 13, 14, 15, 16, 17, 18, 19, 20, 21]
+      },
+      "more": [23, 24, 25, 26, 27, 28, 29, 31, 32, 33, 34, 35, 36, 37, 38, 39, 44, 45, 46, 47, 48, 49, 50],
+      "closing": [51, 52, 53, 54]
+    },
+    "from": "The old site's long description, numbered by tools/description_units.py: each heading, each sentence of a paragraph and each bullet is one unit, counted from 1. Every unit is placed once, whole, in the part of the page it is about. The placing was done by reading each description, not by rule; wording is not changed. A block's heading is either one of the description's own headings (heading_from.old_heading) or words lifted from one of its sentences (heading_from.sentence). Reviewed 10 December 2026 for Charlie to approve. The importer does not use this yet.",
+    "note": "The 459-word paragraph under the second heading is split: the claims go to What it does, which limestones to Where, and the background on why limestone fades plus the acid warnings stay behind Read more."
   }
 }

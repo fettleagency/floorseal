@@ -19,5 +19,18 @@
   "notes": [
     "No size coverage: accessory with no sizes and no coverage.",
     "Left out what it suits (cleaners and sealers): Key points say \"water-based sealers\" but Intro text says \"all Floorseal cleaners and sealers\" (audit point). Floorseal to confirm before adding a 'Suits' fact."
-  ]
+  ],
+  "description_split": {
+    "value": {
+      "units": {
+        "count": 11,
+        "checksum": "b27eb53066e9"
+      },
+      "lead": [1, 2],
+      "more": [3, 4, 5, 6, 7, 8, 9, 10, 11],
+      "closing": []
+    },
+    "from": "The old site's long description, numbered by tools/description_units.py: each heading, each sentence of a paragraph and each bullet is one unit, counted from 1. Every unit is placed once, whole, in the part of the page it is about. The placing was done by reading each description, not by rule; wording is not changed. A block's heading is either one of the description's own headings (heading_from.old_heading) or words lifted from one of its sentences (heading_from.sentence). Reviewed 10 December 2026 for Charlie to approve. The importer does not use this yet.",
+    "note": "Accessory: short, spec-like text with no headings. First paragraph shows; the rest sits behind Read more. No details blocks."
+  }
 }

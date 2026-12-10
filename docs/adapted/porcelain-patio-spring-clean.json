@@ -65,5 +65,32 @@
       ]
     },
     "from": "The How To Use bullets, by their number in the current list, sorted by the rules in the product migration guide (8 December 2026, section 3): before-you-start lines as the intro; one step per stage of the job with each caution moved to the step it is about; what is true of the whole job as the notes. Wording is not changed, bold is dropped, product links point at the new site. A user guide bullet is the \"Read full user guide\" button. Drafted 9 December 2026 for Floorseal to approve."
+  },
+  "description_split": {
+    "value": {
+      "units": {
+        "count": 27,
+        "checksum": "7239db9c01f0"
+      },
+      "lead": [2, 3],
+      "what_it_does": {
+        "heading": "Looking for an effective porcelain patio cleaning solution for the spring?",
+        "heading_from": {
+          "old_heading": 7
+        },
+        "units": [5, 6, 8, 9, 10, 11, 12]
+      },
+      "how_to_use": {
+        "heading": "Our porcelain patio spring cleaning solution is easy to apply",
+        "heading_from": {
+          "old_heading": 13
+        },
+        "units": [14, 15, 16, 17, 18, 19]
+      },
+      "more": [4, 20, 21, 22, 23],
+      "closing": [24, 25, 26, 27]
+    },
+    "from": "The old site's long description, numbered by tools/description_units.py: each heading, each sentence of a paragraph and each bullet is one unit, counted from 1. Every unit is placed once, whole, in the part of the page it is about. The placing was done by reading each description, not by rule; wording is not changed. A block's heading is either one of the description's own headings (heading_from.old_heading) or words lifted from one of its sentences (heading_from.sentence). Reviewed 10 December 2026 for Charlie to approve. The importer does not use this yet.",
+    "note": "The short \"Removing leaf staining\" section keeps its heading and sits behind Read more; it is one use case, not a section of its own."
   }
 }

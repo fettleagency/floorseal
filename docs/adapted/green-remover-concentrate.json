@@ -54,5 +54,37 @@
       ]
     },
     "from": "The How To Use bullets, by their number in the current list, sorted by the rules in the product migration guide (8 December 2026, section 3): before-you-start lines as the intro; one step per stage of the job with each caution moved to the step it is about; what is true of the whole job as the notes. Wording is not changed, bold is dropped, product links point at the new site. A user guide bullet is the \"Read full user guide\" button. Drafted 9 December 2026 for Floorseal to approve."
+  },
+  "description_split": {
+    "value": {
+      "units": {
+        "count": 30,
+        "checksum": "e25106f3935b"
+      },
+      "lead": [2, 3, 5],
+      "what_it_does": {
+        "heading": "Spray on and leave the cleaner to eliminate green organic contaminations without agitation",
+        "heading_from": {
+          "old_heading": 6
+        },
+        "units": [7, 8, 9, 10, 23, 24, 25]
+      },
+      "where_to_use": {
+        "heading": "external vertical and horizontal surfaces",
+        "heading_from": {
+          "sentence": 3
+        },
+        "units": [4, 26]
+      },
+      "how_to_use": {
+        "heading": null,
+        "heading_from": null,
+        "units": [11, 12, 14, 15, 16, 20, 21, 22]
+      },
+      "more": [13, 17, 18, 19],
+      "closing": [27, 28, 29, 30]
+    },
+    "from": "The old site's long description, numbered by tools/description_units.py: each heading, each sentence of a paragraph and each bullet is one unit, counted from 1. Every unit is placed once, whole, in the part of the page it is about. The placing was done by reading each description, not by rule; wording is not changed. A block's heading is either one of the description's own headings (heading_from.old_heading) or words lifted from one of its sentences (heading_from.sentence). Reviewed 10 December 2026 for Charlie to approve. The importer does not use this yet.",
+    "note": "Sentences 17-18 give the yield and coverage (5 litres makes 30 litres and covers 120-150 m²). They sit behind Read more here; they are also the natural source for a coverage fact."
   }
 }

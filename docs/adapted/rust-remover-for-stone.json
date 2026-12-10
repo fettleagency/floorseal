@@ -54,5 +54,32 @@
       ]
     },
     "from": "The How To Use bullets, by their number in the current list, sorted by the rules in the product migration guide (8 December 2026, section 3): before-you-start lines as the intro; one step per stage of the job with each caution moved to the step it is about; what is true of the whole job as the notes. Wording is not changed, bold is dropped, product links point at the new site. A user guide bullet is the \"Read full user guide\" button. Drafted 9 December 2026 for Floorseal to approve."
+  },
+  "description_split": {
+    "value": {
+      "units": {
+        "count": 15,
+        "checksum": "d08840a14ad5"
+      },
+      "lead": [7, 10],
+      "where_to_use": {
+        "heading": "all natural stone such as sandstone pavers, granite, limestone and travertine",
+        "heading_from": {
+          "sentence": 2
+        },
+        "units": [2, 3, 4, 5]
+      },
+      "how_to_use": {
+        "heading": "Rapid acting rust removal formula",
+        "heading_from": {
+          "old_heading": 6
+        },
+        "units": [8, 9, 11, 12, 13]
+      },
+      "more": [],
+      "closing": [14, 15]
+    },
+    "from": "The old site's long description, numbered by tools/description_units.py: each heading, each sentence of a paragraph and each bullet is one unit, counted from 1. Every unit is placed once, whole, in the part of the page it is about. The placing was done by reading each description, not by rule; wording is not changed. A block's heading is either one of the description's own headings (heading_from.old_heading) or words lifted from one of its sentences (heading_from.sentence). Reviewed 10 December 2026 for Charlie to approve. The importer does not use this yet.",
+    "note": "The whole first paragraph is a list of surfaces, so it becomes Where to use it as it stands, and the intro is made from the two sentences that say what the product does."
   }
 }

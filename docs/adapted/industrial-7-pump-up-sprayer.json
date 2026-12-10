@@ -20,5 +20,18 @@
     "No size coverage: accessory with no sizes and no coverage.",
     "Strapline and the 'Use with' fact say cleaners and water-based sealers only, not 'Floorseal cleaners and sealers' as the key points do, because of the audit point: several Floorseal sealers are solvent-based. The key point itself still needs correcting.",
     "No Coverage or Application facts; all three use plain labels, so they will all show the default icon."
-  ]
+  ],
+  "description_split": {
+    "value": {
+      "units": {
+        "count": 16,
+        "checksum": "74303a3d01dc"
+      },
+      "lead": [1],
+      "more": [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16],
+      "closing": []
+    },
+    "from": "The old site's long description, numbered by tools/description_units.py: each heading, each sentence of a paragraph and each bullet is one unit, counted from 1. Every unit is placed once, whole, in the part of the page it is about. The placing was done by reading each description, not by rule; wording is not changed. A block's heading is either one of the description's own headings (heading_from.old_heading) or words lifted from one of its sentences (heading_from.sentence). Reviewed 10 December 2026 for Charlie to approve. The importer does not use this yet.",
+    "note": "Accessory: features and a bullet list. No details blocks."
+  }
 }

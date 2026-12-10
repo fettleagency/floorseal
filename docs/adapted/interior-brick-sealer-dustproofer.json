@@ -55,5 +55,37 @@
       ]
     },
     "from": "The How To Use bullets, by their number in the current list, sorted by the rules in the product migration guide (8 December 2026, section 3): before-you-start lines as the intro; one step per stage of the job with each caution moved to the step it is about; what is true of the whole job as the notes. Wording is not changed, bold is dropped, product links point at the new site. A user guide bullet is the \"Read full user guide\" button. Drafted 9 December 2026 for Floorseal to approve."
+  },
+  "description_split": {
+    "value": {
+      "units": {
+        "count": 49,
+        "checksum": "6fa3a37d9a40"
+      },
+      "lead": [2, 3],
+      "what_it_does": {
+        "heading": "Sealing brick also builds a dustproofing barrier for low maintenance",
+        "heading_from": {
+          "old_heading": 16
+        },
+        "units": [17, 18, 19, 20, 26, 31, 32, 33, 34]
+      },
+      "where_to_use": {
+        "heading": "any exposed brick wall or natural stone wall",
+        "heading_from": {
+          "sentence": 29
+        },
+        "units": [21, 22, 23, 24, 25, 27, 28, 29, 39]
+      },
+      "how_to_use": {
+        "heading": null,
+        "heading_from": null,
+        "units": [30, 35, 36, 37, 38, 43, 44]
+      },
+      "more": [4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 40, 41, 42],
+      "closing": [45, 46, 47, 48, 49]
+    },
+    "from": "The old site's long description, numbered by tools/description_units.py: each heading, each sentence of a paragraph and each bullet is one unit, counted from 1. Every unit is placed once, whole, in the part of the page it is about. The placing was done by reading each description, not by rule; wording is not changed. A block's heading is either one of the description's own headings (heading_from.old_heading) or words lifted from one of its sentences (heading_from.sentence). Reviewed 10 December 2026 for Charlie to approve. The importer does not use this yet.",
+    "note": "The 343-word paragraph under the second heading is split three ways. The 190 words on why non-breathable coatings fail and why old walls dust are background, so they stay behind Read more."
   }
 }

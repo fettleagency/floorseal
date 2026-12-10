@@ -7,11 +7,13 @@
   "quick_facts": {
     "value": [
       "Application: Diluted 1:20 daily, 1:4 intensive",
-      "Dwell time: A few minutes, 10 if really grimy"
+      "Dwell time: A few minutes, 10 if really grimy",
+      "Use on: Hard floors, metals & plastics"
     ],
     "from": [
       "How to use: \"For daily cleaning, dilute at 1:20 (200ml diluted into 4 litres of warm water).\" and \"For intensive cleaning, dilute at 1:4 (1 litre diluted into 4 litres of warm water).\"",
-      "How to use: \"Rinse away with clean water after a few minutes.\" and \"For really grimy surfaces, keep the surface wet (add more product) for 10 minutes.\""
+      "How to use: \"Rinse away with clean water after a few minutes.\" and \"For really grimy surfaces, keep the surface wet (add more product) for 10 minutes.\"",
+      "Key points: \"Degreases & cleans most hard floors\" and \"Can also be applied to metals, and plastics in kitchens.\""
     ]
   },
   "notes": [
@@ -46,5 +48,30 @@
       ]
     },
     "from": "The How To Use bullets, by their number in the current list, sorted by the rules in the product migration guide (8 December 2026, section 3): before-you-start lines as the intro; one step per stage of the job with each caution moved to the step it is about; what is true of the whole job as the notes. Wording is not changed, bold is dropped, product links point at the new site. A user guide bullet is the \"Read full user guide\" button. Drafted 9 December 2026 for Floorseal to approve."
+  },
+  "description_split": {
+    "value": {
+      "units": {
+        "count": 20,
+        "checksum": "903ef05a12fd"
+      },
+      "lead": [2, 3, 10],
+      "where_to_use": {
+        "heading": "a multitude of hard floors and general work or kitchen surfaces",
+        "heading_from": {
+          "sentence": 3
+        },
+        "units": [5, 6, 11, 13]
+      },
+      "how_to_use": {
+        "heading": null,
+        "heading_from": null,
+        "units": [12, 14, 15, 16, 17]
+      },
+      "more": [4, 7, 8, 9],
+      "closing": [18, 19, 20]
+    },
+    "from": "The old site's long description, numbered by tools/description_units.py: each heading, each sentence of a paragraph and each bullet is one unit, counted from 1. Every unit is placed once, whole, in the part of the page it is about. The placing was done by reading each description, not by rule; wording is not changed. A block's heading is either one of the description's own headings (heading_from.old_heading) or words lifted from one of its sentences (heading_from.sentence). Reviewed 10 December 2026 for Charlie to approve. The importer does not use this yet.",
+    "note": "The six bullets repeat the key points shown beside the buy button. The two about surfaces are used in Where to use it; the other four stay behind Read more."
   }
 }

@@ -20,5 +20,18 @@
     "No size coverage: sold as bundles of 10 or 20, not litres.",
     "Not added as a fact but worth keeping visible: cloths soaked in sealer are unlikely to be reusable (How to use).",
     "The size and material come from the fields labelled 'What it does' and 'Where to use it', which on this product hold Dimensions and Composition."
-  ]
+  ],
+  "description_split": {
+    "value": {
+      "units": {
+        "count": 9,
+        "checksum": "0fd3b2435257"
+      },
+      "lead": [1, 2],
+      "more": [3, 4, 5, 6, 7, 8, 9],
+      "closing": []
+    },
+    "from": "The old site's long description, numbered by tools/description_units.py: each heading, each sentence of a paragraph and each bullet is one unit, counted from 1. Every unit is placed once, whole, in the part of the page it is about. The placing was done by reading each description, not by rule; wording is not changed. A block's heading is either one of the description's own headings (heading_from.old_heading) or words lifted from one of its sentences (heading_from.sentence). Reviewed 10 December 2026 for Charlie to approve. The importer does not use this yet.",
+    "note": "Accessory. \"Dimensions:\" and \"Composition:\" are specs and stay in the text as labels. No details blocks."
+  }
 }

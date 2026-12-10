@@ -71,5 +71,39 @@
       ]
     },
     "from": "The How To Use bullets, by their number in the current list, sorted by the rules in the product migration guide (8 December 2026, section 3): before-you-start lines as the intro; one step per stage of the job with each caution moved to the step it is about; what is true of the whole job as the notes. Wording is not changed, bold is dropped, product links point at the new site. A user guide bullet is the \"Read full user guide\" button. Drafted 9 December 2026 for Floorseal to approve."
+  },
+  "description_split": {
+    "value": {
+      "units": {
+        "count": 30,
+        "checksum": "bf949c3c28bc"
+      },
+      "lead": [2, 3, 4, 5],
+      "what_it_does": {
+        "heading": "protection against water/liquid staining",
+        "heading_from": {
+          "sentence": 6
+        },
+        "units": [6, 7, 8, 9, 10, 18, 19, 21, 22]
+      },
+      "where_to_use": {
+        "heading": "any porous natural stone or other porous surface like clay-based tiles or concrete",
+        "heading_from": {
+          "sentence": 23
+        },
+        "units": [11, 12, 13, 23, 24]
+      },
+      "how_to_use": {
+        "heading": "Easy to apply stone sealer, with a safe water-based formulation",
+        "heading_from": {
+          "old_heading": 14
+        },
+        "units": [15, 16, 17, 20, 25]
+      },
+      "more": [],
+      "closing": [26, 27, 28, 29, 30]
+    },
+    "from": "The old site's long description, numbered by tools/description_units.py: each heading, each sentence of a paragraph and each bullet is one unit, counted from 1. Every unit is placed once, whole, in the part of the page it is about. The placing was done by reading each description, not by rule; wording is not changed. A block's heading is either one of the description's own headings (heading_from.old_heading) or words lifted from one of its sentences (heading_from.sentence). Reviewed 10 December 2026 for Charlie to approve. The importer does not use this yet.",
+    "note": "The old second heading (\"Easy to apply stone sealer…\") sat over a paragraph that is three sentences of application and eight of everything else. The heading now goes with the application sentences."
   }
 }

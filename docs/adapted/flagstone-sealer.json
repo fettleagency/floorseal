@@ -58,5 +58,37 @@
       ]
     },
     "from": "The How To Use bullets, by their number in the current list, sorted by the rules in the product migration guide (8 December 2026, section 3): before-you-start lines as the intro; one step per stage of the job with each caution moved to the step it is about; what is true of the whole job as the notes. Wording is not changed, bold is dropped, product links point at the new site. A user guide bullet is the \"Read full user guide\" button. Drafted 9 December 2026 for Floorseal to approve."
+  },
+  "description_split": {
+    "value": {
+      "units": {
+        "count": 32,
+        "checksum": "147d4c20f0e9"
+      },
+      "lead": [5, 6, 7],
+      "what_it_does": {
+        "heading": "A modern solvent-based formula which invigorates flagstone floors",
+        "heading_from": {
+          "old_heading": 10
+        },
+        "units": [8, 11, 15]
+      },
+      "where_to_use": {
+        "heading": "most natural stone or concrete replica flagstones",
+        "heading_from": {
+          "sentence": 2
+        },
+        "units": [2, 3, 4, 9]
+      },
+      "how_to_use": {
+        "heading": null,
+        "heading_from": null,
+        "units": [12, 13, 14, 27, 28]
+      },
+      "more": [16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26],
+      "closing": [29, 30, 31, 32]
+    },
+    "from": "The old site's long description, numbered by tools/description_units.py: each heading, each sentence of a paragraph and each bullet is one unit, counted from 1. Every unit is placed once, whole, in the part of the page it is about. The placing was done by reading each description, not by rule; wording is not changed. A block's heading is either one of the description's own headings (heading_from.old_heading) or words lifted from one of its sentences (heading_from.sentence). Reviewed 10 December 2026 for Charlie to approve. The importer does not use this yet.",
+    "note": "The old \"Pre-cleaning your Flagstones\" section is a list of other Floorseal products. It keeps its heading and moves behind Read more; its closing note on drying times goes to How to use."
   }
 }

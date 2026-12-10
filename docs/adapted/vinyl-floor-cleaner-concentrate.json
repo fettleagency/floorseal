@@ -7,16 +7,18 @@
   "quick_facts": {
     "value": [
       "Application: 1:200 (~25ml in 5 L) for general cleaning",
-      "Use on: Karndean, Amtico, LVT & safety floors"
+      "Use on: Karndean, Amtico, LVT & safety floors",
+      "Makes: ~200 L of solution per litre"
     ],
     "from": [
       "How to use: \"For general cleaning, add a dash to your mop bucket or sprayer (approximately 25ml into 5 litres of warm water) (1:200).\"",
-      "Key points: \"Suitable for cleaning Karndean, Amtico, LVT, safety & general vinyl floors\""
+      "Key points: \"Suitable for cleaning Karndean, Amtico, LVT, safety & general vinyl floors\"",
+      "FAQs: \"When diluted at the recommended ratio of 1:200, one litre of concentrate will produce approximately 200 litres of cleaning solution\""
     ]
   },
   "notes": [
-    "No coverage fact or size coverage: the Coverage field has no figure (\"Varies depending on dilution rate.\"). The FAQ's \"approximately 200 litres of cleaning solution\" per litre is a yield, not an area, so it isn't used.",
-    "Audit point: the FAQ answers \"Will this product remove or damage existing floor polishes?\" with \"Yes\", against the key points. No field relies on the polish claim."
+    "Audit point: the FAQ answers \"Will this product remove or damage existing floor polishes?\" with \"Yes\", against the key points. No field relies on the polish claim.",
+    "No coverage fact or size coverage: the Coverage field has no figure (\"Varies depending on dilution rate.\"). The FAQ's \"approximately 200 litres of cleaning solution\" per litre is a yield, not an area, so it is the Makes fact, not coverage."
   ],
   "how_to_use": {
     "value": {
@@ -41,5 +43,29 @@
       ]
     },
     "from": "The How To Use bullets, by their number in the current list, sorted by the rules in the product migration guide (8 December 2026, section 3): before-you-start lines as the intro; one step per stage of the job with each caution moved to the step it is about; what is true of the whole job as the notes. Wording is not changed, bold is dropped, product links point at the new site. A user guide bullet is the \"Read full user guide\" button. Drafted 9 December 2026 for Floorseal to approve."
+  },
+  "description_split": {
+    "value": {
+      "units": {
+        "count": 12,
+        "checksum": "823b881242e2"
+      },
+      "lead": [2, 3],
+      "what_it_does": {
+        "heading": "Ph neutral, non aggressive formula for maintenance cleaning of all vinyl flooring",
+        "heading_from": {
+          "old_heading": 4
+        },
+        "units": [5, 6, 7]
+      },
+      "how_to_use": {
+        "heading": null,
+        "heading_from": null,
+        "units": [8]
+      },
+      "more": [],
+      "closing": [9, 10, 11, 12]
+    },
+    "from": "The old site's long description, numbered by tools/description_units.py: each heading, each sentence of a paragraph and each bullet is one unit, counted from 1. Every unit is placed once, whole, in the part of the page it is about. The placing was done by reading each description, not by rule; wording is not changed. A block's heading is either one of the description's own headings (heading_from.old_heading) or words lifted from one of its sentences (heading_from.sentence). Reviewed 10 December 2026 for Charlie to approve. The importer does not use this yet."
   }
 }

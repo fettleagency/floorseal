@@ -6,8 +6,10 @@
   Source: product metafield custom.how_to_use (rich text). It is shown one of two ways:
 
   1. Numbered steps (the designed layout). When the text contains a numbered list:
-     the paragraphs before the list are the introduction, each list item is a step
+     what comes before the list is the introduction, each list item is a step
      ("01", "02"...), and the paragraphs after the list are the closing note.
+     The introduction keeps its paragraphs, links and any heading: it can be several
+     paragraphs, because application text from the product's description is placed there.
   2. As written. When there is no numbered list (the directions imported from the old site
      are plain bullet lists), the text is shown as rich text on a white panel.
      TODO (Matt): this second form is not designed; it reuses the shared .rte styles.
@@ -43,13 +45,14 @@
 
               {%- if html contains '<ol>' -%}
                 {%- liquid
-                  assign before_list = html | split: '<ol>' | first | strip_html | strip
+                  assign before_list = html | split: '<ol>' | first | remove: '<div class="metafield-rich_text_field">' | strip
+                  assign before_text = before_list | strip_html | strip
                   assign after_split = html | split: '</ol>'
                   assign after_list = after_split.last | replace: '</p>', ' ' | remove: '<p>' | remove: '</div>' | strip
                   assign steps = html | split: '<ol>' | last | split: '</ol>' | first | split: '<li>'
                 -%}
-                {%- if before_list != blank -%}
-                  <p class="how-to-use__intro">{{ before_list }}</p>
+                {%- if before_text != blank -%}
+                  <div class="how-to-use__intro">{{ before_list }}</div>
                 {%- endif -%}
                 <ol class="how-to-use__steps">
                   {%- assign step_number = 0 -%}
