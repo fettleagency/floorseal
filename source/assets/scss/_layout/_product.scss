@@ -610,9 +610,11 @@ $product-border-desktop: #C2C2C2;
 
 // ----- Quick facts (Figma "section/quick facts") -----
 // A Neutral/Grey panel inside the page margins, straight under the buy section (no padding of
-// its own above it), holding three facts.
+// its own above it), holding up to three facts: a product shows only the facts its own text
+// gives, so some have two or one.
 // Below md: stacked rows 24px apart, the icon on the left with the label and value beside it.
-// From md: three across, each centred, the icon above the text.
+// From md: three across, each centred, the icon above the text. Two facts, or one, keep the
+// same column width and sit in the middle of the panel (not designed: for Matt to confirm).
 // Panel padding: 24px on mobile; on desktop LG top and bottom.
 
 .quick-facts {
@@ -627,9 +629,11 @@ $product-border-desktop: #C2C2C2;
     }
   }
 
-  // A Bootstrap row; the facts are .col-md-4
+  // A Bootstrap row; the facts are .col-md-4. Centred, so a row of one or two facts is not
+  // left with an empty column on the right.
   &__list {
     --bs-gutter-y: 24px;
+    justify-content: center;
     margin-bottom: 0;
     padding-left: 0;
     list-style: none;

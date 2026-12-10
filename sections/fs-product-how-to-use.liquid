@@ -3,16 +3,20 @@
   Markup and classes are from source/assets/static/product.html ("How to use"); styles are
   _product-details.scss.
 
-  Source: product metafield custom.how_to_use (rich text). It is shown one of two ways:
+  Source: product metafield custom.how_to_use (rich text): the product's own directions only,
+  never text from its description. It is shown one of three ways:
 
   1. Numbered steps (the designed layout). When the text contains a numbered list:
      what comes before the list is the introduction, each list item is a step
      ("01", "02"...), and the paragraphs after the list are the closing note.
-     The introduction keeps its paragraphs, links and any heading: it can be several
-     paragraphs, because application text from the product's description is placed there.
-  2. As written. When there is no numbered list (the directions imported from the old site
-     are plain bullet lists), the text is shown as rich text on a white panel.
-     TODO (Matt): this second form is not designed; it reuses the shared .rte styles.
+  2. Headed stages as numbered steps. When there is no numbered list but the text has
+     headings (the sprayers: "Assemble the sprayer", "Fill the sprayer"...): what comes
+     before the first heading is the introduction, and each heading with the text under it
+     is one step, the heading as the step's title. Nothing is reworded or reordered.
+     TODO (Matt): a step with a title and several paragraphs is not in the frames.
+  3. As written. With neither (a few short accessory directions), the text is shown as rich
+     text on a white panel.
+     TODO (Matt): this form is not designed; it reuses the shared .rte styles.
 
   The two buttons use custom.user_guide (article) and custom.technical_data_sheet (file).
   The section is left out when the product has no directions.
@@ -69,6 +73,31 @@
                 {%- if after_list != blank -%}
                   <p class="how-to-use__notes">{{ after_list }}</p>
                 {%- endif -%}
+              {%- elsif html contains '<h3>' -%}
+                {%- liquid
+                  assign stages = html | remove: '<div class="metafield-rich_text_field">' | remove: '</div>' | split: '<h3>'
+                  assign before_stages = stages.first | strip
+                  assign before_text = before_stages | strip_html | strip
+                -%}
+                {%- if before_text != blank -%}
+                  <div class="how-to-use__intro">{{ before_stages }}</div>
+                {%- endif -%}
+                <ol class="how-to-use__steps">
+                  {%- for stage in stages offset: 1 -%}
+                    {%- liquid
+                      assign stage_parts = stage | split: '</h3>'
+                      assign stage_title = stage_parts.first | strip
+                      assign stage_text = stage_parts.last | strip
+                    -%}
+                    <li class="how-to-use__step">
+                      <span class="how-to-use__number" aria-hidden="true">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span>
+                      <div class="how-to-use__step-body">
+                        <h3 class="how-to-use__step-title">{{ stage_title }}</h3>
+                        {{ stage_text }}
+                      </div>
+                    </li>
+                  {%- endfor -%}
+                </ol>
               {%- else -%}
                 <div class="rte bg-white rounded-1 p-4 p-lg-5 w-100 text-start">
                   {%- render 'fs-rich-text', field: directions -%}
