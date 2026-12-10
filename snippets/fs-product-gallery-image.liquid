@@ -1,0 +1,31 @@
+{%- comment -%}
+  One image in the product gallery (sections/fs-product-buy.liquid): the photo, with a caption
+  under it when the image's alt text starts "caption:".
+
+  Accepts:
+  - media: the image (a product media object)
+  - loading: 'eager' or 'lazy'
+
+  Usage:
+  {% render 'fs-product-gallery-image', media: media, loading: 'lazy' %}
+{%- endcomment -%}
+
+{%- liquid
+  assign alt = media.alt | default: '' | strip
+  assign caption = ''
+  assign alt_start = alt | slice: 0, 8 | downcase
+  if alt_start == 'caption:'
+    assign caption = alt | slice: 8, alt.size | strip
+    assign alt = ''
+  endif
+-%}
+{%- if caption != blank -%}
+  <figure class="product-gallery__image">
+    {{ media.preview_image | image_url: width: 1500 | image_tag: widths: '400, 600, 800, 1100, 1500', sizes: '(min-width: 1568px) 704px, (min-width: 768px) 50vw, 100vw', alt: alt, loading: loading }}
+    <figcaption class="product-gallery__caption">{{ caption | escape }}</figcaption>
+  </figure>
+{%- else -%}
+  <div class="product-gallery__image">
+    {{ media.preview_image | image_url: width: 1500 | image_tag: widths: '400, 600, 800, 1100, 1500', sizes: '(min-width: 1568px) 704px, (min-width: 768px) 50vw, 100vw', alt: alt, loading: loading }}
+  </div>
+{%- endif -%}

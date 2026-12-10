@@ -30,6 +30,57 @@
             });
 
             slider.mount();
+
+            // The gallery follows the chosen size (Shopify theme only). Its first place holds
+            // one size image: the chosen size's own, or the product's first image when that
+            // size has none. The other sizes' images are not in the gallery; each waits in a
+            // <template> (image and thumbnail, by media id). The size picker keeps the chosen
+            // variant as JSON in a <script> and redraws itself when a size is picked; when the
+            // variant changes, the first slide and thumbnail are swapped and shown.
+            var section = gallery.closest('.product-buy') || document;
+            var picker = section.querySelector('variant-picker');
+            var lead = gallery.querySelector('[data-gallery-lead]');
+            var leadThumb = gallery.querySelector('[data-gallery-lead-thumb]');
+
+            if (!picker || !lead) {
+                return;
+            }
+
+            var readVariant = function () {
+                var data = picker.querySelector('script[type="application/json"]');
+                var text = data ? data.textContent.trim() : '';
+
+                // Only a whole JSON object is read (nothing, while the picker is being redrawn)
+                return /^\{[\s\S]*\}$/.test(text) ? JSON.parse(text) : null;
+            };
+            var showVariantImage = function (variant) {
+                var media = variant.featured_media || variant.featured_image;
+                var id = String(media ? media.id : gallery.dataset.fallbackMediaId);
+                var image = gallery.querySelector('template[data-gallery-image="' + id + '"]');
+                var thumb = gallery.querySelector('template[data-gallery-thumb="' + id + '"]');
+
+                if (image && lead.dataset.mediaId !== id) {
+                    lead.replaceChildren(image.content.cloneNode(true));
+                    lead.dataset.mediaId = id;
+
+                    if (leadThumb && thumb) {
+                        leadThumb.replaceChildren(thumb.content.cloneNode(true));
+                    }
+                }
+
+                slider.go(0);
+            };
+            var current = readVariant();
+            var currentId = current ? current.id : null;
+
+            new MutationObserver(function () {
+                var variant = readVariant();
+
+                if (variant && variant.id !== currentId) {
+                    currentId = variant.id;
+                    showVariantImage(variant);
+                }
+            }).observe(picker, { subtree: true, childList: true, characterData: true });
         });
 
         // 2. Quantity: the minus and plus buttons step the number, never below its minimum.

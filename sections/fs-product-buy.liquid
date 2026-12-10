@@ -22,6 +22,9 @@
   How the buying part works (Horizon's scripts on Floorseal markup)
   - <variant-picker> (assets/variant-picker.js): when a size is chosen it fetches the page for
     that variant and swaps in the new size options, price and button from it.
+  - The gallery follows the size: the first image is the chosen size's own (the product's
+    first image when the size has none) and the other sizes' images are not shown.
+    js/custom/product.js swaps the first slide and thumbnail when the size changes.
   - <product-price> (assets/product-price.js): swaps the element marked ref="priceContainer".
   - <product-form-component> and <add-to-cart-component> (assets/product-form.js): keep the
     hidden variant id up to date and add to the cart without a page load. assets/fs-cart.js
@@ -57,52 +60,86 @@
     <div class="row product-buy__row">
       <div class="col-md-6">
         {%- if images.size > 0 -%}
-          <div class="product-gallery">
+          {%- liquid
+            # The gallery shows one size image at a time, in first place: the chosen size's own
+            # image (or the product's first image when that size has none). The other sizes'
+            # images are left out; the rest of the photos follow in their usual order.
+            # (Charlie, 10 December 2026.)
+            assign variant_media_ids = ','
+            for variant in product.variants
+              if variant.featured_media != blank
+                assign variant_media_ids = variant_media_ids | append: variant.featured_media.id | append: ','
+              endif
+            endfor
+            assign fallback_media = images.first
+            assign lead_media = current_variant.featured_media | default: fallback_media
+            assign gallery_count = 1
+            for media in images
+              assign media_key = ',' | append: media.id | append: ','
+              unless media.id == lead_media.id or variant_media_ids contains media_key
+                assign gallery_count = gallery_count | plus: 1
+              endunless
+            endfor
+          -%}
+          <div class="product-gallery" data-fallback-media-id="{{ fallback_media.id }}">
             <div class="splide" role="group" aria-label="Product images">
               <div class="splide__track">
                 <ul class="splide__list">
+                  <li class="splide__slide" data-media-id="{{ lead_media.id }}" data-gallery-lead>
+                    {%- render 'fs-product-gallery-image', media: lead_media, loading: 'eager' -%}
+                  </li>
                   {%- for media in images -%}
-                    {%- liquid
-                      assign alt = media.alt | default: '' | strip
-                      assign caption = ''
-                      assign alt_start = alt | slice: 0, 8 | downcase
-                      if alt_start == 'caption:'
-                        assign caption = alt | slice: 8, alt.size | strip
-                        assign alt = ''
-                      endif
-                      assign loading = 'lazy'
-                      if forloop.first
-                        assign loading = 'eager'
-                      endif
-                    -%}
-                    <li class="splide__slide">
-                      {%- if caption != blank -%}
-                        <figure class="product-gallery__image">
-                          {{ media.preview_image | image_url: width: 1500 | image_tag: widths: '400, 600, 800, 1100, 1500', sizes: '(min-width: 1568px) 704px, (min-width: 768px) 50vw, 100vw', alt: alt, loading: loading }}
-                          <figcaption class="product-gallery__caption">{{ caption | escape }}</figcaption>
-                        </figure>
-                      {%- else -%}
-                        <div class="product-gallery__image">
-                          {{ media.preview_image | image_url: width: 1500 | image_tag: widths: '400, 600, 800, 1100, 1500', sizes: '(min-width: 1568px) 704px, (min-width: 768px) 50vw, 100vw', alt: alt, loading: loading }}
-                        </div>
-                      {%- endif -%}
-                    </li>
+                    {%- assign media_key = ',' | append: media.id | append: ',' -%}
+                    {%- unless media.id == lead_media.id or variant_media_ids contains media_key -%}
+                      <li class="splide__slide" data-media-id="{{ media.id }}">
+                        {%- render 'fs-product-gallery-image', media: media, loading: 'lazy' -%}
+                      </li>
+                    {%- endunless -%}
                   {%- endfor -%}
                 </ul>
               </div>
             </div>
-            {%- if images.size > 1 -%}
+            {%- if gallery_count > 1 -%}
               <div class="product-gallery__thumbs d-none d-md-block">
                 <ul class="row row-cols-5 g-3">
+                  <li class="col">
+                    <button class="product-gallery__thumb" type="button" aria-label="Show image 1 of {{ gallery_count }}" data-gallery-lead-thumb>
+                      {{ lead_media.preview_image | image_url: width: 256, height: 256, crop: 'center' | image_tag: alt: '', loading: 'lazy' }}
+                    </button>
+                  </li>
+                  {%- assign thumb_number = 1 -%}
                   {%- for media in images -%}
-                    <li class="col">
-                      <button class="product-gallery__thumb" type="button" aria-label="Show image {{ forloop.index }} of {{ images.size }}">
-                        {{ media.preview_image | image_url: width: 256, height: 256, crop: 'center' | image_tag: alt: '', loading: 'lazy' }}
-                      </button>
-                    </li>
+                    {%- assign media_key = ',' | append: media.id | append: ',' -%}
+                    {%- unless media.id == lead_media.id or variant_media_ids contains media_key -%}
+                      {%- assign thumb_number = thumb_number | plus: 1 -%}
+                      <li class="col">
+                        <button class="product-gallery__thumb" type="button" aria-label="Show image {{ thumb_number }} of {{ gallery_count }}">
+                          {{ media.preview_image | image_url: width: 256, height: 256, crop: 'center' | image_tag: alt: '', loading: 'lazy' }}
+                        </button>
+                      </li>
+                    {%- endunless -%}
                   {%- endfor -%}
                 </ul>
               </div>
+            {%- endif -%}
+
+            {%- comment -%}
+              The images the first place can hold: each size's own image and the fallback. Kept
+              in <template>s (nothing loads until one is used); js/custom/product.js swaps the
+              first slide and the first thumbnail to the chosen size's when the size changes.
+            {%- endcomment -%}
+            {%- if variant_media_ids != ',' -%}
+              {%- for media in images -%}
+                {%- assign media_key = ',' | append: media.id | append: ',' -%}
+                {%- if media.id == fallback_media.id or variant_media_ids contains media_key -%}
+                  <template data-gallery-image="{{ media.id }}">
+                    {%- render 'fs-product-gallery-image', media: media, loading: 'eager' -%}
+                  </template>
+                  <template data-gallery-thumb="{{ media.id }}">
+                    {{ media.preview_image | image_url: width: 256, height: 256, crop: 'center' | image_tag: alt: '', loading: 'eager' }}
+                  </template>
+                {%- endif -%}
+              {%- endfor -%}
             {%- endif -%}
           </div>
         {%- endif -%}
