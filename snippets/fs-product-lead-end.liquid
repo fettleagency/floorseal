@@ -1,0 +1,37 @@
+{%- comment -%}
+  Product page: is this the last of the white lead sections?
+
+  The intro, the video and "Suitable for" have no bottom padding: the text-and-image blocks
+  under them (fs-product-details) bring the space. A product with neither block has nothing
+  there, so the last of the three that the product does show has to bring it instead.
+  Outputs "true" for that one section and nothing otherwise; the section adds its "--end"
+  class (see "Lead sections with nothing under them" in _product.scss).
+
+  Each test is the one the section itself uses to decide whether it shows.
+
+  Usage: {%- capture lead_end -%}{%- render 'fs-product-lead-end', product: product, name: 'intro' -%}{%- endcapture -%}
+  name: 'intro', 'video' or 'suitable-for'.
+{%- endcomment -%}
+
+{%- liquid
+  assign last = 'intro'
+
+  for media in product.media
+    if media.media_type == 'external_video' and media.host == 'youtube'
+      assign last = 'video'
+      break
+    endif
+  endfor
+
+  if product.metafields.custom.surface.value != blank
+    assign last = 'suitable-for'
+  endif
+
+  if product.metafields.custom.what_it_does != blank or product.metafields.custom.where_to_use != blank
+    assign last = 'details'
+  endif
+
+  if last == name
+    echo 'true'
+  endif
+-%}

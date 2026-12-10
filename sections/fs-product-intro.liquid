@@ -9,6 +9,8 @@
   - User guide link: product metafield custom.user_guide (article).
   - Data sheet link: product metafield custom.technical_data_sheet (file).
   The section is left out when there is no heading, description or document.
+  With no text-and-image blocks under it, and nothing else between, the section adds bottom
+  padding of its own ("--end": see snippets/fs-product-lead-end.liquid).
 {%- endcomment -%}
 
 {%- liquid
@@ -27,7 +29,8 @@
 -%}
 
 {%- if intro_heading != blank or product.description != blank or user_guide != blank or data_sheet != blank -%}
-  <section class="product-intro">
+  {%- capture lead_end -%}{%- render 'fs-product-lead-end', product: product, name: 'intro' -%}{%- endcapture -%}
+  <section class="product-intro{% if lead_end == 'true' %} product-intro--end{% endif %}">
     <div class="container-fluid">
       <div class="row justify-content-center">
         <div class="col-lg-10 col-xl-9 product-intro__inner">

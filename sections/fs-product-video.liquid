@@ -5,6 +5,8 @@
   Source: the first YouTube video in the product's media (added in the Shopify admin with
   "Add from URL"). It is shown here and left out of the gallery. The section is left out
   when the product has no video. Uses YouTube's privacy-enhanced domain.
+  With no text-and-image blocks under it, and nothing else between, the section adds bottom
+  padding of its own ("--end": see snippets/fs-product-lead-end.liquid).
 {%- endcomment -%}
 
 {%- liquid
@@ -18,7 +20,8 @@
 -%}
 
 {%- if video -%}
-  <section class="product-video">
+  {%- capture lead_end -%}{%- render 'fs-product-lead-end', product: product, name: 'video' -%}{%- endcapture -%}
+  <section class="product-video{% if lead_end == 'true' %} product-video--end{% endif %}">
     <div class="container-fluid">
       <div class="row justify-content-center">
         <div class="col-lg-10">

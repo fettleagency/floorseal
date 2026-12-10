@@ -822,6 +822,20 @@ $product-border-desktop: #C2C2C2;
   }
 }
 
+// ----- Lead sections with nothing under them -----
+// The intro, the video and "Suitable for" have no bottom padding, because the text-and-image
+// blocks that follow (.product-details) bring XXXLG of their own. A product with neither block
+// has nothing there, so the last of the three it does show gets "--end" and brings the same
+// space itself (snippets/fs-product-lead-end.liquid decides which). The gap is then the same
+// on every product: XXXLG to the reviews on desktop and to the first accordion row on mobile.
+// Not in the frames, which always have the blocks: for Matt to confirm.
+
+.product-intro--end,
+.product-video--end,
+.suitable-for--end {
+  padding-bottom: var(--xxxl-space);
+}
+
 // ----- Video (optional) -----
 // The product's YouTube embed at 16:9, ten of the twelve columns on desktop (1088px in the
 // design) and full width below. Like the intro it has no bottom padding.
