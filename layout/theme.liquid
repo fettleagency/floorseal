@@ -1,3 +1,76 @@
+{%- comment -%}
+  Horizon's layout, for the templates that have not moved to the Floorseal layout yet (search,
+  the list of collections), with one exception: Shopify's policy pages (/policies/...).
+
+  A policy page has no template, so it cannot opt in to layout/floorseal.liquid: Shopify always
+  renders it in this file. So this file draws the Floorseal page around it instead. Keep that
+  part in step with layout/floorseal.liquid. Shopify writes the policy's own markup
+  (.shopify-policy__container, __title with the h1, __body with a .rte); it is styled to match
+  the default text page in source/assets/scss/_layout/_rte.scss (.policy-page).
+{%- endcomment -%}
+{%- if request.page_type == 'policy' -%}
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}" dir="{{ request.locale.direction | default: 'ltr' }}">
+  <head>
+    {%- if settings.favicon != blank -%}
+      <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 32, height: 32 }}">
+    {%- endif -%}
+
+    {%- render 'meta-tags' -%}
+
+    <link rel="preload" href="{{ 'rubik-latin-400-normal.woff2' | asset_url }}" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="{{ 'rubik-latin-600-normal.woff2' | asset_url }}" as="font" type="font/woff2" crossorigin>
+    {{ 'fs-main.css' | asset_url | stylesheet_tag: preload: true }}
+
+    {%- render 'scripts' -%}
+    <script src="{{ 'fs-cart.js' | asset_url }}" type="module"></script>
+
+    {{ content_for_header }}
+  </head>
+
+  <body>
+    {%- render 'fs-icons' -%}
+
+    <a class="visually-hidden-focusable" href="#MainContent">Skip to content</a>
+
+    {% section 'fs-header' %}
+
+    <main id="MainContent" data-template="policy">
+      <div class="product-breadcrumb d-none d-md-block">
+        <div class="container-fluid">
+          <div class="row align-items-center product-breadcrumb__row">
+            <div class="col-12 col-lg">
+              <nav aria-label="Breadcrumb">
+                <ol class="breadcrumb">
+                  <li class="breadcrumb-item"><a href="{{ routes.root_url }}">Home</a></li>
+                  <li class="breadcrumb-item active" aria-current="page">{{ page_title }}</li>
+                </ol>
+              </nav>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <section class="policy-page">
+        <div class="container-fluid">
+          <div class="row">
+            <div class="col-lg-10 col-xl-8">
+              {{ content_for_layout }}
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    {% section 'fs-footer' %}
+
+    {% section 'fs-basket-drawer' %}
+
+    <script src="{{ 'fs-lib.js' | asset_url }}" defer></script>
+    <script src="{{ 'fs-script.js' | asset_url }}" defer></script>
+  </body>
+</html>
+{%- else -%}
 <!doctype html>
 <html
   {% if request.design_mode %}
@@ -160,3 +233,4 @@
     {% endif %}
   </body>
 </html>
+{%- endif -%}

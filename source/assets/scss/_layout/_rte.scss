@@ -236,3 +236,28 @@
   padding-bottom: var(--xxxl-space);
   background-color: #FFF;
 }
+
+// Shopify's policy pages (/policies/privacy-policy and so on). Shopify writes the markup, so
+// its classes are styled here to match the default text page: the title as the page hero's,
+// the text as .rte (which Shopify already puts round it). layout/theme.liquid draws the page.
+.policy-page {
+  padding: var(--xl-space) 0 var(--xxxl-space);
+  background-color: #FFF;
+
+  .shopify-policy__container {
+    max-width: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .shopify-policy__title {
+    margin-bottom: var(--xl-space);
+    text-align: left;
+
+    h1 {
+      margin: 0;
+      color: $brand-navy;
+      text-transform: uppercase;
+    }
+  }
+}

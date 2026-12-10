@@ -12,12 +12,15 @@ store.
     ... --import --only "<page>"     write the real page (created, or updated if its handle exists)
     ... --import --all               write every page
     ... --delete --only "<page>"     delete the page's TEST copy
+    ... --policies                   write the policies into Settings > Policies (every one in
+                                     POLICIES below, or --only "<terms, refund or privacy>")
     ... --dry-run                    with any of those: read the store, say what would change,
                                      write nothing
 
 Each summary run also writes data/pages-report.csv, and the policy text Shopify keeps in
-Settings > Policies (which this app can't write) to data/policies/, cleaned the same way, ready to
-paste in. data/ is git-ignored.
+Settings > Policies to data/policies/, cleaned the same way, to read before --policies writes it.
+data/ is git-ignored. --policies needs the app to have the read_legal_policies and
+write_legal_policies scopes; a policy has one text, so writing it replaces what is there.
 
 The mapping
   the pages in PAGES below      -> Shopify pages on the default page template (title, then the
@@ -67,12 +70,14 @@ PAGES = [
     ('refund-policy', '30 day returns'),
 ]
 
-# Shopify policies (Settings > Policies): the old page's path, and the file its text is written to
+# Shopify policies (Settings > Policies): the old page's path, the file its text is written to,
+# and which of Shopify's policies it is
 POLICIES = [
-    ('terms-and-conditions', 'terms-of-service.html'),
-    ('refund-policy', 'refund-policy.html'),
-    ('privacy-policy', 'privacy-policy.html'),
+    ('terms-and-conditions', 'terms-of-service.html', 'TERMS_OF_SERVICE'),
+    ('refund-policy', 'refund-policy.html', 'REFUND_POLICY'),
+    ('privacy-policy', 'privacy-policy.html', 'PRIVACY_POLICY'),
 ]
+POLICY_SCOPES = ('read_legal_policies', 'write_legal_policies')
 
 # Old pages with text that this doesn't import, and why
 LEFT_BEHIND = {
@@ -219,7 +224,7 @@ def write_report(items):
 def write_policies(site, links):
     os.makedirs(POLICY_FOLDER, exist_ok=True)
     written = []
-    for path, name in POLICIES:
+    for path, name, _ in POLICIES:
         with open(os.path.join(POLICY_FOLDER, name), 'w', encoding='utf-8') as handle:
             handle.write(policy_text(site, links, path) + '\n')
         written.append(name)
@@ -317,6 +322,62 @@ def write_page(item, test=False, dry_run=False):
     print('  done')
 
 
+# ----- policies -----
+STORE_POLICIES = '{ currentAppInstallation { accessScopes { handle } } }'
+POLICY_BODIES = '{ shop { shopPolicies { type title url body } } }'
+POLICY_UPDATE = '''
+mutation($policy: ShopPolicyInput!) {
+  shopPolicyUpdate(shopPolicy: $policy) { shopPolicy { type url } userErrors { field message } }
+}'''
+
+
+def words(text):
+    return len(re.sub(r'<[^>]+>', ' ', html.unescape(text or '')).split())
+
+
+def same_text(a, b):
+    """The same words in the same tags; Shopify stores HTML with its own spacing."""
+    even = lambda value: re.sub(r'>\s+<', '><', re.sub(r'\s+', ' ', html.unescape(value or ''))).strip()
+    return even(a) == even(b)
+
+
+def write_shop_policies(site, links, only, dry_run):
+    """Puts the old site's policy text into Settings > Policies. A policy has one text, so this
+    replaces whatever is there: the dry run says what that is."""
+    from shopify_admin import graphql
+    chosen = [policy for policy in POLICIES
+              if not only or only.lower().strip('/') in (policy[0], policy[1], policy[1][:-5], policy[2].lower(),
+                                                         policy[0].split('-')[0], policy[1].split('-')[0])]
+    if not chosen:
+        sys.exit('No policy called "%s". Policies: terms, refund, privacy.' % only)
+    granted = {scope['handle'] for scope in graphql(STORE_POLICIES)['currentAppInstallation']['accessScopes']}
+    missing = [scope for scope in POLICY_SCOPES if scope not in granted]
+    if missing:
+        sys.exit('The app can\'t reach the store\'s policies yet. It needs %s (Admin API access scopes).'
+                 % ' and '.join(missing))
+    in_store_now = {policy['type']: policy for policy in graphql(POLICY_BODIES)['shop']['shopPolicies']}
+    for path, name, kind in chosen:
+        body = policy_text(site, links, path)
+        current = in_store_now.get(kind)
+        old = (current or {}).get('body') or ''
+        label = '%s  (/%s/ -> %s)' % (name[:-5], path, kind)
+        if same_text(old, body):
+            print('SAME    %s  %d words%s' % (label, words(body), '  [dry run]' if dry_run else ''))
+            continue
+        if old.strip():
+            first = ' '.join(re.sub(r'<[^>]+>', ' ', html.unescape(old)).split()[:14])
+            print('REPLACE %s%s\n  in the store now: %d words, starting "%s..."\n  from the old site: %d words'
+                  % (label, '  [dry run]' if dry_run else '', words(old), first, words(body)))
+        else:
+            print('ADD     %s%s\n  nothing in the store now\n  from the old site: %d words'
+                  % (label, '  [dry run]' if dry_run else '', words(body)))
+        if dry_run:
+            continue
+        result = graphql(POLICY_UPDATE, {'policy': {'type': kind, 'body': body}})['shopPolicyUpdate']
+        check(result, 'shopPolicyUpdate')
+        print('  done: %s' % result['shopPolicy']['url'])
+
+
 # ----- command line -----
 def argument(flag):
     return sys.argv[sys.argv.index(flag) + 1] if flag in sys.argv and sys.argv.index(flag) + 1 < len(sys.argv) else None
@@ -343,9 +404,12 @@ def main():
         if twins:
             item['notes'].append('the search description is the same as %s\'s' % ', '.join(twins))
 
-    writing = [flag for flag in ('--apply', '--import', '--delete') if flag in sys.argv]
+    writing = [flag for flag in ('--apply', '--import', '--delete', '--policies') if flag in sys.argv]
     if len(writing) > 1:
-        sys.exit('Use one of --apply, --import and --delete at a time.')
+        sys.exit('Use one of --apply, --import, --delete and --policies at a time.')
+    if writing == ['--policies']:
+        write_shop_policies(site, links, argument('--only'), '--dry-run' in sys.argv)
+        return
     if writing:
         flag = writing[0]
         if not (flag == '--import' and '--all' in sys.argv):
