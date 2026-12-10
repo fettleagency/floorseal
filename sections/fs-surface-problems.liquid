@@ -4,29 +4,17 @@
   Markup and classes are from source/assets/static/surface.html ("Common problems"); styles
   are _problems.scss.
 
-  Each tile is a guide: collection metafield custom.problems (a list of articles). The tile
-  shows the article's image, title and excerpt and links to it. A sub-surface with none uses
-  its group's. The section is left out when there are none.
-  [surface] in the heading is the collection's short name (custom.short_name).
+  The tiles are this section's blocks (photo, name, description, link), set once in
+  templates/collection.surface.json, so every surface page shows the same problems, as the
+  signed-off design and the handover notes have it (decided by Charlie, 10 December 2026;
+  before that each tile was a guide from the collection's custom.problems list, which no
+  page reads now). Only the heading changes per surface: [surface] in it is the
+  collection's short name (custom.short_name). The section is left out when it has no tiles.
 {%- endcomment -%}
 
 {%- liquid
-  capture parent_handle
-    render 'fs-surface-parent-handle', collection: collection
-  endcapture
-  assign parent_handle = parent_handle | strip
-  assign parent = collections[parent_handle]
-
-  assign problems = collection.metafields.custom.problems.value | default: parent.metafields.custom.problems.value
   assign short_name = collection.metafields.custom.short_name.value | default: collection.title
--%}
-
-{%- liquid
-  # A list of articles from a metafield (ArticleListDrop) has no size or first, but loops, so count it
-  assign problem_count = 0
-  for article in problems
-    assign problem_count = problem_count | plus: 1
-  endfor
+  assign problem_count = section.blocks.size
 -%}
 
 {%- if problem_count > 0 -%}
@@ -40,18 +28,18 @@
       <div class="row justify-content-center">
         <div class="col-xl-10">
           <ul class="row problems__grid">
-            {%- for article in problems -%}
-              <li class="col-12 col-md-6">
-                <a class="problem-tile" href="{{ article.url }}">
+            {%- for block in section.blocks -%}
+              <li class="col-12 col-md-6" {{ block.shopify_attributes }}>
+                <a class="problem-tile" href="{{ block.settings.link | default: '#' }}">
                   <div class="problem-tile__image">
-                    {%- if article.image != blank -%}
-                      {{ article.image | image_url: width: 640, height: 480, crop: 'center' | image_tag: widths: '320, 640', sizes: '(min-width: 768px) 20vw, 40vw', alt: '', loading: 'lazy' }}
+                    {%- if block.settings.image != blank -%}
+                      {{ block.settings.image | image_url: width: 640, height: 480, crop: 'center' | image_tag: widths: '320, 640', sizes: '(min-width: 768px) 20vw, 40vw', alt: '', loading: 'lazy' }}
                     {%- endif -%}
                   </div>
                   <div class="problem-tile__body">
-                    <h3 class="problem-tile__title">{{ article.title | escape }}</h3>
-                    {%- if article.excerpt != blank -%}
-                      <p class="problem-tile__text">{{ article.excerpt | strip_html | strip }}</p>
+                    <h3 class="problem-tile__title">{{ block.settings.title }}</h3>
+                    {%- if block.settings.text != blank -%}
+                      <p class="problem-tile__text">{{ block.settings.text }}</p>
                     {%- endif -%}
                     <p class="problem-tile__more" aria-hidden="true">{{ section.settings.tile_label }} <svg class="icon icon--12"><use href="#icon-arrow"></use></svg></p>
                   </div>
@@ -81,6 +69,37 @@
   "enabled_on": {
     "templates": ["collection"]
   },
+  "max_blocks": 8,
+  "blocks": [
+    {
+      "type": "problem",
+      "name": "Problem",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Name",
+          "default": "Black spot"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Description"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link",
+          "info": "The product, collection or guide that fixes it."
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Photo"
+        }
+      ]
+    }
+  ],
   "settings": [
     {
       "type": "text",

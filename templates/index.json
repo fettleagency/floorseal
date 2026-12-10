@@ -8,7 +8,7 @@
   "sections": {
     "hero": {
       "type": "fs-home-hero",
-      "settings": {}
+      "settings": { "video": "shopify://files/videos/floorseal-banner.mp4", "image": "shopify://shop_images/floorseal-banner-still-7s.jpg" }
     },
     "surfaces": {
       "type": "fs-shop-surfaces",
@@ -49,7 +49,8 @@
     "selector": {
       "type": "fs-home-selector",
       "settings": {
-        "photo_link": "/pages/upload-a-photo"
+        "photo_link": "/pages/upload-a-photo",
+        "image": "shopify://shop_images/home-selector-paving.jpg"
       }
     },
     "problems": {
@@ -59,6 +60,7 @@
           "type": "problem",
           "settings": {
             "title": "Black spot",
+            "image": "shopify://shop_images/problem-black-spot.jpg",
             "link": "/blogs/guides/how-to-remove-black-spot-from-sandstone-patios-and-pavers",
             "text": "Stubborn black lichen on patios that pressure washing won’t shift."
           }
@@ -67,6 +69,7 @@
           "type": "problem",
           "settings": {
             "title": "Green growth, moss & algae",
+            "image": "shopify://shop_images/problem-green-growth.png",
             "link": "/blogs/guides/how-to-remove-moss-from-roofs-driveways-tarmac-patios",
             "text": "Slippery green film on shaded or damp paving, roofs and drives."
           }
@@ -75,6 +78,7 @@
           "type": "problem",
           "settings": {
             "title": "Rust marks",
+            "image": "shopify://shop_images/problem-rust-marks.jpg",
             "link": "/blogs/guides/how-to-remove-rust-marks-from-your-patio",
             "text": "Orange stains from furniture, fertiliser or iron in the stone."
           }
@@ -83,6 +87,7 @@
           "type": "problem",
           "settings": {
             "title": "Cement & grout haze",
+            "image": "shopify://shop_images/problem-cement-haze.jpg",
             "link": "/blogs/guides/how-to-remove-cement-staining-and-grout-hazes",
             "text": "Cloudy residue left on new tiles and paving."
           }
@@ -155,7 +160,10 @@
         "p2",
         "p3"
       ],
-      "settings": {}
+      "settings": {
+        "before_image": "shopify://shop_images/home-difference-before.jpg",
+        "after_image": "shopify://shop_images/home-difference-after.jpg"
+      }
     },
     "reviews": {
       "type": "fs-reviews",

@@ -17,7 +17,9 @@ links rewritten by tools/links.py:
   any other section                                 -> the right column if the tag has no seal
                                                        section (the last one), otherwise added to
                                                        the left column, so nothing is dropped
-  the tag's "Related Blogs" guides                  -> Surface: common problems
+  the tag's "Related Blogs" guides                  -> custom.problems (kept, but no page shows it
+                                                       since 10 December 2026: "Common problems"
+                                                       is the same fixed tiles on every surface)
 
 Drafted (docs/surfaces/<handle>.json, {"value": ..., "from": ...}):
   short_name, clean_text, seal_text on every surface; and, for a surface WordPress has no tag

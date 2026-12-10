@@ -5,6 +5,7 @@
   uses the product page's .product-detail__* classes and the slider is the product page's
   .compare (js/custom/product.js). Styles: _product-details.scss (.product-details--band: the block on a grey band, open at every size).
 
+  The heading keeps its line break (the static's "Professional strength,<br> easy to apply").
   One "Point" block per list item. With only one photo it shows on its own, without the slider.
 {%- endcomment -%}
 
@@ -19,7 +20,7 @@
           {%- if section.settings.overline != blank -%}
             <p class="overline product-detail__label">{{ section.settings.overline }}</p>
           {%- endif -%}
-          <h2 class="h3 product-detail__title">{{ section.settings.heading }}</h2>
+          <h2 class="h3 product-detail__title">{{ section.settings.heading | strip | escape | newline_to_br }}</h2>
           {%- if section.settings.text != blank -%}
             <p class="product-detail__lead">{{ section.settings.text }}</p>
           {%- endif -%}
@@ -94,10 +95,11 @@
       "default": "See the difference"
     },
     {
-      "type": "text",
+      "type": "textarea",
       "id": "heading",
       "label": "Heading",
-      "default": "Professional strength, easy to apply"
+      "info": "A new line here is a new line on the page.",
+      "default": "Professional strength,\neasy to apply"
     },
     {
       "type": "textarea",

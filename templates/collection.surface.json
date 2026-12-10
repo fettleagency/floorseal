@@ -27,11 +27,21 @@
         "navy": true
       }
     },
-    "problems": { "type": "fs-surface-problems", "settings": { "button_link": "/pages/help-advice#product-selector" } },
+    "problems": {
+      "type": "fs-surface-problems",
+      "blocks": {
+        "p1": { "type": "problem", "settings": { "title": "Black spot", "image": "shopify://shop_images/problem-black-spot.jpg", "link": "/blogs/guides/how-to-remove-black-spot-from-sandstone-patios-and-pavers", "text": "Stubborn black lichen that pressure washing will not shift." } },
+        "p2": { "type": "problem", "settings": { "title": "Green growth, moss & algae", "image": "shopify://shop_images/problem-green-growth.png", "link": "/blogs/guides/how-to-remove-moss-from-roofs-driveways-tarmac-patios", "text": "Slippery film on shaded or damp paving." } },
+        "p3": { "type": "problem", "settings": { "title": "Rust marks", "image": "shopify://shop_images/problem-rust-marks.jpg", "link": "/blogs/guides/how-to-remove-rust-marks-from-your-patio", "text": "Orange stains from furniture, fertiliser or iron in the stone." } },
+        "p4": { "type": "problem", "settings": { "title": "Cement & grout hazing", "image": "shopify://shop_images/problem-cement-haze.jpg", "link": "/blogs/guides/how-to-remove-cement-staining-and-grout-hazes", "text": "Remove unsightly builders mess and cement joint hazing." } }
+      },
+      "block_order": ["p1", "p2", "p3", "p4"],
+      "settings": { "button_link": "/pages/help-advice#product-selector" }
+    },
     "guides": { "type": "fs-guides", "settings": { "blog": "guides" } },
     "more-info": { "type": "fs-surface-more-info", "settings": {} },
-    "promo": { "type": "fs-promo-banner", "settings": {} },
-    "help-choosing": { "type": "fs-help-choosing", "settings": { "button_1_link": "/pages/help-advice#product-selector", "button_2_link": "/pages/upload-a-photo" } },
+    "promo": { "type": "fs-promo-banner", "settings": { "image": "shopify://shop_images/accessories-sprayer.png" } },
+    "help-choosing": { "type": "fs-help-choosing", "settings": { "button_1_link": "/pages/help-advice#product-selector", "button_2_link": "/pages/upload-a-photo", "image": "shopify://shop_images/help-choosing-photo.png" } },
     "reviews": { "type": "fs-reviews", "settings": {} }
   },
   "order": ["hero", "children", "clean", "seal", "problems", "guides", "more-info", "promo", "help-choosing", "reviews"]

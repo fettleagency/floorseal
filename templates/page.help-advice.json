@@ -20,10 +20,10 @@
     "problems": {
       "type": "fs-problems",
       "blocks": {
-        "p1": { "type": "problem", "settings": { "title": "Black spot", "link": "/blogs/guides/how-to-remove-black-spot-from-sandstone-patios-and-pavers", "text": "Stubborn black lichen on patios that pressure washing won’t shift." } },
-        "p2": { "type": "problem", "settings": { "title": "Green growth, moss & algae", "link": "/blogs/guides/how-to-remove-moss-from-roofs-driveways-tarmac-patios", "text": "Slippery green film on shaded or damp paving, roofs and drives." } },
-        "p3": { "type": "problem", "settings": { "title": "Rust marks", "link": "/blogs/guides/how-to-remove-rust-marks-from-your-patio", "text": "Orange stains from furniture, fertiliser or iron in the stone." } },
-        "p4": { "type": "problem", "settings": { "title": "Cement & grout haze", "link": "/blogs/guides/how-to-remove-cement-staining-and-grout-hazes", "text": "Cloudy residue left on new tiles and paving." } },
+        "p1": { "type": "problem", "settings": { "title": "Black spot", "image": "shopify://shop_images/problem-black-spot.jpg", "link": "/blogs/guides/how-to-remove-black-spot-from-sandstone-patios-and-pavers", "text": "Stubborn black lichen on patios that pressure washing won’t shift." } },
+        "p2": { "type": "problem", "settings": { "title": "Green growth, moss & algae", "image": "shopify://shop_images/problem-green-growth.png", "link": "/blogs/guides/how-to-remove-moss-from-roofs-driveways-tarmac-patios", "text": "Slippery green film on shaded or damp paving, roofs and drives." } },
+        "p3": { "type": "problem", "settings": { "title": "Rust marks", "image": "shopify://shop_images/problem-rust-marks.jpg", "link": "/blogs/guides/how-to-remove-rust-marks-from-your-patio", "text": "Orange stains from furniture, fertiliser or iron in the stone." } },
+        "p4": { "type": "problem", "settings": { "title": "Cement & grout haze", "image": "shopify://shop_images/problem-cement-haze.jpg", "link": "/blogs/guides/how-to-remove-cement-staining-and-grout-hazes", "text": "Cloudy residue left on new tiles and paving." } },
         "p5": { "type": "problem", "settings": { "title": "Efflorescence", "link": "/blogs/guides/how-to-remove-efflorescence-from-floors-walls-patios", "text": "White salt deposits rising through new paving." } },
         "p6": { "type": "problem", "settings": { "title": "Tyre marks & oil", "link": "/products/car-tyre-mark-remover", "text": "Rubber and oil marks on driveways and garage floors." } },
         "p7": { "type": "problem", "settings": { "title": "Faded colour", "link": "/blogs/guides/how-to-seal-a-sandstone-patio", "text": "Stone that has lost its colour and looks dry." } },
