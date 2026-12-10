@@ -564,8 +564,8 @@ def placed_description(content, placing, title):
         last = None
         before = None
         for n in numbers:
-            if break_at_gaps and before is not None and n != before + 1:
-                last = None
+            if break_at_gaps and before is not None and n != before + 1 and last and last[0] == 'S':
+                last = None     # a new paragraph; bullets of one list stay one list
             before = n
             unit = by[n]
             inline = copy.deepcopy(unit['inline'])
@@ -785,6 +785,12 @@ def data_sheet(url, dry_run):
     from shopify_files import upload_from_url
     print('  uploading the data sheet %s' % name)
     return upload_from_url(url)
+
+
+def same_html(value):
+    """HTML with its spacing evened out, for comparing: Shopify stores a description with its
+    own spacing between tags (a list comes back with a space between its items)."""
+    return re.sub(r'>\s+<', '><', re.sub(r'\s+', ' ', value or '')).strip()
 
 
 def same_value(kind, a, b):
@@ -1019,7 +1025,7 @@ def write_product(item, folder=None, test=False, dry_run=False):
         text = []
         if store['title'] != title:
             text.append('title')
-        if re.sub(r'\s+', ' ', store['descriptionHtml'] or '').strip() != re.sub(r'\s+', ' ', item['description'] or '').strip():
+        if same_html(store['descriptionHtml']) != same_html(item['description']):
             text.append('description')
         if (store['productType'] or '') != item['type']:
             text.append('type')
