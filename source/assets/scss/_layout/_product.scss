@@ -912,6 +912,32 @@ $product-border-desktop: #C2C2C2;
     }
   }
 
+
+  // "Shop by surface" on the home page (Figma "section/shop by surface"): the same strip with
+  // XXXLG under it as well as over it, and the heading at the section heading's sizes (H2:
+  // 28/32, 32/40, 40/48), 24px over the tiles on mobile. Its tiles are links.
+  &--shop {
+    padding-bottom: var(--xxxl-space);
+
+    .suitable-for__title {
+      margin-bottom: 24px;
+      font-size: 28px;
+      font-weight: 600;
+      line-height: 32px;
+
+      @include media-breakpoint-up(md) {
+        margin-bottom: 32px;
+        font-size: 32px;
+        line-height: 40px;
+      }
+
+      @include media-breakpoint-up(lg) {
+        margin-bottom: 48px;
+        font-size: 40px;
+        line-height: 48px;
+      }
+    }
+  }
 }
 
 // The strip of surface tiles: "Suitable for" here and "Shop by surface" on the home page
@@ -939,32 +965,6 @@ $product-border-desktop: #C2C2C2;
   // the heading
   &.is-still .splide__list {
     justify-content: center;
-  }
-
-  // "Shop by surface" on the home page (Figma "section/shop by surface"): the same strip with
-  // XXXLG under it as well as over it, and the heading at the section heading's sizes (H2:
-  // 28/32, 32/40, 40/48), 24px over the tiles on mobile. Its tiles are links.
-  &--shop {
-    padding-bottom: var(--xxxl-space);
-
-    .suitable-for__title {
-      margin-bottom: 24px;
-      font-size: 28px;
-      font-weight: 600;
-      line-height: 32px;
-
-      @include media-breakpoint-up(md) {
-        margin-bottom: 32px;
-        font-size: 32px;
-        line-height: 40px;
-      }
-
-      @include media-breakpoint-up(lg) {
-        margin-bottom: 48px;
-        font-size: 40px;
-        line-height: 48px;
-      }
-    }
   }
 }
 
