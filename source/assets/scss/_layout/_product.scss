@@ -308,6 +308,14 @@ $product-border-desktop: #C2C2C2;
       line-height: 24px;
     }
 
+    // Shopify puts a rich text metafield in a div of its own, so the paragraphs are that
+    // div's children: it needs the same 8px gap
+    > .metafield-rich_text_field {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
     p {
       margin: 0;
     }
@@ -750,6 +758,12 @@ $product-border-desktop: #C2C2C2;
 
     p {
       margin: 0;
+    }
+
+    // Links in the text (not in the frames): navy and underlined, as in the buy box and FAQs
+    a {
+      color: $brand-navy;
+      text-decoration: underline;
     }
 
     // One line of space between paragraphs

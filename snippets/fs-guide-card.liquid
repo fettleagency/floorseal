@@ -25,7 +25,30 @@
   <div class="guide-card__body">
     <{{ heading_tag }} class="guide-card__title">{{ article.title }}</{{ heading_tag }}>
     {%- if article.excerpt != blank and stacked != true -%}
-      <p class="guide-card__text">{{ article.excerpt | strip_html | truncate: 140 }}</p>
+      {%- liquid
+        # About 140 characters, cut at the end of a whole word
+        assign summary = article.excerpt | strip_html | strip
+        if summary.size > 140
+          assign cut = summary | truncate: 140, ''
+          assign next_character = summary | slice: 140, 1
+          if next_character != ' '
+            assign words = cut | split: ' '
+            assign keep = words.size | minus: 1
+            if keep > 0
+              assign cut = words | slice: 0, keep | join: ' '
+            endif
+          endif
+          # No full stop or comma left hanging before the ellipsis
+          assign cut = cut | strip
+          assign last_character = cut | slice: -1, 1
+          if last_character == '.' or last_character == ',' or last_character == ';' or last_character == ':'
+            assign shorter = cut.size | minus: 1
+            assign cut = cut | slice: 0, shorter
+          endif
+          assign summary = cut | append: '…'
+        endif
+      -%}
+      <p class="guide-card__text">{{ summary }}</p>
     {%- endif -%}
     <p class="guide-card__more" aria-hidden="true">Read more <svg class="icon icon--14"><use href="#icon-arrow"></use></svg></p>
   </div>

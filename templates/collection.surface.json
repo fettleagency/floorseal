@@ -38,7 +38,7 @@
       "block_order": ["p1", "p2", "p3", "p4"],
       "settings": { "button_link": "/pages/help-advice#product-selector" }
     },
-    "guides": { "type": "fs-guides", "settings": { "blog": "guides" } },
+    "guides": { "type": "fs-guides", "settings": { "heading": "[surface] guides and advice", "blog": "guides" } },
     "more-info": { "type": "fs-surface-more-info", "settings": {} },
     "promo": { "type": "fs-promo-banner", "settings": { "image": "shopify://shop_images/accessories-sprayer.png" } },
     "help-choosing": { "type": "fs-help-choosing", "settings": { "button_1_link": "/pages/help-advice#product-selector", "button_2_link": "/pages/upload-a-photo", "image": "shopify://shop_images/help-choosing-photo.png" } },

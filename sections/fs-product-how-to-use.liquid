@@ -30,12 +30,22 @@
   assign user_guide = product.metafields.custom.user_guide.value
   assign data_sheet = product.metafields.custom.technical_data_sheet.value
   assign collapse_id = 'detailHow-' | append: section.id
+  # Is there an "Aftercare" row after this one? (The same test as fs-product-aftercare.liquid.)
+  # If not, this is the mobile accordion's last row and takes the closing rule.
+  assign aftercare = product.metafields.custom.aftercare.value
+  if aftercare == blank
+    capture primary_handle
+      render 'fs-primary-collection-handle', product: product
+    endcapture
+    assign primary_handle = primary_handle | strip
+    assign aftercare = collections[primary_handle].metafields.custom.aftercare.value
+  endif
 -%}
 
 {%- if directions != blank -%}
   {%- capture html -%}{{ directions | metafield_tag }}{%- endcapture -%}
   <div class="container-fluid">
-    <div class="details-row">
+    <div class="details-row{% if aftercare == blank %} details-row--last{% endif %}">
       <button class="details-toggle d-md-none" type="button" data-bs-toggle="collapse" data-bs-target="#{{ collapse_id }}" aria-expanded="false" aria-controls="{{ collapse_id }}">
         {{ section.settings.label }}
         <svg class="icon icon--plus" aria-hidden="true"><use href="#icon-plus"></use></svg>

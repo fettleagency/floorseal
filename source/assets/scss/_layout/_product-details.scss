@@ -406,6 +406,15 @@
 .how-to-use {
   background-color: #FFF;
 
+  // With no "Aftercare" this is the accordion's last row on mobile. It gets the closing rule
+  // (.details-row--last, set in the markup) and the space under the accordion that
+  // .aftercare otherwise brings.
+  @include media-breakpoint-down(md) {
+    .details-row--last {
+      margin-bottom: var(--xxxl-space);
+    }
+  }
+
   @include media-breakpoint-up(md) {
     padding: var(--xxxl-space) 0;
     background-color: $brand-navy;

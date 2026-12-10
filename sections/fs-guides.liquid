@@ -16,8 +16,9 @@
   and the cards. Each opens the guides page with that tag's filter applied
   (/blogs/guides?tag=Cleaning), so the tag must be one the guides page filters by.
 
-  NOTE: the heading is a section setting, so it is the same on every collection that shares
-  this template. (Open question for Charlie: the static says "Cleaning guides and advice".)
+  The heading is a section setting. "[surface]" in it is replaced with the collection's short
+  name (custom.short_name, else its title) with a capital first letter, so the surface template
+  can say "Patio guides and advice" (Charlie, 10 December 2026).
 {%- endcomment -%}
 
 {%- liquid
@@ -33,6 +34,13 @@
   if guides == blank and section.settings.blog != blank
     assign guides = section.settings.blog.articles
   endif
+  assign heading = section.settings.heading
+  if heading contains '[surface]'
+    assign surface_name = collection.metafields.custom.short_name.value | default: collection.title
+    assign first_letter = surface_name | slice: 0, 1 | upcase
+    assign surface_name = surface_name | slice: 1, surface_name.size | prepend: first_letter
+    assign heading = heading | replace: '[surface]', surface_name | strip
+  endif
   # A list of articles from a metafield (ArticleListDrop) has no size, but loops, so count it
   assign guide_count = 0
   for guide in guides limit: 1
@@ -45,7 +53,7 @@
     <div class="container-fluid">
       <div class="row align-items-start section-header">
         <div class="col-lg">
-          <h2 class="section-header__title">{{ section.settings.heading }}</h2>
+          <h2 class="section-header__title">{{ heading }}</h2>
         </div>
         {%- if section.settings.blog != blank -%}
           <div class="col-lg-auto">
@@ -63,7 +71,7 @@
       {%- endif -%}
       <div class="row">
         <div class="col-12">
-          <div class="splide guides-slider" role="group" aria-label="{{ section.settings.heading | escape }}">
+          <div class="splide guides-slider" role="group" aria-label="{{ heading | escape }}">
             <div class="splide__track">
               <ul class="splide__list row">
                 {%- for guide in guides limit: section.settings.limit -%}
@@ -110,7 +118,8 @@
       "type": "text",
       "id": "heading",
       "label": "Heading",
-      "default": "Guides and advice"
+      "default": "Guides and advice",
+      "info": "[surface] is replaced with the surface's short name, on collection pages."
     },
     {
       "type": "blog",

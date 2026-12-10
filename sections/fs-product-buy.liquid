@@ -318,6 +318,11 @@
   </div>
 </section>
 
+{%- comment -%} Product data for search engines (name, price, availability, image) {%- endcomment -%}
+<script type="application/ld+json">
+  {{ product | structured_data }}
+</script>
+
 {% schema %}
 {
   "name": "Product: buy",

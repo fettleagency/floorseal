@@ -30,6 +30,9 @@
     assign help_active = true
   elsif request.page_type == 'page' and page.handle == help_page.handle
     assign help_active = true
+  elsif template.suffix == 'contact' or template.suffix == 'request-sds' or template.suffix == 'upload-a-photo'
+    # Contact, Request SDS and Upload a photo are in the Help & advice menu
+    assign help_active = true
   endif
   assign more_menu = section.settings.more_menu | default: linklists['header-more']
 -%}

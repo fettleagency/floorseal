@@ -76,6 +76,15 @@
 
     p {
       margin: 0;
+
+      // One line of space between paragraphs (the frames have a single paragraph)
+      + p {
+        margin-top: 20px;
+
+        @include media-breakpoint-up(lg) {
+          margin-top: 28px;
+        }
+      }
     }
 
     a {
@@ -150,6 +159,11 @@
   padding-left: 0;
   list-style: none;
 
+  // The "Not sure what you have?" tile's column (see .surface-card--help)
+  &__help {
+    container-type: inline-size;
+  }
+
   @include media-breakpoint-up(lg) {
     --bs-gutter-x: #{$grid-gutter-width};
     --bs-gutter-y: #{$grid-gutter-width};
@@ -179,20 +193,23 @@
     outline-offset: 2px;
   }
 
+  // The box has the photo's shape itself, on Neutral/Line, so a surface with no photo yet
+  // still shows a tile of the same size (the grid stays even).
   &__image {
     overflow: hidden;
+    aspect-ratio: 163 / 200;
     border-radius: 4px;
+    background-color: $neutral-line;
+
+    @include media-breakpoint-up(lg) {
+      aspect-ratio: 304 / 360;
+    }
 
     img {
       display: block;
       width: 100%;
-      height: auto;
-      aspect-ratio: 163 / 200;
+      height: 100%;
       object-fit: cover;
-
-      @include media-breakpoint-up(lg) {
-        aspect-ratio: 304 / 360;
-      }
     }
   }
 
@@ -238,6 +255,10 @@
     justify-content: flex-end;
     gap: 24px;
     height: 100%;
+    // Alone on a row there is nothing to stretch to, so it would shrink to its text. Its
+    // column (.surface-grid__help) is a size container: the tile is never shorter than a
+    // surface tile of that width (the 304 by 360 photo plus the 84px name and count).
+    min-height: calc(100cqw * 360 / 304 + 84px);
     padding: 16px;
     overflow: hidden;
     border: 1px solid $neutral-line;
