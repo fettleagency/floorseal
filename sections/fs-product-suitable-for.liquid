@@ -7,14 +7,18 @@
   Each surface is also a collection with the same name (e.g. "Indian sandstone" is the
   collection with the handle indian-sandstone). The tile takes its photo from that collection's
   image and links to it. A surface whose collection does not exist yet, or has no image, shows
-  its name over an empty tile. The section is left out when the product has no surfaces.
+  its name over an empty tile.
+
+  The section needs at least three surfaces (Charlie, 10 December 2026): a product with one or
+  two, or none, leaves it out. snippets/fs-product-lead-end.liquid uses the same number, to know
+  whether this section shows: change both together.
   With no text-and-image blocks under it, and nothing else between, the section adds bottom
   padding of its own ("--end": see snippets/fs-product-lead-end.liquid).
 {%- endcomment -%}
 
 {%- assign surfaces = product.metafields.custom.surface.value -%}
 
-{%- if surfaces != blank -%}
+{%- if surfaces != blank and surfaces.size >= 3 -%}
   {%- capture lead_end -%}{%- render 'fs-product-lead-end', product: product, name: 'suitable-for' -%}{%- endcapture -%}
   <section class="suitable-for{% if lead_end == 'true' %} suitable-for--end{% endif %}">
     <div class="container-fluid">

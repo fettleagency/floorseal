@@ -23,7 +23,11 @@
     endif
   endfor
 
-  if product.metafields.custom.surface.value != blank
+  comment
+    "Suitable for" shows from three surfaces up (see fs-product-suitable-for.liquid)
+  endcomment
+  assign surfaces = product.metafields.custom.surface.value
+  if surfaces != blank and surfaces.size >= 3
     assign last = 'suitable-for'
   endif
 
