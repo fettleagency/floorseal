@@ -102,6 +102,16 @@
           -%}
           <div class="product-gallery" data-fallback-media-id="{{ fallback_media.id }}">
             <div class="splide" role="group" aria-label="Product images">
+              {%- if gallery_count > 1 -%}
+                <div class="splide__arrows product-gallery__arrows">
+                  <button class="splide__arrow splide__arrow--prev product-gallery__arrow" type="button">
+                    <svg class="icon" aria-hidden="true"><use href="#icon-back"></use></svg>
+                  </button>
+                  <button class="splide__arrow splide__arrow--next product-gallery__arrow" type="button">
+                    <svg class="icon" aria-hidden="true"><use href="#icon-chevron"></use></svg>
+                  </button>
+                </div>
+              {%- endif -%}
               <div class="splide__track">
                 <ul class="splide__list">
                   <li class="splide__slide" data-media-id="{{ lead_media.id }}" data-gallery-lead>
@@ -120,7 +130,7 @@
             </div>
             {%- if gallery_count > 1 -%}
               <div class="product-gallery__thumbs d-none d-md-block">
-                <ul class="row row-cols-5 g-3">
+                <ul class="row row-cols-4 g-3">
                   <li class="col">
                     <button class="product-gallery__thumb" type="button" aria-label="Show image 1 of {{ gallery_count }}" data-gallery-lead-thumb>
                       {{ lead_media.preview_image | image_url: width: 256, height: 256, crop: 'center' | image_tag: alt: '', loading: 'lazy' }}
@@ -131,6 +141,8 @@
                     {%- assign media_key = ',' | append: media.id | append: ',' -%}
                     {%- unless media.id == lead_media.id or variant_media_ids contains media_key -%}
                       {%- assign thumb_number = thumb_number | plus: 1 -%}
+                      {%- comment -%} Two rows of four: a ninth image and beyond is reached with the arrows {%- endcomment -%}
+                      {%- if thumb_number > 8 -%}{%- break -%}{%- endif -%}
                       <li class="col">
                         <button class="product-gallery__thumb" type="button" aria-label="Show image {{ thumb_number }} of {{ gallery_count }}">
                           {{ media.preview_image | image_url: width: 256, height: 256, crop: 'center' | image_tag: alt: '', loading: 'lazy' }}

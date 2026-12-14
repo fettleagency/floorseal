@@ -4,14 +4,23 @@
 
     document.addEventListener('DOMContentLoaded', function () {
         // 1. Gallery: a Splide slider of the images, fading from one to the next. On mobile it
-        //    is swiped and has dots; from md the thumbnails pick the image and show which one is on.
+        //    is swiped and has dots; from md the thumbnails pick the image and show which one is
+        //    on, and arrows over the image step through them, going round at each end. The arrows
+        //    are in the markup (only when there is more than one image) and shown from md.
         document.querySelectorAll('.product-gallery').forEach(function (gallery) {
             var thumbs = gallery.querySelectorAll('.product-gallery__thumb');
             var slider = new Splide(gallery.querySelector('.splide'), {
                 type: 'fade',
                 speed: 200, // the fade takes 0.2s
-                arrows: false,
-                pagination: true
+                rewind: true,
+                arrows: !!gallery.querySelector('.splide__arrows'),
+                pagination: true,
+                i18n: {
+                    prev: 'Previous image',
+                    next: 'Next image',
+                    first: 'Go to the first image',
+                    last: 'Go to the last image'
+                }
             });
 
             slider.on('mounted move', function () {

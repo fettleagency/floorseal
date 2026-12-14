@@ -118,6 +118,12 @@
       font-size: 16px;
       line-height: 24px;
     }
+
+    // Body L from md, as drawn (the product page's blocks are a size down)
+    @include media-breakpoint-up(md) {
+      font-size: 18px;
+      line-height: 28px;
+    }
   }
 
   .product-detail__media {
@@ -153,8 +159,9 @@
     text-transform: uppercase;
   }
 
-  // Body S on mobile; Body L (18/28) in Medium and navy from md. A size up from the frames,
-  // which the client found small.
+  // Body S on mobile; Body (16/24) in navy from md, the same as the key points at the top of
+  // the product page. (It was Body L in Medium; Floorseal found it too large and bold,
+  // December 2026. The home page's band keeps that size: see .product-details--band.)
   &__lead {
     margin: 0;
     font-size: 14px;
@@ -162,9 +169,8 @@
 
     @include media-breakpoint-up(md) {
       color: $brand-navy;
-      font-size: 18px;
-      font-weight: 500;
-      line-height: 28px;
+      font-size: 16px;
+      line-height: 24px;
     }
   }
 

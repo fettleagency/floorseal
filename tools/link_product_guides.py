@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
-Fills each product's "Guides" list (product metafield custom.guides, shown under "Guides and
-advice for this product") from the guides that use it.
+Fills each product's "Guides" list (product metafield custom.guides, shown under "How-to
+guides" on the product page) from the guides that use it.
 
 Where the link comes from: every guide's "Products used in this guide" (article metafield
 custom.products), which tools/import_guides.py copied from the Elementor product grid on the

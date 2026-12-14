@@ -6,7 +6,7 @@
   Source: product metafield custom.surface (the list of surfaces ticked on the product).
   Each surface is also a collection with the same name (e.g. "Indian sandstone" is the
   collection with the handle indian-sandstone). The tile takes its photo from that collection's
-  image and links to it. A surface whose collection does not exist yet, or has no image, shows
+  image, cropped square. A surface whose collection does not exist yet, or has no image, shows
   its name over an empty tile.
 
   The section needs at least three surfaces (Charlie, 10 December 2026): a product with one or
@@ -37,7 +37,7 @@
                     <figure class="surface-tile">
                       <div class="surface-tile__image">
                         {%- if surface_collection.image != blank -%}
-                          {{ surface_collection.image | image_url: width: 672, height: 840, crop: 'center' | image_tag: alt: '', loading: 'lazy' }}
+                          {{ surface_collection.image | image_url: width: 672, height: 672, crop: 'center' | image_tag: alt: '', loading: 'lazy' }}
                         {%- endif -%}
                       </div>
                       <figcaption class="surface-tile__label">{{ surface | escape }}</figcaption>

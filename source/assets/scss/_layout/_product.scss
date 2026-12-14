@@ -39,8 +39,9 @@ $product-border-desktop: #C2C2C2;
 
 // ----- Gallery -----
 // A Splide slider of square images. Below md: swiped, with dots underneath. From md (where
-// the gallery sits beside the panel): the dots are hidden and a grid of thumbnails, five
-// across, picks the image (js/custom/product.js).
+// the gallery sits beside the panel): the dots are hidden and a grid of thumbnails, four
+// across in up to two rows, picks the image, and arrows over the image step through them
+// (js/custom/product.js).
 
 .product-gallery {
   // Square on Neutral/Grey; every image fills it. A packshot's white space is part of the
@@ -151,7 +152,57 @@ $product-border-desktop: #C2C2C2;
     }
   }
 
-  // Thumbnails (from md): a Bootstrap row, five across with 16px gutters
+  // Arrows (from md; mobile swipes and has the dots): 40px white squares with the thumbnails'
+  // 4px corners, 16px in from each side and centred on the image. Asked for by Floorseal,
+  // December 2026, so the photos can be stepped through without scrolling to the thumbnails;
+  // not in the designs.
+  &__arrows {
+    display: none;
+
+    @include media-breakpoint-up(md) {
+      display: block;
+    }
+  }
+
+  &__arrow {
+    position: absolute;
+    top: 50%;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    transform: translateY(-50%);
+    border: 0;
+    border-radius: 4px;
+    background-color: #FFF;
+    box-shadow: 0 2px 6px rgba(#000, .2);
+    color: $brand-navy;
+    transition: background-color $hover-duration ease-in-out, color $hover-duration ease-in-out;
+
+    &.splide__arrow--prev {
+      left: 16px;
+    }
+
+    &.splide__arrow--next {
+      right: 16px;
+    }
+
+    &:hover,
+    &:focus-visible {
+      background-color: $brand-navy;
+      color: #FFF;
+    }
+
+    &:focus-visible {
+      outline: 2px solid $brand-navy;
+      outline-offset: 2px;
+    }
+  }
+
+  // Thumbnails (from md): a Bootstrap row, four across with 16px gutters, eight at most
   &__thumbs {
     margin-top: 16px;
 
@@ -888,7 +939,7 @@ $product-border-desktop: #C2C2C2;
 // so the third tile just shows. From md: a centred heading and wider tiles.
 //
 // One widget, two pages. The product page is the plain version: a small label for a heading on
-// mobile and a 64px one on wide screens, tiles that are not links, and no bottom padding (like
+// mobile and a 24px one from md, square tiles that are not links, and no bottom padding (like
 // the intro and video above it). The home page adds .suitable-for--shop (below).
 
 .suitable-for {
@@ -896,8 +947,8 @@ $product-border-desktop: #C2C2C2;
   overflow-x: clip;
   background-color: #FFF;
 
-  // Label S in navy capitals on mobile. From md an H2 in capitals, which steps up to 64/72 at
-  // xl as the other large section headings do.
+  // Label S in navy capitals on mobile. From md a centred heading in capitals at 24/32. (It
+  // was an H2 that stepped up to 64/72 at xl; Floorseal found it too large, December 2026.)
   &__title {
     margin: 0 0 16px;
     color: $brand-navy;
@@ -908,22 +959,17 @@ $product-border-desktop: #C2C2C2;
 
     @include media-breakpoint-up(md) {
       margin-bottom: 32px;
-      font-size: 32px;
+      font-size: 24px;
       font-weight: 600;
-      line-height: 40px;
+      line-height: 32px;
       text-align: center;
     }
+  }
 
-    @include media-breakpoint-up(lg) {
-      margin-bottom: 48px;
-      font-size: 40px;
-      line-height: 48px;
-    }
-
-    @include media-breakpoint-up(xl) {
-      font-size: 64px;
-      line-height: 72px;
-    }
+  // Square tiles on the product page (Floorseal, December 2026). The home page's "Shop by
+  // surface" keeps the 4:5 tile.
+  &:not(.suitable-for--shop) .surface-tile__image {
+    aspect-ratio: 1;
   }
 
 
