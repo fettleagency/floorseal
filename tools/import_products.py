@@ -69,8 +69,11 @@ photo shows the product's main image) and can sort the How To
 Use bullets into an intro, numbered steps and notes ("how_to_use": bullet numbers, see
 sorted_directions); the wording is the product's own and every bullet must be used once.
 
-Writing to the store. Each run creates the product, or updates it when its handle is already
-there, so it can be run again after a fresh export. Add --dry-run to see what would change.
+Writing to the store. A run creates a product that is not in the store yet. It never updates a
+real product that is already there: the export of 8 December 2026 was the last, and from
+14 December 2026 the store holds the correct product content, edited by Floorseal in the admin
+(Charlie's decision). A product in the store is reported as kept, and --dry-run lists where it
+differs from the export, for information only. A TEST copy (--apply) is still updated.
     python3 tools/import_products.py --only "Black Spot Remover Plus" --apply    the TEST copy
     python3 tools/import_products.py --only "Black Spot Remover Plus" --delete   remove the TEST copy
     python3 tools/import_products.py --only "Black Spot Remover Plus" --import   the real product
@@ -80,7 +83,7 @@ The real product has the export's title, handle (so old URLs redirect cleanly) a
 Creating adds everything mapped, the adapted text, images (Shopify fetches the current site's,
 or see --images), the video, data sheet, sizes and prices, with stock not tracked (a size sold
 out on the current site is tracked with none in stock, so it shows as sold out). Updating
-refreshes the text, fields, prices, SKUs, barcodes, weights and size coverage, adds missing
+(a TEST copy only) refreshes the text, fields, prices, SKUs, barcodes, weights and size coverage, adds missing
 sizes and the video, and deletes nothing: anything in Shopify the source lacks is reported and
 left. One exception: when docs/adapted places the description and gives a product no "What it
 does" or "Where to use it", that field is cleared in the store, because its old text now shows
@@ -88,8 +91,7 @@ elsewhere on the page. Status and stock settings are only set when a product is 
 Files under the same file name is reused, not uploaded again.
 
 "The complete job" points at other products, so it can only hold the ones already in the store.
---import --all sets it again after every product is written, and any single run fills in what is
-new. The collection defaults (the products chosen most often across each of Cleaners, Sealers and
+--import --all sets it again on the products that run created, once every product is written. The collection defaults (the products chosen most often across each of Cleaners, Sealers and
 Accessories) are shown by a summary run and written with --defaults (add --dry-run to check):
     python3 tools/import_products.py --defaults --dry-run
 
@@ -127,6 +129,10 @@ ADAPTED = os.path.join(ROOT, 'docs', 'adapted')
 TEST_TITLE = 'TEST full – %s'
 TEST_HANDLE = 'test-full-%s'
 DETAIL_KEYS = ('what_it_does', 'where_to_use')
+
+# Said for a real product that is already in the store, which the import no longer updates
+KEPT = ('In the store, so left as it is: from 14 December 2026 the store holds the correct product '
+        'content and the import only creates products.')
 
 # Fields the theme shows that the export has no source for
 NO_SOURCE = ('strapline', 'quick_facts', 'coverage on each size')
@@ -918,9 +924,10 @@ def product_ids(handles, test=False):
     return out
 
 
-def set_complete_job(item, test=False, dry_run=False, quiet=False):
+def set_complete_job(item, test=False, dry_run=False, quiet=False, kept=False):
     """Writes the product's complementary products: those of item['complete_job'] in the store,
-    in order. Reports the rest. quiet: say nothing when nothing changes."""
+    in order. Reports the rest. quiet: say nothing when nothing changes. kept: a real product in
+    the store on a dry run, which is compared and never written."""
     from shopify_admin import graphql
     handle = TEST_HANDLE % item['handle'] if test else item['handle']
     nodes = graphql(COMPLETE_JOB_NOW, {'q': 'handle:%s' % handle})['products']['nodes']
@@ -936,7 +943,7 @@ def set_complete_job(item, test=False, dry_run=False, quiet=False):
         return
     print('  the complete job: %d of %d in the store%s%s' % (
         len(ids), len(item['complete_job']), ' (not yet: %s)' % ', '.join(waiting) if waiting else '',
-        '' if not ids else ', unchanged' if same else ', to set' if dry_run else ', set'))
+        '' if not ids else ', unchanged' if same else ', differs' if kept else ', to set' if dry_run else ', set'))
     if same or not ids or dry_run:
         return
     namespace, key = COMPLETE_JOB
@@ -981,18 +988,21 @@ def write_defaults(items, dry_run=False):
 
 
 def write_product(item, folder=None, test=False, dry_run=False):
-    """Creates the product, or updates it when its handle is already in the store.
+    """Creates the product. A TEST copy already in the store is updated; a real product already
+    in the store is kept as it is (see KEPT) and only compared with the export on a dry run.
+    Returns True when the product was written.
 
     Creating: everything the import maps, its adapted text, its images and its sizes (stock not
     tracked; the status the source has, or active for the TEST copy).
-    Updating: the text, fields, prices, SKUs, barcodes, weights and size coverage are refreshed
+    Updating (a TEST copy): the text, fields, prices, SKUs, barcodes, weights and size coverage are refreshed
     from the export; sizes the store lacks are added; the video is added if missing. Nothing is
     deleted: a size or field in Shopify that the source doesn't have is reported and left (but a
     detail block the description split no longer fills is cleared, see `cleared` below). The
     images are replaced only when an image folder is given and has something for the product
     (the old ones are detached from the product, not deleted from Files). Status and stock
     settings are never changed on an update.
-    dry_run: read the store and print what would change, write nothing.
+    dry_run: read the store and print what would change (for a real product in the store, where
+    it differs from the export), write nothing.
     test: the TEST copy (title "TEST full – …", handle test-full-…, SKUs TEST-…)."""
     from shopify_admin import graphql
     from shopify_publish import publish
@@ -1001,7 +1011,14 @@ def write_product(item, folder=None, test=False, dry_run=False):
     store = in_store(handle)
     adapted = adapted_for(item['handle'])
     plan = image_plan(item, folder) if folder else []
-    print('%s %s  (/products/%s)%s' % ('UPDATE' if store else 'CREATE', title, handle, '  [dry run]' if dry_run else ''))
+    kept = bool(store) and not test
+    print('%s %s  (/products/%s)%s' % ('KEPT' if kept else 'UPDATE' if store else 'CREATE', title, handle,
+                                       '  [dry run]' if dry_run else ''))
+    if kept:
+        print('  %s' % KEPT)
+        if not dry_run:
+            return False
+        print('  Where the store differs from the export, for information:')
 
     # Fields
     fields = dict(item['fields'])
@@ -1096,7 +1113,7 @@ def write_product(item, folder=None, test=False, dry_run=False):
             text.append('type')
         if ((store['seo'] or {}).get('description') or '') != (item['seo_description'] or ''):
             text.append('search description')
-        print('  text: %s' % ('%s changed' % ', '.join(text) if text else 'unchanged'))
+        print('  text: %s' % ('%s %s' % (', '.join(text), 'differ' if kept else 'changed') if text else 'unchanged'))
         prices = ['%s £%s → £%s' % (size['name'] or 'one size', existing[size['name'] or '']['price'], size['price'])
                   for size in item['sizes'] if (size['name'] or '') in existing
                   and float(existing[size['name'] or '']['price']) != float(size['price'] or 0)]
@@ -1113,7 +1130,8 @@ def write_product(item, folder=None, test=False, dry_run=False):
             print('  fields in Shopify but empty in the source, left as they are: %s' % ', '.join(left))
         if cleared:
             print('  fields to clear (the description split gives them no text): %s' % ', '.join(cleared))
-    print('  fields: %s' % ('%s %s' % (', '.join(changed), 'to update' if store else '') if changed else 'unchanged'))
+    print('  fields: %s' % ('%s %s' % (', '.join(changed), 'differ' if kept else 'to update' if store else '')
+                            if changed else 'unchanged'))
     if to_upload:
         print('  detail block photos to add to Files from data/detail-images/ and set: %s' % ', '.join(to_upload))
     if not_found:
@@ -1136,11 +1154,11 @@ def write_product(item, folder=None, test=False, dry_run=False):
         print('  sold out, so added with none in stock: %s' % ', '.join(sold_out))
     if dry_run:
         if store:
-            set_complete_job(item, test, dry_run=True)
+            set_complete_job(item, test, dry_run=True, kept=kept)
         elif item['complete_job']:
             count = len(item['complete_job'])
             print('  the complete job: %d product%s, set once this one exists' % (count, '' if count == 1 else 's'))
-        return
+        return False
 
     # Write
     if plan:
@@ -1192,6 +1210,7 @@ def write_product(item, folder=None, test=False, dry_run=False):
               'Adding sizes')
     set_complete_job(item, test)
     print('  done' if publish([product_id]) else '  done, but not published: see above')
+    return True
 
 
 def main():
@@ -1230,16 +1249,18 @@ def main():
                                  {'id': node['id']})['productDelete']['userErrors']
                 print('Deleted %s' % node['title'] if not errors else 'FAILED: %s' % errors)
             return
-        items = []
+        written = []
         for number, post in enumerate(posts, 1):
             if len(posts) > 1:
                 print('\n[%d/%d]' % (number, len(posts)), end=' ')
-            items.append(map_product(site, post, surfaces))
-            write_product(items[-1], argument('--images'), test=flag == '--apply', dry_run='--dry-run' in sys.argv)
-        if len(items) > 1 and '--dry-run' not in sys.argv:
-            # The complete job again, now that every product exists
+            item = map_product(site, post, surfaces)
+            if write_product(item, argument('--images'), test=flag == '--apply', dry_run='--dry-run' in sys.argv):
+                written.append(item)
+        if len(posts) > 1 and written:
+            # The complete job again on the products this run wrote, now that every product exists.
+            # A product the run kept is not touched.
             print('\nThe complete job, for products written before the ones they point at:')
-            for item in items:
+            for item in written:
                 set_complete_job(item, test=flag == '--apply', quiet=True)
         return
 

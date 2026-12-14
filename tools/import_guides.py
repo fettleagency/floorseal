@@ -9,12 +9,19 @@ store.
     python3 tools/import_guides.py --export path/to.sql      a different sanitised export
 
     ... --apply  --only "<guide>"     write a TEST copy (TEST in the title, handle test-<slug>)
-    ... --import --only "<guide>"     write the real guide (created, or updated if its handle exists)
-    ... --import --all                write every guide
+    ... --import --only "<guide>"     write the real guide, if it is not in the store yet
+    ... --import --all                write every guide that is not in the store yet
     ... --delete --only "<guide>"     delete the guide's TEST copy
     ... --dry-run                     with any of those: read the store, say what would change,
                                       write nothing
     ... --images path/to/folder       use the delivered guide images (docs/image-delivery.md)
+
+A real guide that is already in the store is never updated: the export of 8 December 2026 was
+the last, and from 14 December 2026 the store holds the correct content, edited in the Shopify
+admin (Charlie's decision, as for products in tools/import_products.py). It is reported as kept,
+and --dry-run lists where it differs from the export, for information only. A TEST copy
+(--apply) is still updated. To take a guide off surfaces its product no longer has, use
+tools/remove_guide_surfaces.py.
 
 Each summary run also writes data/guides-report.csv (data/ is git-ignored).
 
@@ -71,6 +78,10 @@ MARKER = 'test-content'
 TEST_TITLE = 'TEST – %s'
 TEST_HANDLE = 'test-%s'
 AUTHOR = 'Floorseal'
+
+# Said for a real guide that is already in the store, which the import no longer updates
+KEPT = ('In the store, so left as it is: from 14 December 2026 the store holds the correct content '
+        'and the import only creates guides.')
 
 # The label on the guide's photo, from what the guide covers
 TYPE_LABELS = {
@@ -580,8 +591,10 @@ def test_copy(item):
 
 
 def write_guide(item, folder=None, test=False, dry_run=False):
-    """Creates the guide, or updates it when its handle is already in the blog. Nothing is
-    deleted; the products' user guide is set for a product guide (not for a TEST copy)."""
+    """Creates the guide. A TEST copy already in the blog is updated; a real guide already there
+    is kept as it is (see KEPT) and only compared with the export on a dry run. Nothing is
+    deleted; the product's user guide is set when a product guide is created (not for a TEST
+    copy)."""
     from shopify_admin import graphql
     title = TEST_TITLE % item['title'] if test else item['title']
     handle = TEST_HANDLE % item['handle'] if test else item['handle']
@@ -590,7 +603,13 @@ def write_guide(item, folder=None, test=False, dry_run=False):
         print('SKIP   %s  (/blogs/guides/%s)\n  a placeholder guide (tagged %s) has this handle: remove the placeholders '
               'with tools/create_test_guides.py --delete first' % (title, handle, MARKER))
         return
-    print('%s %s  (/blogs/guides/%s)' % ('UPDATE' if store else 'CREATE', title, handle))
+    kept = bool(store) and not test
+    print('%s %s  (/blogs/guides/%s)' % ('KEPT' if kept else 'UPDATE' if store else 'CREATE', title, handle))
+    if kept:
+        print('  %s' % KEPT)
+        if not dry_run:
+            return
+        print('  Where the store differs from the export, for information:')
 
     # Images: copied into Files once (found again by file name on later runs)
     main, inline, extra = image_plan(item, folder)
@@ -665,11 +684,12 @@ def write_guide(item, folder=None, test=False, dry_run=False):
         for field in metafields:
             if current.get((field['namespace'], field['key'])) != field['value']:
                 changed.append(field['key'])
-        print('  changes: %s' % (', '.join(changed) or 'none'))
+        print('  %s: %s' % ('differs in' if kept else 'changes', ', '.join(changed) or ('nothing' if kept else 'none')))
     print('  type %s; tags %s' % (item['label'], ', '.join(tags) or '(none)'))
     print('  products: %d of %d in the store%s' % (len(product_ids), len(item['products']),
                                                      '; not yet: %s' % ', '.join(missing) if missing else ''))
-    print('  images: main %s%s; %d in the text%s%s' % (image_note, ' (from the folder)' if main and 'path' in main else '',
+    print('  images: main %s%s; %d in the text%s%s' % ('differs' if kept and image_note == 'to replace' else image_note,
+                                                    ' (from the folder)' if main and 'path' in main else '',
                                                     len(inline) + len(extra),
                                                   ', %d to copy into Files' % new_images if new_images else '',
                                                   ' (%d from the folder)' % sum('path' in i for i in inline + extra) if folder else ''))
@@ -680,7 +700,7 @@ def write_guide(item, folder=None, test=False, dry_run=False):
 
     product_store = found.get(item['product']) if item['product'] else None
     if dry_run:
-        if item['product'] and not test:
+        if item['product'] and not test and not kept:
             print('  user guide of %s: %s' % (item['product'], 'would be set' if product_store else 'product not in the store yet'))
         print('  (dry run: nothing written)')
         return
