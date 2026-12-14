@@ -939,7 +939,7 @@ $product-border-desktop: #C2C2C2;
 // so the third tile just shows. From md: a centred heading and wider tiles.
 //
 // One widget, two pages. The product page is the plain version: a small label for a heading on
-// mobile and a 24px one from md, square tiles that are not links, and no bottom padding (like
+// mobile and an H2-sized one from md, square tiles that are not links, and no bottom padding (like
 // the intro and video above it). The home page adds .suitable-for--shop (below).
 
 .suitable-for {
@@ -947,8 +947,9 @@ $product-border-desktop: #C2C2C2;
   overflow-x: clip;
   background-color: #FFF;
 
-  // Label S in navy capitals on mobile. From md a centred heading in capitals at 24/32. (It
-  // was an H2 that stepped up to 64/72 at xl; Floorseal found it too large, December 2026.)
+  // Label S in navy capitals on mobile. From md a centred heading in capitals at the H2 sizes
+  // (32/40, then 40/48 from lg). (It used to step up again to 64/72 at xl; Floorseal found
+  // that too large, December 2026.)
   &__title {
     margin: 0 0 16px;
     color: $brand-navy;
@@ -957,12 +958,17 @@ $product-border-desktop: #C2C2C2;
     line-height: 20px;
     text-transform: uppercase;
 
-    @include media-breakpoint-up(md) {
+    @include media-breakpoint-up($bp-tablet) {
       margin-bottom: 32px;
-      font-size: 24px;
+      font-size: 32px;
       font-weight: 600;
-      line-height: 32px;
+      line-height: 40px;
       text-align: center;
+    }
+
+    @include media-breakpoint-up($bp-desktop) {
+      font-size: 40px;
+      line-height: 48px;
     }
   }
 
