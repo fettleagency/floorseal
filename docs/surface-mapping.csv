@@ -1,7 +1,7 @@
 ﻿Product,Status,Type,Exterior,Interior,Current material tags,Proposed surfaces,Surface count,Needs review
 Basic 7 Pump-Up Sprayer,Live,Accessories,Yes,,Accessories; Block Paving; Brick; Concrete; Granite; Limestone; Natural Stone; Patio; Porcelain; Render & Masonry; Roofs; Sandstone; Tarmac; Wood; Yorkstone,Indian sandstone; Limestone paving; Yorkstone & flagstone; Granite pavers; Outdoor porcelain; Block paving; Tarmac; Concrete; Exterior brick; Render & masonry; Roofs; Wood & decking,12,
 Black Limestone Restorer,Live,Sealers,Yes,,Black Limestone,Black limestone,1,
-Black Spot Remover Plus,Live,Cleaners,Yes,,Concrete; Limestone; Marble; Natural Stone; Patio; Quarry Tile; Sandstone; Slate; Terracotta; Travertine; Yorkstone,Indian sandstone; Limestone paving; Slate paving; Yorkstone & flagstone; Concrete; Travertine tiles; Quarry tiles; Terracotta; Marble,9,Marble is an interior surface but the product is exterior only: check | Quarry tiles is an interior surface but the product is exterior only: check | Terracotta is an interior surface but the product is exterior only: check | Travertine tiles is an interior surface but the product is exterior only: check
+Black Spot Remover Plus,Live,Cleaners,Yes,,Concrete; Limestone; Marble; Natural Stone; Patio; Quarry Tile; Sandstone; Slate; Terracotta; Travertine; Yorkstone,Indian sandstone; Limestone paving; Slate paving; Yorkstone & flagstone; Concrete,5,
 Block Paving Eco Seal,Live,Sealers,Yes,,Block Paving,Block paving,1,
 Block Paving Intensive Cleaner,Live,Cleaners,Yes,,Block Paving,Block paving,1,
 Block Paving Sealer & Enhancer,Live,Sealers,Yes,,Block Paving,Block paving,1,
@@ -53,7 +53,7 @@ Render & Masonry Sealer,Live,Sealers,Yes,,Limestone; Render & Masonry; Sandstone
 Render Cleaner Softwash Solution,Live,Cleaners,Yes,,Brick; Natural Stone; Render & Masonry,Exterior brick; Render & masonry,2,"""Natural Stone"" is general: no single outdoor surface"
 Resin Driveway Cleaner,Live,Cleaners,Yes,,,Resin bound,1,Resin bound added from the product name | No material tags on the current site: surfaces need choosing
 Resin Driveway Refresher,Draft,Sealers,Yes,,,Resin bound,1,Resin bound added from the product name | No material tags on the current site: surfaces need choosing
-Roof Cleaner Pro Wash,Live,Cleaners,Yes,,Concrete; Natural Stone; Roofs; Slate,Slate paving; Concrete; Roofs,3,
+Roof Cleaner Pro Wash,Live,Cleaners,Yes,,Concrete; Natural Stone; Roofs; Slate,Roofs,1,
 Roof Cleaner Rapid,Live,Cleaners,Yes,,Roofs; Slate,Slate paving; Roofs,2,
 Roof Sealer,Live,Sealers,Yes,,Roofs; Slate,Slate paving; Roofs,2,
 Rust Remover For Stone,Live,Cleaners,Yes,,Black Limestone; Block Paving; Brick; Concrete; Granite; Limestone; Marble; Natural Stone; Porcelain; Quarry Tile; Sandstone; Slate; Terracotta; Travertine; Victorian Tile; Yorkstone,Indian sandstone; Limestone paving; Black limestone; Slate paving; Yorkstone & flagstone; Granite pavers; Outdoor porcelain; Block paving; Concrete; Travertine tiles; Victorian tiles; Quarry tiles; Terracotta; Marble; Exterior brick,15,Marble is an interior surface but the product is exterior only: check | Quarry tiles is an interior surface but the product is exterior only: check | Terracotta is an interior surface but the product is exterior only: check | Travertine tiles is an interior surface but the product is exterior only: check | Victorian tiles is an interior surface but the product is exterior only: check

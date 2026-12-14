@@ -1,25 +1,26 @@
 {
   "product": "Industrial 7 Pump-Up Sprayer",
   "strapline": {
-    "value": "Pump-up sprayer for cleaners",
-    "from": "Summary: \"…a professional-quality pump-up sprayer…\" and Intro text: \"…suitable for applying all Floorseal cleaning products…\""
+    "value": "Professional grade pump-up sprayer",
+    "from": "Floorseal's own wording, set in the store on 11 December 2026. Summary: \"…a professional-quality pump-up sprayer…\""
   },
   "quick_facts": {
     "value": [
-      "Capacity: 5 L working, 7 L total tank",
+      "Capacity: 5L working, 7L total volume",
       "Use with: Cleaners and water-based sealers",
       "Nozzles: Adjustable cone and fan spray"
     ],
     "from": [
-      "Intro text: \"The translucent polypropylene tank has a total capacity of 7 litres and a usable working capacity of 5 litres.\"",
+      "Floorseal's own wording, set in the store on 11 December 2026. Intro text: \"The translucent polypropylene tank has a total capacity of 7 litres and a usable working capacity of 5 litres.\"",
       "Intro text: \"The Industrial 7 is suitable for applying all Floorseal cleaning products…\" and \"It may also be used to apply water-based sealers & impregnators\"",
       "Key points: \"Adjustable cone nozzle and fan spray nozzle\""
     ]
   },
   "notes": [
     "No size coverage: accessory with no sizes and no coverage.",
-    "Strapline and the 'Use with' fact say cleaners and water-based sealers only, not 'Floorseal cleaners and sealers' as the key points do, because of the audit point: several Floorseal sealers are solvent-based. The key point itself still needs correcting.",
-    "No Coverage or Application facts; all three use plain labels, so they will all show the default icon."
+    "The 'Use with' fact says cleaners and water-based sealers only, not 'Floorseal cleaners and sealers' as the key points do, because of the audit point: several Floorseal sealers are solvent-based. The key point itself still needs correcting.",
+    "No Coverage or Application facts; all three use plain labels, so they will all show the default icon.",
+    "Strapline and Capacity fact changed by Floorseal in the store on 11 December 2026 (our drafts were \"Pump-up sprayer for cleaners\" and \"Capacity: 5 L working, 7 L total tank\"). Floorseal also removed a doubled full stop from the description and took Microfibre Flat Mop Kit out of The complete job; both come from WordPress, so the import would put them back."
   ],
   "description_split": {
     "value": {

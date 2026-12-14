@@ -1,17 +1,18 @@
 {
   "product": "Black Spot Remover Plus",
+  "notes": ["Coverage fact and surfaces changed by Floorseal in the store on 11 December 2026: the fact now reads \"4m² per litre\" (our draft said \"~4 m² per litre\"), and the surfaces are the five outdoor ones (Travertine tiles, Quarry tiles, Terracotta and Marble removed). Size coverage lines are unchanged."],
   "strapline": {
     "value": "Removes black spot lichen",
     "from": "Summary: \"…specifically removes black spot lichen from patio's and paving slabs.\""
   },
   "quick_facts": {
     "value": [
-      "Coverage: ~4 m² per litre",
+      "Coverage: 4m² per litre",
       "Application: Neat, no pressure washer needed",
       "Removes: Black spot, algae & mould"
     ],
     "from": [
-      "Coverage note: \"Approximately 4m² per litre (use undiluted).\"",
+      "Floorseal's own wording, set in the store on 11 December 2026. Coverage note: \"Approximately 4m² per litre (use undiluted).\"",
       "Coverage note \"use undiluted\" and key point \"Can be used without the need for a pressure washer\"",
       "Key point: \"Removes black spot lichen, algae, bird droppings, mould, dirt & grime\""
     ]
