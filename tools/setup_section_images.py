@@ -14,12 +14,12 @@ Two things:
   tiles, the Surfaces menu and the surface pages read the collection's photo).
 
 Where they come from: Figma, page "Web designs v2" (the source images of the layers, not
-re-saved) and page "Surface images" (each frame as exported), kept in data/section-images/
-(git-ignored) under the names below; the hero video and its still are the live site's, in
-source/assets/images/home/.
+re-saved) and page "Surface images" (each frame at its own size, saved as JPEG), kept in
+data/section-images/ (git-ignored) under the names below; the hero video and its still are the
+live site's, in source/assets/images/home/.
 
 Safe to run again: a file whose name is already in Files is left alone, and a collection whose
-photo already has the file's name is left alone. A collection's other photo is replaced: the
+photo is already the same picture is left alone. A collection's other photo is replaced: the
 dry run names it.
 """
 
@@ -55,38 +55,55 @@ FILES = [
 ]
 HOME_FOLDER = os.path.join(ROOT, 'source', 'assets', 'images', 'home')
 
-# collection handle, file: the photo of a surface's collection (Figma page "Surface images";
-# Wood & decking has no photo there yet)
+# collection handle, file: the photo of a surface's collection.
 # Figma's "Surface images" page (1602:2): one 1000 x 1000 frame per surface, ordered by group,
 # the first of each group being the group's own tile. A frame is named as the collection is,
 # with "and" where the handle has nothing ("patio-and-paving" is /collections/patio-paving).
-# Listed here in the page's order; a surface whose frame says "Image needed" is left out, and
-# its collection keeps what it has.
+# Listed here in the page's order. Since 14 December 2026 every frame has a photo.
+# A file is "surface-<frame name>.jpg". Shopify keeps a collection photo's file name when the
+# photo is replaced, so the name does not say whether the store has the current picture: the
+# two pictures are compared instead (same_picture).
+# Some frames hold the same photo (a group and one of its surfaces, slate paving and slate
+# tiles, the two limestones, the porcelains); each still has its own file.
 SURFACES = [
-    # Patio & paving (no photo yet: yorkstone-flagstone)
+    # Patio & paving
     ('patio-paving', 'surface-patio-and-paving.jpg'),
     ('indian-sandstone', 'surface-indian-sandstone.jpg'),
     ('limestone-paving', 'surface-limestone-paving.jpg'),
     ('black-limestone', 'surface-black-limestone.jpg'),
     ('slate-paving', 'surface-slate-paving.jpg'),
-    ('granite-pavers', 'surface-granite-pavers.jpg'),   # Figma labels it a stand-in (a limestone photo)
+    ('yorkstone-flagstone', 'surface-yorkstone-and-flagstone.jpg'),
+    ('granite-pavers', 'surface-granite-pavers.jpg'),
     ('outdoor-porcelain', 'surface-outdoor-porcelain.jpg'),
-    # Driveways (no photo yet: resin-bound, concrete)
+    # Driveways
     ('driveways', 'surface-driveways.jpg'),
     ('block-paving', 'surface-block-paving.jpg'),
     ('tarmac', 'surface-tarmac.jpg'),
-    # Interior floors & tiles (no photo yet: slate-tiles, victorian-tiles, quarry-tiles,
-    # terracotta, ceramic, marble, terrazzo, vinyl, indoor-porcelain)
+    ('resin-bound', 'surface-resin-bound.jpg'),
+    ('concrete', 'surface-concrete.jpg'),
+    # Interior floors & tiles
     ('interior-floors-tiles', 'surface-interior-floors-and-tiles.jpg'),
     ('natural-stone-floors', 'surface-natural-stone-floors.jpg'),
     ('travertine-tiles', 'surface-travertine-tiles.jpg'),
     ('limestone-tiles', 'surface-limestone-tiles.jpg'),
-    # Brick, render & masonry (no photo yet: exterior-brick, interior-exposed-brick)
+    ('slate-tiles', 'surface-slate-tiles.jpg'),
+    ('victorian-tiles', 'surface-victorian-tiles.jpg'),
+    ('quarry-tiles', 'surface-quarry-tiles.jpg'),
+    ('terracotta', 'surface-terracotta.jpg'),
+    ('ceramic', 'surface-ceramic.jpg'),
+    ('marble', 'surface-marble.jpg'),
+    ('terrazzo', 'surface-terrazzo.jpg'),
+    ('vinyl', 'surface-vinyl.jpg'),
+    ('indoor-porcelain', 'surface-indoor-porcelain.jpg'),
+    # Brick, render & masonry
     ('brick-render-masonry', 'surface-brick-render-and-masonry.jpg'),
+    ('exterior-brick', 'surface-exterior-brick.jpg'),
+    ('interior-exposed-brick', 'surface-interior-exposed-brick.jpg'),
     ('render-masonry', 'surface-render-and-masonry.jpg'),
     # Roofs
     ('roofs', 'surface-roofs.jpg'),
-    # Wood & decking: no photo yet
+    # Wood & decking
+    ('wood-decking', 'surface-wood-and-decking.jpg'),
 ]
 
 FIND = '''query($q: String!) { files(first: 10, query: $q) { nodes { id fileStatus
@@ -145,11 +162,11 @@ def surface_photos(dry_run):
             continue
         now = file_of((found['image'] or {}).get('url'))
         label = '%s (/collections/%s)' % (found['title'], handle)
-        if os.path.splitext(now)[0].startswith(os.path.splitext(name)[0]):
-            print('%s\n  already %s, left alone' % (label, now))
-            continue
         if not os.path.exists(path):
             print('%s\n  %s is not in data/section-images/: export it from Figma first' % (label, name))
+            continue
+        if now and same_picture(found['image']['url'], path):
+            print('%s\n  already this picture (%s), left alone' % (label, now))
             continue
         what = 'replaces %s' % now if now else 'it has no photo now'
         if dry_run:
@@ -161,6 +178,36 @@ def surface_photos(dry_run):
         if errors:
             sys.exit('collectionUpdate failed for %s: %s' % (handle, '; '.join(e['message'] for e in errors)))
         print('%s\n  set %s; %s' % (label, name, what))
+
+
+def tiny(path):
+    """A picture as 16 x 16 pixels, as a list of (red, green, blue)."""
+    import struct
+    import tempfile
+    with tempfile.TemporaryDirectory() as folder:
+        out = os.path.join(folder, 'tiny.bmp')
+        subprocess.run(['sips', '-z', '16', '16', '-s', 'format', 'bmp', path, '--out', out], capture_output=True)
+        data = open(out, 'rb').read()
+    start = struct.unpack('<I', data[10:14])[0]
+    width, height = struct.unpack('<ii', data[18:26])
+    step = struct.unpack('<H', data[28:30])[0] // 8
+    row = (width * step + 3) // 4 * 4
+    return [(data[i + 2], data[i + 1], data[i])
+            for y in range(abs(height)) for x in range(width) for i in [start + y * row + x * step]]
+
+
+def same_picture(url, path):
+    """Whether the store's photo at this address is the picture in this file. Shopify saves a
+    photo again in its own way, so the files never match byte for byte; shrunk to 16 x 16, the
+    same picture differs by under 2 in 255 on average and another surface's by far more."""
+    import tempfile
+    import urllib.request
+    with tempfile.NamedTemporaryFile(suffix='.jpg') as store:
+        request = urllib.request.Request(url, headers={'User-Agent': 'curl/8'})
+        store.write(urllib.request.urlopen(request).read())
+        store.flush()
+        a, b = tiny(store.name), tiny(path)
+    return sum(abs(p - q) for one, two in zip(a, b) for p, q in zip(one, two)) / (len(a) * 3) < 4
 
 
 def size_of(path):
