@@ -92,31 +92,38 @@
     }
   }
 
-  // Three points, 24px apart and 40px under the description: a tick over a line or two of
-  // Body S, each 96px wide. Desktop only (.d-none .d-lg-flex in the markup).
+  // Up to three points as a list, one under the other, 40px under the title: a tick, then the
+  // point beside it in Body (16/24), 12px apart. The list is as wide as its longest point (no
+  // wider than 400px) and centred in the panel, with the points left-aligned so the ticks line
+  // up. Desktop only (.d-none .d-lg-flex in the markup).
+  // (Charlie, 11 December 2026. The frames have the points side by side, a tick over each;
+  // TODO (Matt): this list is not in the frames.)
   &__points {
-    gap: 24px;
-    justify-content: center;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    max-width: 400px;
     margin: 40px 0 0;
     padding: 0;
-    font-size: 14px;
-    line-height: 20px;
+    font-size: 16px;
+    line-height: 24px;
+    text-align: left;
     list-style: none;
 
     li {
       display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 8px;
-      width: 96px;
+      align-items: flex-start;
+      gap: 12px;
     }
   }
 
-  // A white box with a yellow tick, 20px
+  // A white box with a yellow tick, 20px, level with the first line of its point
   &__tick {
     --icon-tick: #{$brand-yellow};
+    flex-shrink: 0;
     width: 20px;
     height: 20px;
+    margin-top: 2px;
   }
 
   // The photo (.d-none .d-lg-block on its column): it fills its five columns, keeps the
