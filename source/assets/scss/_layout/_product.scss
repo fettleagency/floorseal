@@ -153,9 +153,11 @@ $product-border-desktop: #C2C2C2;
   }
 
   // Arrows (from md; mobile swipes and has the dots): 40px white squares with the thumbnails'
-  // 4px corners, 16px in from each side and centred on the image. Asked for by Floorseal,
-  // December 2026, so the photos can be stepped through without scrolling to the thumbnails;
-  // not in the designs.
+  // 4px corners, 16px in from each side and centred on the image, holding the guide card's
+  // "Read more" arrow (turned round for previous). With a mouse they show only while the
+  // pointer is over the image, or when one has keyboard focus; on a touch screen, which has no
+  // hover, they always show. Asked for by Floorseal, December 2026, so the photos can be
+  // stepped through without scrolling to the thumbnails; not in the designs.
   &__arrows {
     display: none;
 
@@ -178,12 +180,24 @@ $product-border-desktop: #C2C2C2;
     border: 0;
     border-radius: 4px;
     background-color: #FFF;
-    box-shadow: 0 2px 6px rgba(#000, .2);
     color: $brand-navy;
-    transition: background-color $hover-duration ease-in-out, color $hover-duration ease-in-out;
+    transition: background-color $hover-duration ease-in-out, color $hover-duration ease-in-out, opacity $hover-duration ease-in-out;
+
+    @media (hover: hover) {
+      opacity: 0;
+
+      .splide:hover &,
+      &:focus-visible {
+        opacity: 1;
+      }
+    }
 
     &.splide__arrow--prev {
       left: 16px;
+
+      .icon {
+        transform: rotate(180deg);
+      }
     }
 
     &.splide__arrow--next {
