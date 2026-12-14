@@ -38,6 +38,25 @@
 
 {%- liquid
   assign current_variant = product.selected_or_first_available_variant
+  # A product never opens on its sample size: with no size chosen in the address, the first
+  # full size in stock is selected, so the page leads with that size's image and price and not
+  # the sample pot. Choosing the sample still works: a size picked on the page, or named in the
+  # address, counts as selected. The cards leave the sample out of their "From" price the same
+  # way. (Charlie, 14 December 2026.)
+  if product.selected_variant == blank and product.variants.size > 1
+    assign current_title = current_variant.title | downcase
+    if current_title contains 'sample'
+      for variant in product.variants
+        assign variant_title = variant.title | downcase
+        if variant.available
+          unless variant_title contains 'sample'
+            assign current_variant = variant
+            break
+          endunless
+        endif
+      endfor
+    endif
+  endif
   assign images = product.media | where: 'media_type', 'image'
   assign single_option = false
   if product.options.size == 1
@@ -207,6 +226,15 @@
                         {%- liquid
                           assign input_id = 'Option-' | append: section.id | append: '-' | append: product_option.position | append: '-' | append: forloop.index0
                           assign value_variant = value.variant
+                          # Checked: Shopify's own choice, except with one option, where it is
+                          # the size picked above (never the sample on first load)
+                          assign value_selected = value.selected
+                          if single_option and value_variant
+                            assign value_selected = false
+                            if value_variant.id == current_variant.id
+                              assign value_selected = true
+                            endif
+                          endif
                         -%}
                         <div class="col-12 col-xl-4">
                           <input
@@ -226,7 +254,7 @@
                             {%- if value_variant.id %}
                               data-variant-id="{{ value_variant.id }}"
                             {%- endif %}
-                            {%- if value.selected %}
+                            {%- if value_selected %}
                               data-current-checked="true"
                               checked
                             {%- else %}
