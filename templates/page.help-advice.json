@@ -35,7 +35,7 @@
         "l5": { "type": "link", "settings": { "label": "Mossy roof", "link": "/blogs/guides/how-to-clean-your-roof-tiles" } },
         "l6": { "type": "link", "settings": { "label": "Loose or crumbling surfaces", "link": "/pages/contact" } },
         "l7": { "type": "link", "settings": { "label": "Stripping old sealer", "link": "/pages/contact" } },
-        "l8": { "type": "link", "settings": { "label": "Wood & decking", "link": "/collections/wood-decking" } }
+        "l8": { "type": "link", "settings": { "label": "Wood", "link": "/collections/wood" } }
       },
       "block_order": ["p1", "p2", "p3", "p4", "p5", "p6", "p7", "p8", "l1", "l2", "l3", "l4", "l5", "l6", "l7", "l8"],
       "settings": {}
