@@ -130,7 +130,8 @@
       "settings": {
         "heading": "How-to guides",
         "blog": "guides",
-        "link_label": "All how-to guides"
+        "link_label": "All how-to guides",
+        "exclude_category": "Product guide"
       }
     },
     "why": {

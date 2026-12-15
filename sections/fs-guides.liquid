@@ -5,50 +5,174 @@
   Markup and classes are from source/assets/static/collection.html ("Guides"); styles are
   _guides.scss; scripts are js/custom/sliders.js and guide-cards.js.
 
-  Which guides show:
-  1. on a collection page, the collection's own list (collection metafield custom.guides),
+  Which guides show (the first of these that gives any):
+  1. on a collection page with surfaces ticked in the Surface filter (Cleaners filtered to
+     Sandstone): the guides of each ticked surface, from that surface's own list (its
+     collection's custom.guides), kept to this collection's guide tag when it has one. A guide
+     on two ticked surfaces shows once. With none, the page carries on as if not filtered.
+     (The blog's own articles are not used here: Liquid only gives its newest 50, which
+     missed a third of the surface guides when this was written.)
+  2. on a collection page, the collection's own list (collection metafield custom.guides),
      when it is filled in (tools/link_surface_guides.py fills the surfaces' from the guide tags);
-  2. on a sub-surface with an empty list, its group's list (Resin bound shows Driveways');
-  3. otherwise the newest guides from the blog chosen in the section settings.
+  3. on a sub-surface whose own list gives none, its group's list (Resin bound shows Driveways');
+  4. with no list at all, the newest guides from the blog chosen in the section settings, kept
+     to the collection's guide tag when it has one (collection metafield custom.guide_tag:
+     "Cleaning" on Cleaners, "Sealing" on Sealers).
   The section is left out when there are none.
+
+  Guides left out: any in the category named in the section setting "Leave out guides in this
+  category" (article metafield custom.category). All four templates that use this section
+  (collection, surface, home and Help & advice) set it to "Product guide", so a product's user
+  guide shows on its product and on the guides page, not here. A surface whose list is all product guides (Terracotta) moves on to its group's;
+  a group in that position (Wood & decking) shows no guides.
+  (Floorseal feedback, 15 December 2026: these pages showed guides that were not relevant, and
+  product guides. Plan agreed with Charlie the same day.)
+
+  After a deploy, check the setting arrived: a template that reaches the store before this
+  file's schema knows a setting has that setting dropped without an error (seen on the preview
+  theme, 15 December 2026: "exclude_category" was missing from templates/collection.json until
+  the template was sent again). Pull the template from the theme and look for it.
+
+  No paginate tag here: it would share the address's "page" number with the product listing,
+  and leave this section empty on page 2.
 
   Category buttons (Help & advice page): one "Category button" block each, between the heading
   and the cards. Each opens the guides page with that tag's filter applied
   (/blogs/guides?tag=Cleaning), so the tag must be one the guides page filters by.
 
   The heading is a section setting. "[surface]" in it is replaced with the collection's short
-  name (custom.short_name, else its title) with a capital first letter, so the surface template
-  can say "Patio guides and advice" (Charlie, 10 December 2026).
+  name (custom.short_name, else its title), so the surface template can say "Patio guides and
+  advice" (Charlie, 10 December 2026). "[tag]" is replaced with the collection's guide tag, so
+  Cleaners says "Cleaning guides and advice", as drawn in Web designs v2; a collection with no
+  tag (Accessories) says "Guides and advice". The heading then starts with a capital.
 {%- endcomment -%}
 
 {%- liquid
-  assign guides = collection.metafields.custom.guides.value
-  if guides == blank and collection != blank
+  assign limit = section.settings.limit
+  assign exclude_category = section.settings.exclude_category | strip
+  assign guide_tag = ''
+  assign own_list = nil
+  assign parent_list = nil
+  assign surface_names = '' | split: ''
+
+  if collection != blank
+    assign guide_tag = collection.metafields.custom.guide_tag.value | strip
+    assign own_list = collection.metafields.custom.guides.value
     capture parent_handle
       render 'fs-surface-parent-handle', collection: collection
     endcapture
+    assign parent_handle = parent_handle | strip
     if parent_handle != blank
-      assign guides = collections[parent_handle].metafields.custom.guides.value
+      assign parent_list = collections[parent_handle].metafields.custom.guides.value
     endif
+
+    # The surfaces ticked in the listing's Surface filter, by name
+    assign names = ''
+    for filter in collection.filters
+      if filter.param_name == 'filter.p.m.custom.surface'
+        for value in filter.active_values
+          assign names = names | append: value.label | append: '|||'
+        endfor
+      endif
+    endfor
+    assign surface_names = names | split: '|||'
   endif
-  if guides == blank and section.settings.blog != blank
-    assign guides = section.settings.blog.articles
-  endif
+
+  # The slides are built here, as text, so the section knows how many there are before it
+  # writes its heading. snippets/fs-guide-slide.liquid gives nothing for a guide left out.
+  assign slides = ''
+  assign shown = 0
+
+  # 1. Filtered by surface: each ticked surface's own guides. A surface's collection has the
+  #    surface's name as its handle (as the "Suitable for" tiles rely on).
+  assign seen = '|'
+  for name in surface_names
+    if shown >= limit
+      break
+    endif
+    assign surface_handle = name | handleize
+    assign list = collections[surface_handle].metafields.custom.guides.value
+    for guide in list
+      if shown >= limit
+        break
+      endif
+      assign key = guide.id | append: '|'
+      assign needle = key | prepend: '|'
+      if seen contains needle
+        continue
+      endif
+      assign wide = false
+      if shown == 0
+        assign wide = true
+      endif
+      capture slide
+        render 'fs-guide-slide', article: guide, wide: wide, exclude_category: exclude_category, tag: guide_tag
+      endcapture
+      assign slide = slide | strip
+      if slide != blank
+        assign slides = slides | append: slide
+        assign shown = shown | plus: 1
+        assign seen = seen | append: key
+      endif
+    endfor
+  endfor
+
+  # 2 to 4. The collection's own list, then its group's, then (with no list at all) the blog.
+  #    The guide tag only applies to the blog: a list is somebody's choice already.
+  assign has_list = false
+  for step in (1..3)
+    if shown > 0
+      break
+    endif
+    assign list = nil
+    assign tag = ''
+    if step == 1
+      assign list = own_list
+    elsif step == 2
+      assign list = parent_list
+    elsif has_list == false and section.settings.blog != blank
+      assign list = section.settings.blog.articles
+      assign tag = guide_tag
+    endif
+    if list == blank
+      continue
+    endif
+    if step < 3
+      assign has_list = true
+    endif
+    for guide in list
+      if shown >= limit
+        break
+      endif
+      assign wide = false
+      if shown == 0
+        assign wide = true
+      endif
+      capture slide
+        render 'fs-guide-slide', article: guide, wide: wide, exclude_category: exclude_category, tag: tag
+      endcapture
+      assign slide = slide | strip
+      if slide != blank
+        assign slides = slides | append: slide
+        assign shown = shown | plus: 1
+      endif
+    endfor
+  endfor
+
   assign heading = section.settings.heading
   if heading contains '[surface]'
     assign surface_name = collection.metafields.custom.short_name.value | default: collection.title
-    assign first_letter = surface_name | slice: 0, 1 | upcase
-    assign surface_name = surface_name | slice: 1, surface_name.size | prepend: first_letter
-    assign heading = heading | replace: '[surface]', surface_name | strip
+    assign heading = heading | replace: '[surface]', surface_name
   endif
-  # A list of articles from a metafield (ArticleListDrop) has no size, but loops, so count it
-  assign guide_count = 0
-  for guide in guides limit: 1
-    assign guide_count = guide_count | plus: 1
-  endfor
+  if heading contains '[tag]'
+    assign heading = heading | replace: '[tag]', guide_tag
+  endif
+  assign heading = heading | strip
+  assign first_letter = heading | slice: 0, 1 | upcase
+  assign heading = heading | slice: 1, heading.size | prepend: first_letter
 -%}
 
-{%- if guide_count > 0 -%}
+{%- if shown > 0 -%}
   <section class="guides{% if section.blocks.size > 0 and section.settings.blog != blank %} guides--categories{% endif %}">
     <div class="container-fluid">
       <div class="row align-items-start section-header">
@@ -74,11 +198,7 @@
           <div class="splide guides-slider" role="group" aria-label="{{ heading | escape }}">
             <div class="splide__track">
               <ul class="splide__list row">
-                {%- for guide in guides limit: section.settings.limit -%}
-                  <li class="splide__slide col-10 col-sm-6 col-md-5 {% if forloop.first %}col-xl-6{% else %}col-xl-4{% endif %}">
-                    {%- render 'fs-guide-card', article: guide, wide: forloop.first -%}
-                  </li>
-                {%- endfor -%}
+                {{ slides }}
               </ul>
             </div>
           </div>
@@ -119,7 +239,7 @@
       "id": "heading",
       "label": "Heading",
       "default": "Guides and advice",
-      "info": "[surface] is replaced with the surface's short name, on collection pages."
+      "info": "On collection pages, [surface] is replaced with the surface's short name and [tag] with the collection's guide tag (Cleaning, Sealing)."
     },
     {
       "type": "blog",
@@ -132,6 +252,12 @@
       "id": "link_label",
       "label": "Link label",
       "default": "See all guides"
+    },
+    {
+      "type": "text",
+      "id": "exclude_category",
+      "label": "Leave out guides in this category",
+      "info": "For example: Product guide. Guides in this category are not shown in this section. Leave empty to show every guide."
     },
     {
       "type": "range",

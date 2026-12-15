@@ -85,6 +85,11 @@ COLLECTION_FIELDS = [
     ('complete_the_job', 'The complete job (default)', 'list.product_reference',
      'Products shown under "The complete job" on products in this collection that have no '
      'complementary products of their own.', {}),
+    # The guides slider on a collection's own page (sections/fs-guides.liquid). Set on Cleaners
+    # ("Cleaning") and Sealers ("Sealing") by tools/set_guide_tags.py.
+    ('guide_tag', 'Guides: tag', 'single_line_text_field',
+     'The guide tag this collection\'s page shows guides from, e.g. "Cleaning" on Cleaners. '
+     'Left empty, guides of every tag are shown.', {'pin': False}),
     # Surface pages (the 32 surface collections). A sub-surface with a field left empty uses
     # its group's, so most of these only need filling in on the six groups.
     ('short_name', 'Surface: short name', 'single_line_text_field',

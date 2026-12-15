@@ -247,11 +247,14 @@
     }
   }
 
-  // Strapline: Overline (SemiBold 12/16, capitals, 8% letter spacing), Text/Dark
+  // Strapline: SemiBold 10/16, capitals, 8% letter spacing, Text/Dark. This is the size the
+  // card is drawn at in Web designs v2 (node 624:105), one step under the type scale's
+  // Overline (12/16): at 12px Floorseal found it more prominent than on the visuals
+  // (feedback, 15 December 2026).
   &__strapline {
     margin: 0;
     color: $text-dark;
-    font-size: 12px;
+    font-size: 10px;
     font-weight: 600;
     letter-spacing: .08em;
     line-height: 16px;

@@ -1,0 +1,38 @@
+{%- doc -%}
+  One slide of the guides slider (sections/fs-guides.liquid): the <li> and its guide card, or
+  nothing at all when the guide is left out. The section captures the output, so an empty
+  result is how it knows the guide was skipped.
+
+  A guide is left out when:
+  - its category (article metafield custom.category) is the one to leave out, e.g. "Product guide";
+  - a tag is asked for and the guide does not have it.
+
+  @param {article} article - The guide
+  @param {boolean} [wide] - The wide first card of the slider
+  @param {string} [exclude_category] - Guides in this category are left out
+  @param {string} [tag] - The guide must have this tag
+
+  @example
+  {%- capture slide -%}{%- render 'fs-guide-slide', article: guide, wide: true, exclude_category: 'Product guide', tag: 'Cleaning' -%}{%- endcapture -%}
+{%- enddoc -%}
+
+{%- liquid
+  assign show = true
+  if article == blank
+    assign show = false
+  endif
+  if exclude_category != blank and article.metafields.custom.category.value == exclude_category
+    assign show = false
+  endif
+  if tag != blank
+    unless article.tags contains tag
+      assign show = false
+    endunless
+  endif
+-%}
+
+{%- if show -%}
+  <li class="splide__slide col-10 col-sm-6 col-md-5 {% if wide %}col-xl-6{% else %}col-xl-4{% endif %}">
+    {%- render 'fs-guide-card', article: article, wide: wide -%}
+  </li>
+{%- endif -%}
