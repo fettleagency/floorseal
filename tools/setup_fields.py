@@ -6,7 +6,8 @@ Creates the Floorseal custom field definitions in the Shopify store.
     python3 tools/setup_fields.py --dry-run  list what would be created, change nothing
 
 Safe to run again: a definition that already exists is left alone. It only adds empty fields
-(and the Aftercare content type); it never changes or removes content.
+(and the Aftercare content type, or a field that type is missing); it never changes or removes
+content.
 
 The field list here is the single record of the product data model. The help text on each
 field is what an admin sees beside it in Shopify, so the writing rules live there.
@@ -130,6 +131,11 @@ AFTERCARE = {
         {'key': 'collection', 'name': 'Link to collection', 'type': 'collection_reference'},
         {'key': 'photo', 'name': 'Photo', 'type': 'file_reference', 'validations': IMAGE_ONLY},
         {'key': 'cutout_image', 'name': 'Product cut-out image', 'type': 'file_reference', 'validations': IMAGE_ONLY},
+        # Added 15 December 2026. On a type that already exists a missing field is added at the end.
+        {'key': 'label', 'name': 'Label', 'type': 'single_line_text_field',
+         'description': 'The small label above the heading, e.g. "Before you seal". Left empty, it reads "Aftercare".'},
+        {'key': 'products', 'name': 'Related products', 'type': 'list.product_reference',
+         'description': 'Optional. Each product is shown as a link to its page, under the text.'},
     ],
 }
 
@@ -148,6 +154,14 @@ CREATE_FIELD = '''
 mutation($definition: MetafieldDefinitionInput!) {
   metafieldDefinitionCreate(definition: $definition) {
     createdDefinition { id }
+    userErrors { field message code }
+  }
+}'''
+
+ADD_TYPE_FIELD = '''
+mutation($id: ID!, $definition: MetaobjectDefinitionUpdateInput!) {
+  metaobjectDefinitionUpdate(id: $id, definition: $definition) {
+    metaobjectDefinition { id }
     userErrors { field message code }
   }
 }'''
@@ -199,10 +213,27 @@ def create_field(owner_type, key, name, kind, description, extra, dry_run, have)
 
 
 def aftercare_type(dry_run):
-    data = graphql('{ metaobjectDefinitionByType(type: "aftercare") { id } }')
+    data = graphql('{ metaobjectDefinitionByType(type: "aftercare") { id fieldDefinitions { key } } }')
     found = data['metaobjectDefinitionByType']
     if found:
         print('  exists   content type: Aftercare')
+        # A field this file lists and the store's type lacks is added, one at a time. Fields the
+        # type already has are never changed, and no entry is touched.
+        have = {field['key'] for field in found['fieldDefinitions']}
+        for field in AFTERCARE['fieldDefinitions']:
+            label = 'aftercare field: %-14s %s' % (field['key'], field['type'])
+            if field['key'] in have:
+                print('  exists   ' + label)
+            elif dry_run:
+                print('  would add ' + label)
+            else:
+                result = graphql(ADD_TYPE_FIELD, {
+                    'id': found['id'], 'definition': {'fieldDefinitions': [{'create': field}]},
+                })['metaobjectDefinitionUpdate']
+                if result['userErrors']:
+                    print('  FAILED   %s  %s' % (label, '; '.join(e['message'] for e in result['userErrors'])))
+                else:
+                    print('  added    ' + label)
         return found['id']
     if dry_run:
         print('  would add content type: Aftercare')

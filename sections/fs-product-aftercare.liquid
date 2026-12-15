@@ -4,9 +4,14 @@
   Markup and classes are from source/assets/static/product.html ("Aftercare"); styles are
   _product-details.scss.
 
-  Source: an Aftercare entry (Content > Metaobjects > Aftercare: heading, text, link label,
-  the collection the link goes to, photo, product cut-out image). The link is a collection
-  picker, not a typed address, so it keeps working when the store's domain changes.
+  Source: an Aftercare entry (Content > Metaobjects > Aftercare: label, heading, text, related
+  products, link label, the collection the link goes to, photo, product cut-out image). The
+  link is a collection picker, not a typed address, so it keeps working when the store's
+  domain changes.
+  - Label: the small label above the heading and the name of the row on phones. An entry for
+    a sealer can say "Before you seal". Left empty, it is the section's label ("Aftercare").
+  - Related products: each is a link to its product page, under the text. The product whose
+    page this is, is left out. The links are not in the designs (see docs/design-notes.md).
   Which entry is used:
   1. the product's own, product metafield custom.aftercare, when it is filled in;
   2. otherwise the default on the product's primary collection, collection metafield
@@ -27,13 +32,21 @@
     assign aftercare = collections[primary_handle].metafields.custom.aftercare.value
   endif
   assign collapse_id = 'detailAftercare-' | append: section.id
+  assign label = aftercare.label.value | default: section.settings.label
 -%}
+
+{%- capture product_links -%}
+  {%- for item in aftercare.products.value -%}
+    {%- if item == blank or item.id == product.id -%}{%- continue -%}{%- endif -%}
+    <li><a class="aftercare__product" href="{{ item.url }}">{{ item.title | escape }}</a></li>
+  {%- endfor -%}
+{%- endcapture -%}
 
 {%- if aftercare != blank -%}
   <div class="container-fluid">
     <div class="details-row details-row--last">
       <button class="details-toggle d-md-none" type="button" data-bs-toggle="collapse" data-bs-target="#{{ collapse_id }}" aria-expanded="false" aria-controls="{{ collapse_id }}">
-        {{ section.settings.label }}
+        {{ label | escape }}
         <svg class="icon icon--plus" aria-hidden="true"><use href="#icon-plus"></use></svg>
         <svg class="icon icon--minus" aria-hidden="true"><use href="#icon-minus"></use></svg>
       </button>
@@ -44,12 +57,15 @@
         <div class="row">
           <div class="col-md-8 col-lg-7 col-xl-6 offset-lg-1">
             <div class="aftercare__card">
-              <p class="overline aftercare__label">{{ section.settings.label }}</p>
+              <p class="overline aftercare__label">{{ label | escape }}</p>
               {%- if aftercare.heading.value != blank -%}
                 <h2 class="display aftercare__title">{{ aftercare.heading.value | escape }}</h2>
               {%- endif -%}
               {%- if aftercare.text.value != blank -%}
                 <p class="aftercare__text">{{ aftercare.text.value | escape | newline_to_br }}</p>
+              {%- endif -%}
+              {%- if product_links != blank -%}
+                <ul class="aftercare__list">{{ product_links }}</ul>
               {%- endif -%}
               {%- if aftercare.collection.value != blank and aftercare.link_label.value != blank -%}
                 <a class="btn btn-outline-yellow aftercare__link" href="{{ aftercare.collection.value.url }}">
@@ -81,6 +97,7 @@
       "type": "text",
       "id": "label",
       "label": "Label",
+      "info": "Used when the Aftercare entry has no label of its own.",
       "default": "Aftercare"
     }
   ]

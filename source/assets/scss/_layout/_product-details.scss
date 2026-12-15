@@ -733,6 +733,42 @@
     }
   }
 
+  // Related products: one link a line, under the text. Not in the designs; set as the text
+  // is (Body S on mobile, Label in navy from md), underlined, and kept as narrow as the text
+  // so it clears the cut-out. No arrow: a long name wraps and would leave the arrow alone on
+  // a line.
+  &__list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    @include media-breakpoint-up(md) {
+      max-width: 224px;
+    }
+  }
+
+  &__product {
+    color: $brand-navy;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 20px;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+
+    &:hover,
+    &:focus-visible {
+      text-decoration-thickness: 2px;
+    }
+
+    @include media-breakpoint-up(md) {
+      font-size: 16px;
+      line-height: 24px;
+    }
+  }
+
   &__link {
     justify-content: space-between;
     width: 100%;
