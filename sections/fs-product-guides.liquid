@@ -3,11 +3,16 @@
   Markup and classes are from source/assets/static/product.html ("Guides for this product");
   styles are _guides.scss; scripts are js/custom/sliders.js and guide-cards.js.
 
-  Which guides show:
-  1. the product's user guide (custom.user_guide), first, when it is set;
-  2. then the product's own list, product metafield custom.guides, when it is filled in;
-  3. otherwise the default on the product's primary collection, collection metafield
-     custom.guides.
+  Which guides show, and in what order:
+  1. the product's own list, product metafield custom.guides, in the order it has in the
+     admin, when it is filled in;
+  2. otherwise the default on the product's primary collection, collection metafield
+     custom.guides, in its order.
+  The product's user guide (custom.user_guide) shows where it has been put in that list. Only
+  when it is not in the list does it go first, ahead of the list, so a product with a user
+  guide always shows it. To move it, add it to the list in the place wanted.
+  (Floorseal feedback, 14 December 2026: the guides should follow the admin order. Until then
+  the user guide always came first. Plan agreed with Charlie, 15 December.)
   The section is left out when there are none.
 {%- endcomment -%}
 
@@ -20,6 +25,19 @@
     endcapture
     assign primary_handle = primary_handle | strip
     assign guides = collections[primary_handle].metafields.custom.guides.value
+  endif
+
+  # Is the user guide in the list? Then the list places it. (A list of articles from a
+  # metafield cannot be searched with "contains", so it is looked for.)
+  assign lead_with_user_guide = false
+  if user_guide != blank
+    assign lead_with_user_guide = true
+    for guide in guides
+      if guide.id == user_guide.id
+        assign lead_with_user_guide = false
+        break
+      endif
+    endfor
   endif
 -%}
 
@@ -42,14 +60,13 @@
             <div class="splide__track">
               <ul class="splide__list row">
                 {%- assign first = true -%}
-                {%- if user_guide != blank -%}
+                {%- if lead_with_user_guide -%}
                   <li class="splide__slide col-10 col-sm-6 col-md-5 col-xl-6">
                     {%- render 'fs-guide-card', article: user_guide, wide: true -%}
                   </li>
                   {%- assign first = false -%}
                 {%- endif -%}
                 {%- for guide in guides -%}
-                  {%- if guide.id == user_guide.id -%}{%- continue -%}{%- endif -%}
                   <li class="splide__slide col-10 col-sm-6 col-md-5 {% if first %}col-xl-6{% else %}col-xl-4{% endif %}">
                     {%- render 'fs-guide-card', article: guide, wide: first -%}
                   </li>
