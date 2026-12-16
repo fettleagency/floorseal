@@ -3,34 +3,20 @@
   "Expand to show all" opens the rest.
   Styles are _faqs.scss. The list is drawn by snippets/fs-faq-list.liquid.
 
-  Source: product metafield custom.faqs (rich text), one box holding every question and answer.
-  snippets/fs-faq-parse.liquid splits it: a question is a heading, or a line starting "Q:".
+  Source, in this order (tracker no. 45):
+    1. product metafield custom.faq_entries: a list of FAQ entries, each with a Question
+       (one line) and an Answer (rich text). Shown in the order the product lists them.
+    2. product metafield custom.faqs (rich text): the older single box holding every question
+       and answer, split by snippets/fs-faq-parse.liquid. Used only while a product has no
+       entries, so products can be moved to entries one at a time with no gap.
   The section is left out when there are no FAQs. The questions and answers are also output
   as FAQPage structured data for search engines.
-
-  ON TRIAL from 16 December 2026 (tracker no. 45), two other ways to hold the FAQs, so
-  Floorseal can compare them. Each shows as a list of its own under the real one, only on a
-  product that has it filled in (Stone Pro), and neither is given to search engines:
-    custom.faq_entries     a list of FAQ entries, each with a Question and an Answer
-    custom.faq_text_trial  one box, written with "Q:" and "A:"
-  When one way is chosen, the other two and this block go.
 {%- endcomment -%}
 
 {%- liquid
-  assign visible = section.settings.visible
-
-  capture html
-    echo product.metafields.custom.faqs | metafield_tag
-  endcapture
-  capture data
-    render 'fs-faq-parse', html: html
-  endcapture
-  render 'fs-faq-list', data: data, heading: section.settings.heading, visible: visible, key: section.id, structured_data: true
-
-  # Trial 1: separate entries
+  assign data = ''
   assign entries = product.metafields.custom.faq_entries.value
   if entries != blank
-    assign data = ''
     for entry in entries
       assign question = entry.question.value | strip | escape
       if question == blank
@@ -47,21 +33,18 @@
       endif
       assign data = data | append: question | append: '<!--a-->' | append: answer | append: '<!--q-->'
     endfor
-    assign key = section.id | append: '-entries'
-    render 'fs-faq-list', data: data, heading: 'FAQs: trial with separate entries', visible: visible, key: key, structured_data: false
   endif
 
-  # Trial 2: the "Q:" and "A:" box
-  if product.metafields.custom.faq_text_trial != blank
+  if data == blank
     capture html
-      echo product.metafields.custom.faq_text_trial | metafield_tag
+      echo product.metafields.custom.faqs | metafield_tag
     endcapture
     capture data
       render 'fs-faq-parse', html: html
     endcapture
-    assign key = section.id | append: '-box'
-    render 'fs-faq-list', data: data, heading: 'FAQs: trial with the Q: and A: box', visible: visible, key: key, structured_data: false
   endif
+
+  render 'fs-faq-list', data: data, heading: section.settings.heading, visible: section.settings.visible, key: section.id, structured_data: true
 -%}
 
 {% schema %}
