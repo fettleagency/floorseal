@@ -103,40 +103,45 @@ COLLECTION_FIELDS = [
      'Products shown under "The complete job" on products in this collection that have no '
      'complementary products of their own.', {}),
     # The guides slider on a collection's own page (sections/fs-guides.liquid). Set on Cleaners
-    # ("Cleaning") and Sealers ("Sealing") by tools/set_guide_tags.py.
-    ('guide_tag', 'Guides: tag', 'single_line_text_field',
-     'The guide tag this collection\'s page shows guides from, e.g. "Cleaning" on Cleaners. '
-     'Left empty, guides of every tag are shown.', {'pin': False}),
+    # ("Cleaning") and Sealers ("Sealing") by tools/set_guide_tags.py. It is a filter, not a list
+    # of guides: the list is "Guides (default)" above. Renamed from "Guides: tag" on
+    # 16 December 2026, because the two were being confused.
+    ('guide_tag', 'Guides: show only this tag (Cleaners and Sealers)', 'single_line_text_field',
+     'For listing pages such as Cleaners and Sealers. Type one guide tag, e.g. "Cleaning", and '
+     'the page shows only guides with that tag. Leave empty on surface pages.', {}),
     # Surface pages (the 32 surface collections). A sub-surface with a field left empty uses
     # its group's, so most of these only need filling in on the six groups.
+    # Every field a page reads is pinned (16 December 2026), so it is on the collection screen
+    # without "View all". Their order on that screen is set by tools/order_fields.py.
     ('short_name', 'Surface: short name', 'single_line_text_field',
      'How the surface is named inside headings, e.g. "patio" gives "Clean your patio". '
-     'Left empty, the collection title is used.', {'pin': False}),
+     'Left empty, the collection title is used.', {}),
     ('surface_colour', 'Surface: hero colour', 'color',
-     'The colour behind the title on the surface page.', {'pin': False}),
+     'The colour behind the title on the surface page.', {}),
     ('surface_tint', 'Surface: hero tint', 'color',
-     'The lighter colour behind the photo on the surface page.', {'pin': False}),
+     'The lighter colour behind the photo on the surface page.', {}),
     ('hero_points', 'Surface: hero points', 'list.single_line_text_field',
-     'Up to three short points with ticks, shown under the description on desktop.', {'pin': False}),
+     'Up to three short points with ticks, shown under the description on desktop.', {}),
     ('clean_text', 'Surface: step 1 text (clean)', 'multi_line_text_field',
-     'The line of advice above the cleaners.', {'pin': False}),
+     'The line of advice above the cleaners.', {}),
     ('seal_text', 'Surface: step 2 text (seal)', 'multi_line_text_field',
-     'The line of advice above the sealers.', {'pin': False}),
+     'The line of advice above the sealers.', {}),
     # The "Common problems" tiles (sections/fs-surface-problems.liquid): a list of Problem
     # entries, added 16 December 2026 after Floorseal's note on tracker no. 60. A surface with
     # none shows its group's, and a group with none shows the four set in the theme.
     ('problem_tiles', 'Surface: common problems', 'list.metaobject_reference',
      'The problems shown as tiles on this surface\'s page, in this order. Left empty, the page '
-     'shows its group\'s problems, or the standard four.', {'pin': False, 'content_type': 'problem'}),
+     'shows its group\'s problems, or the standard four.', {'content_type': 'problem'}),
     # The old list of guides, imported from WordPress. No page has read it since 10 December
-    # 2026; its values are kept. Relabelled so it is not mistaken for the field above.
+    # 2026; its values are kept. Relabelled so it is not mistaken for the field above, and left
+    # unpinned because editing it changes nothing.
     ('problems', 'Surface: common problems (old, not shown)', 'list.article_reference',
      'Not used by the site. The problems on a surface page are chosen in "Surface: common problems".',
      {'pin': False}),
     ('more_about_cleaning', 'Surface: more about (left column)', 'rich_text_field',
-     'Start with a heading, then paragraphs.', {'pin': False}),
+     'Start with a heading, then paragraphs.', {}),
     ('more_about_sealing', 'Surface: more about (right column)', 'rich_text_field',
-     'Start with a heading, then paragraphs.', {'pin': False}),
+     'Start with a heading, then paragraphs.', {}),
 ]
 
 VARIANT_FIELDS = [
@@ -204,7 +209,7 @@ FAQ = {
 
 # Fields whose label and help text follow this file even when the definition already exists:
 # (owner type, key). Nothing else about them, and no value, is changed.
-RELABEL = [('COLLECTION', 'problems')]
+RELABEL = [('COLLECTION', 'problems'), ('COLLECTION', 'guide_tag')]
 
 # Guides are blog articles. A guide's surfaces and whether it is about cleaning or sealing are
 # article tags (see sections/fs-blog-listing.liquid), not fields.

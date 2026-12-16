@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Sets the guide tag (collection field custom.guide_tag, "Guides: tag") on Cleaners and Sealers,
+Sets the guide tag (collection field custom.guide_tag, "Guides: show only this tag") on Cleaners and Sealers,
 so each page's guides slider shows guides of its own kind: cleaning guides on Cleaners, sealing
 guides on Sealers. The theme reads it in sections/fs-guides.liquid.
 
@@ -44,7 +44,7 @@ def main():
     have = graphql('''{ metafieldDefinitions(first: 5, ownerType: COLLECTION, namespace: "custom", key: "guide_tag") {
         nodes { id } } }''')['metafieldDefinitions']['nodes']
     if not have:
-        print('The field "Guides: tag" does not exist yet. Run tools/setup_fields.py first.')
+        print('The field custom.guide_tag does not exist yet. Run tools/setup_fields.py first.')
         if apply:
             sys.exit(1)
 
