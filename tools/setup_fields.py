@@ -22,6 +22,14 @@ from surfaces import SURFACES
 
 IMAGE_ONLY = [{'name': 'file_type_options', 'value': json.dumps(['Image'])}]
 
+# The icons a quick fact can use. Each name here is matched, in lower case, by
+# sections/fs-product-quick-facts.liquid: a new icon is added in both places, and to the
+# choices of the three fields in the store.
+FACT_ICONS = ['Coverage', 'Application', 'Clock']
+FACT_ICON_CHOICES = [{'name': 'choices', 'value': json.dumps(FACT_ICONS)}]
+FACT_ICON_HELP = ('The icon beside the %s entry in Quick facts. Left empty, a Coverage, Application or '
+                  'Dwell time fact uses its own icon, and any other fact is not shown.')
+
 # (key, name, type, help text, extra) in the order they should appear on the product
 PRODUCT_FIELDS = [
     ('strapline', 'Strapline', 'single_line_text_field',
@@ -45,6 +53,15 @@ PRODUCT_FIELDS = [
      {'validations': [{'name': 'choices', 'value': json.dumps(['Exterior', 'Interior'])}], 'collection_condition': True}),
     ('quick_facts', 'Quick facts', 'list.single_line_text_field',
      'Up to three facts, one per entry, written "Label: value", e.g. "Coverage: ~4 m² per litre".', {}),
+    # The icon of each quick fact, chosen from the set in FACT_ICONS. The first icon belongs to
+    # the first entry in Quick facts, and so on. Floorseal asked for these on 14 December 2026
+    # (tracker no. 44). tools/order_fields.py puts them straight under Quick facts.
+    ('quick_fact_1_icon', 'Quick fact 1: icon', 'single_line_text_field', FACT_ICON_HELP % 'first',
+     {'validations': FACT_ICON_CHOICES}),
+    ('quick_fact_2_icon', 'Quick fact 2: icon', 'single_line_text_field', FACT_ICON_HELP % 'second',
+     {'validations': FACT_ICON_CHOICES}),
+    ('quick_fact_3_icon', 'Quick fact 3: icon', 'single_line_text_field', FACT_ICON_HELP % 'third',
+     {'validations': FACT_ICON_CHOICES}),
     ('coverage', 'Coverage', 'multi_line_text_field',
      'How far the product goes, in a sentence or two, e.g. "Approximately 4m² per litre (use undiluted)."', {}),
     ('intro_heading', 'Intro heading', 'single_line_text_field',

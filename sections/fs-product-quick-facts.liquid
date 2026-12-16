@@ -4,49 +4,65 @@
 
   Source: product metafield custom.quick_facts (list of text), one fact per entry, written
   "Label: value" (e.g. "Coverage: ~4 m² per litre"). Everything before the first colon is the
-  label.
+  label. The first three entries are read, and they show in the admin's order.
 
-  Only three facts show, always in this order: Coverage, Application, Dwell time. Each has its
-  own icon (the clock is Dwell time's). A product without one of them shows the others, and a
-  fact with any other label ("Drying time", "Use on", "Capacity"...) is not shown for now: it
-  stays in the metafield. The section is left out when the product has none of the three.
+  Each fact's icon is chosen on the product, in custom.quick_fact_1_icon, _2_icon and _3_icon
+  (the first belongs to the first entry, and so on). The choices are the list FACT_ICONS in
+  tools/setup_fields.py: a new icon is added there, to the three fields in the store and to
+  the "case" below.
+
+  With no icon chosen, a Coverage, Application or Dwell time fact uses its own icon (the clock
+  is Dwell time's). A fact with no icon either way is not shown: it stays in the metafield.
+  The section is left out when no fact has an icon.
 {%- endcomment -%}
 
 {%- liquid
   assign facts = product.metafields.custom.quick_facts.value
-  assign slots = 'coverage,application,dwell time' | split: ','
+  assign chosen_1 = product.metafields.custom.quick_fact_1_icon.value
+  assign chosen_2 = product.metafields.custom.quick_fact_2_icon.value
+  assign chosen_3 = product.metafields.custom.quick_fact_3_icon.value
 -%}
 
 {%- capture items -%}
-  {%- for slot in slots -%}
-    {%- for fact in facts -%}
-      {%- liquid
-        assign parts = fact | split: ':'
-        if parts.size < 2
-          continue
-        endif
-        assign label = parts.first | strip
-        assign label_key = label | downcase
-        if label_key != slot
-          continue
-        endif
-        assign value = fact | remove_first: parts.first | remove_first: ':' | strip
-        assign icon = 'icon-fact-time'
-        if slot == 'coverage'
+  {%- for fact in facts limit: 3 -%}
+    {%- liquid
+      assign parts = fact | split: ':'
+      if parts.size < 2
+        continue
+      endif
+      assign label = parts.first | strip
+      assign value = fact | remove_first: parts.first | remove_first: ':' | strip
+
+      case forloop.index
+        when 1
+          assign chosen = chosen_1
+        when 2
+          assign chosen = chosen_2
+        else
+          assign chosen = chosen_3
+      endcase
+      assign icon_key = chosen | default: label | downcase | strip
+
+      assign icon = ''
+      case icon_key
+        when 'coverage'
           assign icon = 'icon-fact-coverage'
-        elsif slot == 'application'
+        when 'application'
           assign icon = 'icon-fact-application'
-        endif
-      -%}
-      <li class="col-md-4 quick-facts__fact">
-        <span class="quick-facts__icon"><svg aria-hidden="true"><use href="#{{ icon }}"></use></svg></span>
-        <p class="quick-facts__text">
-          <span class="quick-facts__label">{{ label | escape }}</span>
-          <span class="quick-facts__value">{{ value | escape }}</span>
-        </p>
-      </li>
-      {%- break -%}
-    {%- endfor -%}
+        when 'clock', 'dwell time'
+          assign icon = 'icon-fact-time'
+      endcase
+      if icon == blank
+        continue
+      endif
+    -%}
+    <li class="col-md-4 quick-facts__fact">
+      <span class="quick-facts__icon"><svg aria-hidden="true"><use href="#{{ icon }}"></use></svg></span>
+      <p class="quick-facts__text">
+        <span class="quick-facts__label">{{ label | escape }}</span>
+        <span class="quick-facts__value">{{ value | escape }}</span>
+      </p>
+    </li>
   {%- endfor -%}
 {%- endcapture -%}
 {%- assign items = items | strip -%}

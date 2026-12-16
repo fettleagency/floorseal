@@ -25,6 +25,9 @@ ORDER = [
     'after_key_points',
     'user_guide',
     'quick_facts',           # quick facts
+    'quick_fact_1_icon',     # the icon of each quick fact, in the same order
+    'quick_fact_2_icon',
+    'quick_fact_3_icon',
     'intro_heading',         # intro, above the description
     'technical_data_sheet',
     'surface',               # suitable for
