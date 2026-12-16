@@ -83,7 +83,7 @@ POLICY_SCOPES = ('read_legal_policies', 'write_legal_policies')
 LEFT_BEHIND = {
     'delivery-charges': 'already in the store as /pages/delivery (tools/setup_pages.py, from the static build)',
     'cookie-policy-uk': 'no text of its own: the cookie plugin (Complianz) filled it in. The old address goes to '
-                        'the privacy policy; the footer\'s /pages/cookie-policy has no page yet',
+                        'the privacy policy, and so does the footer\'s "Cookie policy" link, until there is a cookie page',
     'terms-and-conditions': 'a Shopify policy, written to data/policies/ to paste in',
     'privacy-policy': 'a Shopify policy, written to data/policies/ to paste in',
     'help-and-advice': 'a theme page (Help & advice); its content is in the template',

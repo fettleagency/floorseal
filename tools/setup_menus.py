@@ -82,7 +82,10 @@ OTHER_MENUS = [
     ]),
     ('footer-policies', 'Footer policies', [
         link('Privacy policy', '/policies/privacy-policy'),
-        link('Cookie policy', '/pages/cookie-policy'),
+        # No cookie page yet: the old site's was written by its cookie plugin, so there is no
+        # text to carry over. Goes to the privacy policy until Floorseal supplies wording
+        # (Charlie, 16 December 2026; tracker no. 27).
+        link('Cookie policy', '/policies/privacy-policy'),
         link('Terms & conditions', '/policies/terms-of-service'),
     ]),
     ('header-more', 'Header more', [
