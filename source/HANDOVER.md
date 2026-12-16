@@ -22,7 +22,7 @@ Thirteen static pages. The header, menu and footer are the same markup in all of
 | `index.html` | Home page: video hero, Shop by surface, Shop the range, product selector, Solve a problem, guides, Why Floorseal, reviews | `index.json` | Home page |
 | `collection.html` | Cleaners collection: hero, filters, product grid, help choosing, guides, reviews | `collection.json` | Collection page |
 | `surface.html` | Parent surface (Patio & paving) | a collection template of its own | Surface page |
-| `sub-surface.html` | Sub-surface (Indian sandstone) | the same template as the parent | Surface page – Indian sandstone (sub-surface mock) |
+| `sub-surface.html` | Sub-surface (Indian sandstone) | the same template as the parent | Surface page – Indian sandstone 1440 (banner hero mock) |
 | `product.html` | Product page, with the basket drawer | `product.json` | Product page |
 | `guides.html` | How-to guides archive, with filters | `blog.json` | How-to guides page |
 | `guide.html` | A how-to guide | `article.json` | How-to guide page |
@@ -70,7 +70,7 @@ Keep to these when theming. Matt set each of them.
 | Footer | `_footer.scss` | |
 | Buttons, breadcrumb, form fields | `_buttons.scss`, `_breadcrumb.scss`, `_forms.scss` | |
 | Page forms (Request SDS, contact) and the contact cards | `_forms.scss` (`.page-form`, `.contact-card`) | |
-| Collection hero, listing, product grid and card | `_collection.scss` | |
+| Collection hero (also on contact, yellow on the guides archive with `.collection-hero--yellow`, and in the surface's colour on the surface pages with `.collection-hero--surface`), listing, product grid and card | `_collection.scss` | |
 | Filters (dropdowns and slide-in panel) | `_filters.scss` | `collection-filters.js` |
 | Section header (heading plus "see all" link) | `_section-header.scss` | |
 | Guides slider and guide card | `_guides.scss` | `sliders.js`, `guide-cards.js` |
@@ -86,7 +86,7 @@ Keep to these when theming. Matt set each of them.
 | Page hero, problem tiles, product selector, help cards | `_help-advice.scss` | `product-selector.js` |
 | Home page selector panel (`.product-selector--panel`) and problems section (`.problems--spaced`) | `_help-advice.scss` | `product-selector.js` (keyboard focus only) |
 | Home hero with its video, and Shop the range (tabs and product slider) | `_home.scss` | `hero-video.js`, `sliders.js`, Bootstrap's tab plugin |
-| Surface hero, surface cards, step sections, "More about" | `_surface.scss` | |
+| Surface cards, step sections, "More about" (and the old two-column surface hero, kept only until the theme section changes over) | `_surface.scss` | |
 | Basket page, order summary, basket drawer | `_basket.scss` | `basket.js` |
 
 Variables (colours, breakpoints for the type scale, hover duration, overlay colour) are in `assets/scss/_configs/_variables.scss`.
@@ -155,8 +155,9 @@ The section comments in the static pages go into more detail. This is the summar
 | Contact page | Email address and postal address cards | Section settings, or the shop's own details |
 | Product page | Product detail blocks, how-to-use steps, aftercare, FAQs | Repeatable blocks, or metaobject lists on the product |
 | Product page | Related guides, "The complete job" products | Lists chosen on the product. Complementary products from Search & Discovery would also work for the second. |
-| Surface pages | Hero colour and tint | Two colours per surface, set on the section as `--surface-colour` and `--surface-tint` |
-| Surface pages | Three hero points | Placeholder copy at the moment |
+| Surface pages | Hero colour | One colour per surface, set on the section as `--surface-colour`. The tint is no longer used. |
+| Surface pages | Hero photo | A wide lifestyle photo, desktop only, output at 2880 × 784. Not `collection.image`, which is the square surface photo used on the tiles, so it needs a field of its own. |
+| Surface pages | Three hero points | Desktop only. Drawn for Indian sandstone; placeholder copy on Patio & paving. |
 | Surface pages | Step heading, text and link; the two "More about" columns | Section settings or collection metafields |
 | Surface pages | Accessories block: photo, overline, heading, text and button | Section settings. The same on the parent and sub-surface pages. |
 | Guide | Category tag, products used, related guides | An article tag and two metafield lists |
@@ -186,7 +187,7 @@ These are data and platform questions that the front-end could not settle.
 - **Images.** Every photo and packshot is a `placehold.co` placeholder, and the label on it is **the size to output in that slot**, not the size of the master file. A product card reads 800 × 800 and the gallery 1500 × 1500, though both come from the same product image, so use `image_url` with that width. Packshots fill their box with no CSS padding: the white space is part of the image file. Icons and logos are real SVG. The home hero's video and poster are the real files from the live site.
 - **Links.** Most links are `href="#"`. A few go between static pages so the flow can be tried (the Indian sandstone tile, the product selector buttons, the basket, the home selector, "All problems" and every "Contact" link).
 - **Shop the range products.** Only the Popular cleaners tab is designed. Popular sealers is the four best sellers known from the sales data plus four stand-ins, and two of its prices (Concrete Floor Sealer, Interior Brick Sealer & Dustproofer) are invented. Accessories is the three sprayers from the product page.
-- **Placeholder copy:** the three hero points on the surface pages, FAQ answers, some guide summaries, the 404 wording, the Request SDS and contact "sent" messages, and the rest of the product description under "Read more". The "More about" text on the sub-surface page is the parent's patio text, as drawn. On the home page, the "Why Floorseal" overline, text and points are not signed off (the heading is), and its photo pair is a stand-in.
+- **Placeholder copy:** the three hero points on the Patio & paving page, FAQ answers, some guide summaries, the 404 wording, the Request SDS and contact "sent" messages, and the rest of the product description under "Read more". The "More about" text on the sub-surface page is the parent's patio text, as drawn. On the home page, the "Why Floorseal" overline, text and points are not signed off (the heading is), and its photo pair is a stand-in.
 - **Counts** in the filters are placeholders, apart from Patio & paving and Location.
 - **Not designed:** hover states for cards and tiles (the build has simple ones), sold-out sizes, form error and success messages, the product selector results on mobile, an empty basket drawer, and mobile versions of the sub-surface and Request SDS pages (both follow the nearest designed page). Added on 7 December: how the hero video plays (the build's behaviour is a suggestion, and there is no pause button), switching the Shop the range tabs, the hover state of the home surface tiles (the name underlines), the contact page below desktop (it follows Request SDS, with the cards under the form) and the accessories block on mobile and on the sub-surface page.
 
@@ -212,7 +213,7 @@ Built on 7 December and **not yet confirmed by Matt**, so treat these as open ra
 
 ## Changes since 30 November
 
-All on 7 December 2026, from the design notes of that date.
+On 7 December 2026, from the design notes of that date:
 
 - **Home page** (`index.html`): built. See the comment above each section.
 - **Contact page** (`contact.html`): new. The menu, footer and Help & advice links to it are in on every page.
@@ -220,6 +221,10 @@ All on 7 December 2026, from the design notes of that date.
 - **Surface pages:** the accessories block, between "More about" and help choosing, on both the parent and the sub-surface page.
 - **Help & advice:** all four help card icons are in (the contact one is an envelope). The selector's link now reads "Not sure what your surface is? Upload a photo", shortened to "Upload a photo" below md. The problems section has `id="solve-a-problem"` for the home page's link.
 - **Product page:** the "Suitable for" label is navy at every size.
+
+On 16 December 2026:
+
+- **Surface pages, desktop hero:** both pages now use the collection hero in the surface's own colour (`.collection-hero--surface`), in place of the two-column hero. Title, three points one under the other, and a lifestyle photo fading in from the colour; no breadcrumb and no description. It is 392px tall at 1440, against 653px in the old frame. Mobile has not been redesigned: the static page still shows the title and description there. **Still to do in the theme:** `sections/fs-surface-hero.liquid` has the old markup. The old `.surface-hero` styles stay in `_surface.scss` until it changes over, then they can be deleted.
 
 ## For Claude
 

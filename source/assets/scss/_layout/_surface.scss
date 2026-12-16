@@ -1,10 +1,17 @@
 // Surface page (Figma "Surface page – desktop 1440" and "– mobile 390"; the sub-surface mock
 // "Surface page – Indian sandstone 1440" is the same page without "Choose your surface").
-// New here: the hero, the sub-surface tiles, the step sections and "More about".
+// New here: the sub-surface tiles, the step sections and "More about".
+// The hero is the collection hero in the surface's colour (_collection.scss,
+// .collection-hero--surface).
 // The rest is shared: problem tiles (_help-advice.scss, .problems--centred), the guides slider,
 // help choosing and reviews.
 
-// ----- Hero (Figma "Frame 88" on desktop, "section/surface header" on mobile) -----
+// ----- Old two-column hero: theme only, to be removed -----
+// The static pages no longer use it: since 16 December 2026 they have the collection hero.
+// It is kept because the theme's section still has this markup (sections/fs-surface-hero.liquid).
+// Delete .surface-hero once that section has changed over.
+//
+// (Figma "Frame 88" on desktop, "section/surface header" on mobile)
 // Each surface has its own colour, set on the section in the markup:
 //   --surface-colour   behind the text (#756C61 for Patio & paving)
 //   --surface-tint     behind the photo: 20% of #7C7266 on white in Figma, which is #E5E3E0

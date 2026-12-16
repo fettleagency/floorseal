@@ -449,39 +449,37 @@
 
         <main id="MainContent">
             <!--
-                Surface hero (Figma "Surface page", top section). The same template serves a parent surface
+                Surface page (Figma "Surface page"). The same template serves a parent surface
                 (Patio & paving) and a sub-surface (Indian sandstone); the sub-surface page has no
                 "Choose your surface" section.
-                Desktop (lg up): two halves. Left, on the surface's own colour: title, description
-                and three points with ticks. Right: the photo, on a tint of the same colour. The colours
-                run to the edges of the window; the text and photo stay in the container, on the grid.
-                Mobile: the colour panel only, with the title and description on the left; no points, no photo.
-                Shopify: a collection template. The title is collection.title, the description is
-                collection.description and the photo is collection.image. The two colours and the three points
-                are not standard fields, so they need collection metafields (or section settings); the colours
-                go on the section as --surface-colour and --surface-tint.
-                The three points are placeholder copy, as drawn. No breadcrumb for now: the frame has none.
+                Hero: the collection hero (collection.html, _collection.scss) in the surface's own colour
+                (.collection-hero--surface), from Figma "section/surface hero – banner (lifestyle image)".
+                Desktop (lg up): the title and three points with ticks, over a lifestyle photo that fades in
+                from the colour. No breadcrumb and no description.
+                Mobile: solid colour, with the title and description; no points, no photo.
+                Shopify: a collection template. The title is collection.title and the description is
+                collection.description. The colour and the three points are not standard fields, so they need
+                collection metafields (or section settings); the colour goes on the section as --surface-colour.
+                The photo is a wide lifestyle shot, not the square surface photo used on the tiles
+                (collection.image), so it needs a field of its own.
+                The three points are placeholder copy: the banner is only drawn for Indian sandstone.
             -->
-            <section class="surface-hero" style="--surface-colour: #756C61; --surface-tint: #E5E3E0">
+            <section class="collection-hero collection-hero--surface" style="--surface-colour: #756C61">
+                <div class="collection-hero__media d-none d-lg-block">
+                    <img src="https://placehold.co/2880x784/D9DBE0/6B7380/png" width="2880" height="784" alt="">
+                </div>
                 <div class="container-fluid">
                     <div class="row">
-                        <div class="col-lg-5">
-                            <div class="surface-hero__panel">
-                                <h1 class="surface-hero__title">Patio &amp; paving</h1>
-                                <div class="surface-hero__description">
-                                    <p>Professional grade patio cleaning and patio sealing products for natural stone, porcelain and concrete patios.</p>
-                                </div>
-                                <ul class="surface-hero__points d-none d-lg-flex">
-                                    <li><svg class="icon surface-hero__tick" aria-hidden="true"><use href="#icon-tick-box"></use></svg> Clean patio surfaces</li>
-                                    <li><svg class="icon surface-hero__tick" aria-hidden="true"><use href="#icon-tick-box"></use></svg> Clean patio surfaces</li>
-                                    <li><svg class="icon surface-hero__tick" aria-hidden="true"><use href="#icon-tick-box"></use></svg> Clean patio surfaces</li>
-                                </ul>
+                        <div class="col-lg-8 col-xl-6">
+                            <h1 class="collection-hero__title">Patio &amp; paving</h1>
+                            <div class="collection-hero__description d-lg-none">
+                                <p>Professional grade patio cleaning and patio sealing products for natural stone, porcelain and concrete patios.</p>
                             </div>
-                        </div>
-                        <div class="col-lg-5 offset-lg-2 d-none d-lg-block">
-                            <div class="surface-hero__media">
-                                <img src="https://placehold.co/1040x906/D9DBE0/6B7380/png" width="1040" height="906" alt="">
-                            </div>
+                            <ul class="collection-hero__points d-none d-lg-flex">
+                                <li><svg class="icon collection-hero__tick" aria-hidden="true"><use href="#icon-tick-box"></use></svg> Clean patio surfaces</li>
+                                <li><svg class="icon collection-hero__tick" aria-hidden="true"><use href="#icon-tick-box"></use></svg> Clean patio surfaces</li>
+                                <li><svg class="icon collection-hero__tick" aria-hidden="true"><use href="#icon-tick-box"></use></svg> Clean patio surfaces</li>
+                            </ul>
                         </div>
                     </div>
                 </div>

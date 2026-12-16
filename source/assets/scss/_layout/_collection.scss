@@ -88,6 +88,47 @@
       color: $brand-navy;
     }
   }
+
+  // Surface version, on the surface pages (Figma "section/surface hero – banner (lifestyle
+  // image)"): the same hero on the surface's own colour, with the image fading in from it.
+  // The colour is set on the section in the markup, as --surface-colour; without it the hero
+  // is navy. White text. No breadcrumb, so on desktop the title has XLG (80px) above it.
+  // Mobile: solid colour, title and description, as on the collection page.
+  &--surface {
+    background-color: var(--surface-colour, #{$brand-navy});
+
+    @include media-breakpoint-up(lg) {
+      padding-top: var(--xl-space);
+    }
+
+    .collection-hero__media::after {
+      background-image: linear-gradient(62deg, var(--surface-colour, #{$brand-navy}) 41%, transparent 103%);
+    }
+  }
+
+  // Up to three points under the title, one under the other: 24px under it, 16px apart, in
+  // Body (16/24). Desktop only (.d-none .d-lg-flex in the markup).
+  &__points {
+    flex-direction: column;
+    gap: 16px;
+    margin: 24px 0 0;
+    padding: 0;
+    list-style: none;
+
+    li {
+      display: flex;
+      gap: 8px;
+    }
+  }
+
+  // A white box with a yellow tick, 20px, level with the first line of its point
+  &__tick {
+    --icon-tick: #{$brand-yellow};
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+    margin-top: 2px;
+  }
 }
 
 // ----- Listing (Figma "section/listing") -----
