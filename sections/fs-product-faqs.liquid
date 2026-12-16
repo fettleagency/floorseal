@@ -1,108 +1,68 @@
 {%- comment -%}
   Product page: FAQs. Questions that open to show their answer. The first six show;
   "Expand to show all" opens the rest.
-  Markup and classes are from source/assets/static/product.html ("FAQs"); styles are _faqs.scss.
+  Styles are _faqs.scss. The list is drawn by snippets/fs-faq-list.liquid.
 
-  Source: product metafield custom.faqs (rich text), written as a heading for each question
-  with its answer as normal text underneath. The text is split at each heading: the heading
-  becomes the question button and everything up to the next heading is the answer.
-  Any text before the first heading is ignored. The section is left out when there are no FAQs.
+  Source: product metafield custom.faqs (rich text), one box holding every question and answer.
+  snippets/fs-faq-parse.liquid splits it: a question is a heading, or a line starting "Q:".
+  The section is left out when there are no FAQs. The questions and answers are also output
+  as FAQPage structured data for search engines.
 
-  The questions and answers are also output as FAQPage structured data for search engines.
+  ON TRIAL from 16 December 2026 (tracker no. 45), two other ways to hold the FAQs, so
+  Floorseal can compare them. Each shows as a list of its own under the real one, only on a
+  product that has it filled in (Stone Pro), and neither is given to search engines:
+    custom.faq_entries     a list of FAQ entries, each with a Question and an Answer
+    custom.faq_text_trial  one box, written with "Q:" and "A:"
+  When one way is chosen, the other two and this block go.
 {%- endcomment -%}
 
-{%- if product.metafields.custom.faqs != blank -%}
-  {%- liquid
+{%- liquid
+  assign visible = section.settings.visible
+
+  capture html
+    echo product.metafields.custom.faqs | metafield_tag
+  endcapture
+  capture data
+    render 'fs-faq-parse', html: html
+  endcapture
+  render 'fs-faq-list', data: data, heading: section.settings.heading, visible: visible, key: section.id, structured_data: true
+
+  # Trial 1: separate entries
+  assign entries = product.metafields.custom.faq_entries.value
+  if entries != blank
+    assign data = ''
+    for entry in entries
+      assign question = entry.question.value | strip | escape
+      if question == blank
+        continue
+      endif
+      capture answer
+        echo entry.answer | metafield_tag
+      endcapture
+      assign answer = answer | strip | remove_first: '<div class="metafield-rich_text_field">'
+      assign answer_size = answer.size | minus: 6
+      assign answer_end = answer | slice: answer_size, 6
+      if answer_end == '</div>'
+        assign answer = answer | slice: 0, answer_size
+      endif
+      assign data = data | append: question | append: '<!--a-->' | append: answer | append: '<!--q-->'
+    endfor
+    assign key = section.id | append: '-entries'
+    render 'fs-faq-list', data: data, heading: 'FAQs: trial with separate entries', visible: visible, key: key, structured_data: false
+  endif
+
+  # Trial 2: the "Q:" and "A:" box
+  if product.metafields.custom.faq_text_trial != blank
     capture html
-      echo product.metafields.custom.faqs | metafield_tag
+      echo product.metafields.custom.faq_text_trial | metafield_tag
     endcapture
-    # Any heading level starts a question
-    assign html = html | replace: '<h1>', '<h3>' | replace: '</h1>', '</h3>' | replace: '<h2>', '<h3>' | replace: '</h2>', '</h3>'
-    assign chunks = html | split: '<h3>'
-    assign visible = section.settings.visible
-    assign more_id = 'faqMore-' | append: section.id
-    assign question_count = chunks.size | minus: 1
-  -%}
-
-  {%- if question_count > 0 -%}
-    <section class="faqs">
-      <div class="container-fluid">
-        <div class="row justify-content-center">
-          <div class="col-lg-10">
-            <h2 class="faqs__title">{{ section.settings.heading }}</h2>
-            <div class="faqs__list">
-              {%- for chunk in chunks offset: 1 -%}
-                {%- liquid
-                  assign parts = chunk | split: '</h3>'
-                  assign question = parts.first | strip_html | strip
-                  assign answer = chunk | remove_first: parts.first | remove_first: '</h3>'
-                  if forloop.last
-                    # the rich text wrapper's closing tag
-                    assign answer = answer | strip
-                    assign answer_size = answer.size | minus: 6
-                    assign answer_end = answer | slice: answer_size, 6
-                    if answer_end == '</div>'
-                      assign answer = answer | slice: 0, answer_size
-                    endif
-                  endif
-                  assign faq_id = 'faq-' | append: section.id | append: '-' | append: forloop.index
-                -%}
-                {%- if forloop.index0 == visible -%}
-                  <div class="collapse" id="{{ more_id }}">
-                {%- endif -%}
-                <div class="faq">
-                  <h3 class="faq__heading">
-                    <button class="faq__toggle" type="button" data-bs-toggle="collapse" data-bs-target="#{{ faq_id }}" aria-expanded="false" aria-controls="{{ faq_id }}">
-                      {{ question }}
-                      <svg class="icon icon--plus" aria-hidden="true"><use href="#icon-plus"></use></svg>
-                      <svg class="icon icon--minus" aria-hidden="true"><use href="#icon-minus"></use></svg>
-                    </button>
-                  </h3>
-                  <div class="collapse" id="{{ faq_id }}">
-                    <div class="faq__answer rte">
-                      {{ answer }}
-                    </div>
-                  </div>
-                </div>
-                {%- if forloop.last and question_count > visible -%}
-                  </div>
-                {%- endif -%}
-              {%- endfor -%}
-            </div>
-            {%- if question_count > visible -%}
-              <button class="btn btn-navy faqs__more" type="button" data-bs-toggle="collapse" data-bs-target="#{{ more_id }}" aria-expanded="false" aria-controls="{{ more_id }}">
-                <span class="faqs__more-open">Expand to show all</span>
-                <span class="faqs__more-close">Show fewer</span>
-                <svg class="icon icon--14" aria-hidden="true"><use href="#icon-arrow"></use></svg>
-              </button>
-            {%- endif -%}
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "FAQPage",
-        "mainEntity": [
-          {%- for chunk in chunks offset: 1 -%}
-            {%- liquid
-              assign parts = chunk | split: '</h3>'
-              assign question = parts.first | strip_html | strip
-              assign answer = chunk | remove_first: parts.first | strip_html | strip
-            -%}
-            {
-              "@type": "Question",
-              "name": {{ question | json }},
-              "acceptedAnswer": { "@type": "Answer", "text": {{ answer | json }} }
-            }{% unless forloop.last %},{% endunless %}
-          {%- endfor -%}
-        ]
-      }
-    </script>
-  {%- endif -%}
-{%- endif -%}
+    capture data
+      render 'fs-faq-parse', html: html
+    endcapture
+    assign key = section.id | append: '-box'
+    render 'fs-faq-list', data: data, heading: 'FAQs: trial with the Q: and A: box', visible: visible, key: key, structured_data: false
+  endif
+-%}
 
 {% schema %}
 {

@@ -39,6 +39,8 @@ ORDER = [
     'where_to_use_before',
     'how_to_use',
     'faqs',
+    'faq_entries',           # FAQs as one entry per question, on trial
+    'faq_text_trial',        # FAQs as one text box written with "Q:" and "A:", on trial
     'guides',                # how-to guides; pinned here for the first time
     'location',              # the Location filter; not shown on the page
     'coverage',              # not shown on the page

@@ -187,6 +187,22 @@ PROBLEM = {
     ],
 }
 
+# One question and its answer, on a product (product field custom.faq_entries). On trial from
+# 16 December 2026 (tracker no. 45): the older field custom.faqs holds every question in one
+# text box, split at its headings, and is still what the live site reads.
+FAQ = {
+    'type': 'faq',
+    'name': 'FAQ',
+    'displayNameKey': 'question',
+    'access': {'storefront': 'PUBLIC_READ'},
+    'fieldDefinitions': [
+        {'key': 'question', 'name': 'Question', 'type': 'single_line_text_field',
+         'description': 'The question, as it reads on the product page.'},
+        {'key': 'answer', 'name': 'Answer', 'type': 'rich_text_field',
+         'description': 'The answer shown when the question is opened. Bold, links and lists are kept.'},
+    ],
+}
+
 # Fields whose label and help text follow this file even when the definition already exists:
 # (owner type, key). Nothing else about them, and no value, is changed.
 RELABEL = [('COLLECTION', 'problems')]
@@ -344,6 +360,7 @@ def main():
 
     aftercare_id = content_type(AFTERCARE, dry_run)
     problem_id = content_type(PROBLEM, dry_run)
+    faq_id = content_type(FAQ, dry_run)
 
     # Labels first, so a new field never shares a label with the old field it replaces
     relabel({'PRODUCT': PRODUCT_FIELDS, 'COLLECTION': COLLECTION_FIELDS,
@@ -359,6 +376,21 @@ def main():
         create_field('PRODUCT', 'aftercare', 'Aftercare (override)', 'metaobject_reference',
                      'Optional. The aftercare panel for this product. Left empty, the collection\'s is used.',
                      extra, dry_run, have)
+
+    if faq_id or dry_run:
+        extra = {}
+        if faq_id:
+            extra['validations'] = [{'name': 'metaobject_definition_id', 'value': faq_id}]
+        create_field('PRODUCT', 'faq_entries', 'FAQs (separate entries, on trial)', 'list.metaobject_reference',
+                     'One entry for each question, with its answer. Drag them into the order wanted.',
+                     extra, dry_run, have)
+
+    # The second FAQ trial (16 December 2026): one text box, like custom.faqs, where a line
+    # starting "Q:" begins a question, so no heading has to be set.
+    create_field('PRODUCT', 'faq_text_trial', 'FAQs (Q: and A: box, on trial)', 'rich_text_field',
+                 'Start each question on a new line with "Q:". What follows, up to the next "Q:", is its '
+                 'answer. "A:" at the start of the answer is optional. Neither shows on the page.',
+                 {}, dry_run, have)
 
     have = existing('COLLECTION')
     for key, name, kind, description, extra in COLLECTION_FIELDS:

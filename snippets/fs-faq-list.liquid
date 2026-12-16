@@ -1,0 +1,86 @@
+{%- comment -%}
+  A list of questions that open to show their answer, with "Expand to show all" after the
+  first few. Markup and classes are from source/assets/static/product.html ("FAQs").
+
+  data:             questions and answers as snippets/fs-faq-parse.liquid writes them
+  heading:          the title above the list
+  visible:          how many questions show before "Expand to show all"
+  key:              makes the ids unique when a page has more than one list
+  structured_data:  true to also output FAQPage data for search engines
+{%- endcomment -%}
+{%- liquid
+  assign pairs = data | split: '<!--q-->'
+  assign more_id = 'faqMore-' | append: key
+  assign count = 0
+  for pair in pairs
+    if pair contains '<!--a-->'
+      assign count = count | plus: 1
+    endif
+  endfor
+-%}
+{%- if count > 0 -%}
+  <section class="faqs">
+    <div class="container-fluid">
+      <div class="row justify-content-center">
+        <div class="col-lg-10">
+          <h2 class="faqs__title">{{ heading }}</h2>
+          <div class="faqs__list">
+            {%- for pair in pairs limit: visible -%}
+              {%- liquid
+                assign halves = pair | split: '<!--a-->'
+                assign faq_id = 'faq-' | append: key | append: '-' | append: forloop.index
+                render 'fs-faq-item', question: halves.first, answer: halves.last, faq_id: faq_id
+              -%}
+            {%- endfor -%}
+            {%- if count > visible -%}
+              <div class="collapse" id="{{ more_id }}">
+                {%- for pair in pairs offset: visible -%}
+                  {%- liquid
+                    assign halves = pair | split: '<!--a-->'
+                    assign number = forloop.index | plus: visible
+                    assign faq_id = 'faq-' | append: key | append: '-' | append: number
+                    render 'fs-faq-item', question: halves.first, answer: halves.last, faq_id: faq_id
+                  -%}
+                {%- endfor -%}
+              </div>
+            {%- endif -%}
+          </div>
+          {%- if count > visible -%}
+            <button class="btn btn-navy faqs__more" type="button" data-bs-toggle="collapse" data-bs-target="#{{ more_id }}" aria-expanded="false" aria-controls="{{ more_id }}">
+              <span class="faqs__more-open">Expand to show all</span>
+              <span class="faqs__more-close">Show fewer</span>
+              <svg class="icon icon--14" aria-hidden="true"><use href="#icon-arrow"></use></svg>
+            </button>
+          {%- endif -%}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {%- if structured_data -%}
+    {%- comment -%}
+      For search engines the text is plain: tags are taken out and the characters HTML writes
+      as codes (&amp; and so on) are put back, "&amp;" last so nothing is decoded twice.
+    {%- endcomment -%}
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {%- for pair in pairs -%}
+            {%- liquid
+              assign halves = pair | split: '<!--a-->'
+              assign question = halves.first | strip_html | strip | replace: '&quot;', '"' | replace: '&#39;', "'" | replace: '&lt;', '<' | replace: '&gt;', '>' | replace: '&amp;', '&'
+              assign answer = halves.last | replace: '</p>', ' </p>' | replace: '</li>', ' </li>' | strip_html | strip | replace: '&quot;', '"' | replace: '&#39;', "'" | replace: '&lt;', '<' | replace: '&gt;', '>' | replace: '&amp;', '&'
+            -%}
+            {
+              "@type": "Question",
+              "name": {{ question | json }},
+              "acceptedAnswer": { "@type": "Answer", "text": {{ answer | json }} }
+            }{% unless forloop.last %},{% endunless %}
+          {%- endfor -%}
+        ]
+      }
+    </script>
+  {%- endif -%}
+{%- endif -%}
