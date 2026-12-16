@@ -85,8 +85,6 @@ PRODUCT_FIELDS = [
     ('how_to_use', 'How to use', 'rich_text_field',
      'Directions for use. A bullet list shows as bullets. For the numbered-steps layout write an intro '
      'paragraph, then a numbered list of steps, then a closing note.', {}),
-    ('faqs', 'FAQs', 'rich_text_field',
-     'Write each question as a heading, with its answer as normal text underneath.', {}),
     # Optional overrides: left blank, the product uses its collection's default
     ('guides', 'Guides (override)', 'list.article_reference',
      'Optional. Guides to show on this product. Left empty, the collection\'s guides are used.', {'pin': False}),
@@ -187,9 +185,10 @@ PROBLEM = {
     ],
 }
 
-# One question and its answer, on a product (product field custom.faq_entries). On trial from
-# 16 December 2026 (tracker no. 45): the older field custom.faqs holds every question in one
-# text box, split at its headings, and is still what the live site reads.
+# One question and its answer, on a product (product field custom.faq_entries, "FAQs"). The
+# product page lists a product's entries in the order the field holds them (tracker no. 45).
+# Until 16 December 2026 the FAQs were one rich text box, custom.faqs, split at its headings;
+# its 617 questions were copied into entries and the box was removed.
 FAQ = {
     'type': 'faq',
     'name': 'FAQ',
@@ -381,16 +380,10 @@ def main():
         extra = {}
         if faq_id:
             extra['validations'] = [{'name': 'metaobject_definition_id', 'value': faq_id}]
-        create_field('PRODUCT', 'faq_entries', 'FAQs (separate entries, on trial)', 'list.metaobject_reference',
-                     'One entry for each question, with its answer. Drag them into the order wanted.',
+        create_field('PRODUCT', 'faq_entries', 'FAQs', 'list.metaobject_reference',
+                     'One entry for each question, with its answer. To add one, click the plus, then Add entry. '
+                     'Do not tick questions in the list: it shows every product\'s.',
                      extra, dry_run, have)
-
-    # The second FAQ trial (16 December 2026): one text box, like custom.faqs, where a line
-    # starting "Q:" begins a question, so no heading has to be set.
-    create_field('PRODUCT', 'faq_text_trial', 'FAQs (Q: and A: box, on trial)', 'rich_text_field',
-                 'Start each question on a new line with "Q:". What follows, up to the next "Q:", is its '
-                 'answer. "A:" at the start of the answer is optional. Neither shows on the page.',
-                 {}, dry_run, have)
 
     have = existing('COLLECTION')
     for key, name, kind, description, extra in COLLECTION_FIELDS:

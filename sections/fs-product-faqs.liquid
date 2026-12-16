@@ -3,12 +3,9 @@
   "Expand to show all" opens the rest.
   Styles are _faqs.scss. The list is drawn by snippets/fs-faq-list.liquid.
 
-  Source, in this order (tracker no. 45):
-    1. product metafield custom.faq_entries: a list of FAQ entries, each with a Question
-       (one line) and an Answer (rich text). Shown in the order the product lists them.
-    2. product metafield custom.faqs (rich text): the older single box holding every question
-       and answer, split by snippets/fs-faq-parse.liquid. Used only while a product has no
-       entries, so products can be moved to entries one at a time with no gap.
+  Source: product metafield custom.faq_entries, a list of FAQ entries (tracker no. 45). Each
+  entry has a Question (one line) and an Answer (rich text). They show in the order the
+  product lists them. An entry with no question is skipped.
   The section is left out when there are no FAQs. The questions and answers are also output
   as FAQPage structured data for search engines.
 {%- endcomment -%}
@@ -33,15 +30,6 @@
       endif
       assign data = data | append: question | append: '<!--a-->' | append: answer | append: '<!--q-->'
     endfor
-  endif
-
-  if data == blank
-    capture html
-      echo product.metafields.custom.faqs | metafield_tag
-    endcapture
-    capture data
-      render 'fs-faq-parse', html: html
-    endcapture
   endif
 
   render 'fs-faq-list', data: data, heading: section.settings.heading, visible: section.settings.visible, key: section.id, structured_data: true

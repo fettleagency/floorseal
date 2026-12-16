@@ -2,7 +2,8 @@
   A list of questions that open to show their answer, with "Expand to show all" after the
   first few. Markup and classes are from source/assets/static/product.html ("FAQs").
 
-  data:             questions and answers as snippets/fs-faq-parse.liquid writes them
+  data:             each question, then <!--a-->, its answer as HTML, then <!--q-->. The
+                    question must already be safe to output as HTML.
   heading:          the title above the list
   visible:          how many questions show before "Expand to show all"
   key:              makes the ids unique when a page has more than one list
