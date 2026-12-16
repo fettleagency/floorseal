@@ -11,7 +11,8 @@ It is the first run of the content mapping the full import will use:
   short description  -> custom.summary and custom.key_points
   long description   -> custom.intro_heading, the product description, and the two detail blocks
   directions for use -> custom.how_to_use
-  FAQ repeater       -> custom.faqs (each question a heading)
+  FAQ repeater       -> one FAQ entry per question, listed in custom.faq_entries ("FAQs" in
+                        the admin; see tools/faq_entries.py). --delete removes them again.
   coverage           -> custom.coverage
 Test-only extras, not from the dump: a "100ml Sample" size, per-size coverage lines, quick
 facts and the strapline (taken from the design mock), and placeholder images.
@@ -23,6 +24,7 @@ import os
 import re
 import sys
 
+import faq_entries
 from richtext import document, from_html, heading, plain
 from shopify_admin import ROOT, graphql
 from wp_data import load, split_sections
@@ -97,10 +99,7 @@ def build():
     intro_heading, intro_body = sections[0] if sections else (None, '')
     details = sections[1:3]
 
-    faq_blocks = []
-    for question, answer in site.faqs(product['ID']):
-        faq_blocks.append(heading(question, 3))
-        faq_blocks.extend(from_html(answer, min_level=4))
+    faqs = faq_entries.pairs_from(site.faqs(product['ID']), line_breaks=False)
 
     surfaces, locations = surfaces_for(SOURCE)
 
@@ -114,7 +113,6 @@ def build():
         'coverage': ('multi_line_text_field', plain(meta.get('product_coverage'))),
         'intro_heading': ('single_line_text_field', intro_heading or ''),
         'how_to_use': ('rich_text_field', document(from_html(meta.get('directions_for_use')))),
-        'faqs': ('rich_text_field', document(faq_blocks)),
         'surface': ('list.single_line_text_field', json.dumps(surfaces, ensure_ascii=False)),
         'location': ('list.single_line_text_field', json.dumps(locations)),
     }
@@ -131,7 +129,7 @@ def build():
         'description': blocks_to_html(from_html(intro_body)),
         'fields': {key: value for key, value in fields.items() if value[1] not in ('', '[]', None)},
         'prices': prices,
-        'faq_count': len(site.faqs(product['ID'])),
+        'faqs': faqs,
     }
 
 
@@ -141,12 +139,20 @@ def find_existing():
     return [node for node in data['products']['nodes'] if node['title'] == TITLE]
 
 
+# The handle Shopify gives the test product, which its FAQ entries are named after
+HANDLE = 'test-black-spot-remover-plus'
+
+
 def main():
     if '--delete' in sys.argv:
         for node in find_existing():
             result = graphql('mutation($id: ID!) { productDelete(input: {id: $id}) { deletedProductId userErrors { message } } }',
                              {'id': node['id']})['productDelete']
             print('Deleted %s' % node['title'] if not result['userErrors'] else 'FAILED: %s' % result['userErrors'])
+        # Deleting a product leaves its FAQ entries behind: remove the ones this script made
+        names, failed = faq_entries.delete_made_for(HANDLE)
+        if names:
+            print('Deleted its %d FAQ entries%s' % (len(names), '' if not failed else ', except %d' % len(failed)))
         return
 
     content = build()
@@ -154,7 +160,7 @@ def main():
     print('Description: %d characters of HTML' % len(content['description']))
     for key, (kind, value) in content['fields'].items():
         print('  custom.%-16s %-28s %s' % (key, kind, (value[:70] + '…') if len(value) > 70 else value))
-    print('FAQs: %d questions' % content['faq_count'])
+    print('FAQs: %d entries, one per question' % len(content['faqs']))
     print('Sizes: ' + ', '.join(
         '%s £%s%s' % (name, price or content['prices'].get(name, ('?',))[0], ' (sold out)' if sold_out else '')
         for name, price, _, sold_out in SIZES))
@@ -165,6 +171,14 @@ def main():
     if find_existing():
         print('\n"%s" already exists. Nothing created. Use --delete to remove it first.' % TITLE)
         return
+    blocking = faq_entries.in_the_way(HANDLE, len(content['faqs']))
+    if blocking:
+        print('\nFAQ entries named %s-faq-NN are already in the store (%d of them). Nothing created. '
+              'Use --delete to remove them first.' % (HANDLE, len(blocking)))
+        return
+
+    # The FAQ entries are made first and listed in the call that creates the product
+    made = faq_entries.create(HANDLE, content['faqs'])
 
     created = graphql('''
         mutation($product: ProductCreateInput!, $media: [CreateMediaInput!]) {
@@ -175,21 +189,25 @@ def main():
         }''', {
         'product': {
             'title': TITLE,
+            'handle': HANDLE,
             'descriptionHtml': content['description'],
             'status': 'ACTIVE',
             'vendor': 'Floorseal',
             'productType': 'Cleaners',
             'productOptions': [{'name': 'Size', 'values': [{'name': name} for name, _, _, _ in SIZES]}],
             'metafields': [{'namespace': 'custom', 'key': key, 'type': kind, 'value': value}
-                           for key, (kind, value) in content['fields'].items()],
+                           for key, (kind, value) in content['fields'].items()]
+                          + ([faq_entries.listed(made)] if made else []),
         },
         'media': [{'originalSource': PLACEHOLDER % label, 'alt': alt, 'mediaContentType': 'IMAGE'}
                   for label, alt in IMAGES],
     })['productCreate']
     if created['userErrors']:
-        sys.exit('productCreate failed: ' + json.dumps(created['userErrors'], indent=2))
+        faq_entries.delete(made)
+        sys.exit('productCreate failed, so its %d FAQ entries were deleted again: %s'
+                 % (len(made), json.dumps(created['userErrors'], indent=2)))
     product_id = created['product']['id']
-    print('\nCreated product: /products/%s' % created['product']['handle'])
+    print('\nCreated product: /products/%s, with %d FAQ entries' % (created['product']['handle'], len(made)))
 
     def variants(track_inventory):
         rows = []

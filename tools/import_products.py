@@ -37,7 +37,9 @@ The mapping
                                 first heading and its text -> custom.intro_heading, description; the
                                 next section -> custom.what_it_does; any others -> custom.where_to_use.
   directions for use         -> custom.how_to_use
-  FAQ repeater               -> custom.faqs (each question a heading)
+  FAQ repeater               -> one FAQ entry per question (Question, Answer), listed on the
+                                product in custom.faq_entries ("FAQs" in the admin); see
+                                tools/faq_entries.py
   coverage                   -> custom.coverage (on the product; no page shows it yet)
   technical data sheet link  -> custom.technical_data_sheet (the PDF is uploaded to Files)
   location                   -> custom.location
@@ -80,8 +82,8 @@ differs from the export, for information only. A TEST copy (--apply) is still up
     python3 tools/import_products.py --all --import --dry-run                    every live product
 The TEST copy is titled "TEST full – …", with handle test-full-… and SKUs prefixed TEST-.
 The real product has the export's title, handle (so old URLs redirect cleanly) and SKUs.
-Creating adds everything mapped, the adapted text, images (Shopify fetches the current site's,
-or see --images), the video, data sheet, sizes and prices, with stock not tracked (a size sold
+Creating adds everything mapped, the adapted text, the FAQ entries, images (Shopify fetches the
+current site's, or see --images), the video, data sheet, sizes and prices, with stock not tracked (a size sold
 out on the current site is tracked with none in stock, so it shows as sold out). Updating
 (a TEST copy only) refreshes the text, fields, prices, SKUs, barcodes, weights and size coverage, adds missing
 sizes and the video, and deletes nothing: anything in Shopify the source lacks is reported and
@@ -89,6 +91,13 @@ left. One exception: when docs/adapted places the description and gives a produc
 does" or "Where to use it", that field is cleared in the store, because its old text now shows
 elsewhere on the page. Status and stock settings are only set when a product is created. A data sheet already in
 Files under the same file name is reused, not uploaded again.
+
+FAQs are only ever created, with the product: its entries are named <handle>-faq-01, -02 and so
+on. Entries a product already lists are never changed, on a real product or a TEST copy; where
+they read differently from the export, that is reported. A TEST copy that lists none gets them.
+--delete removes the TEST copy's entries with it. If entries with a product's names are already
+in the store (left behind when a product with that handle was deleted), the product is not
+created and they are listed, so they can be looked at and removed first.
 
 "The complete job" points at other products, so it can only hold the ones already in the store.
 --import --all sets it again on the products that run created, once every product is written. The collection defaults (the products chosen most often across each of Cleaners, Sealers and
@@ -114,6 +123,7 @@ import sys
 import time
 import urllib.parse
 
+import faq_entries
 from description_units import checksum, units_of
 from richtext import document, from_html, heading, plain, text, to_html
 from wp_data import DEFAULT, ROOT, load, split_sections
@@ -345,16 +355,13 @@ def map_product(site, post, surfaces):
     how_to_use = from_html(directions, line_breaks=True) if plain(directions) else []
     field('how_to_use', 'rich_text_field', document(how_to_use) if how_to_use else '')
 
-    faqs = site.faqs(post['ID'])
-    faq_blocks = []
+    # FAQs: one entry per question, not a field value (see tools/faq_entries.py)
+    faqs = faq_entries.pairs_from(site.faqs(post['ID']), rewrite)
     for question, answer in faqs:
-        faq_blocks.append(heading(question, 3))
-        faq_blocks.extend(from_html(rewrite(answer), min_level=4, line_breaks=True))
-        if not plain(answer):
+        if not answer:
             notes.append('faqs: "%s" has no answer' % question)
     if not faqs:
         notes.append('faqs: none')
-    field('faqs', 'rich_text_field', document(faq_blocks) if faq_blocks else '')
 
     coverage = plain(meta.get('product_coverage'))
     if not coverage or coverage.upper() == 'N/A':
@@ -413,6 +420,7 @@ def map_product(site, post, surfaces):
         'type': types[0] if len(types) == 1 else '',
         'description': description,
         'fields': fields,
+        'faqs': faqs,
         'sizes': size_rows,
         'images': media,
         'video': 'https://youtu.be/%s' % youtube_id(video) if youtube_id(video) else '',
@@ -434,6 +442,9 @@ def show(item):
         if kind == 'rich_text_field':
             value = '%d blocks: %s' % (len(json.loads(value)['children']), plain_rich(value))
         print('  custom.%-14s %s' % (key, value if len(value) <= 110 else value[:110] + '…'))
+    questions = '; '.join(question for question, _ in item['faqs'])
+    print('  FAQs: %s' % ('%d entries: %s' % (len(item['faqs']), questions if len(questions) <= 110 else questions[:110] + '…')
+                          if item['faqs'] else 'none'))
     for size in item['sizes']:
         print('  size: %-16s £%-7s %-12s %-14s %s%s' % (
             size['name'] or '(one size)', size['price'], size['sku'], size['barcode'],
@@ -466,10 +477,18 @@ def plain_rich(value):
     return ' '.join(' '.join(words).split())
 
 
+REPORTED = ('summary', 'key_points', 'after_key_points', 'intro_heading', 'what_it_does', 'where_to_use', 'how_to_use',
+            'faq_entries', 'coverage', 'surface', 'location')
+
+
+def filled(item, key):
+    """Whether the export gives the product something for this field."""
+    return bool(item['faqs']) if key == 'faq_entries' else key in item['fields']
+
+
 def write_report(items):
     os.makedirs(os.path.dirname(REPORT), exist_ok=True)
-    keys = ['summary', 'key_points', 'after_key_points', 'intro_heading', 'what_it_does', 'where_to_use', 'how_to_use', 'faqs',
-            'coverage', 'surface', 'location']
+    keys = list(REPORTED)
     with open(REPORT, 'w', newline='', encoding='utf-8-sig') as handle:
         writer = csv.writer(handle)
         writer.writerow(['Product', 'Handle', 'Status', 'Type'] + keys
@@ -477,7 +496,7 @@ def write_report(items):
         for item in items:
             writer.writerow(
                 [item['title'], item['handle'], item['status'], item['type']]
-                + ['yes' if key in item['fields'] else '' for key in keys]
+                + ['yes' if filled(item, key) else '' for key in keys]
                 + [len(item['sizes']), len(item['images']), 'yes' if item['video'] else '',
                    'yes' if item['technical_data_sheet'] else '', '; '.join(item['complete_job']),
                    len(item['notes']), ' | '.join(item['notes'])])
@@ -496,9 +515,8 @@ def summary(items):
         sum(1 for i in items if i['technical_data_sheet'])))
 
     print('Fields filled in, out of %d products:' % len(items))
-    for key in ('summary', 'key_points', 'after_key_points', 'intro_heading', 'what_it_does', 'where_to_use', 'how_to_use', 'faqs',
-                'coverage', 'surface', 'location'):
-        print('  %3d  custom.%s' % (sum(1 for i in items if key in i['fields']), key))
+    for key in REPORTED:
+        print('  %3d  custom.%s' % (sum(1 for i in items if filled(i, key)), key))
     print('    0  %s  (no source in the export)\n' % ', '.join(NO_SOURCE))
 
     # The same kind of note across products, counted once
@@ -721,8 +739,9 @@ def wait_for_media(product_id, timeout=180):
         time.sleep(3)
 
 
-IMPORTED_FIELDS = ('summary', 'key_points', 'after_key_points', 'intro_heading', 'what_it_does', 'where_to_use', 'how_to_use', 'faqs',
-                   'coverage', 'surface', 'location', 'strapline', 'quick_facts', 'technical_data_sheet', 'user_guide')
+IMPORTED_FIELDS = ('summary', 'key_points', 'after_key_points', 'intro_heading', 'what_it_does', 'where_to_use', 'how_to_use',
+                   'faq_entries', 'coverage', 'surface', 'location', 'strapline', 'quick_facts', 'technical_data_sheet',
+                   'user_guide')
 
 STORE_PRODUCT = '''
 query($q: String!) {
@@ -992,12 +1011,13 @@ def write_product(item, folder=None, test=False, dry_run=False):
     in the store is kept as it is (see KEPT) and only compared with the export on a dry run.
     Returns True when the product was written.
 
-    Creating: everything the import maps, its adapted text, its images and its sizes (stock not
-    tracked; the status the source has, or active for the TEST copy).
+    Creating: everything the import maps, its adapted text, its FAQ entries, its images and its
+    sizes (stock not tracked; the status the source has, or active for the TEST copy).
     Updating (a TEST copy): the text, fields, prices, SKUs, barcodes, weights and size coverage are refreshed
     from the export; sizes the store lacks are added; the video is added if missing. Nothing is
     deleted: a size or field in Shopify that the source doesn't have is reported and left (but a
-    detail block the description split no longer fills is cleared, see `cleared` below). The
+    detail block the description split no longer fills is cleared, see `cleared` below). FAQ
+    entries the copy lists are never changed; a copy that lists none gets the export's. The
     images are replaced only when an image folder is given and has something for the product
     (the old ones are detached from the product, not deleted from Files). Status and stock
     settings are never changed on an update.
@@ -1019,6 +1039,20 @@ def write_product(item, folder=None, test=False, dry_run=False):
         if not dry_run:
             return False
         print('  Where the store differs from the export, for information:')
+
+    # FAQs: entries are only ever created. 'create' for a product that lists none; entries it
+    # already lists are compared with the export and left as they are.
+    faqs_now = faq_entries.entries_of(store['id']) if store else []
+    faqs_plan = None
+    if item['faqs'] and not faqs_now:
+        faqs_plan = 'create'
+        blocking = faq_entries.in_the_way(handle, len(item['faqs']))
+        if blocking and not kept:
+            print('  NOT %s: FAQ entries with this product\'s names are already in the store, left from an earlier\n'
+                  '  product with this handle: %s%s.\n  Look at them in Content, Metaobjects, FAQ. Once they are '
+                  'removed, run this again.' % ('UPDATED' if store else 'CREATED', ', '.join(blocking[:3]),
+                                                ' and %d more' % (len(blocking) - 3) if len(blocking) > 3 else ''))
+            return False
 
     # Fields
     fields = dict(item['fields'])
@@ -1125,13 +1159,22 @@ def write_product(item, folder=None, test=False, dry_run=False):
         extra = sorted(name or 'one size' for name in existing if name not in wanted)
         if extra:
             print('  sizes in Shopify but not in the source, left as they are: %s' % ', '.join(extra))
-        left = sorted(key for key in current if key in IMPORTED_FIELDS and key not in fields and key not in cleared)
+        left = sorted(key for key in current if key in IMPORTED_FIELDS and key not in fields and key not in cleared
+                      and not (key == 'faq_entries' and item['faqs']))
         if left:
             print('  fields in Shopify but empty in the source, left as they are: %s' % ', '.join(left))
         if cleared:
             print('  fields to clear (the description split gives them no text): %s' % ', '.join(cleared))
     print('  fields: %s' % ('%s %s' % (', '.join(changed), 'differ' if kept else 'to update' if store else '')
                             if changed else 'unchanged'))
+    if faqs_plan == 'create':
+        print('  FAQs: %d entries %s' % (len(item['faqs']), 'in the export, none in the store' if kept else 'to create'))
+    elif faqs_now and item['faqs']:
+        print('  FAQs: %d entries in the store, %s' % (
+            len(faqs_now), 'the same as the export' if faq_entries.same(faqs_now, item['faqs'])
+            else 'not the same as the export\'s %d; left as they are' % len(item['faqs'])))
+    elif faqs_now:
+        print('  FAQs: %d entries in the store, none in the export; left as they are' % len(faqs_now))
     if to_upload:
         print('  detail block photos to add to Files from data/detail-images/ and set: %s' % ', '.join(to_upload))
     if not_found:
@@ -1167,28 +1210,23 @@ def write_product(item, folder=None, test=False, dry_run=False):
         for entry in media:
             if 'path' in entry:
                 entry['originalSource'] = stage(entry.pop('path'))
-    if store:
-        product_id = store['id']
-        old = [node['id'] for node in store['media']['nodes'] if node['mediaContentType'] == 'IMAGE']
-        if plan and old:
-            check(graphql(DETACH, {'files': [{'id': media_id, 'referencesToRemove': [product_id]} for media_id in old]})['fileUpdate'],
-                  'Detaching the old images')
-        product['id'] = product_id
-        check(graphql(UPDATE, {'product': product, 'media': media or None})['productUpdate'], 'productUpdate')
-        if cleared:
-            check(graphql(CLEAR_FIELDS, {'fields': [{'ownerId': product_id, 'namespace': 'custom', 'key': key}
-                                                    for key in cleared]})['metafieldsDelete'], 'Clearing fields')
-    else:
-        product['handle'] = handle
-        product['status'] = 'ACTIVE' if test else item['status']
-        named = [size for size in item['sizes'] if size['name']]
-        if named:
-            product['productOptions'] = [{'name': 'Size', 'values': [{'name': size['name']} for size in named]}]
-        created = check(graphql(CREATE, {'product': product, 'media': media})['productCreate'], 'productCreate')
-        product_id = created['product']['id']
-        if not named:
-            # A product sold in one size: Shopify made its one variant, which takes the size's details
-            existing = {'': created['product']['variants']['nodes'][0]}
+    # The FAQ entries are made first and listed in the same call that writes the product, so a
+    # product is never there without its FAQs. If that call fails, the entries are deleted again.
+    made = faq_entries.create(handle, item['faqs']) if faqs_plan == 'create' else []
+    if made:
+        product['metafields'] = product['metafields'] + [faq_entries.listed(made)]
+        print('  FAQs: %d entries created' % len(made))
+    try:
+        product_id, existing = _write(product, store, plan, media, item, handle, test, existing)
+    except SystemExit:
+        if made:
+            left = faq_entries.delete(made)
+            print('  The product was not written, so its %d FAQ entries were deleted again%s.'
+                  % (len(made), '' if not left else ', except %d' % len(left)))
+        raise
+    if store and cleared:
+        check(graphql(CLEAR_FIELDS, {'fields': [{'ownerId': product_id, 'namespace': 'custom', 'key': key}
+                                                for key in cleared]})['metafieldsDelete'], 'Clearing fields')
 
     packshot_media = {}
     if plan:
@@ -1211,6 +1249,32 @@ def write_product(item, folder=None, test=False, dry_run=False):
     set_complete_job(item, test)
     print('  done' if publish([product_id]) else '  done, but not published: see above')
     return True
+
+
+def _write(product, store, plan, media, item, handle, test, existing):
+    """Writes the product itself: updates the one in the store, or creates it. Returns its id and
+    its sizes by name. Stops (SystemExit) if the store refuses, with the product not written."""
+    from shopify_admin import graphql
+    if store:
+        product_id = store['id']
+        old = [node['id'] for node in store['media']['nodes'] if node['mediaContentType'] == 'IMAGE']
+        if plan and old:
+            check(graphql(DETACH, {'files': [{'id': media_id, 'referencesToRemove': [product_id]} for media_id in old]})['fileUpdate'],
+                  'Detaching the old images')
+        product['id'] = product_id
+        check(graphql(UPDATE, {'product': product, 'media': media or None})['productUpdate'], 'productUpdate')
+    else:
+        product['handle'] = handle
+        product['status'] = 'ACTIVE' if test else item['status']
+        named = [size for size in item['sizes'] if size['name']]
+        if named:
+            product['productOptions'] = [{'name': 'Size', 'values': [{'name': size['name']} for size in named]}]
+        created = check(graphql(CREATE, {'product': product, 'media': media})['productCreate'], 'productCreate')
+        product_id = created['product']['id']
+        if not named:
+            # A product sold in one size: Shopify made its one variant, which takes the size's details
+            existing = {'': created['product']['variants']['nodes'][0]}
+    return product_id, existing
 
 
 def main():
@@ -1248,6 +1312,11 @@ def main():
                 errors = graphql('mutation($id: ID!) { productDelete(input: {id: $id}) { userErrors { message } } }',
                                  {'id': node['id']})['productDelete']['userErrors']
                 print('Deleted %s' % node['title'] if not errors else 'FAILED: %s' % errors)
+            # Deleting a product leaves its FAQ entries behind, so the TEST copy's go with it:
+            # only the ones named test-full-<handle>-faq-NN, which this script made
+            names, failed = faq_entries.delete_made_for(TEST_HANDLE % item['handle'])
+            if names:
+                print('Deleted its %d FAQ entries%s' % (len(names), '' if not failed else ', except %d' % len(failed)))
             return
         written = []
         for number, post in enumerate(posts, 1):

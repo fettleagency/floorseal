@@ -126,6 +126,12 @@ def product_fields(item):
             fields[key] = html_blocks(item['description'])
         elif key == 'seo_description':
             fields[key] = [('line', item['seo_description'])] if item.get('seo_description') else []
+        elif key == 'faqs':
+            # One entry per question in the store (tools/faq_entries.py); read here as the question
+            # followed by its answer, which is how the checks below take them
+            fields[key] = [found for question, answer in item['faqs']
+                           for found in [('heading', ' '.join(question.split()))]
+                           + blocks('rich_text_field', ip.document(answer))]
         elif key in item['fields']:
             kind, value = item['fields'][key]
             fields[key] = blocks(kind, value)
