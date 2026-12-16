@@ -1,0 +1,27 @@
+{%- doc -%}
+  One problem tile: photo, name, a line of description and "How to fix it", all one link.
+  Markup and classes are from source/assets/static/surface.html ("Common problems") and
+  help-advice.html ("Solve a problem"), which draw the same tile. Used for a Problem entry,
+  and for an old-style block, by sections/fs-surface-problems.liquid (surface pages) and
+  sections/fs-problems.liquid (home page, Help & advice).
+
+  @param {string} title - The problem's name
+  @param {string} [text] - One line of description
+  @param {image} [image] - The photo
+  @param {string} [link] - Where the tile goes: a guide, a product or a collection
+  @param {string} [label] - The link label under the text, e.g. "How to fix it"
+{%- enddoc -%}
+<a class="problem-tile" href="{{ link | default: '#' }}">
+  <div class="problem-tile__image">
+    {%- if image != blank -%}
+      {{ image | image_url: width: 640, height: 480, crop: 'center' | image_tag: widths: '320, 640', sizes: '(min-width: 768px) 20vw, 40vw', alt: '', loading: 'lazy' }}
+    {%- endif -%}
+  </div>
+  <div class="problem-tile__body">
+    <h3 class="problem-tile__title">{{ title | escape }}</h3>
+    {%- if text != blank -%}
+      <p class="problem-tile__text">{{ text | escape }}</p>
+    {%- endif -%}
+    <p class="problem-tile__more" aria-hidden="true">{{ label }} <svg class="icon icon--12"><use href="#icon-arrow"></use></svg></p>
+  </div>
+</a>

@@ -4,20 +4,74 @@
   Markup and classes are from source/assets/static/surface.html ("Common problems"); styles
   are _problems.scss.
 
-  The tiles are this section's blocks (photo, name, description, link), set once in
-  templates/collection.surface.json, so every surface page shows the same problems, as the
-  signed-off design and the handover notes have it (decided by Charlie, 10 December 2026;
-  before that each tile was a guide from the collection's custom.problems list, which no
-  page reads now). Only the heading changes per surface: [surface] in it is the
-  collection's short name (custom.short_name). The section is left out when it has no tiles.
+  Which problems show, first that has any:
+  1. The surface's own: collection metafield custom.problem_tiles, a list of Problem entries
+     (Content, Metaobjects, Problem: name, description, photo, and a guide or a product to
+     link to), in the order they are listed.
+  2. Its group's list (a sub-surface only; the group comes from the Surfaces menu).
+  3. The standard problems: the Problem entries chosen in this section's "Standard problems"
+     setting, set once in templates/collection.surface.json. They are the four every surface
+     page showed until 16 December 2026 (Charlie, 10 December 2026, as the signed-off design
+     and the handover notes have it).
+  4. This section's "Standard problem (old)" blocks, which is how the standard four were
+     kept until then. No template uses them now.
+  So a page changes only when a list is chosen on it or on its group (Floorseal's note on
+  tracker no. 60: patio problems were showing on interior surfaces).
+  The home page and Help & advice show the same entries (sections/fs-problems.liquid), so a
+  problem's words and photo are kept in one place.
+
+  Only the heading changes with the surface otherwise: [surface] in it is the collection's
+  short name (custom.short_name). The section is left out when it has no tiles.
+  The older collection field custom.problems (a list of guides) is not read by any page.
 {%- endcomment -%}
 
 {%- liquid
   assign short_name = collection.metafields.custom.short_name.value | default: collection.title
-  assign problem_count = section.blocks.size
+
+  assign problems = collection.metafields.custom.problem_tiles.value
+  if problems == blank
+    capture parent_handle
+      render 'fs-surface-parent-handle', collection: collection
+    endcapture
+    assign parent_handle = parent_handle | strip
+    if parent_handle != blank
+      assign problems = collections[parent_handle].metafields.custom.problem_tiles.value
+    endif
+  endif
+  if problems == blank
+    assign problems = section.settings.problems
+  endif
 -%}
 
-{%- if problem_count > 0 -%}
+{%- capture tiles -%}
+  {%- if problems != blank -%}
+    {%- for problem in problems -%}
+      {%- liquid
+        if problem == blank or problem.name == blank
+          continue
+        endif
+        assign link = problem.guide.value.url | default: problem.product.value.url
+      -%}
+      <li class="col-12 col-md-6">
+        {%- render 'fs-problem-tile', title: problem.name.value, text: problem.text.value, image: problem.photo.value, link: link, label: section.settings.tile_label -%}
+      </li>
+    {%- endfor -%}
+  {%- endif -%}
+{%- endcapture -%}
+{%- assign tiles = tiles | strip -%}
+
+{%- if tiles == blank -%}
+  {%- capture tiles -%}
+    {%- for block in section.blocks -%}
+      <li class="col-12 col-md-6" {{ block.shopify_attributes }}>
+        {%- render 'fs-problem-tile', title: block.settings.title, text: block.settings.text, image: block.settings.image, link: block.settings.link, label: section.settings.tile_label -%}
+      </li>
+    {%- endfor -%}
+  {%- endcapture -%}
+  {%- assign tiles = tiles | strip -%}
+{%- endif -%}
+
+{%- if tiles != blank -%}
   <section class="problems problems--centred">
     <div class="container-fluid">
       <div class="row section-header">
@@ -28,24 +82,7 @@
       <div class="row justify-content-center">
         <div class="col-xl-10">
           <ul class="row problems__grid">
-            {%- for block in section.blocks -%}
-              <li class="col-12 col-md-6" {{ block.shopify_attributes }}>
-                <a class="problem-tile" href="{{ block.settings.link | default: '#' }}">
-                  <div class="problem-tile__image">
-                    {%- if block.settings.image != blank -%}
-                      {{ block.settings.image | image_url: width: 640, height: 480, crop: 'center' | image_tag: widths: '320, 640', sizes: '(min-width: 768px) 20vw, 40vw', alt: '', loading: 'lazy' }}
-                    {%- endif -%}
-                  </div>
-                  <div class="problem-tile__body">
-                    <h3 class="problem-tile__title">{{ block.settings.title }}</h3>
-                    {%- if block.settings.text != blank -%}
-                      <p class="problem-tile__text">{{ block.settings.text }}</p>
-                    {%- endif -%}
-                    <p class="problem-tile__more" aria-hidden="true">{{ section.settings.tile_label }} <svg class="icon icon--12"><use href="#icon-arrow"></use></svg></p>
-                  </div>
-                </a>
-              </li>
-            {%- endfor -%}
+            {{ tiles }}
           </ul>
         </div>
       </div>
@@ -73,7 +110,7 @@
   "blocks": [
     {
       "type": "problem",
-      "name": "Problem",
+      "name": "Standard problem (old)",
       "settings": [
         {
           "type": "text",
@@ -101,6 +138,18 @@
     }
   ],
   "settings": [
+    {
+      "type": "metaobject_list",
+      "id": "problems",
+      "label": "Standard problems",
+      "metaobject_type": "problem",
+      "limit": 8,
+      "info": "Shown on a surface when no problems are chosen on it, or on its group, in the field \"Surface: common problems\". Add or edit a problem in Content, Metaobjects, Problem."
+    },
+    {
+      "type": "paragraph",
+      "content": "\"Standard problem (old)\" blocks show only when no standard problems are chosen above."
+    },
     {
       "type": "text",
       "id": "heading",

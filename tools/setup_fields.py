@@ -6,8 +6,9 @@ Creates the Floorseal custom field definitions in the Shopify store.
     python3 tools/setup_fields.py --dry-run  list what would be created, change nothing
 
 Safe to run again: a definition that already exists is left alone. It only adds empty fields
-(and the Aftercare content type, or a field that type is missing); it never changes or removes
-content.
+(and the Aftercare and Problem content types, or a field one of them is missing); it never
+changes or removes content. The one thing it changes on a definition that exists is the label
+and help text of the fields listed in RELABEL.
 
 The field list here is the single record of the product data model. The help text on each
 field is what an admin sees beside it in Shopify, so the writing rules live there.
@@ -106,8 +107,17 @@ COLLECTION_FIELDS = [
      'The line of advice above the cleaners.', {'pin': False}),
     ('seal_text', 'Surface: step 2 text (seal)', 'multi_line_text_field',
      'The line of advice above the sealers.', {'pin': False}),
-    ('problems', 'Surface: common problems', 'list.article_reference',
-     'Up to four guides shown as "Common problems" tiles.', {'pin': False}),
+    # The "Common problems" tiles (sections/fs-surface-problems.liquid): a list of Problem
+    # entries, added 16 December 2026 after Floorseal's note on tracker no. 60. A surface with
+    # none shows its group's, and a group with none shows the four set in the theme.
+    ('problem_tiles', 'Surface: common problems', 'list.metaobject_reference',
+     'The problems shown as tiles on this surface\'s page, in this order. Left empty, the page '
+     'shows its group\'s problems, or the standard four.', {'pin': False, 'content_type': 'problem'}),
+    # The old list of guides, imported from WordPress. No page has read it since 10 December
+    # 2026; its values are kept. Relabelled so it is not mistaken for the field above.
+    ('problems', 'Surface: common problems (old, not shown)', 'list.article_reference',
+     'Not used by the site. The problems on a surface page are chosen in "Surface: common problems".',
+     {'pin': False}),
     ('more_about_cleaning', 'Surface: more about (left column)', 'rich_text_field',
      'Start with a heading, then paragraphs.', {'pin': False}),
     ('more_about_sealing', 'Surface: more about (right column)', 'rich_text_field',
@@ -139,6 +149,31 @@ AFTERCARE = {
     ],
 }
 
+# A problem tile on a surface page: photo, name, a line of description and a link. One entry
+# can be chosen on any number of surfaces (collection field custom.problem_tiles).
+PROBLEM = {
+    'type': 'problem',
+    'name': 'Problem',
+    'displayNameKey': 'name',
+    'access': {'storefront': 'PUBLIC_READ'},
+    'fieldDefinitions': [
+        {'key': 'name', 'name': 'Name', 'type': 'single_line_text_field',
+         'description': 'The name on the tile, e.g. "Black spot".'},
+        {'key': 'text', 'name': 'Description', 'type': 'single_line_text_field',
+         'description': 'One short line under the name.'},
+        {'key': 'photo', 'name': 'Photo', 'type': 'file_reference', 'validations': IMAGE_ONLY,
+         'description': 'Landscape, at least 640 x 480.'},
+        {'key': 'guide', 'name': 'Link to a guide', 'type': 'article_reference',
+         'description': 'The guide that fixes the problem. The tile links to it.'},
+        {'key': 'product', 'name': 'Link to a product', 'type': 'product_reference',
+         'description': 'Optional. Used when no guide is chosen: the tile links to this product.'},
+    ],
+}
+
+# Fields whose label and help text follow this file even when the definition already exists:
+# (owner type, key). Nothing else about them, and no value, is changed.
+RELABEL = [('COLLECTION', 'problems')]
+
 # Guides are blog articles. A guide's surfaces and whether it is about cleaning or sealing are
 # article tags (see sections/fs-blog-listing.liquid), not fields.
 ARTICLE_FIELDS = [
@@ -162,6 +197,14 @@ ADD_TYPE_FIELD = '''
 mutation($id: ID!, $definition: MetaobjectDefinitionUpdateInput!) {
   metaobjectDefinitionUpdate(id: $id, definition: $definition) {
     metaobjectDefinition { id }
+    userErrors { field message code }
+  }
+}'''
+
+RELABEL_FIELD = '''
+mutation($definition: MetafieldDefinitionUpdateInput!) {
+  metafieldDefinitionUpdate(definition: $definition) {
+    updatedDefinition { id }
     userErrors { field message code }
   }
 }'''
@@ -212,16 +255,19 @@ def create_field(owner_type, key, name, kind, description, extra, dry_run, have)
         print('  added    ' + label)
 
 
-def aftercare_type(dry_run):
-    data = graphql('{ metaobjectDefinitionByType(type: "aftercare") { id fieldDefinitions { key } } }')
+def content_type(spec, dry_run):
+    """Creates the content type if the store lacks it, or adds the fields it lacks. Returns its id."""
+    kind, title = spec['type'], spec['name']
+    data = graphql('query($type: String!) { metaobjectDefinitionByType(type: $type) { id fieldDefinitions { key } } }',
+                   {'type': kind})
     found = data['metaobjectDefinitionByType']
     if found:
-        print('  exists   content type: Aftercare')
+        print('  exists   content type: ' + title)
         # A field this file lists and the store's type lacks is added, one at a time. Fields the
         # type already has are never changed, and no entry is touched.
         have = {field['key'] for field in found['fieldDefinitions']}
-        for field in AFTERCARE['fieldDefinitions']:
-            label = 'aftercare field: %-14s %s' % (field['key'], field['type'])
+        for field in spec['fieldDefinitions']:
+            label = '%s field: %-14s %s' % (kind, field['key'], field['type'])
             if field['key'] in have:
                 print('  exists   ' + label)
             elif dry_run:
@@ -236,21 +282,55 @@ def aftercare_type(dry_run):
                     print('  added    ' + label)
         return found['id']
     if dry_run:
-        print('  would add content type: Aftercare')
+        print('  would add content type: %s (%s)' % (title, ', '.join(f['key'] for f in spec['fieldDefinitions'])))
         return None
-    result = graphql(CREATE_TYPE, {'definition': AFTERCARE})['metaobjectDefinitionCreate']
+    result = graphql(CREATE_TYPE, {'definition': spec})['metaobjectDefinitionCreate']
     if result['userErrors']:
-        print('  FAILED   content type: Aftercare  ' + '; '.join(e['message'] for e in result['userErrors']))
+        print('  FAILED   content type: %s  %s' % (title, '; '.join(e['message'] for e in result['userErrors'])))
         return None
-    print('  added    content type: Aftercare')
+    print('  added    content type: ' + title)
     return result['metaobjectDefinition']['id']
+
+
+def relabel(fields_by_owner, dry_run):
+    """Brings the label and help text of the RELABEL fields in line with this file."""
+    for owner_type, key in RELABEL:
+        wanted = next((f for f in fields_by_owner[owner_type] if f[0] == key), None)
+        data = graphql('''
+            query($owner: MetafieldOwnerType!, $key: String!) {
+              metafieldDefinitions(first: 1, ownerType: $owner, namespace: "custom", key: $key) {
+                nodes { name description }
+              }
+            }''', {'owner': owner_type, 'key': key})
+        nodes = data['metafieldDefinitions']['nodes']
+        if not wanted or not nodes:
+            continue
+        label = '%-8s custom.%-22s label "%s"' % (owner_type.lower(), key, wanted[1])
+        if nodes[0]['name'] == wanted[1] and (nodes[0]['description'] or '') == wanted[3]:
+            print('  label ok  ' + label)
+        elif dry_run:
+            print('  would relabel %s (now "%s")' % (label, nodes[0]['name']))
+        else:
+            result = graphql(RELABEL_FIELD, {'definition': {
+                'ownerType': owner_type, 'namespace': 'custom', 'key': key,
+                'name': wanted[1], 'description': wanted[3],
+            }})['metafieldDefinitionUpdate']
+            if result['userErrors']:
+                print('  FAILED   %s  %s' % (label, '; '.join(e['message'] for e in result['userErrors'])))
+            else:
+                print('  relabelled ' + label)
 
 
 def main():
     dry_run = '--dry-run' in sys.argv
     print('Dry run: nothing will be changed.\n' if dry_run else 'Creating missing definitions.\n')
 
-    aftercare_id = aftercare_type(dry_run)
+    aftercare_id = content_type(AFTERCARE, dry_run)
+    problem_id = content_type(PROBLEM, dry_run)
+
+    # Labels first, so a new field never shares a label with the old field it replaces
+    relabel({'PRODUCT': PRODUCT_FIELDS, 'COLLECTION': COLLECTION_FIELDS,
+             'PRODUCTVARIANT': VARIANT_FIELDS, 'ARTICLE': ARTICLE_FIELDS}, dry_run)
 
     have = existing('PRODUCT')
     for key, name, kind, description, extra in PRODUCT_FIELDS:
@@ -271,6 +351,11 @@ def main():
                 continue
             if aftercare_id:
                 extra['validations'] = [{'name': 'metaobject_definition_id', 'value': aftercare_id}]
+        if extra.pop('content_type', None) == 'problem':
+            if not problem_id and not dry_run:
+                continue
+            if problem_id:
+                extra['validations'] = [{'name': 'metaobject_definition_id', 'value': problem_id}]
         create_field('COLLECTION', key, name, kind, description, extra, dry_run, have)
 
     have = existing('PRODUCTVARIANT')

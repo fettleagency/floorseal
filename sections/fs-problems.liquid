@@ -6,11 +6,15 @@
   Markup and classes are from source/assets/static/help-advice.html ("Solve a problem");
   styles are _help-advice.scss.
 
-  One "Problem" block per tile and one "Smaller link" block per link, each going wherever it
-  is pointed: a product, a collection or a guide. Tiles and links can be mixed in any order
-  in the editor; the tiles always come first on the page.
-  (The surface page's "Common problems" is a different section, fed by guides:
-  sections/fs-surface-problems.liquid.)
+  The tiles are Problem entries (Content, Metaobjects, Problem: name, description, photo, and
+  a guide or a product to link to), chosen in order in the section's "Problems" setting, so
+  a problem's words and photo are kept once and shown wherever it is chosen (Charlie,
+  16 December 2026). The surface page's "Common problems" shows the same entries, chosen per
+  surface: sections/fs-surface-problems.liquid. The tile itself is snippets/fs-problem-tile.liquid.
+  With no entries chosen, the section's "Problem" blocks show instead (how the tiles were
+  kept before; no template uses them now).
+  One "Smaller link" block per link, going wherever it is pointed: a product, a collection,
+  a guide or a page.
 
   Home page: four problems, an "All problems" link in the header (link label and link
   settings) and "Space above" switched on, because the section is not straight under a hero
@@ -18,39 +22,51 @@
 {%- endcomment -%}
 
 {%- liquid
-  assign tiles = section.blocks | where: 'type', 'problem'
+  assign problems = section.settings.problems
+  assign blocks = section.blocks | where: 'type', 'problem'
   assign chips = section.blocks | where: 'type', 'link'
   assign first = section.settings.mobile_count
   assign more_id = 'problemsMore-' | append: section.id
+-%}
+
+{%- capture tile_items -%}
+  {%- if problems != blank -%}
+    {%- for problem in problems -%}
+      {%- liquid
+        if problem == blank or problem.name == blank
+          continue
+        endif
+        assign link = problem.guide.value.url | default: problem.product.value.url
+      -%}
+      <li class="col-12 col-md-6">
+        {%- render 'fs-problem-tile', title: problem.name.value, text: problem.text.value, image: problem.photo.value, link: link, label: section.settings.tile_label -%}
+      </li>§
+    {%- endfor -%}
+  {%- endif -%}
+{%- endcapture -%}
+{%- assign tile_items = tile_items | strip -%}
+
+{%- if tile_items == blank -%}
+  {%- capture tile_items -%}
+    {%- for block in blocks -%}
+      <li class="col-12 col-md-6" {{ block.shopify_attributes }}>
+        {%- render 'fs-problem-tile', title: block.settings.title, text: block.settings.text, image: block.settings.image, link: block.settings.link, label: section.settings.tile_label -%}
+      </li>§
+    {%- endfor -%}
+  {%- endcapture -%}
+  {%- assign tile_items = tile_items | strip -%}
+{%- endif -%}
+
+{%- liquid
+  assign tile_items = tile_items | split: '§'
+  assign tile_count = tile_items.size
   assign has_more = false
-  if tiles.size > first or chips.size > 0
+  if tile_count > first or chips.size > 0
     assign has_more = true
   endif
 -%}
 
-{%- capture tile_items -%}
-  {%- for block in tiles -%}
-    <li class="col-12 col-md-6" {{ block.shopify_attributes }}>
-      <a class="problem-tile" href="{{ block.settings.link | default: '#' }}">
-        <div class="problem-tile__image">
-          {%- if block.settings.image != blank -%}
-            {{ block.settings.image | image_url: width: 640, height: 480, crop: 'center' | image_tag: widths: '320, 640', sizes: '(min-width: 768px) 20vw, 40vw', alt: '', loading: 'lazy' }}
-          {%- endif -%}
-        </div>
-        <div class="problem-tile__body">
-          <h3 class="problem-tile__title">{{ block.settings.title }}</h3>
-          {%- if block.settings.text != blank -%}
-            <p class="problem-tile__text">{{ block.settings.text }}</p>
-          {%- endif -%}
-          <p class="problem-tile__more" aria-hidden="true">{{ section.settings.tile_label }} <svg class="icon icon--12"><use href="#icon-arrow"></use></svg></p>
-        </div>
-      </a>
-    </li>§
-  {%- endfor -%}
-{%- endcapture -%}
-{%- assign tile_items = tile_items | split: '§' -%}
-
-{%- if tiles.size > 0 or chips.size > 0 -%}
+{%- if tile_count > 0 or chips.size > 0 -%}
   <section class="problems{% if section.settings.padded %} problems--spaced{% endif %}"{% unless section.settings.padded %} id="solve-a-problem"{% endunless %}>
     <div class="container-fluid">
       <div class="row{% if section.settings.link_label != blank %} align-items-lg-end{% endif %} section-header">
@@ -66,14 +82,14 @@
           </div>
         {%- endif -%}
       </div>
-      {%- if tiles.size > 0 -%}
+      {%- if tile_count > 0 -%}
         <ul class="row problems__grid">
           {%- for item in tile_items limit: first -%}{{ item }}{%- endfor -%}
         </ul>
       {%- endif -%}
       {%- if has_more -%}
         <div class="collapse problems__more" id="{{ more_id }}">
-          {%- if tiles.size > first -%}
+          {%- if tile_count > first -%}
             <ul class="row problems__grid">
               {%- for item in tile_items offset: first -%}{{ item }}{%- endfor -%}
             </ul>
@@ -108,7 +124,7 @@
   "blocks": [
     {
       "type": "problem",
-      "name": "Problem",
+      "name": "Problem (old)",
       "settings": [
         {
           "type": "text",
@@ -153,6 +169,18 @@
     }
   ],
   "settings": [
+    {
+      "type": "metaobject_list",
+      "id": "problems",
+      "label": "Problems",
+      "metaobject_type": "problem",
+      "limit": 16,
+      "info": "The problem tiles, in this order. Add or edit a problem in Content, Metaobjects, Problem."
+    },
+    {
+      "type": "paragraph",
+      "content": "\"Problem (old)\" blocks show only when no problems are chosen above."
+    },
     {
       "type": "text",
       "id": "heading",
