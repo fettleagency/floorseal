@@ -1133,11 +1133,17 @@ $product-border-desktop: #C2C2C2;
 
 // Sticky basket bar (Figma "Product page – mobile 390 · sticky basket bar (fixed to viewport
 // bottom)"). Below lg only; js/custom/buy-bar.js shows it once the main Add to basket button
-// has scrolled up out of view.
-// White, 80px tall under a 1px line, 24px in from each side. On the left the price
-// (SemiBold 18/24) over the size and "inc. VAT" (12/16); on the right the yellow button,
-// 56px tall (173px wide at 390, as drawn). While it shows, the page gets the bar's height
-// of space at the bottom, so the end of the footer is not hidden under it.
+// has scrolled up out of view. While it shows, the page gets the bar's height of space at
+// the bottom, so the end of the footer is not hidden under it.
+// From the design: white, 80px tall under a 1px line, text 24px in from the side, SemiBold
+// 18/24 over 12/16, and the yellow button with its 16/24 label, 173px wide at its narrowest.
+// Not in the design (Charlie, 16 Dec 2026; Floorseal, tracker no. 59): the bar is two halves,
+// edge to edge and the full height of the bar. The left half shows the chosen size over the
+// price and "inc. VAT"; the right half is the button, with square corners. With more than one
+// size the left half is a dropdown: a chevron on its right, and the <select> itself invisible
+// over the whole half, at 16px so iOS does not zoom the page when it opens.
+// The halves are equal unless the product has a size name too long for half the bar at
+// 18px; then the left half is as wide as that name needs, down to a 174px button.
 .buy-bar {
   position: fixed;
   right: 0;
@@ -1145,11 +1151,8 @@ $product-border-desktop: #C2C2C2;
   left: 0;
   z-index: $zindex-fixed;
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
+  align-items: stretch;
   min-height: 81px;
-  padding: 12px 24px;
   border-top: 1px solid $neutral-line;
   background-color: #FFF;
   color: $brand-navy;
@@ -1158,29 +1161,110 @@ $product-border-desktop: #C2C2C2;
     display: none;
   }
 
-  &__price {
+  // The left half: the text, then the chevron when there are sizes to choose from
+  &__info {
+    position: relative;
     display: flex;
-    flex-direction: column;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    min-width: min(50%, calc(100% - 174px));
+    max-width: calc(100% - 174px);
+    padding: 12px 24px;
+
+    .icon {
+      flex: none;
+    }
+
+    &:focus-within {
+      outline: 2px solid $brand-navy;
+      outline-offset: -2px;
+    }
   }
 
-  &__amount {
+  &__text {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  // The chosen size (the price, on a product with one size). The product's other size names
+  // sit in the same grid cell, unseen, so the line is as wide as the longest of them.
+  // A name too long for the room there is, is cut with "…" rather than pushing the button.
+  &__main {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
     font-size: 18px;
     font-weight: 600;
     line-height: 24px;
   }
 
+  &__name {
+    grid-area: 1 / 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+
+    &--sizer {
+      visibility: hidden;
+    }
+  }
+
+  // The price, a dot, the price note ("£64.99 · inc. VAT"). Each part is 13px in from the one
+  // before, with the dot drawn in that space, and the row starts 13px to the left with that
+  // strip clipped away. So a part that wraps to a second line starts flush left with no dot.
   &__note {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    margin-left: -13px;
+    clip-path: inset(0 0 0 13px);
     color: $text-dark;
     font-size: 12px;
     line-height: 16px;
   }
 
+  &__part {
+    position: relative;
+    padding-left: 13px;
+    white-space: nowrap;
+
+    & + &::before {
+      content: "·";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 13px;
+      text-align: center;
+    }
+  }
+
+  &__select {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    font-size: 16px;
+    opacity: 0;
+    cursor: pointer;
+    appearance: none;
+  }
+
+  // The right half. 174px is the label on one line with the button's own 24px each side
+  // (173.6px; the design draws it 173px wide).
   &__add {
     --bs-btn-font-size: 16px;
     --bs-btn-font-weight: 600;
     --bs-btn-line-height: 24px;
-    flex: 0 0 auto;
-    min-width: 173px;
+    flex: 1 1 0;
+    min-width: 174px;
+    border-radius: 0;
+    white-space: nowrap;
   }
 }
 

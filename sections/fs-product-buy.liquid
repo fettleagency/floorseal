@@ -377,17 +377,64 @@
     It holds no form of its own: js/custom/buy-bar.js copies the price, the chosen size and the
     button's state from the panel above, and its button presses the main one, so the basket
     logic stays in one place. Styles are in _product.scss.
+
+    Two halves, edge to edge, each the full height of the bar (Charlie, 16 Dec 2026; not in the
+    design, which shows the price over the size on the left and a 56px button on the right).
+    The left half shows the chosen size over the price and the price note; the right half is
+    the button. The type sizes, the 24px side padding and the bar's height are the design's.
+    With more than one size the left half is a dropdown (Floorseal, tracker no. 59): it shows a
+    chevron and an invisible <select> covers it, so a tap anywhere on it opens the phone's own
+    picker. Choosing a size there picks the same size in the panel above, and everything else
+    follows from that. A sold-out size can be chosen, as it can above; the button then says
+    "Sold out". A product with one size shows its price over the price note, and no dropdown.
+    The halves are equal unless a size name needs more room: every size name is also printed
+    unseen behind the chosen one, so the left half is as wide as the product's longest name
+    and does not change width as sizes are picked. The button is never narrower than its
+    label on one line (174px; the design's is 173px); a name too long even then is cut with "…".
+    The price and the price note are two parts with a dot between them (drawn in CSS, so that
+    if they ever wrap, the second line does not start with a dot).
   {%- endcomment -%}
   <div class="buy-bar d-lg-none" data-buy-bar hidden>
-    <div class="buy-bar__price">
-      <span class="buy-bar__amount" data-buy-bar-amount>{{ current_variant.price | money }}</span>
-      <span class="buy-bar__note">
-        {%- unless product.has_only_default_variant -%}
-          <span data-buy-bar-size>{{ current_variant.title | escape }}</span>
-          {%- if section.settings.price_note != blank %} · {% endif -%}
-        {%- endunless -%}
-        {{- section.settings.price_note -}}
+    <div class="buy-bar__info">
+      <span class="buy-bar__text">
+        {%- if product.has_only_default_variant -%}
+          <span class="buy-bar__main">
+            <span class="buy-bar__name" data-buy-bar-amount>{{ current_variant.price | money }}</span>
+          </span>
+          {%- if section.settings.price_note != blank -%}
+            <span class="buy-bar__note">
+              <span class="buy-bar__part">{{ section.settings.price_note }}</span>
+            </span>
+          {%- endif -%}
+        {%- else -%}
+          <span class="buy-bar__main">
+            <span class="buy-bar__name" data-buy-bar-size>{{ current_variant.title | escape }}</span>
+            {%- if single_option -%}
+              {%- for value in product.options_with_values.first.values -%}
+                <span class="buy-bar__name buy-bar__name--sizer" aria-hidden="true">{{ value | escape }}</span>
+              {%- endfor -%}
+            {%- endif -%}
+          </span>
+          <span class="buy-bar__note">
+            <span class="buy-bar__part" data-buy-bar-amount>{{ current_variant.price | money }}</span>
+            {%- if section.settings.price_note != blank -%}
+              <span class="buy-bar__part">{{ section.settings.price_note }}</span>
+            {%- endif -%}
+          </span>
+        {%- endif -%}
       </span>
+      {%- if single_option -%}
+        {%- unless product.has_only_default_variant -%}
+          <svg class="icon icon--12" aria-hidden="true"><use href="#icon-chevron-down"></use></svg>
+          <select class="buy-bar__select" aria-label="Choose {{ product.options.first | downcase | escape }}" data-buy-bar-select>
+            {%- for value in product.options_with_values.first.values -%}
+              <option value="{{ value | escape }}" {% if value.variant.id == current_variant.id %}selected{% endif %}>
+                {{- value | escape }} – {% if value.available == false %}sold out{% else %}{{ value.variant.price | money }}{% endif -%}
+              </option>
+            {%- endfor -%}
+          </select>
+        {%- endunless -%}
+      {%- endif -%}
     </div>
     <button class="btn btn-yellow buy-bar__add" type="button" data-buy-bar-add {% unless can_add %}disabled{% endunless %}>
       {{- add_text -}}

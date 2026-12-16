@@ -3,7 +3,8 @@
 // when that button is back on screen or the page is wide enough (lg) not to need it.
 // It has no form of its own: it copies the price, the chosen size and the button's text and
 // state from the purchase panel whenever Horizon swaps them for a new size, and its button
-// presses the main one.
+// presses the main one. Its size dropdown (a product with more than one size) picks the same
+// size in the panel, so the price, photo, stock and button follow as if it was chosen there.
 (function () {
     'use strict';
 
@@ -13,6 +14,7 @@
             var amount = bar.querySelector('[data-buy-bar-amount]');
             var size = bar.querySelector('[data-buy-bar-size]');
             var add = bar.querySelector('[data-buy-bar-add]');
+            var select = bar.querySelector('[data-buy-bar-select]');
 
             if (!section || !add) {
                 return;
@@ -35,6 +37,10 @@
 
                 if (checked && size) {
                     setText(size, checked.value);
+                }
+
+                if (checked && select && select.value !== checked.value) {
+                    select.value = checked.value;
                 }
 
                 if (button) {
@@ -68,7 +74,24 @@
                 }
             });
 
-            // 3. Show the bar only while the main button is above the top of the window.
+            // 3. A size chosen in the bar: click the same size in the panel. A click on a radio
+            //    sends the change event Horizon's <variant-picker> listens for.
+            if (select) {
+                select.addEventListener('change', function () {
+                    var options = section.querySelectorAll('.size-option__input');
+                    var wanted = Array.prototype.filter.call(options, function (option) {
+                        return option.value === select.value;
+                    })[0];
+
+                    if (wanted && !wanted.checked) {
+                        wanted.click();
+                    } else {
+                        sync();
+                    }
+                });
+            }
+
+            // 4. Show the bar only while the main button is above the top of the window.
             var watched = null;
             var observer = new IntersectionObserver(function (entries) {
                 entries.forEach(function (entry) {
