@@ -110,7 +110,7 @@
                             - Desktop: the same .dropdown-menu is the full-width panel under the header. The groups are
                               always open, in a Bootstrap .row: each li.nav-submenu__col is a .col-lg-* holding the groups
                               stacked in it. On mobile the columns disappear (display: contents) and the groups form
-                              one list; order-1 puts Roofs and Wood & decking at the end of it.
+                              one list, put back in menu order by each group's --menu-order (Surfaces only).
                             - data-bs-auto-close="outside" stops a tap on a group closing the whole panel.
                             - Each group title is written twice: a link for desktop, a button for mobile.
                         {%- endcomment -%}

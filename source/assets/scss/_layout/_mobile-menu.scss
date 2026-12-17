@@ -129,7 +129,10 @@ $nav-link-desktop: #1A1F29;
 
   // Mobile: the column wrappers vanish and every group is an item of one list, so the row
   // is a plain column with no gutter.
-  // (Bootstrap's .order-1 on a group moves it to the end of that list.)
+  // Surfaces: on desktop Roofs sits under Driveways and Wood under Brick, render & masonry,
+  // so the markup is not in menu order. --menu-order (the group's position in the menu, set
+  // in snippets/fs-surfaces-menu.liquid) puts the list back in menu order here. A group
+  // without it keeps its place in the markup.
   @include media-breakpoint-down(lg) {
     &__groups {
       --bs-gutter-x: 0;
@@ -141,10 +144,15 @@ $nav-link-desktop: #1A1F29;
     &__col > ul {
       display: contents;
     }
+
+    &__group {
+      order: var(--menu-order, 0);
+    }
   }
 
   // Desktop: each .nav-submenu__col is a grid column (.col-lg-*), its groups stacked 40px apart.
-  // Surfaces is 3 + 2 + 4 + 3 columns; Help & advice is 3 + 2 + 3 + 4, the last one the card.
+  // Surfaces is 3 + 2 + 4 + 3 columns, with Roofs under the second and Wood under the fourth;
+  // Help & advice is 3 + 2 + 3 + 4, the last one the card.
   // (lg only, 992 to 1199px: Help & advice is three columns of 4 with the card in a row of
   // its own underneath, as a quarter of that width is too narrow for it.)
   @include media-breakpoint-up(lg) {
