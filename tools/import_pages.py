@@ -9,18 +9,25 @@ store.
     python3 tools/import_pages.py --export path/to.sql      a different sanitised export
 
     ... --apply  --only "<page>"     write a TEST copy (TEST in the title, handle test-<handle>)
-    ... --import --only "<page>"     write the real page (created, or updated if its handle exists)
-    ... --import --all               write every page
+    ... --import --only "<page>"     write the real page, if it is not in the store yet
+    ... --import --all               write every page that is not in the store yet
     ... --delete --only "<page>"     delete the page's TEST copy
-    ... --policies                   write the policies into Settings > Policies (every one in
-                                     POLICIES below, or --only "<terms, refund or privacy>")
+    ... --policies                   write the policies into Settings > Policies, where the store
+                                     has none (every one in POLICIES below, or --only "<terms,
+                                     refund or privacy>")
     ... --dry-run                    with any of those: read the store, say what would change,
                                      write nothing
+
+A real page that is already in the store is never updated, and a policy that has text in the
+store is never replaced: the export of 8 December 2026 was the last, and from 14 December 2026
+the store holds the correct content, edited in the Shopify admin (Charlie's decision, as for
+products in tools/import_products.py). Each is reported as kept, and --dry-run says where it
+differs from the export, for information only. A TEST copy (--apply) is still updated.
 
 Each summary run also writes data/pages-report.csv, and the policy text Shopify keeps in
 Settings > Policies to data/policies/, cleaned the same way, to read before --policies writes it.
 data/ is git-ignored. --policies needs the app to have the read_legal_policies and
-write_legal_policies scopes; a policy has one text, so writing it replaces what is there.
+write_legal_policies scopes.
 
 The mapping
   the pages in PAGES below      -> Shopify pages on the default page template (title, then the
@@ -59,6 +66,10 @@ from wp_data import DEFAULT, ROOT, load  # noqa: E402
 REPORT = os.path.join(ROOT, 'data', 'pages-report.csv')
 POLICY_FOLDER = os.path.join(ROOT, 'data', 'policies')
 TEST_TITLE = 'TEST – %s'
+
+# Said for a real page or a policy that is already in the store, which the import no longer updates
+KEPT = ('In the store, so left as it is: from 14 December 2026 the store holds the correct content '
+        'and the import only creates pages and policies.')
 TEST_HANDLE = 'test-%s'
 
 # The old page's path (without slashes) and its title on the new site
@@ -281,8 +292,9 @@ def same_html(a, b):
 
 
 def write_page(item, test=False, dry_run=False):
-    """Creates the page, or updates what differs when its handle is already in the store. It
-    stays on the default template; nothing is deleted."""
+    """Creates the page. A TEST copy already in the store is updated; a real page already there
+    is kept as it is (see KEPT) and only compared with the export on a dry run. Nothing is
+    deleted."""
     from shopify_admin import graphql
     title = TEST_TITLE % item['title'] if test else item['title']
     handle = TEST_HANDLE % item['handle'] if test else item['handle']
@@ -300,8 +312,16 @@ def write_page(item, test=False, dry_run=False):
         if item['description'] and (store['metafield'] or {}).get('value') != item['description']:
             changes['metafields'] = [{'namespace': 'global', 'key': 'description_tag',
                                       'type': 'single_line_text_field', 'value': item['description']}]
-    action = ('UPDATE' if changes else 'SAME  ') if store else 'CREATE'
+    kept = bool(store) and not test
+    action = 'KEPT  ' if kept else ('UPDATE' if changes else 'SAME  ') if store else 'CREATE'
     print('%s %s  (/pages/%s)%s' % (action, title, handle, '  [dry run]' if dry_run else ''))
+    if kept:
+        print('  %s' % KEPT)
+        if dry_run:
+            differs = ['description' if key == 'metafields' else key for key in changes
+                       if key in ('title', 'body', 'metafields')]
+            print('  Where the store differs from the export, for information: %s' % (', '.join(differs) or 'nowhere'))
+        return
     if store and changes:
         print('  changes: %s' % ', '.join('description' if key == 'metafields' else key for key in changes))
     for note in item['notes']:
@@ -342,8 +362,8 @@ def same_text(a, b):
 
 
 def write_shop_policies(site, links, only, dry_run):
-    """Puts the old site's policy text into Settings > Policies. A policy has one text, so this
-    replaces whatever is there: the dry run says what that is."""
+    """Puts the old site's policy text into Settings > Policies, for a policy the store has no
+    text for. One that has text is kept as it is (see KEPT); the dry run says how the two compare."""
     from shopify_admin import graphql
     chosen = [policy for policy in POLICIES
               if not only or only.lower().strip('/') in (policy[0], policy[1], policy[1][:-5], policy[2].lower(),
@@ -365,12 +385,14 @@ def write_shop_policies(site, links, only, dry_run):
             print('SAME    %s  %d words%s' % (label, words(body), '  [dry run]' if dry_run else ''))
             continue
         if old.strip():
-            first = ' '.join(re.sub(r'<[^>]+>', ' ', html.unescape(old)).split()[:14])
-            print('REPLACE %s%s\n  in the store now: %d words, starting "%s..."\n  from the old site: %d words'
-                  % (label, '  [dry run]' if dry_run else '', words(old), first, words(body)))
-        else:
-            print('ADD     %s%s\n  nothing in the store now\n  from the old site: %d words'
-                  % (label, '  [dry run]' if dry_run else '', words(body)))
+            print('KEPT    %s%s\n  %s' % (label, '  [dry run]' if dry_run else '', KEPT))
+            if dry_run:
+                first = ' '.join(re.sub(r'<[^>]+>', ' ', html.unescape(old)).split()[:14])
+                print('  For information. In the store now: %d words, starting "%s..."\n  On the old site: %d words'
+                      % (words(old), first, words(body)))
+            continue
+        print('ADD     %s%s\n  nothing in the store now\n  from the old site: %d words'
+              % (label, '  [dry run]' if dry_run else '', words(body)))
         if dry_run:
             continue
         result = graphql(POLICY_UPDATE, {'policy': {'type': kind, 'body': body}})['shopPolicyUpdate']

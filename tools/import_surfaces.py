@@ -1,12 +1,22 @@
 #!/usr/bin/env python3
 """
-Fills the 32 surface collections' text from the sanitised WordPress export, plus the fields
-WordPress never had, which are drafted in docs/surfaces/<handle>.json for Floorseal to approve.
+Fills a surface collection's text from the sanitised WordPress export, plus the fields WordPress
+never had, which were drafted in docs/surfaces/<handle>.json for Floorseal to approve.
 
     python3 tools/import_surfaces.py                    every surface: summary on screen
     python3 tools/import_surfaces.py --only "<surface>" one surface in full
-    python3 tools/import_surfaces.py --import           write every surface
-    python3 tools/import_surfaces.py --import --dry-run read the store, say what would change
+    python3 tools/import_surfaces.py --import           fill every surface that has no text yet
+    python3 tools/import_surfaces.py --import --dry-run read the store, say what would be written
+
+It only fills a surface that has none of its own text. A surface with a description, or with any
+of the fields below, is never changed: the export of 8 December 2026 was the last, and from
+14 December 2026 the store holds the correct content, edited in the Shopify admin (Charlie's
+decision, as for products in tools/import_products.py). Such a surface is reported as kept, and
+--dry-run lists where it differs from the export, for information only. Nothing is cleared: an
+empty field on a kept surface may have been emptied on purpose (a short name, for example).
+
+The 37 surfaces are the list in tools/surfaces.py (changed on 15 December 2026). The six added
+then have no WordPress text and no draft, so the import has nothing for them.
 
 Copied from WordPress (each surface's product tag; the tag is in SOURCE below), text unchanged,
 links rewritten by tools/links.py:
@@ -26,7 +36,6 @@ Drafted (docs/surfaces/<handle>.json, {"value": ..., "from": ...}):
   text for, description and hero_points. A copied value always wins over a drafted one.
 
 Left alone: the photo and the hero colours (design), and any field not listed above.
-A field this import has no value for is cleared, so placeholder text does not stay behind.
 A sub-surface with an empty field shows its group's (see the surface sections).
 """
 
@@ -47,20 +56,37 @@ DRAFTS = os.path.join(ROOT, 'docs', 'surfaces')
 BLOG_HANDLE = 'guides'
 
 # surface -> WordPress product tag slug (the rules sheet, docs/surface-mapping-rules.csv; the patio
-# tag page is the Patio & paving group). Surfaces not listed have no tag text.
+# tag page is the Patio & paving group). Surfaces not listed have no tag text. The names are
+# today's (tools/surfaces.py). Porcelain & ceramic tile is the old Indoor porcelain, which Ceramic
+# was merged into, so it keeps the porcelain tag; the ceramic tag is no longer used.
 SOURCE = {
     'Patio & paving': 'patio',
-    'Indian sandstone': 'sandstone', 'Limestone paving': 'limestone', 'Black limestone': 'black-limestone',
-    'Slate paving': 'slate', 'Yorkstone & flagstone': 'yorkstone', 'Granite pavers': 'granite',
-    'Outdoor porcelain': 'porcelain',
+    'Sandstone': 'sandstone', 'Limestone paving': 'limestone', 'Black limestone': 'black-limestone',
+    'Slate paving': 'slate', 'Yorkstone & flagstone': 'yorkstone', 'Granite paving': 'granite',
+    'Exterior porcelain': 'porcelain',
     'Block paving': 'block-paving', 'Tarmac': 'tarmac', 'Concrete': 'concrete',
-    'Natural stone floors': 'natural-stone', 'Travertine tiles': 'travertine', 'Limestone tiles': 'limestone',
-    'Slate tiles': 'slate', 'Victorian tiles': 'victorian-tile', 'Quarry tiles': 'quarry-tile',
-    'Terracotta': 'terracotta', 'Ceramic': 'ceramic', 'Marble': 'marble', 'Terrazzo': 'terrazzo',
-    'Vinyl': 'vinyl', 'Indoor porcelain': 'porcelain',
-    'Exterior brick': 'brick', 'Interior exposed brick': 'brick', 'Render & masonry': 'render-and-masonry',
-    'Roofs': 'roofs', 'Wood & decking': 'wood',
+    'Natural stone floors': 'natural-stone', 'Travertine tile': 'travertine', 'Limestone tile': 'limestone',
+    'Slate tile': 'slate', 'Victorian tile': 'victorian-tile', 'Quarry tile': 'quarry-tile',
+    'Terracotta': 'terracotta', 'Marble': 'marble', 'Terrazzo': 'terrazzo',
+    'Vinyl': 'vinyl', 'Porcelain & ceramic tile': 'porcelain',
+    'Exterior brick': 'brick', 'Interior brick': 'brick', 'Render & masonry': 'render-and-masonry',
+    'Roofs': 'roofs', 'Wood': 'wood',
 }
+
+# The drafts were written on 9 December 2026, before the surfaces were renamed, and stay as they
+# were written: a renamed surface's draft is the file under its old name (the renames are in
+# tools/restructure_surfaces.py). docs/surfaces/ceramic.json is the merged-away Ceramic's.
+DRAFTED_AS = {
+    'Sandstone': 'Indian sandstone', 'Granite paving': 'Granite pavers',
+    'Exterior porcelain': 'Outdoor porcelain', 'Travertine tile': 'Travertine tiles',
+    'Limestone tile': 'Limestone tiles', 'Slate tile': 'Slate tiles', 'Victorian tile': 'Victorian tiles',
+    'Quarry tile': 'Quarry tiles', 'Porcelain & ceramic tile': 'Indoor porcelain',
+    'Interior brick': 'Interior exposed brick', 'Wood': 'Wood & decking',
+}
+
+# Said for a surface that already has text in the store, which the import does not change
+KEPT = ('Surfaces marked KEPT have text in the store, so they are left as they are: from 14 December 2026 '
+        'the store holds the correct content and the import only fills a surface that has none.')
 
 FIELDS = [  # (key, type) written by this import
     ('short_name', 'single_line_text_field'),
@@ -134,7 +160,7 @@ def column(title, body, links, where):
 
 
 def read_draft(name):
-    path = os.path.join(DRAFTS, handle(name) + '.json')
+    path = os.path.join(DRAFTS, handle(DRAFTED_AS.get(name, name)) + '.json')
     if not os.path.exists(path):
         return {}
     with open(path, encoding='utf-8') as source:
@@ -215,9 +241,6 @@ UPDATE = '''mutation($input: CollectionInput!) { collectionUpdate(input: $input)
   collection { id } userErrors { field message } } }'''
 SET = '''mutation($fields: [MetafieldsSetInput!]!) { metafieldsSet(metafields: $fields) {
   metafields { id } userErrors { field message } } }'''
-DELETE = '''mutation($m: [MetafieldIdentifierInput!]!) { metafieldsDelete(metafields: $m) {
-  deletedMetafields { key } userErrors { field message } } }'''
-
 
 def article_ids():
     found, cursor = {}, None
@@ -245,32 +268,60 @@ def values_for(item, articles):
     }
 
 
+def same(a, b):
+    """The same value: Shopify spaces a list's or a rich text's JSON its own way."""
+    try:
+        return json.loads(a) == json.loads(b)
+    except (TypeError, ValueError):
+        return a == b
+
+
 def write(item, articles, dry_run):
+    """Fills a surface that has no text of its own. One that has any (a description, or any of
+    FIELDS) is kept as it is, and only compared with the export on a dry run. Nothing is cleared."""
     found = graphql(COLLECTION, {'h': item['handle']})['collectionByHandle']
     if not found:
         print('  MISSING  %s: no collection. Run tools/setup_collections.py first.' % item['name'])
         return False
-    have = {n['key']: n for n in found['metafields']['nodes']}
+    have = {n['key']: n['value'] for n in found['metafields']['nodes'] if n['value']}
+    description = (found['descriptionHtml'] or '').strip()
     values = values_for(item, articles)
+    values['description'] = item['description']
+    have_text = {key: have[key] for key, _ in FIELDS if key in have}
+    if description:
+        have_text['description'] = description
+    if have_text:
+        print('  KEPT     %s' % item['name'])
+        if dry_run:
+            noted = False
+            keys = ['description'] + [key for key, _ in FIELDS]
+            for label, test in (
+                    ('differs from the export', lambda k: k in have_text and values[k] and not same(have_text[k], values[k])),
+                    ('only in the store', lambda k: k in have_text and not values[k]),
+                    ('empty in the store', lambda k: k not in have_text and values[k])):
+                listed = [key for key in keys if test(key)]
+                if listed:
+                    noted = print('             %s: %s' % (label, ', '.join(listed))) or True
+            if not noted:
+                print('             the same as the export')
+        return True
     to_set = [{'ownerId': found['id'], 'namespace': 'custom', 'key': key, 'type': kind, 'value': values[key]}
-              for key, kind in FIELDS if values[key] and (key not in have or have[key]['value'] != values[key])]
-    to_clear = [{'ownerId': found['id'], 'namespace': 'custom', 'key': key}
-                for key, _ in FIELDS if not values[key] and key in have]
-    description_changes = (found['descriptionHtml'] or '') != item['description']
-    summary = '%s: %d set, %d cleared%s' % (item['name'], len(to_set), len(to_clear),
-                                            ', description' if description_changes else '')
+              for key, kind in FIELDS if values[key]]
+    if not to_set and not item['description']:
+        print('  NOTHING  %s: no text in the store, and none in the export or the drafts' % item['name'])
+        return True
+    summary = '%s: %d field%s%s' % (item['name'], len(to_set), '' if len(to_set) == 1 else 's',
+                                    ', description' if item['description'] else '')
     if dry_run:
-        print('  would update ' + summary)
+        print('  would fill ' + summary)
         return True
     errors = []
-    if description_changes:
+    if item['description']:
         errors += graphql(UPDATE, {'input': {'id': found['id'], 'descriptionHtml': item['description']}})[
             'collectionUpdate']['userErrors']
     if to_set:
         errors += graphql(SET, {'fields': to_set})['metafieldsSet']['userErrors']
-    if to_clear:
-        errors += graphql(DELETE, {'m': to_clear})['metafieldsDelete']['userErrors']
-    print('  %-8s %s%s' % ('FAILED' if errors else 'updated', summary,
+    print('  %-8s %s%s' % ('FAILED' if errors else 'filled', summary,
                            ': ' + '; '.join(e['message'] for e in errors) if errors else ''))
     return not errors
 
@@ -290,6 +341,7 @@ def main():
             print('link  %s: %s (%s)' % (where, old, why))
         return
     articles = article_ids()
+    print(KEPT)
     ok = all([write(item, articles, '--dry-run' in args) for item in items])
     sys.exit(0 if ok else 1)
 
