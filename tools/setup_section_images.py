@@ -5,6 +5,8 @@ design (the static build has grey placeholders in their place).
 
     python3 tools/setup_section_images.py --dry-run   say what would be done, change nothing
     python3 tools/setup_section_images.py             upload what is missing, set what differs
+    python3 tools/setup_section_images.py --surfaces  the surface photos only, Files left alone
+                                                      (with --dry-run too, to say only)
 
 Two things:
 - FILES go into Content > Files, so a template can name them in a setting
@@ -59,22 +61,25 @@ HOME_FOLDER = os.path.join(ROOT, 'source', 'assets', 'images', 'home')
 # Figma's "Surface images" page (1602:2): one 1000 x 1000 frame per surface, ordered by group,
 # the first of each group being the group's own tile. A frame is named as the collection is,
 # with "and" where the handle has nothing ("patio-and-paving" is /collections/patio-paving).
-# Listed here in the page's order. Since 14 December 2026 every frame has a photo.
+# Listed here in the page's order: all 37 surface collections, as they stood on 16 December
+# 2026. The page's "Archive (not used)" section holds earlier photos and is not listed.
 # A file is "surface-<frame name>.jpg". Shopify keeps a collection photo's file name when the
 # photo is replaced, so the name does not say whether the store has the current picture: the
 # two pictures are compared instead (same_picture).
-# Some frames hold the same photo (a group and one of its surfaces, slate paving and slate
-# tiles, the two limestones, the porcelains); each still has its own file.
+# Some frames hold the same photo (Driveways and Block paving, the two limestones, the two
+# renders, Concrete and Concrete floor, slate paving and slate tile, the porcelains); each
+# still has its own file.
 SURFACES = [
     # Patio & paving
     ('patio-paving', 'surface-patio-and-paving.jpg'),
-    ('indian-sandstone', 'surface-indian-sandstone.jpg'),
+    ('sandstone', 'surface-sandstone.jpg'),
     ('limestone-paving', 'surface-limestone-paving.jpg'),
     ('black-limestone', 'surface-black-limestone.jpg'),
     ('slate-paving', 'surface-slate-paving.jpg'),
     ('yorkstone-flagstone', 'surface-yorkstone-and-flagstone.jpg'),
-    ('granite-pavers', 'surface-granite-pavers.jpg'),
-    ('outdoor-porcelain', 'surface-outdoor-porcelain.jpg'),
+    ('granite-paving', 'surface-granite-paving.jpg'),
+    ('exterior-porcelain', 'surface-exterior-porcelain.jpg'),
+    ('concrete-paving', 'surface-concrete-paving.jpg'),
     # Driveways
     ('driveways', 'surface-driveways.jpg'),
     ('block-paving', 'surface-block-paving.jpg'),
@@ -84,26 +89,30 @@ SURFACES = [
     # Interior floors & tiles
     ('interior-floors-tiles', 'surface-interior-floors-and-tiles.jpg'),
     ('natural-stone-floors', 'surface-natural-stone-floors.jpg'),
-    ('travertine-tiles', 'surface-travertine-tiles.jpg'),
-    ('limestone-tiles', 'surface-limestone-tiles.jpg'),
-    ('slate-tiles', 'surface-slate-tiles.jpg'),
-    ('victorian-tiles', 'surface-victorian-tiles.jpg'),
-    ('quarry-tiles', 'surface-quarry-tiles.jpg'),
+    ('travertine-tile', 'surface-travertine-tile.jpg'),
+    ('limestone-tile', 'surface-limestone-tile.jpg'),
+    ('slate-tile', 'surface-slate-tile.jpg'),
+    ('victorian-tile', 'surface-victorian-tile.jpg'),
+    ('quarry-tile', 'surface-quarry-tile.jpg'),
     ('terracotta', 'surface-terracotta.jpg'),
-    ('ceramic', 'surface-ceramic.jpg'),
     ('marble', 'surface-marble.jpg'),
     ('terrazzo', 'surface-terrazzo.jpg'),
     ('vinyl', 'surface-vinyl.jpg'),
-    ('indoor-porcelain', 'surface-indoor-porcelain.jpg'),
+    ('porcelain-ceramic-tile', 'surface-porcelain-and-ceramic-tile.jpg'),
+    ('concrete-floor', 'surface-concrete-floor.jpg'),
+    ('granite', 'surface-granite.jpg'),
     # Brick, render & masonry
     ('brick-render-masonry', 'surface-brick-render-and-masonry.jpg'),
     ('exterior-brick', 'surface-exterior-brick.jpg'),
-    ('interior-exposed-brick', 'surface-interior-exposed-brick.jpg'),
+    ('interior-brick', 'surface-interior-brick.jpg'),
     ('render-masonry', 'surface-render-and-masonry.jpg'),
     # Roofs
     ('roofs', 'surface-roofs.jpg'),
-    # Wood & decking
-    ('wood-decking', 'surface-wood-and-decking.jpg'),
+    # Wood (Decking is not in the Surfaces menu)
+    ('wood', 'surface-wood.jpg'),
+    ('exterior-wood', 'surface-exterior-wood.jpg'),
+    ('wood-floor', 'surface-wood-floor.jpg'),
+    ('decking', 'surface-decking.jpg'),
 ]
 
 FIND = '''query($q: String!) { files(first: 10, query: $q) { nodes { id fileStatus
@@ -218,7 +227,7 @@ def size_of(path):
 
 def main():
     dry_run = '--dry-run' in sys.argv
-    for name, where, figma in FILES:
+    for name, where, figma in ([] if '--surfaces' in sys.argv else FILES):
         path = os.path.join(FOLDER, name)
         if not os.path.exists(path) and os.path.exists(os.path.join(HOME_FOLDER, name)):
             path = os.path.join(HOME_FOLDER, name)
