@@ -44,7 +44,7 @@ ORDER = [
     'faq_entries',           # FAQs: one entry per question
     'guides',                # how-to guides; pinned here for the first time
     'location',              # the Location filter; not shown on the page
-    'coverage',              # not shown on the page
+    'coverage',              # the full coverage wording; shows under the quick facts
 ]
 
 # Top to bottom, following the surface page (templates/collection.surface.json), then the
