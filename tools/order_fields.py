@@ -44,15 +44,15 @@ ORDER = [
     'faq_entries',           # FAQs: one entry per question
     'guides',                # how-to guides; pinned here for the first time
     'location',              # the Location filter; not shown on the page
-    'coverage',              # the full coverage wording; shows under the quick facts
+    'coverage',              # the full coverage wording; shows at the end of "How to use"
 ]
 
 # Top to bottom, following the surface page (templates/collection.surface.json), then the
-# fields that are defaults for the collection's products. Not listed, so not pinned:
-# custom.problems, the old list no page reads.
+# fields that are defaults for the collection's products. Every collection field is listed.
 COLLECTION_ORDER = [
     'short_name',            # [surface] in the headings down the page
-    'surface_colour',        # hero
+    'banner_image',          # hero: the wide photo, then its colour
+    'surface_colour',
     'surface_tint',
     'hero_points',
     'clean_text',            # step 1

@@ -1,21 +1,25 @@
 {%- comment -%}
   Surface page: hero. One template serves a group (Patio & paving) and a sub-surface
-  (Indian sandstone).
-  Desktop (lg up): two halves. Left, on the surface's own colour: title and up to three points
-  with ticks. Right: the photo, on a tint of the same colour.
-  Mobile: the colour panel only, with the title; no points, no photo.
+  (Sandstone).
+  It is the collection hero in the surface's own colour (Figma "Hero mock-ups (lifestyle
+  images)", 18 December 2026; it replaced the two-column hero with the square photo).
+  Desktop (lg up): the banner photo fills the section and fades in from the surface's colour on
+  the left; over the colour, the title and up to three points with ticks.
+  Mobile: the colour only, with the title; no points, no photo.
   Markup and classes are from source/assets/static/surface.html ("Surface hero"); styles are
-  _surface.scss.
+  _collection.scss (.collection-hero--surface).
 
-  - Title: collection.title. Photo: collection.image.
-  - The collection's description is not shown (Charlie, 11 December 2026). The static page
-    still has one (.surface-hero__description), and the text stays on the collection in
-    Shopify, where search engines still get it as the page description.
-  - Colours: collection metafields custom.surface_colour and custom.surface_tint, put on the
-    section as --surface-colour and --surface-tint. With neither set the hero is navy.
+  - Title: collection.title.
+  - Banner photo: collection metafield custom.banner_image (an image file; a wide lifestyle
+    photo, cropped to cover). It is not collection.image, which stays the square photo on the
+    surface tiles. With no banner photo the hero is the plain colour.
+  - Colour: collection metafield custom.surface_colour, put on the section as --surface-colour.
+    With none set the hero is navy.
   - Points: collection metafield custom.hero_points (list of text, up to three).
-  A sub-surface with a colour, tint, points or photo left empty uses its group's.
-  No breadcrumb for now: the design has none.
+  - The collection's description is not shown (Charlie, 11 December 2026). The text stays on
+    the collection in Shopify, where search engines still get it as the page description.
+  A sub-surface with a banner photo, colour or points left empty uses its group's.
+  No breadcrumb: the design has none.
 {%- endcomment -%}
 
 {%- liquid
@@ -26,35 +30,40 @@
   assign parent = collections[parent_handle]
 
   assign colour = collection.metafields.custom.surface_colour.value | default: parent.metafields.custom.surface_colour.value
-  assign tint = collection.metafields.custom.surface_tint.value | default: parent.metafields.custom.surface_tint.value
   assign points = collection.metafields.custom.hero_points.value | default: parent.metafields.custom.hero_points.value
-  assign photo = collection.image
-  if photo == blank
-    assign photo = parent.image
-  endif
+  assign photo = collection.metafields.custom.banner_image.value | default: parent.metafields.custom.banner_image.value
+  assign widths = '1200,1600,2200,2880' | split: ','
 -%}
 
-<section class="surface-hero"{% if colour != blank or tint != blank %} style="{% if colour != blank %}--surface-colour: {{ colour }};{% endif %}{% if tint != blank %} --surface-tint: {{ tint }}{% endif %}"{% endif %}>
+<section class="collection-hero collection-hero--surface"{% if colour != blank %} style="--surface-colour: {{ colour }}"{% endif %}>
+  {%- if photo != blank -%}
+    <div class="collection-hero__media d-none d-lg-block">
+      {%- comment -%}
+        The photo is only in a <source> for lg up, and the <img> itself is a one-pixel blank, so
+        a phone or upright tablet, where the photo is hidden, never downloads it. (An <img>
+        inside a hidden element is still fetched.) Shopify resizes the file to each width
+        and serves it as AVIF or WebP where the browser takes them.
+      {%- endcomment -%}
+      <picture>
+        <source media="(min-width: 992px)" sizes="100vw" srcset="
+          {%- for width in widths -%}
+            {{ photo | image_url: width: width }} {{ width }}w{% unless forloop.last %}, {% endunless %}
+          {%- endfor -%}">
+        <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" width="{{ photo.width }}" height="{{ photo.height }}" fetchpriority="high">
+      </picture>
+    </div>
+  {%- endif -%}
   <div class="container-fluid">
     <div class="row">
-      <div class="col-lg-5">
-        <div class="surface-hero__panel">
-          <h1 class="surface-hero__title">{{ collection.title }}</h1>
-          {%- if points != blank -%}
-            <ul class="surface-hero__points d-none d-lg-flex">
-              {%- for point in points limit: 3 -%}
-                <li><svg class="icon surface-hero__tick" aria-hidden="true"><use href="#icon-tick-box"></use></svg> {{ point | escape }}</li>
-              {%- endfor -%}
-            </ul>
-          {%- endif -%}
-        </div>
-      </div>
-      <div class="col-lg-5 offset-lg-2 d-none d-lg-block">
-        <div class="surface-hero__media">
-          {%- if photo != blank -%}
-            {{ photo | image_url: width: 1040 | image_tag: widths: '520, 780, 1040', sizes: '(min-width: 1568px) 528px, 36vw', alt: '', loading: 'eager' }}
-          {%- endif -%}
-        </div>
+      <div class="col-lg-8 col-xl-6">
+        <h1 class="collection-hero__title">{{ collection.title }}</h1>
+        {%- if points != blank -%}
+          <ul class="collection-hero__points d-none d-lg-flex">
+            {%- for point in points limit: 3 -%}
+              <li><svg class="icon collection-hero__tick" aria-hidden="true"><use href="#icon-tick-box"></use></svg> {{ point | escape }}</li>
+            {%- endfor -%}
+          </ul>
+        {%- endif -%}
       </div>
     </div>
   </div>

@@ -116,6 +116,10 @@ COLLECTION_FIELDS = [
     ('short_name', 'Surface: short name', 'single_line_text_field',
      'How the surface is named inside headings, e.g. "patio" gives "Clean your patio". '
      'Left empty, the collection title is used.', {}),
+    ('banner_image', 'Surface: banner photo', 'file_reference',
+     'The wide photo across the top of the surface page, on computers. At least 2880 x 800; '
+     'the middle of the photo is kept. Not the square photo on the surface tiles, which is the '
+     'collection image.', {'validations': IMAGE_ONLY}),
     ('surface_colour', 'Surface: hero colour', 'color',
      'The colour behind the title on the surface page.', {}),
     ('surface_tint', 'Surface: hero tint', 'color',
@@ -132,12 +136,10 @@ COLLECTION_FIELDS = [
     ('problem_tiles', 'Surface: common problems', 'list.metaobject_reference',
      'The problems shown as tiles on this surface\'s page, in this order. Left empty, the page '
      'shows its group\'s problems, or the standard four.', {'content_type': 'problem'}),
-    # The old list of guides, imported from WordPress. No page has read it since 10 December
-    # 2026; its values are kept. Relabelled so it is not mistaken for the field above, and left
-    # unpinned because editing it changes nothing.
-    ('problems', 'Surface: common problems (old, not shown)', 'list.article_reference',
-     'Not used by the site. The problems on a surface page are chosen in "Surface: common problems".',
-     {'pin': False}),
+    # The old list of guides imported from WordPress (custom.problems, "Surface: common problems
+    # (old, not shown)") is gone: no page had read it since 10 December 2026, and Charlie had it
+    # deleted from the store on 17 December 2026. Its values on 22 surfaces are kept in
+    # data/backups/collection-problems-old-field-2026-12-17.json. Do not add it back here.
     ('more_about_cleaning', 'Surface: more about (left column)', 'rich_text_field',
      'Start with a heading, then paragraphs.', {}),
     ('more_about_sealing', 'Surface: more about (right column)', 'rich_text_field',
@@ -209,7 +211,7 @@ FAQ = {
 
 # Fields whose label and help text follow this file even when the definition already exists:
 # (owner type, key). Nothing else about them, and no value, is changed.
-RELABEL = [('COLLECTION', 'problems'), ('COLLECTION', 'guide_tag')]
+RELABEL = [('COLLECTION', 'guide_tag')]
 
 # Guides are blog articles. A guide's surfaces and whether it is about cleaning or sealing are
 # article tags (see sections/fs-blog-listing.liquid), not fields.
