@@ -1,0 +1,23 @@
+{%- doc -%}
+  A surface tile in a .surface-grid: the photo, name and product count of the collection a
+  Surfaces menu item links to. The markup of "Choose your surface"
+  (sections/fs-surface-children.liquid), for the All surfaces page; styles are _surface.scss.
+
+  @param {object} link - The menu item. Its title and address are used, and its collection's image and count.
+{%- enddoc -%}
+{%- assign surface = link.object -%}
+<li class="col-6 col-md-4 col-xl-3">
+  <a class="surface-card" href="{{ link.url }}">
+    <div class="surface-card__image">
+      {%- if surface.image != blank -%}
+        {{ surface.image | image_url: width: 800, height: 948, crop: 'center' | image_tag: widths: '300, 400, 600, 800', sizes: '(min-width: 1200px) 25vw, (min-width: 768px) 33vw, 50vw', alt: '', loading: 'lazy' }}
+      {%- endif -%}
+    </div>
+    <div class="surface-card__body">
+      <h3 class="surface-card__title">{{ link.title | escape }}</h3>
+      {%- if link.type == 'collection_link' -%}
+        <p class="surface-card__count">{{ surface.all_products_count }} {% if surface.all_products_count == 1 %}product{% else %}products{% endif %}</p>
+      {%- endif -%}
+    </div>
+  </a>
+</li>

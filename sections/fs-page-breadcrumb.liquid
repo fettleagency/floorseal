@@ -4,8 +4,8 @@
   source/assets/static/help-advice.html ("Breadcrumb row").
 
   Home / an optional parent page / this page. The last step is the page's title unless the
-  section gives a shorter one ("Request SDS"); the 404 and search pages have no page, so they
-  need one.
+  section gives a shorter one ("Request SDS"); the 404, search and All surfaces pages have no page, so
+  they need one.
   The badge is the reviews.io app's widget: add it as an app block in the theme editor.
   Until then the right-hand side is empty.
 {%- endcomment -%}
@@ -41,7 +41,7 @@
 {
   "name": "Page: breadcrumb",
   "enabled_on": {
-    "templates": ["page", "404", "search"]
+    "templates": ["page", "404", "search", "list-collections"]
   },
   "blocks": [
     {

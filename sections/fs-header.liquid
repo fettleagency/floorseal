@@ -7,8 +7,8 @@
 
   The Surfaces panel is built from the Surfaces menu (snippets/fs-surfaces-menu.liquid). Its
   "All surfaces" and "Upload a photo" links are section settings; "Upload a photo" falls back
-  to the upload-a-photo page. NOTE: "All surfaces" is "#" until the Surfaces page exists and
-  is chosen in the setting.
+  to the upload-a-photo page and "All surfaces" to the All surfaces page (/collections,
+  templates/list-collections.json).
 
   The Help & advice panel is built from the Help & advice menu
   (snippets/fs-help-menu.liquid); its product selector card and link labels are section
@@ -18,6 +18,9 @@
   creates them.
 {%- endcomment -%}
 {%- liquid
+  # "All surfaces": the All surfaces page (/collections) unless the section gives another
+  assign surfaces_url = section.settings.surfaces_link | default: routes.collections_url
+
   # The Help & advice page, the product selector on it, and whether this page is under it
   assign help_page = section.settings.help_page | default: pages['help-advice']
   assign help_url = help_page.url | default: '#'
@@ -129,12 +132,12 @@
                                 </div>
                                 <div class="nav-submenu__body container-fluid">
                                     <ul class="row mobile-menu__list nav-submenu__groups" id="menuSurfacesGroups">
-                                        {%- render 'fs-surfaces-menu', all_url: section.settings.surfaces_link -%}
+                                        {%- render 'fs-surfaces-menu', all_url: surfaces_url -%}
                                     </ul>
                                 </div>
                                 {%- comment -%} Desktop only: footer strip {%- endcomment -%}
                                 <div class="nav-submenu__footer d-none d-lg-flex">
-                                    <a class="nav-submenu__footer-link" href="{{ section.settings.surfaces_link | default: '#' }}">
+                                    <a class="nav-submenu__footer-link" href="{{ surfaces_url }}">
                                         All surfaces
                                         <svg class="icon icon--14" aria-hidden="true"><use href="#icon-arrow"></use></svg>
                                     </a>
@@ -275,7 +278,8 @@
     {
       "type": "url",
       "id": "surfaces_link",
-      "label": "\"All surfaces\" link"
+      "label": "\"All surfaces\" link",
+      "info": "Left empty, it goes to the All surfaces page (/collections)."
     },
     {
       "type": "text",

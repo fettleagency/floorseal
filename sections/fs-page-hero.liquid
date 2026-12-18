@@ -1,12 +1,12 @@
 {%- comment -%}
   Page hero: title, an optional intro and an optional row of buttons, on white.
   Used by the default text page (title only), Help & advice, Request SDS, Technical
-  Datasheets and the 404 page.
+  Datasheets, All surfaces and the 404 page.
   Markup and classes are from source/assets/static/help-advice.html and page.html ("Page
   hero"); styles are _help-advice.scss.
 
-  - Title: the page's title (page.title), unless the section gives one. The 404 page has no
-    page, so it needs one.
+  - Title: the page's title (page.title), unless the section gives one. The 404 and All
+    surfaces pages have no page, so they need one.
   - Intro: the section's text, or, with "Use the page's content as the intro" ticked, the
     page's own content from the Shopify editor as plain text. Leave both off on a page whose
     content is shown underneath (the default text page).
@@ -48,7 +48,7 @@
 {
   "name": "Page: hero",
   "enabled_on": {
-    "templates": ["page", "404"]
+    "templates": ["page", "404", "list-collections"]
   },
   "max_blocks": 3,
   "blocks": [

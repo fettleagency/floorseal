@@ -1,0 +1,79 @@
+{%- comment -%}
+  All surfaces (/collections, where the old site's "Shop by Surface" page redirects): every
+  surface, under its group. There is no design for this page; it is built from existing
+  parts (design note 37).
+
+  - The groups are the top level of the Surfaces menu (theme setting, "Floorseal" group;
+    otherwise the menu with the handle "surfaces"), in menu order, and the tiles under each
+    are that group's items. So the page follows the menu, as the header's Surfaces panel and
+    the home page's "Shop by surface" do.
+  - Each group: its name as a heading with a link to the group's own page (.section-header,
+    _section-header.scss), then one tile per surface: the tile from "Choose your surface" on
+    a group page (.surface-grid and .surface-card, _surface.scss; photo, name, product count).
+  - A group with nothing under it (Roofs) shows as one tile, itself.
+  NOTE: the count is everything in the collection, accessories included.
+  Styles are _surface.scss ("All surfaces").
+{%- endcomment -%}
+
+{%- assign surfaces_menu = settings.fs_surfaces_menu | default: linklists.surfaces -%}
+
+{%- if surfaces_menu.links.size > 0 -%}
+  <section class="all-surfaces">
+    <div class="container-fluid">
+      {%- for group in surfaces_menu.links -%}
+        {%- liquid
+          assign link_label = section.settings.link_label | replace: '[surface]', group.title
+          # The group's own tile when it has no surfaces under it
+          assign tiles = group.links
+          assign single = false
+          if tiles == blank or tiles.size == 0
+            assign single = true
+          endif
+        -%}
+        <div class="all-surfaces__group">
+          <div class="row section-header">
+            <div class="col-lg-8">
+              <h2 class="section-header__title">{{ group.title | escape }}</h2>
+            </div>
+            {%- if link_label != blank -%}
+              <div class="col-lg-4 d-flex justify-content-lg-end">
+                <a class="section-header__link" href="{{ group.url }}">{{ link_label | escape }} <svg class="icon icon--14" aria-hidden="true"><use href="#icon-arrow"></use></svg></a>
+              </div>
+            {%- endif -%}
+          </div>
+          <ul class="row surface-grid">
+            {%- if single -%}
+              {%- render 'fs-surface-card', link: group -%}
+            {%- else -%}
+              {%- for link in tiles -%}
+                {%- render 'fs-surface-card', link: link -%}
+              {%- endfor -%}
+            {%- endif -%}
+          </ul>
+        </div>
+      {%- endfor -%}
+    </div>
+  </section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "All surfaces",
+  "enabled_on": {
+    "templates": ["list-collections"]
+  },
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "The groups and surfaces come from the Surfaces menu (Theme settings > Floorseal). Each photo is the image of the collection the menu item links to."
+    },
+    {
+      "type": "text",
+      "id": "link_label",
+      "label": "Link beside each group's name",
+      "info": "[surface] is replaced by the group's name. Left empty, there is no link.",
+      "default": "View [surface]"
+    }
+  ]
+}
+{% endschema %}

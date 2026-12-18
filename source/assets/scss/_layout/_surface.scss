@@ -16,6 +16,20 @@
   background-color: #FFF;
 }
 
+// All surfaces (/collections, sections/fs-all-surfaces.liquid). Not designed: built from
+// existing parts. White, under the page hero, with XXXLG below as "Choose your surface" has.
+// Each group is a section header and a grid of the same tiles, XLG apart.
+.all-surfaces {
+  padding-bottom: var(--xxxl-space);
+  background-color: #FFF;
+
+  --section-header-link: #{$brand-navy};
+
+  &__group + &__group {
+    margin-top: var(--xl-space);
+  }
+}
+
 // A Bootstrap .row: 16px gutters on mobile, 32px on desktop, across and down (as .product-grid).
 // Columns are in the markup: two across, three from md, four from xl.
 .surface-grid {

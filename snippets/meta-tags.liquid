@@ -19,6 +19,12 @@
 >
 
 {%- liquid
+  # Floorseal: /collections is the All surfaces page (templates/list-collections.json), and
+  # Shopify's own title for it is "Collections"
+  if request.page_type == 'list-collections'
+    assign page_title = 'All surfaces'
+  endif
+
   assign og_title = page_title | default: shop.name
   assign og_url = canonical_url | default: request.origin
   assign og_type = 'website'
