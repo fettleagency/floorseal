@@ -1,0 +1,207 @@
+{%- comment -%}
+  Search page: the heading block and the results (Figma "Search page – desktop 1440" and
+  "Search page – no results (reference) 1440", on the "Web designs – draft" page).
+
+  Heading block (white)
+  - "Search results", then one line: "11 results for “patio”", or the no-results wording. With
+    nothing searched for yet (the header's search button between lg and xxl links here with no
+    words) there is no line, only the title and the field.
+  - The search field and its button. The hidden "type" field keeps the results to products and
+    guides: there is no card for a page. Shopify's results page never returns collections, so
+    surfaces are not in the results.
+  - It is the page hero (.page-hero, _help-advice.scss) with a form under it (.search-form,
+    _site-search.scss).
+
+  Results (grey)
+  - Products and guides in one grid: the collection page's grid (.collection-listing and
+    .product-grid, _collection.scss), snippets/fs-product-card.liquid and
+    snippets/fs-guide-card.liquid (the stacked card, with its summary from lg).
+  - Order. Shopify ranks products and guides separately and gives no score to compare them by.
+    Searched together it returns every matching product, then its two best-matching guides as
+    the last two results of the first page (never more than two guides). So the page ranks both
+    kinds the same way itself, by name (decided with Charlie, 18 December 2026):
+      1. products whose name contains every word searched for,
+      2. guides whose title contains every word searched for,
+      3. everything else.
+    Inside each of the three, Shopify's own order is kept. A search that matches no names (a
+    misspelling) is therefore left exactly as Shopify returns it. The rule works on one page
+    of results at a time; in practice only the first page holds guides.
+  - More than one page of results: the collection page's "Showing 12 of 26" and "Show more",
+    which assets/fs-collection.js loads in place. It is not in the design, which draws 11 results.
+  - No results, or nothing searched for: this section outputs no results block, and the "Help
+    choosing" section after it in templates/search.json shows instead (it hides itself when
+    there are results: sections/fs-help-choosing.liquid).
+{%- endcomment -%}
+
+{%- liquid
+  assign has_results = false
+  if search.performed and search.results_count > 0
+    assign has_results = true
+  endif
+
+  assign line = blank
+  if search.performed
+    if has_results
+      assign line = section.settings.results_many
+      if search.results_count == 1
+        assign line = section.settings.results_one
+      endif
+    else
+      assign line = section.settings.none_text
+    endif
+    assign terms = search.terms | escape
+    assign line = line | escape | replace: '[count]', search.results_count | replace: '[terms]', terms
+  endif
+-%}
+
+<section class="page-hero search-header">
+  <div class="container-fluid">
+    <div class="row">
+      <div class="col-lg-8">
+        <h1 class="page-hero__title">{{ section.settings.title | escape }}</h1>
+        {%- if line != blank -%}
+          <p class="page-hero__text">{{ line }}</p>
+        {%- endif -%}
+        <form class="search-form" action="{{ routes.search_url }}" method="get" role="search">
+          <label class="visually-hidden" for="searchPageInput">Search products and guides</label>
+          <input class="search-form__input" id="searchPageInput" type="search" name="q" value="{{ search.terms | escape }}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+          <input type="hidden" name="type" value="product,article">
+          <input type="hidden" name="options[prefix]" value="last">
+          <button class="btn btn-yellow" type="submit">Search</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+{%- if has_results -%}
+  {%- paginate search.results by section.settings.per_page -%}
+    <section class="collection-listing search-results" data-collection-listing data-section-id="{{ section.id }}">
+      <div class="container-fluid">
+        {%- liquid
+          # The words searched for, in lower case, without quotation marks. Shopify gives
+          # search.terms already escaped for HTML, so the marks arrive as &quot; and & as &amp;
+          assign words = search.terms | downcase | remove: '&quot;' | remove: '"' | replace: '&amp;', '&' | replace: '&#39;', "'" | strip | split: ' '
+          assign named_products = ''
+          assign named_guides = ''
+          assign others = ''
+        -%}
+        {%- for item in search.results -%}
+          {%- if item.object_type != 'product' and item.object_type != 'article' -%}
+            {%- continue -%}
+          {%- endif -%}
+
+          {%- capture card -%}
+            <li class="col-6 col-md-4 col-xl-3">
+              {%- if item.object_type == 'product' -%}
+                {%- render 'fs-product-card', product: item, heading_tag: 'h2' -%}
+              {%- else -%}
+                {%- render 'fs-guide-card', article: item, stacked: true, summary: true, heading_tag: 'h2' -%}
+              {%- endif -%}
+            </li>
+          {%- endcapture -%}
+
+          {%- liquid
+            # Does the name contain every word?
+            assign name = item.title | downcase
+            assign checked = 0
+            assign named = true
+            for word in words
+              if word == blank
+                continue
+              endif
+              assign checked = checked | plus: 1
+              unless name contains word
+                assign named = false
+                break
+              endunless
+            endfor
+            if checked == 0
+              assign named = false
+            endif
+
+            if named and item.object_type == 'product'
+              assign named_products = named_products | append: card
+            elsif named
+              assign named_guides = named_guides | append: card
+            else
+              assign others = others | append: card
+            endif
+          -%}
+        {%- endfor -%}
+
+        <ul class="row product-grid" data-product-grid>
+          {{- named_products -}}
+          {{- named_guides -}}
+          {{- others -}}
+        </ul>
+
+        {%- if paginate.pages > 1 -%}
+          {%- liquid
+            assign shown = paginate.current_offset | plus: search.results.size
+            assign total = search.results_count
+            assign percent = shown | times: 100.0 | divided_by: total | round: 2
+          -%}
+          <div class="collection-listing__more" data-collection-more>
+            <p class="collection-listing__showing">Showing {{ shown }} of {{ total }} results</p>
+            <div class="progress collection-listing__progress" role="progressbar" aria-label="Results shown" aria-valuenow="{{ shown }}" aria-valuemin="0" aria-valuemax="{{ total }}">
+              <div class="progress-bar" style="width: {{ percent }}%"></div>
+            </div>
+            {%- if paginate.next -%}
+              <a class="btn btn-outline-yellow" href="{{ paginate.next.url }}" data-show-more>Show more results</a>
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+      </div>
+    </section>
+
+    {%- if paginate.pages > 1 -%}
+      <script src="{{ 'fs-collection.js' | asset_url }}" type="module"></script>
+    {%- endif -%}
+  {%- endpaginate -%}
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Search",
+  "enabled_on": {
+    "templates": ["search"]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "Search results"
+    },
+    {
+      "type": "text",
+      "id": "results_one",
+      "label": "Line for one result",
+      "info": "[count] is the number of results and [terms] is what was searched for.",
+      "default": "[count] result for “[terms]”"
+    },
+    {
+      "type": "text",
+      "id": "results_many",
+      "label": "Line for several results",
+      "default": "[count] results for “[terms]”"
+    },
+    {
+      "type": "text",
+      "id": "none_text",
+      "label": "Line for no results",
+      "default": "No results found for “[terms]”. Check the spelling or try a different word or phrase."
+    },
+    {
+      "type": "range",
+      "id": "per_page",
+      "label": "Results per page",
+      "min": 8,
+      "max": 48,
+      "step": 4,
+      "default": 12
+    }
+  ]
+}
+{% endschema %}

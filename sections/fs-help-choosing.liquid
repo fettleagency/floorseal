@@ -1,7 +1,8 @@
 {%- comment -%}
   "Not sure which cleaner you need?": heading, copy and two buttons beside a photo.
   The photo comes first on mobile and sits on the right on desktop.
-  Used on the collection and surface pages.
+  Used on the collection and surface pages, and on the search page, where it shows only when
+  there are no results or nothing has been searched for (the no-results design).
   Markup and classes are from source/assets/static/collection.html ("Help choosing");
   styles are _help-choosing.scss.
 
@@ -10,6 +11,14 @@
   each is given its own template. (Open question for Charlie: the static says "cleaner".)
 {%- endcomment -%}
 
+{%- liquid
+  assign show = true
+  if template.name == 'search' and search.performed and search.results_count > 0
+    assign show = false
+  endif
+-%}
+
+{%- if show -%}
 <section class="help-choosing">
   <div class="container-fluid">
     <div class="row help-choosing__row">
@@ -47,6 +56,7 @@
     </div>
   </div>
 </section>
+{%- endif -%}
 
 {% schema %}
 {

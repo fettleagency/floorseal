@@ -302,6 +302,35 @@
   }
 }
 
+// ----- Stacked card with its summary (search results) -----
+// Figma "Search page – desktop 1440", "guide card". The stacked card in the search grid.
+// From lg the column is wide enough for the summary: the yellow panel is 200px or more, with
+// the summary under the title, no more than three lines of it. Below lg the column is half
+// the screen, so it stays the plain stacked card.
+// In a row of product cards it is as tall as they are. In a row of guide cards only there is
+// nothing to take the height from, so from lg it keeps the proportions drawn (304 by 512).
+.guide-card--summary {
+  @include media-breakpoint-up(lg) {
+    aspect-ratio: 19 / 32;
+  }
+
+  .guide-card__body {
+    @include media-breakpoint-up(lg) {
+      min-height: 200px;
+    }
+  }
+
+  .guide-card__text {
+    @include media-breakpoint-up(lg) {
+      display: -webkit-box;
+      overflow: hidden;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 3;
+      line-clamp: 3;
+    }
+  }
+}
+
 // ----- Guide grid (how-to guides archive) -----
 // The same card in a Bootstrap .row instead of the slider: one across on mobile, two from md
 // (columns are in the markup). 24px between rows on mobile, 32px on desktop.

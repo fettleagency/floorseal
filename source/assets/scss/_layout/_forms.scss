@@ -254,3 +254,58 @@
     line-height: 20px;
   }
 }
+
+// ----- Search page form (Figma "Search page – desktop 1440", "search form") -----
+// Under the heading and the results line of the search page (the page hero): the field and a
+// yellow "Search" button side by side at every size. 24px under the text on mobile, 32px on
+// desktop. The field is the site's control box; from lg it is five columns wide (528px at
+// 1440px) with the header field's desktop border.
+// What is typed is #1A1F29 in Figma, which is not one of the colour variables.
+$search-form-text: #1A1F29;
+
+// The title is drawn at 48/56 on desktop, the size of a guide's title, not the 64/72 of the
+// other page heroes
+.search-header .page-hero__title {
+  @include media-breakpoint-up($bp-desktop) {
+    font-size: 48px;
+    line-height: 56px;
+  }
+}
+
+.search-form {
+  display: flex;
+  gap: 12px;
+  margin-top: 24px;
+
+  @include media-breakpoint-up(lg) {
+    gap: 16px;
+    margin-top: 32px;
+  }
+
+  &__input {
+    @include control-box;
+    flex: 1 1 auto;
+    min-width: 0;
+    color: $search-form-text;
+    appearance: none;
+
+    &:focus {
+      border-color: $brand-navy;
+      outline: 0;
+    }
+
+    // The browser's own clear button is hidden, as in the header's field
+    &::-webkit-search-cancel-button {
+      appearance: none;
+    }
+
+    @include media-breakpoint-up(lg) {
+      flex: 0 1 528px;
+      border-color: $search-border-desktop;
+    }
+  }
+
+  .btn {
+    flex: none;
+  }
+}

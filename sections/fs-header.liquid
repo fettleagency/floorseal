@@ -199,13 +199,15 @@
                         for the field, so a button links to the search page instead.
                         Shopify: the form action and the link href both become {{ routes.search_url }}.
                         name="q" and the hidden options[prefix]=last field are what Shopify search expects,
-                        as in Horizon's own form. The outer .site-search is only layout, so it can become
+                        as in Horizon's own form. The hidden type field keeps the results to products and
+                        guides (sections/fs-search.liquid has no card for a page). The outer .site-search is only layout, so it can become
                         Horizon's <predictive-search-component> (with the results panel inside it) without restyling.
                     {%- endcomment -%}
                     <div class="site-search order-first order-lg-0">
                         <form class="site-search__form d-lg-none d-xxl-flex" action="{{ routes.search_url }}" method="get" role="search">
-                            <label class="visually-hidden" for="siteSearchInput">Search products and guides</label>
-                            <input class="site-search__input" id="siteSearchInput" type="search" name="q" placeholder="Search products &amp; guides" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+                            <label class="visually-hidden" for="siteSearchInput">Search products, surfaces and guides</label>
+                            <input class="site-search__input" id="siteSearchInput" type="search" name="q" placeholder="Search products, surfaces &amp; guides" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+                            <input type="hidden" name="type" value="product,article">
                             <input type="hidden" name="options[prefix]" value="last">
                             <button class="site-search__submit" type="submit" aria-label="Search">
                                 <svg class="icon icon--24" aria-hidden="true"><use href="#icon-search"></use></svg>

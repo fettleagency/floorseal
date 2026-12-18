@@ -7,13 +7,14 @@
 
   @param {article} article - The guide to show
   @param {boolean} [wide] - The wide first card of a slider
-  @param {boolean} [stacked] - The card beside product cards (product selector results): photo over the title, no text
+  @param {boolean} [stacked] - The card beside product cards (product selector results, search results): photo over the title, no text
+  @param {boolean} [summary] - With stacked: keep the text, shown from lg (search results)
   @param {string} [heading_tag] - The tag for the title: h3 (default), h2 or h4
 {%- enddoc -%}
 
 {%- assign heading_tag = heading_tag | default: 'h3' -%}
 
-<a class="guide-card{% if wide %} guide-card--wide{% endif %}{% if stacked %} guide-card--stacked{% endif %}" href="{{ article.url }}">
+<a class="guide-card{% if wide %} guide-card--wide{% endif %}{% if stacked %} guide-card--stacked{% endif %}{% if stacked and summary %} guide-card--summary{% endif %}" href="{{ article.url }}">
   <div class="guide-card__image">
     {%- if article.image != blank -%}
       {{ article.image | image_url: width: 1400 | image_tag: widths: '400, 700, 1000, 1400', sizes: '(min-width: 1200px) 50vw, 85vw', alt: '', loading: 'lazy' }}
@@ -24,7 +25,13 @@
   </div>
   <div class="guide-card__body">
     <{{ heading_tag }} class="guide-card__title">{{ article.title }}</{{ heading_tag }}>
-    {%- if article.excerpt != blank and stacked != true -%}
+    {%- liquid
+      assign show_text = true
+      if stacked and summary != true
+        assign show_text = false
+      endif
+    -%}
+    {%- if article.excerpt != blank and show_text -%}
       {%- liquid
         # About 140 characters, cut at the end of a whole word
         assign summary = article.excerpt | strip_html | strip

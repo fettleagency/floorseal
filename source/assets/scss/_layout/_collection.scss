@@ -157,6 +157,12 @@
     }
   }
 
+  // Search results (Figma "Search page – desktop 1440", "section/results"): the same grid with
+  // no filters above it, so it has LG on top at every size
+  &.search-results {
+    padding-top: var(--lg-space);
+  }
+
   // White version, on the how-to guides archive: it sits under the yellow hero, so there is
   // no rule along the top and the toolbar keeps its SM space above it on desktop too.
   &--white {
