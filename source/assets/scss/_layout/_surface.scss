@@ -16,10 +16,13 @@
   background-color: #FFF;
 }
 
-// All surfaces (/collections, sections/fs-all-surfaces.liquid). Not designed: built from
-// existing parts. White, under the page hero, with XXXLG below as "Choose your surface" has.
-// Each group is a section header and a grid of the same tiles, XLG apart.
+// All surfaces (Figma "All surfaces page – desktop 1440"; all-surfaces.html, and
+// sections/fs-all-surfaces.liquid in the theme). White, under the navy collection hero: LG
+// above and XXXLG below, as "Choose your surface" has. Each group is a section header (the
+// group's name, with a link to its page) and a grid of the same tiles; groups are XLG apart
+// (80px on desktop).
 .all-surfaces {
+  padding-top: var(--lg-space);
   padding-bottom: var(--xxxl-space);
   background-color: #FFF;
 

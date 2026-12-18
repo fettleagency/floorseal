@@ -49,6 +49,39 @@
   }
 }
 
+// The FAQs page (Figma "FAQs page – desktop 1440"): the same list on white, straight under
+// the page hero, which is its heading. No heading of its own and no "Expand to show all":
+// every question is listed. The column (col-lg-10 col-xl-8, left aligned with the title) is in
+// the markup. XXXLG underneath.
+.faqs--page {
+  padding-top: 0;
+  background-color: #FFF;
+}
+
+// The row a question sits in, shared with the Technical data sheets list below: the text at
+// the start and a control at the far end.
+// Label S in capitals on mobile (64px tall on one line, 72px on two); Label L from lg (72px)
+@mixin faq-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 64px;
+  padding: 16px 0;
+  color: $brand-navy;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  text-transform: uppercase;
+
+  @include media-breakpoint-up(lg) {
+    min-height: 72px;
+    padding: 24px 0;
+    font-size: 18px;
+    line-height: 24px;
+  }
+}
+
 // A question: a yellow rule underneath, the question as a button with plus or minus at the end
 .faq {
   border-bottom: 1px solid $brand-yellow;
@@ -59,30 +92,12 @@
     line-height: inherit;
   }
 
-  // Label S in capitals on mobile (64px tall on one line, 72px on two); Label L from lg (72px)
   &__toggle {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
+    @include faq-row;
     width: 100%;
-    min-height: 64px;
-    padding: 16px 0;
     border: 0;
     background: none;
-    color: $brand-navy;
-    font-size: 14px;
-    font-weight: 500;
-    line-height: 20px;
     text-align: left;
-    text-transform: uppercase;
-
-    @include media-breakpoint-up(lg) {
-      min-height: 72px;
-      padding: 24px 0;
-      font-size: 18px;
-      line-height: 24px;
-    }
 
     &[aria-expanded="false"] .icon--minus,
     &[aria-expanded="true"] .icon--plus {
@@ -110,5 +125,81 @@
     p + p {
       margin-top: 16px;
     }
+  }
+}
+
+// ----- Technical data sheets (Figma "Technical data sheets page – desktop 1440") -----
+// technical-data-sheets.html, and sections/fs-data-sheets.liquid in the theme.
+// One list of every product's data sheet, A to Z, in eight columns, with the note card
+// (_forms.scss) in four from lg, as the Request SDS form is. White, straight under the page
+// hero, XXXLG underneath. The hero's field filters the list (data-sheets.js).
+.data-sheets {
+  padding-bottom: var(--xxxl-space);
+  background-color: #FFF;
+
+  &__row {
+    --bs-gutter-y: 32px;
+  }
+
+  &__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  // A row is the FAQ row: the product's name, with "Download PDF" at the far end where the
+  // plus is, and the yellow rule underneath. The link is the section header's link (Label S
+  // in capitals) in navy, with the download icon in navy too.
+  &__item {
+    @include faq-row;
+    border-bottom: 1px solid $brand-yellow;
+
+    --section-header-link: #{$brand-navy};
+    --section-header-arrow: #{$brand-navy};
+
+    // Rows the filter has hidden
+    &[hidden] {
+      display: none;
+    }
+  }
+
+  // The name is plain text in the design. Where it is a link (the theme links it to the
+  // product) it keeps the row's type and underlines on hover.
+  &__name {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  a.data-sheets__name {
+    &:hover {
+      text-decoration: underline;
+    }
+
+    &:focus-visible {
+      outline: 2px solid currentcolor;
+      outline-offset: 2px;
+    }
+  }
+
+  &__download {
+    flex: none;
+  }
+
+  // Shown when the filter matches nothing: Body, under the (empty) list. Not designed.
+  &__empty {
+    margin: 0;
+    padding: 24px 0;
+  }
+
+  // Theme only, until its section changes over to the one A to Z list: the theme groups the
+  // rows under Cleaners and Sealers, each with a heading.
+  &__group + &__group {
+    margin-top: var(--lg-space);
+  }
+
+  &__title {
+    margin: 0 0 16px;
+    color: $brand-navy;
+    text-transform: uppercase;
   }
 }

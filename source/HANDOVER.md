@@ -15,7 +15,7 @@ Nothing in `source/` reaches the store today. The theme folders (`sections/`, `s
 
 ## What is built
 
-Thirteen static pages. The header, menu and footer are the same markup in all of them (only the highlighted menu item changes). The icon sprite at the top of each page is the same core set, plus a few symbols on the pages that need them (product, basket, Help & advice, contact and home), so a page-specific icon goes only on the page that uses it.
+Eighteen static pages. The header, menu and footer are the same markup in all of them (only the highlighted menu item changes). The icon sprite at the top of each page is the same core set, plus a few symbols on the pages that need them (product, basket, Help & advice, contact, home and technical data sheets), so a page-specific icon goes only on the page that uses it.
 
 | Static page | What it is | Shopify template | Figma frame |
 |---|---|---|---|
@@ -32,8 +32,13 @@ Thirteen static pages. The header, menu and footer are the same markup in all of
 | `contact.html` | Contact us: image hero, contact form, email and address cards | a page template | Contact page (desktop only) |
 | `page.html` | Default text page (delivery, legal) | `page.json` | none (built from the hero) |
 | `404.html` | Not found | `404.json` | none (built from a mock-up) |
+| `search.html` | Search results: products and guides in one grid | `search.json` | Search page (draft page, desktop only) |
+| `search-no-results.html` | Search with no results | the same template | Search page – no results (reference) |
+| `faqs.html` | Frequently asked questions, as an accordion | a page template | FAQs page (draft page, desktop only) |
+| `technical-data-sheets.html` | Every product's data sheet, A to Z, with a filter | a page template | Technical data sheets page (draft page, desktop only) |
+| `all-surfaces.html` | Every surface under its group | `list-collections.json` | All surfaces page (draft page, desktop only) |
 
-The designs are in the Figma file `OVMSEtYao6571J057kmJ00`, page "Web designs v2". Each frame has a desktop (1440) and usually a mobile (390) version.
+The designs are in the Figma file `OVMSEtYao6571J057kmJ00`, page "Web designs v2" (the last five pages in the table are on "Web designs – draft (internal review)", reviewed by Matt but not yet seen by the client). Each frame has a desktop (1440) and usually a mobile (390) version.
 
 **Not built yet:** search results, account and login pages, trade sign-in and the trade account page, the Technical Datasheets page, the "Upload a photo" destination and the list-collections page.
 
@@ -84,6 +89,12 @@ Keep to these when theming. Matt set each of them.
 | FAQs | `_faqs.scss` | |
 | Guide article | `_guide-article.scss`, `_rte.scss` | |
 | Page hero, problem tiles, product selector, help cards | `_help-advice.scss` | `product-selector.js` |
+| `data-sheets.js` | Yes. It filters the Technical data sheets list as you type: a row stays when every word typed starts a word of its product name. Nothing is sent to the server. |
+| Search page form (`.search-form`) and the data sheets filter field (`.filter-field`) | `_forms.scss` | `data-sheets.js` for the filter |
+| Stacked guide card with its summary, in the search results (`.guide-card--summary`) | `_guides.scss` | |
+| FAQs: the product page accordion, and the same list on the FAQs page (`.faqs--page`) | `_faqs.scss` | Bootstrap's collapse plugin |
+| Technical data sheets list (`.data-sheets`): the FAQ row with a download link | `_faqs.scss` | `data-sheets.js` |
+| All surfaces (`.all-surfaces`): section headers over the surface card grid | `_surface.scss` | |
 | Home page selector panel (`.product-selector--panel`) and problems section (`.problems--spaced`) | `_help-advice.scss` | `product-selector.js` (keyboard focus only) |
 | Home hero with its video, and Shop the range (tabs and product slider) | `_home.scss` | `hero-video.js`, `sliders.js`, Bootstrap's tab plugin |
 | Surface cards, step sections, "More about" (and the old two-column surface hero, kept only until the theme section changes over) | `_surface.scss` | |
@@ -187,9 +198,9 @@ These are data and platform questions that the front-end could not settle.
 - **Images.** Every photo and packshot is a `placehold.co` placeholder, and the label on it is **the size to output in that slot**, not the size of the master file. A product card reads 800 × 800 and the gallery 1500 × 1500, though both come from the same product image, so use `image_url` with that width. Packshots fill their box with no CSS padding: the white space is part of the image file. Icons and logos are real SVG. The home hero's video and poster are the real files from the live site.
 - **Links.** Most links are `href="#"`. A few go between static pages so the flow can be tried (the Indian sandstone tile, the product selector buttons, the basket, the home selector, "All problems" and every "Contact" link).
 - **Shop the range products.** Only the Popular cleaners tab is designed. Popular sealers is the four best sellers known from the sales data plus four stand-ins, and two of its prices (Concrete Floor Sealer, Interior Brick Sealer & Dustproofer) are invented. Accessories is the three sprayers from the product page.
-- **Placeholder copy:** the three hero points on the Patio & paving page, FAQ answers, some guide summaries, the 404 wording, the Request SDS and contact "sent" messages, and the rest of the product description under "Read more". The "More about" text on the sub-surface page is the parent's patio text, as drawn. On the home page, the "Why Floorseal" overline, text and points are not signed off (the heading is), and its photo pair is a stand-in.
+- **Placeholder copy:** ten of the twelve answers on the FAQs page (the questions are real; the answers need the current page's text), the intro, card text and product names on the Technical data sheets page, the product counts on All surfaces, the three hero points on the Patio & paving page, FAQ answers, some guide summaries, the 404 wording, the Request SDS and contact "sent" messages, and the rest of the product description under "Read more". The "More about" text on the sub-surface page is the parent's patio text, as drawn. On the home page, the "Why Floorseal" overline, text and points are not signed off (the heading is), and its photo pair is a stand-in.
 - **Counts** in the filters are placeholders, apart from Patio & paving and Location.
-- **Not designed:** hover states for cards and tiles (the build has simple ones), sold-out sizes, form error and success messages, the product selector results on mobile, an empty basket drawer, and mobile versions of the sub-surface and Request SDS pages (both follow the nearest designed page). Added on 7 December: how the hero video plays (the build's behaviour is a suggestion, and there is no pause button), switching the Shop the range tabs, the hover state of the home surface tiles (the name underlines), the contact page below desktop (it follows Request SDS, with the cards under the form) and the accessories block on mobile and on the sub-surface page.
+- **Not designed:** mobile and tablet versions of the search, FAQs, Technical data sheets and All surfaces pages (each follows the widgets it reuses), the line shown when the data sheets filter matches nothing, the search page with more than one page of results (it should take the collection page's "Show more"), hover states for cards and tiles (the build has simple ones), sold-out sizes, form error and success messages, the product selector results on mobile, an empty basket drawer, and mobile versions of the sub-surface and Request SDS pages (both follow the nearest designed page). Added on 7 December: how the hero video plays (the build's behaviour is a suggestion, and there is no pause button), switching the Shop the range tabs, the hover state of the home surface tiles (the name underlines), the contact page below desktop (it follows Request SDS, with the cards under the form) and the accessories block on mobile and on the sub-surface page.
 
 ## Where the build differs from Figma
 
@@ -225,6 +236,15 @@ On 7 December 2026, from the design notes of that date:
 On 16 December 2026:
 
 - **Surface pages, desktop hero:** both pages now use the collection hero in the surface's own colour (`.collection-hero--surface`), in place of the two-column hero. Title, three points one under the other, and a lifestyle photo fading in from the colour; no breadcrumb and no description. It is 392px tall at 1440, against 653px in the old frame. Mobile has not been redesigned: the static page still shows the title and description there. **Still to do in the theme:** `sections/fs-surface-hero.liquid` has the old markup. The old `.surface-hero` styles stay in `_surface.scss` until it changes over, then they can be deleted.
+
+On 18 December 2026, from the four draft designs of that date:
+
+- **Search** (`search.html`, `search-no-results.html`): the page hero with the count line and a search form, then products and guides in the collection grid. The markup is the same as `sections/fs-search.liquid`, which Charlie built from the same draft. One change to the shared styles: the title is the page hero's H1 again (64/72 on desktop), not the one-off 48/56 the theme build gave it, because the Help & advice and Request SDS frames draw 48/56 too and are built on the type scale. The theme picks that up at its next stylesheet build.
+- **FAQs** (`faqs.html`): the product page accordion on white (`.faqs--page`) in the standard page column. Not in the theme yet: the store's page is still headings and paragraphs.
+- **Technical data sheets** (`technical-data-sheets.html`): one A to Z list with a filter field, each row the FAQ row with "Download PDF". **The theme differs:** `sections/fs-data-sheets.liquid` was built before the design, with the rows grouped under Cleaners and Sealers, no filter, and the product's name as a link. `.data-sheets` now carries the designed row (it moved from `_help-advice.scss` to `_faqs.scss`); the group heading styles are kept for the theme until its section changes over. To match: one list sorted by title, the hero's filter form (`data-sheet-filter`, `data-sheet-list`, `data-sheet-name`, `data-sheet-empty` are the script's hooks) and the new card wording.
+- **All surfaces** (`all-surfaces.html`): the navy collection hero, then every surface under its group. **The theme differs:** `templates/list-collections.json` has the white page hero and breadcrumb row above the list and the help choosing panel after it; the design has the collection hero and nothing after the list. `.all-surfaces` now has LG above it for the collection hero. Tile order is A to Z within each group in the design; the theme follows the menu's order.
+- **Links:** the "All surfaces", "Technical Datasheets" and "FAQs" links in the header, footer and Help & advice now open the new static pages. The label "Technical Datasheets" is unchanged in the menus and footer; the page itself is titled "Technical data sheets" (Matt). Whether the links are renamed is Matt's call.
+- **Open, for Matt:** Shopify's search page cannot return collections, so surfaces do not appear in the results, although the theme's header field says "Search products, surfaces & guides" (the static header still says "Search products & guides").
 
 ## For Claude
 

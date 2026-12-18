@@ -263,14 +263,8 @@
 // What is typed is #1A1F29 in Figma, which is not one of the colour variables.
 $search-form-text: #1A1F29;
 
-// The title is drawn at 48/56 on desktop, the size of a guide's title, not the 64/72 of the
-// other page heroes
-.search-header .page-hero__title {
-  @include media-breakpoint-up($bp-desktop) {
-    font-size: 48px;
-    line-height: 56px;
-  }
-}
+// The title is the page hero's own, at the H1 sizes. (The frame draws 48/56, as the Help &
+// advice and Request SDS frames do; those are built on the type scale too.)
 
 .search-form {
   display: flex;
@@ -307,5 +301,56 @@ $search-form-text: #1A1F29;
 
   .btn {
     flex: none;
+  }
+}
+
+// ----- Filter field (Figma "Technical data sheets page – desktop 1440", "field/filter") -----
+// Under the heading and intro of the Technical data sheets page (the page hero): one field
+// that filters the list below as you type (data-sheets.js). The same box and spacing as the
+// search page's field, five columns wide from lg (528px at 1440px), with the search icon at
+// the right-hand end, 18px, in the header field's icon colour.
+.filter-field {
+  position: relative;
+  margin-top: 24px;
+
+  @include media-breakpoint-up(lg) {
+    max-width: 528px;
+    margin-top: 32px;
+  }
+
+  &__input {
+    @include control-box;
+    width: 100%;
+    padding-right: 48px;
+    color: $search-form-text;
+    appearance: none;
+
+    &::placeholder {
+      color: $text-muted;
+    }
+
+    &:focus {
+      border-color: $brand-navy;
+      outline: 0;
+    }
+
+    &::-webkit-search-cancel-button {
+      appearance: none;
+    }
+
+    @include media-breakpoint-up(lg) {
+      border-color: $search-border-desktop;
+    }
+  }
+
+  .icon {
+    position: absolute;
+    top: 50%;
+    right: 17px;
+    width: 18px;
+    height: 18px;
+    transform: translateY(-50%);
+    color: $search-icon-desktop;
+    pointer-events: none;
   }
 }

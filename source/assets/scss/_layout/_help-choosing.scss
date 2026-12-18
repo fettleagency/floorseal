@@ -18,8 +18,10 @@
   }
 
   // After the accessories photo band (surface page) there is no section above to supply the
-  // space, so it has LG on top as well (56px in the frame)
-  .aftercare--plain + & {
+  // space, so it has LG on top as well (56px in the frame). The same after the white heading
+  // block of the search page when there are no results.
+  .aftercare--plain + &,
+  .search-header + & {
     @include media-breakpoint-up(lg) {
       padding-top: var(--lg-space);
     }
