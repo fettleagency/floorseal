@@ -122,8 +122,9 @@ COLLECTION_FIELDS = [
      'collection image.', {'validations': IMAGE_ONLY}),
     ('surface_colour', 'Surface: hero colour', 'color',
      'The colour behind the title on the surface page.', {}),
-    ('surface_tint', 'Surface: hero tint', 'color',
-     'The lighter colour behind the photo on the surface page.', {}),
+    # custom.surface_tint ("Surface: hero tint") was the lighter colour behind the photo in the old
+    # two-column hero. The banner hero of 18 December 2026 does not use it, and the field was
+    # removed from the store. Its only value was #E5E3E0 on Patio & paving. Do not add it back.
     ('hero_points', 'Surface: hero points', 'list.single_line_text_field',
      'Up to three short points with ticks, shown under the description on desktop.', {}),
     ('clean_text', 'Surface: step 1 text (clean)', 'multi_line_text_field',

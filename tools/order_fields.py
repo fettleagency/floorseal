@@ -53,7 +53,6 @@ COLLECTION_ORDER = [
     'short_name',            # [surface] in the headings down the page
     'banner_image',          # hero: the wide photo, then its colour
     'surface_colour',
-    'surface_tint',
     'hero_points',
     'clean_text',            # step 1
     'seal_text',             # step 2

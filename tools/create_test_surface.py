@@ -38,7 +38,6 @@ SEALING = '''<h3>What’s the best way to seal a patio?</h3>
 FIELDS = [
     ('short_name', 'single_line_text_field', 'patio'),
     ('surface_colour', 'color', '#756C61'),
-    ('surface_tint', 'color', '#E5E3E0'),
     ('hero_points', 'list.single_line_text_field',
      json.dumps(['Clean patio surfaces', 'Clean patio surfaces', 'Clean patio surfaces'])),
     ('clean_text', 'multi_line_text_field',
