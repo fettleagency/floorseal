@@ -8,6 +8,9 @@
   visible:          how many questions show before "Expand to show all"
   key:              makes the ids unique when a page has more than one list
   structured_data:  true to also output FAQPage data for search engines
+  page:             true on the FAQs page (source/assets/static/faqs.html, ".faqs--page"): the
+                    list on white straight under the page hero, in the standard page column,
+                    with no heading (each question is an h2) and every question listed
 {%- endcomment -%}
 {%- liquid
   assign pairs = data | split: '<!--q-->'
@@ -18,19 +21,26 @@
       assign count = count | plus: 1
     endif
   endfor
+  assign item_tag = 'h3'
+  if page
+    assign visible = count
+    assign item_tag = 'h2'
+  endif
 -%}
 {%- if count > 0 -%}
-  <section class="faqs">
+  <section class="faqs{% if page %} faqs--page{% endif %}">
     <div class="container-fluid">
-      <div class="row justify-content-center">
-        <div class="col-lg-10">
-          <h2 class="faqs__title">{{ heading }}</h2>
+      <div class="row{% unless page %} justify-content-center{% endunless %}">
+        <div class="{% if page %}col-lg-10 col-xl-8{% else %}col-lg-10{% endif %}">
+          {%- unless page -%}
+            <h2 class="faqs__title">{{ heading }}</h2>
+          {%- endunless -%}
           <div class="faqs__list">
             {%- for pair in pairs limit: visible -%}
               {%- liquid
                 assign halves = pair | split: '<!--a-->'
                 assign faq_id = 'faq-' | append: key | append: '-' | append: forloop.index
-                render 'fs-faq-item', question: halves.first, answer: halves.last, faq_id: faq_id
+                render 'fs-faq-item', question: halves.first, answer: halves.last, faq_id: faq_id, heading_tag: item_tag
               -%}
             {%- endfor -%}
             {%- if count > visible -%}

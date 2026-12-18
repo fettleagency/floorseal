@@ -1,16 +1,19 @@
 {%- comment -%}
   Page hero: title, an optional intro and an optional row of buttons, on white.
   Used by the default text page (title only), Help & advice, Request SDS, Technical
-  Datasheets, All surfaces and the 404 page.
+  Datasheets, FAQs and the 404 page.
   Markup and classes are from source/assets/static/help-advice.html and page.html ("Page
   hero"); styles are _help-advice.scss.
 
-  - Title: the page's title (page.title), unless the section gives one. The 404 and All
-    surfaces pages have no page, so they need one.
+  - Title: the page's title (page.title), unless the section gives one. The 404 page has no
+    page, so it needs one.
   - Intro: the section's text, or, with "Use the page's content as the intro" ticked, the
     page's own content from the Shopify editor as plain text. Leave both off on a page whose
     content is shown underneath (the default text page).
   - Buttons: one "Button" block each, yellow or outlined.
+  - Filter field: with a label given, a field under the intro that filters the Technical
+    Datasheets list below it as you type (.filter-field, _forms.scss; data-sheets.js). It sends
+    nothing. Only that page uses it.
   - Width: the text sits in eight columns from lg; "Wider below desktop" makes it ten from lg
     and eight from xl, to line up with the page content under it (default page, Request SDS).
 {%- endcomment -%}
@@ -29,6 +32,13 @@
         <h1 class="page-hero__title">{{ section.settings.title | default: page.title }}</h1>
         {%- if intro != blank -%}
           <p class="page-hero__text">{{ intro }}</p>
+        {%- endif -%}
+        {%- if section.settings.filter_label != blank -%}
+          <form class="filter-field" role="search" data-sheet-filter>
+            <label class="visually-hidden" for="dataSheetFilter">{{ section.settings.filter_label | escape }}</label>
+            <input class="filter-field__input" id="dataSheetFilter" type="search" placeholder="{{ section.settings.filter_label | escape }}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+            <svg class="icon" aria-hidden="true"><use href="#icon-search"></use></svg>
+          </form>
         {%- endif -%}
         {%- if section.blocks.size > 0 -%}
           <div class="page-hero__actions">
@@ -101,6 +111,12 @@
       "label": "Wider below desktop",
       "info": "Lines the hero up with page content or a form under it.",
       "default": false
+    },
+    {
+      "type": "text",
+      "id": "filter_label",
+      "label": "Filter field",
+      "info": "Technical Datasheets page only: the words inside a field that filters the list below as you type. Left empty, there is no field."
     }
   ]
 }

@@ -1,0 +1,14 @@
+/*
+ * FAQs page, on the Floorseal layout. Assign this template to the page.
+ * The title, then the page's FAQ entries as a list that opens (sections/fs-page-faqs.liquid).
+ * The entries are chosen on the page, in its "FAQs" field.
+ */
+{
+  "layout": "floorseal",
+  "sections": {
+    "breadcrumb": { "type": "fs-page-breadcrumb", "settings": {} },
+    "hero": { "type": "fs-page-hero", "settings": { "wide": true } },
+    "faqs": { "type": "fs-page-faqs", "settings": {} }
+  },
+  "order": ["breadcrumb", "hero", "faqs"]
+}

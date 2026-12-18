@@ -1,15 +1,14 @@
 /*
  * All surfaces (/collections), on the Floorseal layout. The old site's "Shop by Surface"
  * page redirects here, and the header's "All surfaces" links point here.
- * The groups and tiles come from the Surfaces menu (sections/fs-all-surfaces.liquid).
+ * The navy collection hero, then the groups and tiles from the Surfaces menu
+ * (sections/fs-all-surfaces.liquid). Nothing after the list, as designed.
  */
 {
   "layout": "floorseal",
   "sections": {
-    "breadcrumb": { "type": "fs-page-breadcrumb", "settings": { "title": "All surfaces" } },
-    "hero": { "type": "fs-page-hero", "settings": { "title": "All surfaces" } },
-    "surfaces": { "type": "fs-all-surfaces", "settings": {} },
-    "help-choosing": { "type": "fs-help-choosing", "settings": { "button_1_link": "/pages/help-advice#product-selector", "button_2_link": "/pages/upload-a-photo", "image": "shopify://shop_images/help-choosing-photo.png" } }
+    "hero": { "type": "fs-collection-hero", "settings": { "title": "All surfaces" } },
+    "surfaces": { "type": "fs-all-surfaces", "settings": {} }
   },
-  "order": ["breadcrumb", "hero", "surfaces", "help-choosing"]
+  "order": ["hero", "surfaces"]
 }

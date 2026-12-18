@@ -1,0 +1,64 @@
+{%- comment -%}
+  FAQs page: the page's questions as a list that opens to show each answer, straight under
+  the page hero. Markup and classes are from source/assets/static/faqs.html (Figma "FAQs page
+  – desktop 1440", a draft of 18 December 2026; no mobile frame, so below lg it follows the
+  product page's FAQs). Styles are _faqs.scss (".faqs--page"). The list is drawn by
+  snippets/fs-faq-list.liquid, as on the product page.
+
+  Source: page metafield custom.faq_entries, a list of FAQ entries: the same kind of entry a
+  product's FAQs use (Charlie, 18 December 2026). Each entry has a Question (one line) and an
+  Answer (rich text). They show in the order the page lists them. An entry with no question
+  is skipped. The questions and answers are also output as FAQPage structured data for
+  search engines.
+  A page with no entries shows its own content from the Shopify editor instead, as the
+  default page does, so the page is never empty.
+{%- endcomment -%}
+
+{%- liquid
+  assign data = ''
+  assign entries = page.metafields.custom.faq_entries.value
+  if entries != blank
+    for entry in entries
+      assign question = entry.question.value | strip | escape
+      if question == blank
+        continue
+      endif
+      capture answer
+        echo entry.answer | metafield_tag
+      endcapture
+      assign answer = answer | strip | remove_first: '<div class="metafield-rich_text_field">'
+      assign answer_size = answer.size | minus: 6
+      assign answer_end = answer | slice: answer_size, 6
+      if answer_end == '</div>'
+        assign answer = answer | slice: 0, answer_size
+      endif
+      assign data = data | append: question | append: '<!--a-->' | append: answer | append: '<!--q-->'
+    endfor
+  endif
+-%}
+
+{%- if data != blank -%}
+  {%- render 'fs-faq-list', data: data, key: section.id, structured_data: true, page: true -%}
+{%- elsif page.content != blank -%}
+  <section class="page-content">
+    <div class="container-fluid">
+      <div class="row">
+        <div class="col-lg-10 col-xl-8">
+          <div class="rte">
+            {{ page.content }}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Page: FAQs",
+  "enabled_on": {
+    "templates": ["page"]
+  },
+  "settings": []
+}
+{% endschema %}

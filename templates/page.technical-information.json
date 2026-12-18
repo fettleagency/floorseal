@@ -1,22 +1,15 @@
 /*
  * Technical Datasheets page, on the Floorseal layout. Assign this template to the page.
- * The intro under the title is the page's own content from the Shopify editor; the list
- * comes from each product's data sheet field (sections/fs-data-sheets.liquid).
+ * The intro under the title is the page's own content from the Shopify editor; the field
+ * under it filters the list, which comes from each product's data sheet field
+ * (sections/fs-data-sheets.liquid). The filter field is a setting of the hero.
  */
 {
   "layout": "floorseal",
   "sections": {
     "breadcrumb": { "type": "fs-page-breadcrumb", "settings": { "parent": "help-advice" } },
-    "hero": { "type": "fs-page-hero", "settings": { "use_content": true, "wide": true } },
-    "data-sheets": {
-      "type": "fs-data-sheets",
-      "blocks": {
-        "cleaners": { "type": "group", "settings": { "collection": "cleaners", "heading": "Cleaners" } },
-        "sealers": { "type": "group", "settings": { "collection": "sealers", "heading": "Sealers" } }
-      },
-      "block_order": ["cleaners", "sealers"],
-      "settings": { "card_link": "/pages/request-sds" }
-    }
+    "hero": { "type": "fs-page-hero", "settings": { "use_content": true, "wide": true, "filter_label": "Filter by product name" } },
+    "data-sheets": { "type": "fs-data-sheets", "settings": { "card_link": "/pages/request-sds" } }
   },
   "order": ["breadcrumb", "hero", "data-sheets"]
 }

@@ -1,7 +1,8 @@
 {%- comment -%}
   All surfaces (/collections, where the old site's "Shop by Surface" page redirects): every
-  surface, under its group. There is no design for this page; it is built from existing
-  parts (design note 37).
+  surface, under its group. Markup and classes are from
+  source/assets/static/all-surfaces.html (Figma "All surfaces page – desktop 1440", a draft of
+  18 December 2026; no mobile frame). It sits under the navy collection hero.
 
   - The groups are the top level of the Surfaces menu (theme setting, "Floorseal" group;
     otherwise the menu with the handle "surfaces"), in menu order, and the tiles under each
@@ -10,7 +11,8 @@
   - Each group: its name as a heading with a link to the group's own page (.section-header,
     _section-header.scss), then one tile per surface: the tile from "Choose your surface" on
     a group page (.surface-grid and .surface-card, _surface.scss; photo, name, product count).
-  - A group with nothing under it (Roofs) shows as one tile, itself.
+  - A group with nothing under it (Roofs) shows as one tile, itself, and has no link beside
+    its heading, as the tile goes to the same page.
   NOTE: the count is everything in the collection, accessories included.
   Styles are _surface.scss ("All surfaces").
 {%- endcomment -%}
@@ -35,7 +37,7 @@
             <div class="col-lg-8">
               <h2 class="section-header__title">{{ group.title | escape }}</h2>
             </div>
-            {%- if link_label != blank -%}
+            {%- if link_label != blank and single == false -%}
               <div class="col-lg-4 d-flex justify-content-lg-end">
                 <a class="section-header__link" href="{{ group.url }}">{{ link_label | escape }} <svg class="icon icon--14" aria-hidden="true"><use href="#icon-arrow"></use></svg></a>
               </div>

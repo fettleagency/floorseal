@@ -190,16 +190,4 @@
     margin: 0;
     padding: 24px 0;
   }
-
-  // Theme only, until its section changes over to the one A to Z list: the theme groups the
-  // rows under Cleaners and Sealers, each with a heading.
-  &__group + &__group {
-    margin-top: var(--lg-space);
-  }
-
-  &__title {
-    margin: 0 0 16px;
-    color: $brand-navy;
-    text-transform: uppercase;
-  }
 }

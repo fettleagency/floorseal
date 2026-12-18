@@ -8,7 +8,11 @@
   - Description: collection.description (rich text from the Shopify editor).
   - Image: collection.image.
   - Breadcrumb: Home / collection.
+  Also the hero of the All surfaces page (/collections; source/assets/static/all-surfaces.html),
+  which has no collection: the title is the section's, and there is no description or image.
 {%- endcomment -%}
+
+{%- assign title = collection.title | default: section.settings.title -%}
 
 <section class="collection-hero">
   {%- if collection.image != blank -%}
@@ -22,10 +26,10 @@
         <nav class="d-none d-lg-block" aria-label="Breadcrumb">
           <ol class="breadcrumb">
             <li class="breadcrumb-item"><a href="{{ routes.root_url }}">Home</a></li>
-            <li class="breadcrumb-item active" aria-current="page">{{ collection.title }}</li>
+            <li class="breadcrumb-item active" aria-current="page">{{ title }}</li>
           </ol>
         </nav>
-        <h1 class="collection-hero__title">{{ collection.title }}</h1>
+        <h1 class="collection-hero__title">{{ title }}</h1>
         {%- if collection.description != blank -%}
           <div class="collection-hero__description">
             {{ collection.description }}
@@ -40,8 +44,15 @@
 {
   "name": "Collection: hero",
   "enabled_on": {
-    "templates": ["collection"]
+    "templates": ["collection", "list-collections"]
   },
-  "settings": []
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "info": "Only for the All surfaces page, which has no collection. A collection page always shows the collection's own title."
+    }
+  ]
 }
 {% endschema %}

@@ -1,19 +1,22 @@
 {%- comment -%}
-  One question that opens to show its answer, for the product page's FAQs.
+  One question that opens to show its answer, for the product page's FAQs and the FAQs page.
   Markup and classes are from source/assets/static/product.html ("FAQs").
 
   question:  the question, already safe to output as HTML
   answer:    the answer as HTML
   faq_id:    this question's own id
+  heading_tag:  the question's heading level; h3 unless given (h2 on the FAQs page, where
+                the list has no heading of its own)
 {%- endcomment -%}
+{%- assign tag = heading_tag | default: 'h3' -%}
 <div class="faq">
-  <h3 class="faq__heading">
+  <{{ tag }} class="faq__heading">
     <button class="faq__toggle" type="button" data-bs-toggle="collapse" data-bs-target="#{{ faq_id }}" aria-expanded="false" aria-controls="{{ faq_id }}">
       {{ question }}
       <svg class="icon icon--plus" aria-hidden="true"><use href="#icon-plus"></use></svg>
       <svg class="icon icon--minus" aria-hidden="true"><use href="#icon-minus"></use></svg>
     </button>
-  </h3>
+  </{{ tag }}>
   <div class="collapse" id="{{ faq_id }}">
     <div class="faq__answer rte">
       {{ answer }}
