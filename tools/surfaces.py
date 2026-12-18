@@ -44,7 +44,33 @@ def values(group, children):
 # Every value a product can be tagged with: the sub-surfaces, plus the two childless groups
 SURFACES = [value for group, children in GROUPS for value in values(group, children)]
 
+# What a name from before 15 December 2026 is called now. The mapping rules
+# (docs/surface-mapping-rules.csv) and the WordPress export still use the old names, so anything
+# that reads them goes through current(). Ceramic was merged into Porcelain & ceramic tile, and
+# Wood & decking became the group Wood.
+RENAMED = {
+    'Indian sandstone': 'Sandstone',
+    'Interior exposed brick': 'Interior brick',
+    'Outdoor porcelain': 'Exterior porcelain',
+    'Granite pavers': 'Granite paving',
+    'Travertine tiles': 'Travertine tile',
+    'Limestone tiles': 'Limestone tile',
+    'Slate tiles': 'Slate tile',
+    'Victorian tiles': 'Victorian tile',
+    'Quarry tiles': 'Quarry tile',
+    'Indoor porcelain': 'Porcelain & ceramic tile',
+    'Ceramic': 'Porcelain & ceramic tile',
+    'Wood & decking': 'Wood',
+}
+
+
+def current(name):
+    """Today's name for a surface, whichever name it is given by."""
+    return RENAMED.get(name, name)
+
 if __name__ == '__main__':
     assert len(SURFACES) == 32 and len(set(handle(s) for s in SURFACES)) == 32
     assert len(set([handle(g) for g, _ in GROUPS] + [handle(s) for s in SURFACES])) == 37
+    names = set(SURFACES) | {g for g, _ in GROUPS}
+    assert all(new in names and old not in names for old, new in RENAMED.items())
     print('%d surfaces in %d groups; %d collections' % (len(SURFACES), len(GROUPS), 37))

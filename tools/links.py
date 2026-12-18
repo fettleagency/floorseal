@@ -24,7 +24,8 @@ redirects (tools/redirects.py), so the two always agree.
                                                               customer review post goes home)
     /blog/category/<...>/cleaning/   -> /blogs/guides?tag=Cleaning (Sealing the same)
     /blog/tag/<tag>/                 -> /blogs/guides?tag=<surface>,<surface> (each surface the
-                                                              tag becomes)
+                                                              tag becomes, by today's name;
+                                                              "patio" lists that group's surfaces)
     a page                           -> PAGES below
     floorseal.co.uk/                 -> /
 
@@ -38,7 +39,7 @@ import os
 import re
 import urllib.parse
 
-from surfaces import GROUPS, SURFACES, handle
+from surfaces import GROUPS, SURFACES, current, handle
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RULES = os.path.join(ROOT, 'docs', 'surface-mapping-rules.csv')
@@ -100,14 +101,19 @@ TAG_ALIASES = {'quarry': 'Quarry Tile', 'flagstone': 'Yorkstone', 'block': 'Bloc
 
 
 def tag_rules():
-    """{material tag: (outside surface or None, inside surface or None)} from the rules sheet."""
+    """{material tag: (outside surface or None, inside surface or None)} from the rules sheet.
+
+    The sheet has the names from before 15 December 2026, so each is read as what it is called
+    now. A group counts too: the sheet's "Wood & decking" is the group Wood today.
+    """
     rules = {}
+    names = set(SURFACES) | {group for group, _ in GROUPS}
     with open(RULES, encoding='utf-8-sig') as handle_:
         for row in csv.DictReader(handle_):
             tag = row['Current material tag']
             if tag.startswith('('):
                 continue
-            pick = lambda value: value if value in SURFACES else None  # noqa: E731
+            pick = lambda value: current(value) if current(value) in names else None  # noqa: E731
             rules[tag] = (pick(row['If the product is exterior']), pick(row['If the product is interior']))
     return rules
 
@@ -255,7 +261,10 @@ class Links:
             if rule:
                 surfaces = [s for s in dict.fromkeys(rule) if s]
                 if not surfaces and name.lower() == 'patio':
-                    surfaces = ['Patio & paving']
+                    # "Patio" names no one surface. The guides filter has a box for each surface
+                    # and none for a group, so the address lists the group's surfaces; a guide
+                    # tagged with the group itself shows under each of them.
+                    surfaces = dict(GROUPS)['Patio & paving']
                 if surfaces:
                     # One value, comma separated: a redirect keeps only one value per name
                     return GUIDES + '?' + urllib.parse.urlencode({'tag': ','.join(surfaces)})
