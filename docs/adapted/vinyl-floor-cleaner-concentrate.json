@@ -16,7 +16,7 @@
   },
   "notes": [
     "Audit point: the FAQ answers \"Will this product remove or damage existing floor polishes?\" with \"Yes\", against the key points. No field relies on the polish claim.",
-    "No coverage fact or size coverage: the Coverage field has no figure (\"Varies depending on dilution rate.\"). The FAQ's \"approximately 200 litres of cleaning solution\" per litre is a yield, not an area, so it is the Makes fact, not coverage."
+    "No coverage fact or size coverage: the Coverage field has no figure (\"Varies depending on dilution rate.\"). The FAQ's \"approximately 200 litres of cleaning solution\" per litre is a yield, not an area, so it is not coverage. It was drafted as a Makes fact on 10 December 2026 and taken out the same day, when the cleaners went back to the facts their own text gives (commit f257a47)."
   ],
   "how_to_use": {
     "value": {

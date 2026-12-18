@@ -11,6 +11,9 @@ its alt text and any size it is set on. No image is added or removed. The old pi
 kept by Shopify, so keep a copy of it before applying.
 
 Stops if the product has no image of that name, or more than one.
+
+For a whole folder of re-exported images across every product, use tools/replace_product_images.py.
+This one is for a single image on a single product, and refuses to guess.
 """
 
 import os

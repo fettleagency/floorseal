@@ -15,6 +15,9 @@ caption, and the size (variant) it is set on. Nothing is added or removed.
 there are replaced (unchanged ones are left alone). Without it, every file in NEW_FOLDER that
 matches an image in the store is replaced.
 TEST products (handle starting "test-") are left alone.
+
+For one image on one product, use tools/replace_product_image.py: it names the product, and stops
+when the product has no image of that name or more than one.
 """
 import filecmp
 import os

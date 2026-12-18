@@ -27,9 +27,10 @@ links rewritten by tools/links.py:
   any other section                                 -> the right column if the tag has no seal
                                                        section (the last one), otherwise added to
                                                        the left column, so nothing is dropped
-  the tag's "Related Blogs" guides                  -> custom.problems (kept, but no page shows it
-                                                       since 10 December 2026: "Common problems"
-                                                       is the same fixed tiles on every surface)
+  the tag's "Related Blogs" guides                  -> not imported: they went to custom.problems,
+                                                       which no page read after 10 December 2026
+                                                       and which was deleted on 17 December 2026
+                                                       (its values are in data/backups/)
 
 Drafted (docs/surfaces/<handle>.json, {"value": ..., "from": ...}):
   short_name, clean_text, seal_text on every surface; and, for a surface WordPress has no tag
@@ -53,7 +54,6 @@ from surfaces import GROUPS, handle
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DRAFTS = os.path.join(ROOT, 'docs', 'surfaces')
-BLOG_HANDLE = 'guides'
 
 # surface -> WordPress product tag slug (the rules sheet, docs/surface-mapping-rules.csv; the patio
 # tag page is the Patio & paving group). Surfaces not listed have no tag text. The names are
@@ -93,7 +93,6 @@ FIELDS = [  # (key, type) written by this import
     ('hero_points', 'list.single_line_text_field'),
     ('clean_text', 'multi_line_text_field'),
     ('seal_text', 'multi_line_text_field'),
-    ('problems', 'list.article_reference'),
     ('more_about_cleaning', 'rich_text_field'),
     ('more_about_sealing', 'rich_text_field'),
 ]
@@ -145,16 +144,6 @@ def bullets(description):
             if re.sub(r'<[^>]+>', '', item).strip()]
 
 
-def related_guides(site, shortcode):
-    """Slugs of the posts an Elementor "Related Blogs" template lists, in its order."""
-    found = re.search(r'id="(\d+)"', shortcode or '')
-    if not found:
-        return []
-    data = site.meta.get(found.group(1), {}).get('_elementor_data') or ''
-    ids = re.findall(r'"repeater_specific_posts":\s*"(\d+)"', data.replace('\\"', '"'))
-    return [site.posts[i]['post_name'] for i in ids if i in site.posts]
-
-
 def column(title, body, links, where):
     return [heading(title, 3)] + from_html(links.rewrite(body, where=where), min_level=4, line_breaks=True)
 
@@ -169,7 +158,7 @@ def read_draft(name):
 
 def map_surface(name, group, tags, site, links):
     item = {'name': name, 'handle': handle(name), 'group': group, 'source': SOURCE.get(name),
-            'description': '', 'hero_points': [], 'cleaning': [], 'sealing': [], 'problems': [],
+            'description': '', 'hero_points': [], 'cleaning': [], 'sealing': [],
             'drafted': []}
     tag = tags.get(item['source']) if item['source'] else None
     if tag:
@@ -197,7 +186,6 @@ def map_surface(name, group, tags, site, links):
             item['sealing'] = column(*extra.pop(), links, name)  # the last one takes the empty right column
         for title, body in extra:
             item['cleaning'] += column(title, body, links, name)
-        item['problems'] = related_guides(site, tag['meta'].get('tag_extras_tag_related_blogs'))
     draft = read_draft(name)
     for key in ('description', 'hero_points'):
         if not item[key] and draft.get(key):
@@ -221,48 +209,30 @@ def all_surfaces(export=wp_data.DEFAULT):
 
 def show(item, full=False):
     words = lambda blocks: len(plain(to_html(blocks)).split())  # noqa: E731
-    print('%-26s %-18s desc %3dw  points %d  left %3dw  right %3dw  guides %d  drafted: %s' % (
+    print('%-26s %-18s desc %3dw  points %d  left %3dw  right %3dw  drafted: %s' % (
         item['name'], item['source'] or '-', len(plain(item['description']).split()), len(item['hero_points']),
-        words(item['cleaning']), words(item['sealing']), len(item['problems']), ', '.join(item['drafted']) or '-'))
+        words(item['cleaning']), words(item['sealing']), ', '.join(item['drafted']) or '-'))
     if full:
         print('\nshort name: %s\n\ndescription:\n%s\n\npoints:' % (item['short_name'], item['description']))
         for point in item['hero_points']:
             print('  - ' + point)
         print('\nclean text: %s\nseal text: %s\n' % (item['clean_text'], item['seal_text']))
         print('more about (left):\n%s\n\nmore about (right):\n%s\n' % (to_html(item['cleaning']), to_html(item['sealing'])))
-        print('common problems: %s' % ', '.join(item['problems']))
 
 
 COLLECTION = '''query($h: String!) { collectionByHandle(handle: $h) { id descriptionHtml
   metafields(first: 30, namespace: "custom") { nodes { id key value } } } }'''
-ARTICLES = '''query($c: String) { articles(first: 250, after: $c) { pageInfo { hasNextPage endCursor }
-  nodes { id handle blog { handle } } } }'''
 UPDATE = '''mutation($input: CollectionInput!) { collectionUpdate(input: $input) {
   collection { id } userErrors { field message } } }'''
 SET = '''mutation($fields: [MetafieldsSetInput!]!) { metafieldsSet(metafields: $fields) {
   metafields { id } userErrors { field message } } }'''
 
-def article_ids():
-    found, cursor = {}, None
-    while True:
-        page = graphql(ARTICLES, {'c': cursor})['articles']
-        found.update({n['handle']: n['id'] for n in page['nodes'] if n['blog']['handle'] == BLOG_HANDLE})
-        if not page['pageInfo']['hasNextPage']:
-            return found
-        cursor = page['pageInfo']['endCursor']
-
-
-def values_for(item, articles):
-    missing = [slug for slug in item['problems'] if slug not in articles]
-    if missing:
-        print('  %s: guides not in the store, left out: %s' % (item['name'], ', '.join(missing)))
-    problems = [articles[slug] for slug in item['problems'] if slug in articles][:4]
+def values_for(item):
     return {
         'short_name': item['short_name'],
         'hero_points': json.dumps(item['hero_points'][:3], ensure_ascii=False) if item['hero_points'] else '',
         'clean_text': item['clean_text'],
         'seal_text': item['seal_text'],
-        'problems': json.dumps(problems) if problems else '',
         'more_about_cleaning': document(item['cleaning']) if item['cleaning'] else '',
         'more_about_sealing': document(item['sealing']) if item['sealing'] else '',
     }
@@ -276,7 +246,7 @@ def same(a, b):
         return a == b
 
 
-def write(item, articles, dry_run):
+def write(item, dry_run):
     """Fills a surface that has no text of its own. One that has any (a description, or any of
     FIELDS) is kept as it is, and only compared with the export on a dry run. Nothing is cleared."""
     found = graphql(COLLECTION, {'h': item['handle']})['collectionByHandle']
@@ -285,7 +255,7 @@ def write(item, articles, dry_run):
         return False
     have = {n['key']: n['value'] for n in found['metafields']['nodes'] if n['value']}
     description = (found['descriptionHtml'] or '').strip()
-    values = values_for(item, articles)
+    values = values_for(item)
     values['description'] = item['description']
     have_text = {key: have[key] for key, _ in FIELDS if key in have}
     if description:
@@ -340,9 +310,8 @@ def main():
         for where, old, why in links.problems:
             print('link  %s: %s (%s)' % (where, old, why))
         return
-    articles = article_ids()
     print(KEPT)
-    ok = all([write(item, articles, '--dry-run' in args) for item in items])
+    ok = all([write(item, '--dry-run' in args) for item in items])
     sys.exit(0 if ok else 1)
 
 

@@ -16,7 +16,7 @@
   },
   "notes": [
     "Works in is limited to algae & mould: black spot lichens may take longer and need more than one application (How to use).",
-    "Coverage fact from the FAQs (10 December 2026, agreed with Charlie): the Coverage field has no figure, and the FAQ figure (up to 40 m² for a 5 L container diluted 1:1) contradicts nothing. Still no size coverage: the sizes list is empty."
+    "No Coverage fact: the Coverage field has no figure. One was drafted from the FAQs on 10 December 2026 (\"Coverage: Up to 40 m² per 5 L at 1:1\") and taken out the same day, when the cleaners went back to the facts their own text gives (commit f257a47). Whether to show one is with Floorseal, who edit quick facts in the admin (tracker no. 16). Still no size coverage: the sizes list is empty."
   ],
   "how_to_use": {
     "value": {
