@@ -14,12 +14,11 @@
   With no icon chosen, a Coverage, Application or Dwell time fact uses its own icon (the clock
   is Dwell time's). A fact with no icon either way is not shown: it stays in the metafield.
 
-  Under the facts, below a rule: the product's full coverage wording, from the product
-  metafield custom.coverage ("Coverage"), exactly as written, under a "Coverage" label. It is
-  left out when the field is empty. (Tracker no. 63; placement chosen 17 Dec 2026, not in Figma.)
+  The product's full coverage wording (custom.coverage) is not shown here: it sat under the
+  facts for a day (17 Dec 2026) and moved to the end of "How to use" at Floorseal's request
+  (tracker no. 63; sections/fs-product-how-to-use.liquid).
 
-  The section is left out when no fact has an icon and there is no coverage wording. With the
-  wording and no facts, the panel holds the wording alone, without the rule.
+  The section is left out when no fact has an icon.
 {%- endcomment -%}
 
 {%- liquid
@@ -27,7 +26,6 @@
   assign chosen_1 = product.metafields.custom.quick_fact_1_icon.value
   assign chosen_2 = product.metafields.custom.quick_fact_2_icon.value
   assign chosen_3 = product.metafields.custom.quick_fact_3_icon.value
-  assign coverage = product.metafields.custom.coverage.value | strip
 -%}
 
 {%- capture items -%}
@@ -74,23 +72,13 @@
 {%- endcapture -%}
 {%- assign items = items | strip -%}
 
-{%- if items != blank or coverage != blank -%}
+{%- if items != blank -%}
   <section class="quick-facts">
     <div class="container-fluid">
       <div class="quick-facts__panel">
-        {%- if items != blank -%}
-          <ul class="row quick-facts__list">
-            {{- items -}}
-          </ul>
-        {%- endif -%}
-        {%- if coverage != blank -%}
-          <div class="quick-facts__note">
-            <p>
-              <span class="quick-facts__label">Coverage</span>
-              {{- coverage | escape | newline_to_br -}}
-            </p>
-          </div>
-        {%- endif -%}
+        <ul class="row quick-facts__list">
+          {{- items -}}
+        </ul>
       </div>
     </div>
   </section>

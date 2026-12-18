@@ -778,46 +778,6 @@ $product-border-desktop: #C2C2C2;
       font-size: 18px;
     }
   }
-
-  // The product's full coverage wording, under the facts (not in Figma: tracker no. 63).
-  // Body S (14/20) in navy under the facts' own label style. From md it is centred and no
-  // wider than the intro's text (716px). After the facts it sits below a Neutral/Line rule,
-  // with the panel's own padding above and below the rule (24px on mobile, LG on desktop).
-  &__note {
-    color: $brand-navy;
-    font-size: 14px;
-    line-height: 20px;
-
-    @include media-breakpoint-up(md) {
-      text-align: center;
-    }
-
-    p {
-      margin: 0;
-
-      @include media-breakpoint-up(md) {
-        max-width: 716px;
-        margin-right: auto;
-        margin-left: auto;
-      }
-    }
-
-    .quick-facts__label {
-      display: block;
-      margin-bottom: 4px;
-    }
-  }
-
-  &__list + &__note {
-    margin-top: 24px;
-    padding-top: 24px;
-    border-top: 1px solid $neutral-line;
-
-    @include media-breakpoint-up(md) {
-      margin-top: var(--lg-space);
-      padding-top: var(--lg-space);
-    }
-  }
 }
 
 // ----- Intro -----

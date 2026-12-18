@@ -590,6 +590,33 @@
     }
   }
 
+  // The product's full coverage wording, after the directions (Floorseal, tracker no. 63;
+  // not in Figma). As written, not in capitals. Body S on mobile and Body from md, as the
+  // closing note above it is, and no wider. Its label is Label caption (Medium 12/16) in
+  // capitals, as the quick facts' labels are.
+  &__coverage {
+    max-width: 900px;
+    margin: 0 0 24px;
+    color: $brand-navy;
+    font-size: 14px;
+    line-height: 20px;
+
+    @include media-breakpoint-up(md) {
+      color: #FFF;
+      font-size: 16px;
+      line-height: 24px;
+    }
+  }
+
+  &__coverage-label {
+    display: block;
+    margin-bottom: 4px;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 16px;
+    text-transform: uppercase;
+  }
+
   // Links: full width and stacked 12px apart on mobile with the icon at the far end; at the
   // right, 16px apart, from md
   &__actions {

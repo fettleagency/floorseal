@@ -18,6 +18,12 @@
      text on a white panel.
      TODO (Matt): this form is not designed; it reuses the shared .rte styles.
 
+  After the directions, before the buttons: the product's full coverage wording, from the
+  product metafield custom.coverage ("Coverage"), exactly as written, under a "Coverage"
+  label (a section setting). It is left out when the field is empty. Floorseal asked for it
+  here, "underneath How to use" (tracker no. 63, 17 Dec 2026); it is not in Figma, and it was
+  under the quick facts for a day before that.
+
   The two buttons use custom.user_guide (article) and custom.technical_data_sheet (file).
   The section is left out when the product has no directions.
 
@@ -29,6 +35,7 @@
   assign directions = product.metafields.custom.how_to_use
   assign user_guide = product.metafields.custom.user_guide.value
   assign data_sheet = product.metafields.custom.technical_data_sheet.value
+  assign coverage = product.metafields.custom.coverage.value | strip
   assign collapse_id = 'detailHow-' | append: section.id
   # Is there an "Aftercare" row after this one? (The same test as fs-product-aftercare.liquid.)
   # If not, this is the mobile accordion's last row and takes the closing rule.
@@ -114,6 +121,15 @@
                 </div>
               {%- endif -%}
 
+              {%- if coverage != blank -%}
+                <p class="how-to-use__coverage">
+                  {%- if section.settings.coverage_label != blank -%}
+                    <span class="how-to-use__coverage-label">{{ section.settings.coverage_label }}</span>
+                  {%- endif -%}
+                  {{- coverage | escape | newline_to_br -}}
+                </p>
+              {%- endif -%}
+
               {%- if user_guide != blank or data_sheet != blank -%}
                 <div class="how-to-use__actions">
                   {%- if user_guide != blank -%}
@@ -158,6 +174,13 @@
       "id": "label",
       "label": "Mobile accordion label",
       "default": "How to use it"
+    },
+    {
+      "type": "text",
+      "id": "coverage_label",
+      "label": "Coverage label",
+      "info": "Shown above the product's Coverage wording, after the directions.",
+      "default": "Coverage"
     },
     {
       "type": "text",
