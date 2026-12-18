@@ -7,7 +7,7 @@
   "sections": {
     "breadcrumb": { "type": "fs-page-breadcrumb", "settings": { "title": "Request SDS", "parent": "help-advice" } },
     "hero": { "type": "fs-page-hero", "settings": { "use_content": true, "wide": true } },
-    "form": { "type": "fs-request-form", "settings": {} }
+    "form": { "type": "fs-request-form", "settings": { "card_link": "/pages/technical-information" } }
   },
   "order": ["breadcrumb", "hero", "form"]
 }

@@ -12,6 +12,11 @@ Creates the store pages the theme needs, and points each at its template.
 - Delivery information (/pages/delivery, the default page template). Its content is the
   delivery page from the static build (source/assets/static/page.html), which is the current
   site's copy: a first real text page, and the one the default template was checked against.
+- Technical Datasheets (/pages/technical-information, template "technical-information"). The
+  footer and the Help & advice menu have linked to this address since the menus were set up.
+  The list of data sheets comes from the products (sections/fs-data-sheets.liquid); the
+  page's content is only the intro under the title, which starts as the line on the Help &
+  advice card.
 
 Safe to run again: a page that exists is left alone (its content is never overwritten),
 apart from being switched to its template if it is on another one.
@@ -29,6 +34,8 @@ SDS_INTRO = ('<p>Safety Data Sheets (SDS) are available to customers who have pu
              'copy, please provide the product name and your order number, and we’ll email the SDS to you as a '
              'PDF.</p>')
 
+TDS_INTRO = '<p>Technical data sheets for every product. Safety data sheets on request.</p>'
+
 
 def static_page_body():
     """The text of the static default page: what is inside its .rte."""
@@ -45,6 +52,7 @@ PAGES = [
     ('Help & advice', 'help-advice', 'help-advice', ''),
     ('Request a safety data sheet', 'request-sds', 'request-sds', SDS_INTRO),
     ('Delivery information', 'delivery', None, static_page_body),
+    ('Technical Datasheets', 'technical-information', 'technical-information', TDS_INTRO),
 ]
 
 FIND = 'query($query: String!) { pages(first: 5, query: $query) { nodes { id handle templateSuffix } } }'
