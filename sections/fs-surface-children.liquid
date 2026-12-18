@@ -1,6 +1,8 @@
 {%- comment -%}
   Surface page: "Choose your surface". One tile per sub-surface (photo, name, product count),
-  then a "Not sure what you have?" tile from xl. Groups only: a sub-surface page, or a group
+  then a "Not sure what you have?" tile from xl. The help tile only fills a gap at the end of
+  a row: when the surfaces make full rows of four it would start a row of its own, so it is
+  left out (Charlie, 18 December 2026). Groups only: a sub-surface page, or a group
   with nothing under it (Roofs), leaves this section out.
   Markup and classes are from source/assets/static/surface.html ("Choose your surface");
   styles are _surface.scss.
@@ -21,6 +23,16 @@
     endif
   endfor
   assign short_name = collection.metafields.custom.short_name.value | default: collection.title
+
+  # The help tile shows from xl, where the tiles are four across. It is left out when it would
+  # be the first tile of a new row.
+  assign show_help = false
+  if section.settings.help_heading != blank and children != blank
+    assign spare = children.size | modulo: 4
+    if spare != 0
+      assign show_help = true
+    endif
+  endif
 -%}
 
 {%- if children != blank and children.size > 0 -%}
@@ -48,7 +60,7 @@
             </a>
           </li>
         {%- endfor -%}
-        {%- if section.settings.help_heading != blank -%}
+        {%- if show_help -%}
           <li class="col-xl-3 d-none d-xl-block surface-grid__help">
             <div class="surface-card surface-card--help">
               {%- if section.settings.help_image != blank -%}
@@ -91,7 +103,8 @@
       "type": "text",
       "id": "help_heading",
       "label": "Heading",
-      "default": "Not sure what you have?"
+      "default": "Not sure what you have?",
+      "info": "Shows on desktop at the end of a part-filled row. Left out when the surfaces make full rows of four, so it never starts a row."
     },
     {
       "type": "text",

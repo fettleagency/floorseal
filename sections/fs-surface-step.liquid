@@ -9,7 +9,9 @@
 
   - Products: this surface collection's own products whose product type is the one chosen in
     the section ("Cleaners" or "Sealers"), in the collection's order. So the surface's
-    collection decides which products show and which come first.
+    collection decides which products show and which come first. The first four show (one
+    row on desktop; Charlie, 18 December 2026); "View all" leads to the rest. Tablets, three
+    across, show three so the row is full.
   - Text: collection metafield custom.clean_text or custom.seal_text. A sub-surface with none
     uses its group's.
   - "View all" goes to the Cleaners or Sealers collection, filtered to this surface: for a
@@ -79,9 +81,19 @@
             </div>
           {%- endif -%}
         </div>
+        {%- liquid
+          # Tablets show three across. Products left over on a part row there are hidden from md
+          # to xl, so four products show as one full row of three.
+          assign shown = products.size | at_most: section.settings.limit
+          assign spare = shown | modulo: 3
+          assign tablet_last = shown | minus: spare
+          if shown < 3
+            assign tablet_last = shown
+          endif
+        -%}
         <ul class="row product-grid">
           {%- for product in products limit: section.settings.limit -%}
-            <li class="col-6 col-md-4 col-xl-3">
+            <li class="col-6 col-md-4 col-xl-3{% if forloop.index > tablet_last %} d-md-none d-xl-block{% endif %}">
               {%- render 'fs-product-card', product: product, heading_tag: 'h3' -%}
             </li>
           {%- endfor -%}
@@ -141,7 +153,7 @@
       "min": 4,
       "max": 12,
       "step": 4,
-      "default": 8
+      "default": 4
     },
     {
       "type": "checkbox",
