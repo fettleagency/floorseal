@@ -3,7 +3,7 @@
 Charlie's own list, to pass on. Nothing here is being built until design has answered.
 New design comments get added to the bottom section as they come in.
 
-Last updated 18 December 2026 (nos. 34 and 35 added: the search page; nos. 36 and 37, the data sheets and All surfaces pages, answered by the draft designs of that day; no. 38 added: the FAQs page).
+Last updated 21 December 2026 (no. 39 added: surface groups in the filter and on their own pages, at Floorseal's request).
 
 ## 1. Needs a design decision
 
@@ -34,6 +34,7 @@ These were changed at Floorseal's request or on Charlie's call. None of them is 
 | 16 | Product page, gallery arrows | Arrows left and right of the main photo on tablets and computers. They use the arrow from the guide cards, with no shadow, and show on hover. After the last photo they go back to the first. | Live shows them always on, with a shadow. Hover-only goes live with the next update. |
 | 17 | Product page, guides heading | Reads "How-to guides" (was "Guides and advice for this product"). | Live |
 | 18 | Surface pages, top of page | The description is no longer shown. The tick points run as a list, one under the other. On a phone only the title shows. | Live |
+| 39 | Surface groups (Patio & paving, Driveways, Interior floors & tiles, Brick, render & masonry, Wood): Surface filter and group pages | Floorseal asked on 21 December 2026: a group showed products for any one of its surfaces, so products that don't suit a surface appeared under it. The Surfaces menu is unchanged: groups are still links. In the Surface filter (products and guides) a group has no tick-box: its name is a heading row that opens its surfaces, and shows how many of them are ticked ("Patio & paving · 2"), as the filter buttons do. A group page keeps its banner, "Choose your surface" tiles, problems and guides, but has no Step 1 or Step 2 products. Roofs, which has no surfaces under it, is unchanged. | Not yet |
 
 ## 3. Figma
 

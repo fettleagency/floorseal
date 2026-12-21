@@ -55,16 +55,11 @@
       {%- assign children = children | strip -%}
       {%- if children != blank -%}
         <li class="filter-option filter-option--parent">
-          <div class="filter-option__row">
-            <div class="checkbox">
-              <input class="checkbox__input" type="checkbox" id="{{ group_id }}" data-filter-parent>
-              <label class="checkbox__label" for="{{ group_id }}">{{ group.title | escape }}</label>
-            </div>
-            <button class="filter-option__toggle collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#{{ group_id }}-options" aria-expanded="false" aria-controls="{{ group_id }}-options" aria-label="{{ group.title | escape }} surfaces">
-              <svg class="icon icon--plus" aria-hidden="true"><use href="#icon-plus"></use></svg>
-              <svg class="icon icon--minus" aria-hidden="true"><use href="#icon-minus"></use></svg>
-            </button>
-          </div>
+          <button class="filter-option__row filter-option__heading collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#{{ group_id }}-options" aria-expanded="false" aria-controls="{{ group_id }}-options" data-filter-heading>
+            <span>{{ group.title | escape }}<span data-filter-heading-count></span></span>
+            <svg class="icon icon--plus" aria-hidden="true"><use href="#icon-plus"></use></svg>
+            <svg class="icon icon--minus" aria-hidden="true"><use href="#icon-minus"></use></svg>
+          </button>
           <ul class="collapse filter-option__children" id="{{ group_id }}-options" data-bs-parent="#guideFilterSurface">
             {{ children }}
           </ul>

@@ -15,7 +15,8 @@
 
 // Plus when closed, minus when open
 .filter-group__toggle,
-.filter-option__toggle {
+.filter-option__toggle,
+.filter-option__heading {
   &[aria-expanded="true"] .icon--plus,
   &[aria-expanded="false"] .icon--minus {
     display: none;
@@ -264,6 +265,24 @@
     color: $text-muted;
     font-size: 14px;
     line-height: 20px;
+  }
+
+  // A surface group (Patio & paving): a heading row that opens and closes its surfaces. It
+  // can't be ticked (Floorseal, 21 December 2026), so the name is Medium and navy, as a
+  // group's label was, with the plus / minus on the right.
+  &__heading {
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: $brand-navy;
+    font-weight: 500;
+    text-align: left;
+
+    &:focus-visible {
+      outline: 2px solid $brand-navy;
+      outline-offset: 2px;
+    }
   }
 
   // Plus / minus button on a surface that has sub-surfaces

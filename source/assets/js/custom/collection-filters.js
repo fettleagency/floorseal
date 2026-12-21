@@ -3,7 +3,9 @@
 // Bootstrap doesn't do on its own:
 // 1. Desktop: clicking outside an open filter closes it, so only one is open at a time.
 // 2. Mobile: every filter is open when the panel opens.
-// 3. A surface's checkbox ticks or unticks all of its sub-surfaces.
+// 3. A surface's checkbox ticks or unticks all of its sub-surfaces (static pages). In the
+//    theme a surface group is a heading instead, which shows how many of its sub-surfaces are
+//    ticked ("Patio & paving · 2").
 // 4. The buttons show how many options are ticked ("Surface · 1") and turn yellow.
 // 5. "Clear" unticks everything in one filter ("Clear all" is a plain reset button).
 // The last block stands in for Shopify on the static pages only.
@@ -80,6 +82,12 @@
 
                 parent.checked = ticked > 0 && ticked === boxes.length;
                 parent.indeterminate = ticked > 0 && ticked < boxes.length;
+            });
+
+            form.querySelectorAll('[data-filter-heading]').forEach(function (heading) {
+                var count = heading.closest('.filter-option').querySelectorAll('.filter-option__children input:checked').length;
+
+                heading.querySelector('[data-filter-heading-count]').textContent = count ? ' · ' + count : '';
             });
 
             groups.forEach(function (group, index) {

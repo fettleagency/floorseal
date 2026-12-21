@@ -14,8 +14,11 @@
     across, show three so the row is full.
   - Text: collection metafield custom.clean_text or custom.seal_text. A sub-surface with none
     uses its group's.
-  - "View all" goes to the Cleaners or Sealers collection, filtered to this surface: for a
-    group, every surface under it in the Surfaces menu.
+  - "View all" goes to the Cleaners or Sealers collection, filtered to this surface.
+  - Not on a group page (Patio & paving, or any surface with sub-surfaces in the Surfaces
+    menu; Floorseal, 21 December 2026). A group's products are those for any one of its
+    surfaces, so the page leaves the products to its surfaces' own pages. Roofs, which has
+    no sub-surfaces, keeps its steps.
   - [surface] in the heading and link label is the collection's short name (custom.short_name,
     e.g. "patio"); without one, the collection's title.
   The section is left out when the surface has no products of that type.
@@ -41,28 +44,21 @@
 
   # The filtered "View all" address: one surface value per sub-surface, or the surface itself
   assign surfaces_menu = settings.fs_surfaces_menu | default: linklists.surfaces
-  assign query = ''
+  assign is_group = false
   for group in surfaces_menu.links
-    if group.object.handle == collection.handle
-      for link in group.links
-        assign value = link.title | url_encode
-        assign query = query | append: '&filter.p.m.custom.surface=' | append: value
-      endfor
+    if group.object.handle == collection.handle and group.links.size > 0
+      assign is_group = true
       break
     endif
   endfor
-  if query == ''
-    assign value = collection.title | url_encode
-    assign query = '&filter.p.m.custom.surface=' | append: value
-  endif
-  assign query = query | remove_first: '&'
-  assign view_all_url = target.url | append: '?' | append: query
+  assign value = collection.title | url_encode
+  assign view_all_url = target.url | append: '?filter.p.m.custom.surface=' | append: value
   assign link_label = section.settings.link_label | replace: '[surface]', short_name
 -%}
 
 {%- paginate collection.products by 250 -%}
   {%- assign products = collection.products | where: 'type', product_type -%}
-  {%- if products.size > 0 -%}
+  {%- if products.size > 0 and is_group == false -%}
     <section class="surface-step{% if section.settings.navy %} surface-step--navy{% endif %}">
       <div class="container-fluid">
         <div class="row align-items-end section-header">
