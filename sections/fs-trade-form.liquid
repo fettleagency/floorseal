@@ -11,6 +11,9 @@
     section and pick the form. Its fields, the document upload, the success message and who
     is emailed are set in the Shopify Forms app, not here. Floorseal asked for a document
     upload sent to info@floorseal.co.uk and fewer fields (Figma comments, 21 December 2026).
+  - The block's colours and alignment are its own settings in the theme editor; they match
+    Upload a photo's (navy text, yellow button, left-aligned). .page-form--app lines its first
+    field up as on that page (_theme.scss).
   - Until a form is added, a line asks people to email the address on the card instead.
   - The section has the id "trade-apply", which the button in "Trade: benefits" goes to.
   - "Already a trade customer?" is its own section at the top of the page
@@ -23,7 +26,7 @@
   assign app_blocks = section.blocks | where: 'type', '@app'
 -%}
 
-<section class="page-form page-form--spaced page-form--trade" id="trade-apply">
+<section class="page-form page-form--app page-form--spaced page-form--trade" id="trade-apply">
   <div class="container-fluid">
     <div class="row page-form__row">
       <div class="col-lg-8">
