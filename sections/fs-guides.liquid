@@ -20,6 +20,12 @@
      "Cleaning" on Cleaners, "Sealing" on Sealers).
   The section is left out when there are none.
 
+  "Only this page's own guides" (section setting, on for the surface template): steps 3 and 4
+  are skipped, so a surface shows its own list or no guides section at all (Floorseal,
+  21 December 2026, Vinyl: "we just want it to not show if nothing added in"). Collection,
+  home and Help & advice pages leave it off: Cleaners and Sealers have no list and rely on
+  the blog's newest guides with their tag.
+
   Guides left out: any in the category named in the section setting "Leave out guides in this
   category" (article metafield custom.category). All four templates that use this section
   (collection, surface, home and Help & advice) set it to "Product guide", so a product's user
@@ -126,6 +132,9 @@
     endif
     assign list = nil
     assign tag = ''
+    if step > 1 and section.settings.own_list_only
+      break
+    endif
     if step == 1
       assign list = own_list
     elsif step == 2
@@ -258,6 +267,13 @@
       "id": "exclude_category",
       "label": "Leave out guides in this category",
       "info": "For example: Product guide. Guides in this category are not shown in this section. Leave empty to show every guide."
+    },
+    {
+      "type": "checkbox",
+      "id": "own_list_only",
+      "label": "Only this page's own guides",
+      "default": false,
+      "info": "Shows only the guides chosen on this collection (field \"Guides\"). With none chosen, the section is hidden instead of showing its group's guides or the newest guides."
     },
     {
       "type": "range",
