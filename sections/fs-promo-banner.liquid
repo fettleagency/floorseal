@@ -14,6 +14,11 @@
   Everything is a section setting. NOTE: section settings are shared by every page that uses
   the same template. It leaves itself out on the page its button links to (the Accessories
   collection).
+  Indoor surfaces: a surface with the collection field custom.indoor ("Indoor surface") ticked
+  shows the section's indoor photo, heading and text instead, each only where it is filled in
+  (Floorseal, tracker nos. 64 and 65, 17 December 2026: an interior version with a mop, as
+  well as the exterior one). Other pages, and indoor surfaces while the indoor fields are
+  empty, show the usual ones.
 {%- endcomment -%}
 
 {%- liquid
@@ -23,13 +28,33 @@
   if collection and collection.url == button_link
     assign skip = true
   endif
+  # Indoor surfaces (collection metafield custom.indoor, "Indoor surface") use the indoor photo,
+  # heading and text where they are filled in (Floorseal, tracker nos. 64 and 65).
+  assign indoor = false
+  if collection != blank and collection.metafields.custom.indoor.value == true
+    assign indoor = true
+  endif
+  assign image = section.settings.image
+  assign heading = section.settings.heading
+  assign text = section.settings.text
+  if indoor
+    if section.settings.indoor_image != blank
+      assign image = section.settings.indoor_image
+    endif
+    if section.settings.indoor_heading != blank
+      assign heading = section.settings.indoor_heading
+    endif
+    if section.settings.indoor_text != blank
+      assign text = section.settings.indoor_text
+    endif
+  endif
 -%}
 
 {%- unless skip -%}
 <section class="aftercare aftercare--plain">
   <div class="container-fluid">
-    {%- if section.settings.image != blank -%}
-      {{ section.settings.image | image_url: width: 2880 | image_tag: class: 'aftercare__photo', widths: '800, 1440, 2160, 2880', sizes: '100vw', alt: section.settings.image.alt | default: '', loading: 'lazy' }}
+    {%- if image != blank -%}
+      {{ image | image_url: width: 2880 | image_tag: class: 'aftercare__photo', widths: '800, 1440, 2160, 2880', sizes: '100vw', alt: image.alt | default: '', loading: 'lazy' }}
     {%- endif -%}
     <div class="row">
       <div class="col-md-8 col-lg-7 col-xl-6 offset-lg-1">
@@ -37,11 +62,11 @@
           {%- if section.settings.overline != blank -%}
             <p class="overline aftercare__label">{{ section.settings.overline }}</p>
           {%- endif -%}
-          {%- if section.settings.heading != blank -%}
-            <h2 class="display aftercare__title">{{ section.settings.heading }}</h2>
+          {%- if heading != blank -%}
+            <h2 class="display aftercare__title">{{ heading }}</h2>
           {%- endif -%}
-          {%- if section.settings.text != blank -%}
-            <p class="aftercare__text">{{ section.settings.text }}</p>
+          {%- if text != blank -%}
+            <p class="aftercare__text">{{ text }}</p>
           {%- endif -%}
           {%- if section.settings.button_label != blank -%}
             <a class="btn btn-outline-yellow aftercare__link" href="{{ button_link }}">
@@ -104,6 +129,29 @@
       "id": "button_link",
       "label": "Button link",
       "info": "Leave empty for /collections/accessories."
+    },
+    {
+      "type": "header",
+      "content": "Indoor surfaces"
+    },
+    {
+      "type": "paragraph",
+      "content": "Used on surfaces ticked \"Indoor surface\" in the admin (Products, Collections, the surface). Leave a field empty to use the one above."
+    },
+    {
+      "type": "image_picker",
+      "id": "indoor_image",
+      "label": "Indoor photo"
+    },
+    {
+      "type": "text",
+      "id": "indoor_heading",
+      "label": "Indoor heading"
+    },
+    {
+      "type": "textarea",
+      "id": "indoor_text",
+      "label": "Indoor text"
     }
   ],
   "presets": [

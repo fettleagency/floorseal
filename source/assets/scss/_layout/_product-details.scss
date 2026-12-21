@@ -592,10 +592,10 @@
 
   // The product's full coverage wording, after the directions (Floorseal, tracker no. 63;
   // not in Figma). As written, not in capitals. Body S on mobile and Body from md, as the
-  // closing note above it is, and no wider. Its label is Label caption (Medium 12/16) in
-  // capitals, as the quick facts' labels are.
+  // closing note above it is. Its label is Label caption (Medium 12/16) in
+  // capitals, as the quick facts' labels are. Full width of the steps above it (Floorseal,
+  // tracker no. 68: a 900px limit broke the line about two thirds across).
   &__coverage {
-    max-width: 900px;
     margin: 0 0 24px;
     color: $brand-navy;
     font-size: 14px;

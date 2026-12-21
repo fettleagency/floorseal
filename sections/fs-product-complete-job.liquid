@@ -10,16 +10,25 @@
   2. otherwise the default on the product's primary collection, collection metafield
      custom.complete_the_job.
   The section is left out when there are none.
+
+  Also on surface pages (templates/collection.surface.json, before the accessories banner): the
+  surface's own list, collection metafield custom.complete_the_job ("The complete job
+  (default)"), and nothing when it has none (Floorseal, tracker no. 67, 21 December 2026:
+  accessories chosen on a surface did not show anywhere).
 {%- endcomment -%}
 
 {%- liquid
-  assign items = product.metafields['shopify--discovery--product_recommendation'].complementary_products.value
-  capture primary_handle
-    render 'fs-primary-collection-handle', product: product
-  endcapture
-  assign primary_handle = primary_handle | strip
-  if items == blank
-    assign items = collections[primary_handle].metafields.custom.complete_the_job.value
+  if product != blank
+    assign items = product.metafields['shopify--discovery--product_recommendation'].complementary_products.value
+    capture primary_handle
+      render 'fs-primary-collection-handle', product: product
+    endcapture
+    assign primary_handle = primary_handle | strip
+    if items == blank
+      assign items = collections[primary_handle].metafields.custom.complete_the_job.value
+    endif
+  else
+    assign items = collection.metafields.custom.complete_the_job.value
   endif
 -%}
 
@@ -39,7 +48,7 @@
       <ul class="row product-grid">
         {%- assign shown = 0 -%}
         {%- for item in items -%}
-          {%- if item.id == product.id or shown >= 4 -%}{%- continue -%}{%- endif -%}
+          {%- if item == blank or item.id == product.id or shown >= 4 -%}{%- continue -%}{%- endif -%}
           {%- assign shown = shown | plus: 1 -%}
           <li class="col-6 col-lg-3">
             {%- render 'fs-product-card', product: item, heading_tag: 'h3' -%}
@@ -52,9 +61,9 @@
 
 {% schema %}
 {
-  "name": "Product: the complete job",
+  "name": "The complete job",
   "enabled_on": {
-    "templates": ["product"]
+    "templates": ["product", "collection"]
   },
   "settings": [
     {
