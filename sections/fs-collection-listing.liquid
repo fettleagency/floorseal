@@ -19,7 +19,9 @@
     setting, "Floorseal" group): each top-level menu item is a group and the items under it are its surfaces,
     matched to the filter's options by name. A top-level item with nothing under it (Roofs)
     is an option in its own right. Options that are not in the menu are listed after the
-    groups, so nothing is ever hidden by a menu mistake.
+    groups, so nothing is ever hidden by a menu mistake, as long as the surface has a live
+    page: a surface whose collection is hidden (Decking, unpublished) is left out, and comes
+    back when its page is published (Floorseal, 21 December 2026).
     A group is a heading that opens and closes its surfaces, not a tick-box (Floorseal,
     21 December 2026): ticking a whole group showed products for any one of its surfaces.
     The heading shows how many of its surfaces are ticked ("Patio & paving · 2").
@@ -129,7 +131,8 @@
                         {%- comment -%} Anything the menu does not mention {%- endcomment -%}
                         {%- for value in filter.values -%}
                           {%- assign marker = '|' | append: value.label | append: '|' -%}
-                          {%- unless used contains marker -%}
+                          {%- assign surface_handle = value.label | handleize -%}
+                          {%- unless used contains marker or collections[surface_handle] == blank -%}
                             {%- assign option_id = list_id | append: '-other-' | append: forloop.index -%}
                             {%- render 'fs-filter-option', value: value, id: option_id, top_level: true -%}
                           {%- endunless -%}
