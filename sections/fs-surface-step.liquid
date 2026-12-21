@@ -19,6 +19,9 @@
     menu; Floorseal, 21 December 2026). A group's products are those for any one of its
     surfaces, so the page leaves the products to its surfaces' own pages. Roofs, which has
     no sub-surfaces, keeps its steps.
+  - The label ("Step 1", "Step 2") shows only when the surface has both cleaners and sealers.
+    A surface with one kind (Resin bound, Vinyl and Wood floor have cleaners only) shows its
+    section without a label (Floorseal, 21 December 2026).
   - [surface] in the heading and link label is the collection's short name (custom.short_name,
     e.g. "patio"); without one, the collection's title.
   The section is left out when the surface has no products of that type.
@@ -57,13 +60,21 @@
 -%}
 
 {%- paginate collection.products by 250 -%}
-  {%- assign products = collection.products | where: 'type', product_type -%}
+  {%- liquid
+    assign products = collection.products | where: 'type', product_type
+    # Is there a step of the other kind on this page? The label shows only with both.
+    if kind == 'sealers'
+      assign other = collection.products | where: 'type', 'Cleaners'
+    else
+      assign other = collection.products | where: 'type', 'Sealers'
+    endif
+  -%}
   {%- if products.size > 0 and is_group == false -%}
     <section class="surface-step{% if section.settings.navy %} surface-step--navy{% endif %}">
       <div class="container-fluid">
         <div class="row align-items-end section-header">
           <div class="col-lg-8">
-            {%- if section.settings.label != blank -%}
+            {%- if section.settings.label != blank and other.size > 0 -%}
               <p class="surface-step__label">{{ section.settings.label }}</p>
             {%- endif -%}
             <h2 class="section-header__title">{{ section.settings.heading | replace: '[surface]', short_name }}</h2>
