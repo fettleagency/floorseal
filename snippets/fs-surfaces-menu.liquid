@@ -21,6 +21,10 @@
   On mobile the columns disappear and the groups form one list. --menu-order, the group's
   position in the menu, puts them back in menu order there (_mobile-menu.scss).
 
+  On mobile a group's title opens and closes its list, which has its surfaces only: there is no
+  "All patio & paving" row (Charlie, 21 December 2026). On computers the title is a link to
+  the group's page.
+
   @param {string} [all_url] - Where "All surfaces" goes (the first row on mobile). "#" without one.
 {%- enddoc -%}
 {%- liquid
@@ -149,7 +153,6 @@
             </button>
             <div class="collapse" id="{{ group_id }}" data-bs-parent="#menuSurfacesGroups">
               <ul class="mobile-menu__sublist{% if two_col %} mobile-menu__sublist--two-col{% endif %}">
-                <li class="d-lg-none"><a class="mobile-menu__sublink mobile-menu__sublink--all" href="{{ group.url }}">All {{ group.title | downcase | escape }}</a></li>
                 {%- for link in group.links -%}
                   <li><a class="mobile-menu__sublink" href="{{ link.url }}"{% if link.current %} aria-current="page"{% endif %}>{{ link.title | escape }}</a></li>
                 {%- endfor -%}
