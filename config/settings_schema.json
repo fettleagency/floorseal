@@ -2177,7 +2177,8 @@
       {
         "type": "url",
         "id": "fs_trade_link",
-        "label": "Trade sign-in"
+        "label": "Trade sign-in",
+        "info": "Left empty, the Trade accounts page (/pages/trade-accounts)."
       },
       {
         "type": "url",

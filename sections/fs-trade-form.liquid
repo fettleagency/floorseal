@@ -1,0 +1,121 @@
+{%- comment -%}
+  Trade accounts page: "Apply for a trade account". A heading, a line of text, the form, a
+  note and (beside it from lg, below it on smaller screens) the navy "Trade enquiries" card.
+  From Figma "Trade accounts page – desktop 1440" ("section/trade account request", a draft of
+  18 December 2026), on Neutral/Grey. The layout is the contact page's
+  (sections/fs-contact-form.liquid); styles are _forms.scss (.page-form, .contact-card,
+  .page-form--trade).
+
+  - The form itself is the app's block (Shopify Forms), as on Upload a photo
+    (sections/fs-app-form.liquid): in the theme editor, add the Shopify Forms block to this
+    section and pick the form. Its fields, the document upload, the success message and who
+    is emailed are set in the Shopify Forms app, not here. Floorseal asked for a document
+    upload sent to info@floorseal.co.uk and fewer fields (Figma comments, 21 December 2026).
+  - Until a form is added, a line asks people to email the address on the card instead.
+  - The section has the id "trade-apply", which the button in "Trade: benefits" goes to.
+  - "Already a trade customer?" is its own section at the top of the page
+    (sections/fs-trade-sign-in.liquid), as Floorseal asked.
+  Not designed: the mobile layout (the card goes under the form below lg).
+{%- endcomment -%}
+
+{%- liquid
+  assign email = section.settings.email | strip
+  assign app_blocks = section.blocks | where: 'type', '@app'
+-%}
+
+<section class="page-form page-form--spaced page-form--trade" id="trade-apply">
+  <div class="container-fluid">
+    <div class="row page-form__row">
+      <div class="col-lg-8">
+        {%- if section.settings.heading != blank -%}
+          <h2 class="h3 page-form__title">{{ section.settings.heading }}</h2>
+        {%- endif -%}
+        {%- if section.settings.intro != blank -%}
+          <p class="page-form__intro">{{ section.settings.intro }}</p>
+        {%- endif -%}
+        {%- if app_blocks.size > 0 -%}
+          {%- for block in section.blocks -%}
+            {%- if block.type == '@app' -%}
+              {% render block %}
+            {%- endif -%}
+          {%- endfor -%}
+        {%- elsif email != blank -%}
+          <p class="page-form__sent">To apply, email us at <a href="mailto:{{ email }}">{{ email }}</a> with your business details.</p>
+        {%- endif -%}
+        {%- if section.settings.note != blank -%}
+          <p class="page-form__note">{{ section.settings.note }}</p>
+        {%- endif -%}
+      </div>
+      {%- if email != blank -%}
+        <div class="col-lg-4">
+          <aside class="contact-cards" aria-label="Trade enquiries">
+            <div class="contact-card">
+              <h2 class="contact-card__title"><svg class="icon contact-card__icon" aria-hidden="true"><use href="#icon-mail"></use></svg> {{ section.settings.email_heading }}</h2>
+              <a class="contact-card__email" href="mailto:{{ email }}">{{ email }}</a>
+            </div>
+          </aside>
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Trade: application form",
+  "enabled_on": {
+    "templates": ["page"]
+  },
+  "blocks": [
+    {
+      "type": "@app"
+    }
+  ],
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Add the form app's block (Shopify Forms) to this section and pick the form. Its fields, the document upload and who is emailed are set in the app."
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Apply for a trade account"
+    },
+    {
+      "type": "textarea",
+      "id": "intro",
+      "label": "Intro",
+      "default": "Tell us about your business and we’ll review your application."
+    },
+    {
+      "type": "text",
+      "id": "note",
+      "label": "Note under the form",
+      "default": "We review every application before opening a trade account."
+    },
+    {
+      "type": "header",
+      "content": "Trade enquiries card"
+    },
+    {
+      "type": "text",
+      "id": "email_heading",
+      "label": "Heading",
+      "default": "Trade enquiries"
+    },
+    {
+      "type": "text",
+      "id": "email",
+      "label": "Email address",
+      "info": "Leave empty for no card.",
+      "default": "info@floorseal.co.uk"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Trade: application form"
+    }
+  ]
+}
+{% endschema %}

@@ -862,3 +862,19 @@
   }
 }
 
+
+// ----- Trade accounts page: "Why open a trade account?" -----
+// The home page's band (above) on white, with the photo on the left from md and a yellow
+// button under the points. A highlighted point (Floorseal asked for trade pricing to stand
+// out) is in Medium.
+.product-details--trade {
+  background-color: #FFF;
+
+  .product-detail__point--highlight {
+    font-weight: 700;
+  }
+
+  .product-detail__button {
+    align-self: flex-start;
+  }
+}

@@ -125,7 +125,8 @@
       ],
       "settings": {
         "before_image": "shopify://shop_images/home-difference-before.jpg",
-        "after_image": "shopify://shop_images/home-difference-after.jpg"
+        "after_image": "shopify://shop_images/home-difference-after.jpg",
+        "link": "/pages/trade-accounts#trade-apply"
       }
     },
     "reviews": {

@@ -1,0 +1,86 @@
+{%- comment -%}
+  Trade accounts page: "Already a trade customer?", at the top of the page, straight under the
+  hero. The card is the navy card beside the form in Figma "Trade accounts page – desktop 1440"
+  ("card/Already a trade customer?", a draft of 18 December 2026). Floorseal asked for it at
+  the top (Figma comment, 21 December 2026: "This needs to be at the top. In case customer
+  clicks trade and already has an account."), so here it runs across the page: heading and
+  text on the left, the link on the right from md; stacked below that.
+  Styles: _forms.scss (.contact-card, .trade-sign-in).
+
+  - The link goes to the customer account sign-in unless the section gives another address.
+    A customer who is already signed in gets a link to their account instead.
+  Not designed: the card across the page, and the mobile layout.
+{%- endcomment -%}
+
+{%- liquid
+  if customer
+    assign link = routes.account_url
+    assign link_label = section.settings.account_label
+  else
+    assign link = section.settings.link | default: routes.account_login_url
+    assign link_label = section.settings.link_label
+  endif
+-%}
+
+<section class="trade-sign-in">
+  <div class="container-fluid">
+    <div class="contact-card trade-sign-in__card">
+      <div class="trade-sign-in__copy">
+        <h2 class="contact-card__title"><svg class="icon contact-card__icon" aria-hidden="true"><use href="#icon-account"></use></svg> {{ section.settings.heading }}</h2>
+        {%- if section.settings.text != blank -%}
+          <p class="trade-sign-in__text">{{ section.settings.text }}</p>
+        {%- endif -%}
+      </div>
+      {%- if link_label != blank -%}
+        <a class="section-header__link trade-sign-in__link" href="{{ link }}">{{ link_label }} <svg class="icon icon--14" aria-hidden="true"><use href="#icon-arrow"></use></svg></a>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Trade: sign-in",
+  "enabled_on": {
+    "templates": ["page"]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Already a trade customer?"
+    },
+    {
+      "type": "text",
+      "id": "text",
+      "label": "Text",
+      "default": "Sign in to your trade account to place an order."
+    },
+    {
+      "type": "text",
+      "id": "link_label",
+      "label": "Link label",
+      "default": "Trade sign-in"
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "Link",
+      "info": "Left empty, the customer account sign-in."
+    },
+    {
+      "type": "text",
+      "id": "account_label",
+      "label": "Link label for a customer who is signed in",
+      "info": "The link then goes to their account.",
+      "default": "Go to your account"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Trade: sign-in"
+    }
+  ]
+}
+{% endschema %}

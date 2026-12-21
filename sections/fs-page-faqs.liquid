@@ -12,6 +12,11 @@
   search engines.
   A page with no entries shows its own content from the Shopify editor instead, as the
   default page does, so the page is never empty.
+
+  With a heading (the Trade accounts page, Figma "Trade accounts page – desktop 1440",
+  "section/faqs"), the list is the product page's instead: a centred heading over the list,
+  every question listed. A page with a heading and no entries shows nothing here, as its own
+  content is used elsewhere (or not at all).
 {%- endcomment -%}
 
 {%- liquid
@@ -37,9 +42,11 @@
   endif
 -%}
 
-{%- if data != blank -%}
+{%- if data != blank and section.settings.heading != blank -%}
+  {%- render 'fs-faq-list', data: data, key: section.id, structured_data: true, heading: section.settings.heading, visible: 50 -%}
+{%- elsif data != blank -%}
   {%- render 'fs-faq-list', data: data, key: section.id, structured_data: true, page: true -%}
-{%- elsif page.content != blank -%}
+{%- elsif page.content != blank and section.settings.heading == blank -%}
   <section class="page-content">
     <div class="container-fluid">
       <div class="row">
@@ -59,6 +66,13 @@
   "enabled_on": {
     "templates": ["page"]
   },
-  "settings": []
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "info": "Left empty (the FAQs page), the list sits straight under the page hero, and a page with no questions shows its own content instead."
+    }
+  ]
 }
 {% endschema %}

@@ -1,0 +1,39 @@
+/*
+ * Trade accounts page, on the Floorseal layout (Figma "Trade accounts page – desktop 1440", a
+ * draft of 18 December 2026, with Floorseal's comments of 21 December 2026). Assign this
+ * template to the page. Add the Shopify Forms block to the application form section and pick
+ * the trade form. The questions are the page's own FAQ entries (custom.faq_entries).
+ */
+{
+  "layout": "floorseal",
+  "sections": {
+    "hero": {
+      "type": "fs-photo-hero",
+      "settings": {
+        "title": "Trade accounts",
+        "text": "Buying Floorseal products for work? Apply for a trade account using the form below.",
+        "image": "shopify://shop_images/fs-trade-hero.jpg"
+      }
+    },
+    "sign-in": { "type": "fs-trade-sign-in", "settings": {} },
+    "benefits": {
+      "type": "fs-trade-benefits",
+      "blocks": {
+        "p1": { "type": "point", "settings": { "text": "Trade pricing across the Floorseal range", "highlight": true } },
+        "p2": { "type": "point", "settings": { "text": "Professional-strength products" } },
+        "p3": { "type": "point", "settings": { "text": "Free express UK mainland delivery" } },
+        "p4": { "type": "point", "settings": { "text": "Easy access to invoices on your account" } },
+        "p5": { "type": "point", "settings": { "text": "View and repeat orders" } },
+        "p6": { "type": "point", "settings": { "text": "Technical advice from our team on any job" } }
+      },
+      "block_order": ["p1", "p2", "p3", "p4", "p5", "p6"],
+      "settings": {
+        "image": "shopify://shop_images/fs-trade-benefits.jpg",
+        "text": "Floorseal supplies contractors, landscapers and cleaning professionals with full-strength cleaners and sealers."
+      }
+    },
+    "form": { "type": "fs-trade-form", "settings": {} },
+    "faqs": { "type": "fs-page-faqs", "settings": { "heading": "FAQs" } }
+  },
+  "order": ["hero", "sign-in", "benefits", "form", "faqs"]
+}

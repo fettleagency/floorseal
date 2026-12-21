@@ -354,3 +354,60 @@ $search-form-text: #1A1F29;
     pointer-events: none;
   }
 }
+
+// ----- Trade accounts page (Figma "Trade accounts page – desktop 1440", a draft) -----
+// "Already a trade customer?": the navy contact card, moved to the top of the page at
+// Floorseal's request and run across it. XL above it (the hero is right above), nothing
+// below (the next section has its own space). Heading and text on the left, the link on the
+// right from md; stacked below md. The text is Body S in white; the link is white with the
+// usual yellow arrow.
+.trade-sign-in {
+  padding-top: var(--xl-space);
+  background-color: #FFF;
+
+  &__card {
+    --section-header-link: #FFF;
+
+    @include media-breakpoint-up(md) {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      gap: 32px;
+    }
+  }
+
+  &__copy {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+
+    @include media-breakpoint-up(md) {
+      gap: 8px;
+    }
+  }
+
+  &__text {
+    margin: 0;
+    font-size: 14px;
+    line-height: 20px;
+  }
+
+  &__link {
+    flex-shrink: 0;
+  }
+}
+
+// The application form: on Neutral/Grey, with XXXL under it as well
+.page-form--trade {
+  background-color: $neutral-grey;
+  scroll-margin-top: 24px;
+
+  .page-form__sent a {
+    color: inherit;
+  }
+}
+
+// The FAQs straight after the form are on white, as drawn, so the two bands don't merge
+.shopify-section:has(.page-form--trade) + .shopify-section .faqs {
+  background-color: #FFF;
+}
