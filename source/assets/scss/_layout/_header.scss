@@ -348,3 +348,35 @@ $header-rule: #E2E2E2;
     outline-offset: 2px;
   }
 }
+
+// Trade bar (sections/fs-trade-banner.liquid): a strip at the very top of the page, above the
+// utility bar, that only trade customers see. No design: yellow with navy text in the utility
+// bar's type, centred. Phones: 12/16 (may wrap). From lg: 14/20, 40px tall.
+.trade-banner {
+  padding: 8px 0;
+  background-color: $brand-yellow;
+  color: $brand-navy;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+  text-align: center;
+
+  @include media-breakpoint-up(lg) {
+    padding: 10px 0;
+    font-size: 14px;
+    line-height: 20px;
+  }
+
+  &__text {
+    margin: 0;
+
+    strong {
+      font-weight: 700;
+    }
+  }
+
+  a {
+    color: inherit;
+    text-decoration: underline;
+  }
+}

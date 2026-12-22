@@ -6,6 +6,8 @@
   - Rating: Shopify's standard review metafield (reviews.rating), when a reviews app fills it in.
   - Price: starts at the smallest full-size container, so any size with "Sample" in its name is
     left out. It says "From" when the remaining sizes differ in price.
+  - Trade view (signed-in trade customers, snippets/fs-is-trade.liquid): the price without VAT
+    with "ex VAT", and the price with VAT under it ("inc VAT"). See snippets/fs-vat-amount.liquid.
 
   @param {product} product - The product to show
   @param {string} [heading_tag] - The tag for the product name: h2 (default), h3 or h4
@@ -34,6 +36,14 @@
   endif
 
   assign rating = product.metafields.reviews.rating.value.rating
+
+  capture fs_trade
+    render 'fs-is-trade'
+  endcapture
+  assign trade = false
+  if fs_trade == 'true'
+    assign trade = true
+  endif
 -%}
 
 <article class="product-card">
@@ -51,7 +61,21 @@
       <p class="product-card__rating"><span class="product-card__stars" aria-hidden="true">★★★★★</span> <span class="visually-hidden">Rated</span> {{ rating | round: 1 }} <span class="visually-hidden">out of 5</span></p>
     {%- endif -%}
     <div class="product-card__footer">
-      <p class="product-card__price">{% if price_max > price_min %}From {% endif %}{{ price_min | money }}</p>
+      {%- if trade -%}
+        <p class="product-card__price product-card__price--trade">
+          <span class="product-card__trade-ex">
+            {%- if price_max > price_min %}From {% endif -%}
+            {%- render 'fs-vat-amount', price: price_min, part: 'ex' -%}
+            {%- if settings.fs_trade_ex_label != blank %} <span class="product-card__vat">{{ settings.fs_trade_ex_label }}</span>{% endif -%}
+          </span>
+          <span class="product-card__trade-inc">
+            {%- render 'fs-vat-amount', price: price_min, part: 'inc' -%}
+            {%- if settings.fs_trade_inc_label != blank %} {{ settings.fs_trade_inc_label }}{% endif -%}
+          </span>
+        </p>
+      {%- else -%}
+        <p class="product-card__price">{% if price_max > price_min %}From {% endif %}{{ price_min | money }}</p>
+      {%- endif -%}
       <span class="product-card__arrow" aria-hidden="true"><svg class="icon"><use href="#icon-arrow"></use></svg></span>
     </div>
   </div>

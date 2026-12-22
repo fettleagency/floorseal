@@ -1,0 +1,22 @@
+{%- doc -%}
+  Prints "true" when the page should show the trade view (prices without VAT, the trade banner),
+  and nothing otherwise. Capture it:
+    {%- capture fs_trade -%}{% render 'fs-is-trade' %}{%- endcapture -%}
+    {%- if fs_trade == 'true' -%} … {%- endif -%}
+
+  The trade view is for a signed-in customer of a B2B company (customer.b2b?). In the theme
+  editor it can also be previewed with the theme setting "Preview the trade view in the theme
+  editor" (Theme settings > Floorseal > Trade pricing); that setting does nothing on the live site.
+{%- enddoc -%}
+
+{%- liquid
+  assign fs_trade = false
+  if customer and customer.b2b?
+    assign fs_trade = true
+  elsif request.design_mode and settings.fs_trade_preview
+    assign fs_trade = true
+  endif
+  if fs_trade
+    echo 'true'
+  endif
+-%}

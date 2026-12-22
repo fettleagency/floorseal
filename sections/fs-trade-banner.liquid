@@ -1,0 +1,49 @@
+{%- comment -%}
+  Trade bar: a strip at the very top of the page, above the utility bar, that only signed-in
+  trade customers see (snippets/fs-is-trade.liquid). One line of text, centred, naming the
+  trade account they are shopping as (Charlie, 22 Dec 2026, after the trade bar on AO's site):
+  "You're shopping as [company] · Trade prices shown ex VAT". On phones it may wrap to two
+  lines. Everyone else sees nothing. There is no design for it; styles are in _header.scss.
+
+  The text is edited in the theme editor ("Trade bar" section). In it:
+    [company]  is replaced by the trade customer's company name (customer.current_company)
+    [name]     is replaced by the customer's first name (or their full name, or email)
+  Left empty, the bar is not shown.
+
+  To see it in the theme editor without a trade login, tick "Preview the trade view in the theme
+  editor" in Theme settings > Floorseal > Trade pricing. The editor then shows "Your company"
+  and "Your name" in place of the real ones.
+{%- endcomment -%}
+
+{%- capture fs_trade -%}{% render 'fs-is-trade' %}{%- endcapture -%}
+{%- if fs_trade == 'true' and section.settings.text != blank -%}
+  {%- liquid
+    assign company_name = customer.current_company.name | default: 'Your company' | escape
+    assign person_name = customer.first_name | default: customer.name | default: customer.email | default: 'Your name' | escape
+    assign bar_text = section.settings.text | replace: '[company]', company_name | replace: '[name]', person_name
+  -%}
+  <div class="trade-banner">
+    <div class="container-fluid">
+      <p class="trade-banner__text">{{ bar_text }}</p>
+    </div>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Trade bar",
+  "class": "trade-banner-section",
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Shown at the very top of the page, only to signed-in trade customers. In the text, [company] is replaced by their company name and [name] by their first name."
+    },
+    {
+      "type": "inline_richtext",
+      "id": "text",
+      "label": "Text",
+      "default": "You're shopping as [company] · Trade prices shown ex VAT"
+    }
+  ]
+}
+{% endschema %}

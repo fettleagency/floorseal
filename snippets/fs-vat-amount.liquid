@@ -1,0 +1,30 @@
+{%- doc -%}
+  Prints a price with or without VAT, formatted as money (for the trade view).
+
+  The store's prices include VAT (Settings > Taxes and duties), so the price Shopify gives is the
+  price with VAT, and the price without VAT is that ÷ 1.2 at the 20% rate. If prices were ever
+  set to exclude VAT, cart.taxes_included turns false and the sum is turned round. The rate is
+  the theme setting "VAT rate" (Theme settings > Floorseal > Trade pricing), 20% by default.
+  Amounts are rounded to the nearest penny: £0.66 with VAT is £0.55 without.
+
+  @param {number} price - The price in pence, as Shopify gives it (e.g. variant.price)
+  @param {string} part - 'ex' for the price without VAT, 'inc' for the price with VAT
+{%- enddoc -%}
+
+{%- liquid
+  assign vat_factor = settings.fs_vat_rate | default: 20 | plus: 100
+  if cart.taxes_included
+    if part == 'ex'
+      assign amount = price | times: 100.0 | divided_by: vat_factor | round
+    else
+      assign amount = price
+    endif
+  else
+    if part == 'ex'
+      assign amount = price
+    else
+      assign amount = price | times: vat_factor | divided_by: 100.0 | round
+    endif
+  endif
+  echo amount | money
+-%}

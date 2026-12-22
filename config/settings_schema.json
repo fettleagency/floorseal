@@ -2194,6 +2194,43 @@
         "type": "url",
         "id": "fs_youtube_link",
         "label": "YouTube"
+      },
+      {
+        "type": "header",
+        "content": "Trade pricing"
+      },
+      {
+        "type": "paragraph",
+        "content": "Signed-in trade (B2B) customers see prices without VAT, with the price including VAT underneath. Everyone else sees prices as now."
+      },
+      {
+        "type": "range",
+        "id": "fs_vat_rate",
+        "label": "VAT rate",
+        "min": 0,
+        "max": 30,
+        "step": 1,
+        "unit": "%",
+        "default": 20
+      },
+      {
+        "type": "text",
+        "id": "fs_trade_ex_label",
+        "label": "Label beside the price without VAT",
+        "default": "ex VAT"
+      },
+      {
+        "type": "text",
+        "id": "fs_trade_inc_label",
+        "label": "Label beside the price with VAT",
+        "default": "inc VAT"
+      },
+      {
+        "type": "checkbox",
+        "id": "fs_trade_preview",
+        "label": "Preview the trade view in the theme editor",
+        "info": "Only changes what you see here in the editor. Customers are not affected.",
+        "default": false
       }
     ]
   }

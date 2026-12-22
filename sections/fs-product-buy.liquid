@@ -18,6 +18,12 @@
   - Sizes: the product's options. With one option (Size) each choice also shows that variant's
     price and its coverage (variant metafield custom.coverage).
   - Delivery notes: theme settings ("Floorseal" group), shared with the basket.
+  - Trade view (signed-in trade customers, see snippets/fs-is-trade.liquid): the price is shown
+    without VAT, labelled "ex VAT", with the price including VAT under it ("inc VAT"), as in
+    Floorseal's email of 22 Dec 2026. The size buttons, the sticky bar and its dropdown show the
+    price without VAT. The sums and labels are in snippets/fs-vat-amount.liquid and the theme
+    settings (Floorseal > Trade pricing). Everyone else sees the price with VAT and the
+    "Note beside the price" setting, as before.
 
   How the buying part works (Horizon's scripts on Floorseal markup)
   - <variant-picker> (assets/variant-picker.js): when a size is chosen it fetches the page for
@@ -65,6 +71,26 @@
 
   assign rating = product.metafields.reviews.rating.value.rating
   assign rating_count = product.metafields.reviews.rating_count.value
+
+  capture fs_trade
+    render 'fs-is-trade'
+  endcapture
+  assign trade = false
+  if fs_trade == 'true'
+    assign trade = true
+  endif
+  if trade
+    capture current_amount
+      render 'fs-vat-amount', price: current_variant.price, part: 'ex'
+    endcapture
+    capture current_inc_amount
+      render 'fs-vat-amount', price: current_variant.price, part: 'inc'
+    endcapture
+    assign price_note = settings.fs_trade_ex_label
+  else
+    assign current_amount = current_variant.price | money
+    assign price_note = section.settings.price_note
+  endif
 
   assign add_text = 'Add to basket'
   assign can_add = true
@@ -276,7 +302,13 @@
                           <label class="size-option" for="{{ input_id }}">
                             <span class="size-option__name">{{ value | escape }}</span>
                             {%- if single_option and value_variant -%}
-                              <span class="size-option__price">{{ value_variant.price | money }}</span>
+                              <span class="size-option__price">
+                                {%- if trade -%}
+                                  {%- render 'fs-vat-amount', price: value_variant.price, part: 'ex' -%}
+                                {%- else -%}
+                                  {{- value_variant.price | money -}}
+                                {%- endif -%}
+                              </span>
                               {%- if value.available == false -%}
                                 <span class="size-option__coverage">Sold out</span>
                               {%- elsif value_variant.metafields.custom.coverage != blank -%}
@@ -295,14 +327,38 @@
               </variant-picker>
             {%- endunless -%}
 
-            <p class="product-form__price">
-              <product-price data-block-id="{{ section.id }}" data-product-id="{{ product.id }}">
-                <span class="product-form__amount" ref="priceContainer">{{ current_variant.price | money }}</span>
-              </product-price>
-              {%- if section.settings.price_note != blank -%}
-                <span class="product-form__vat">{{ section.settings.price_note }}</span>
-              {%- endif -%}
-            </p>
+            {%- if trade -%}
+              {%- comment -%}
+                Trade view: the whole price block is the part that is swapped when the size
+                changes, so the price with VAT under it changes too. The sticky bar copies the
+                text of .product-form__amount, the price without VAT.
+              {%- endcomment -%}
+              <div class="product-form__price product-form__price--trade">
+                <product-price data-block-id="{{ section.id }}" data-product-id="{{ product.id }}">
+                  <span class="product-form__trade-price" ref="priceContainer">
+                    <span class="product-form__trade-ex">
+                      <span class="product-form__amount">{{ current_amount }}</span>
+                      {%- if settings.fs_trade_ex_label != blank -%}
+                        <span class="product-form__vat product-form__vat--trade">{{ settings.fs_trade_ex_label }}</span>
+                      {%- endif -%}
+                    </span>
+                    <span class="product-form__trade-inc">
+                      {{- current_inc_amount -}}
+                      {%- if settings.fs_trade_inc_label != blank %} {{ settings.fs_trade_inc_label }}{% endif -%}
+                    </span>
+                  </span>
+                </product-price>
+              </div>
+            {%- else -%}
+              <p class="product-form__price">
+                <product-price data-block-id="{{ section.id }}" data-product-id="{{ product.id }}">
+                  <span class="product-form__amount" ref="priceContainer">{{ current_variant.price | money }}</span>
+                </product-price>
+                {%- if section.settings.price_note != blank -%}
+                  <span class="product-form__vat">{{ section.settings.price_note }}</span>
+                {%- endif -%}
+              </p>
+            {%- endif -%}
 
             <product-form-component
               data-section-id="{{ section.id }}"
@@ -399,11 +455,11 @@
       <span class="buy-bar__text">
         {%- if product.has_only_default_variant -%}
           <span class="buy-bar__main">
-            <span class="buy-bar__name" data-buy-bar-amount>{{ current_variant.price | money }}</span>
+            <span class="buy-bar__name" data-buy-bar-amount>{{ current_amount }}</span>
           </span>
-          {%- if section.settings.price_note != blank -%}
+          {%- if price_note != blank -%}
             <span class="buy-bar__note">
-              <span class="buy-bar__part">{{ section.settings.price_note }}</span>
+              <span class="buy-bar__part">{{ price_note }}</span>
             </span>
           {%- endif -%}
         {%- else -%}
@@ -416,9 +472,9 @@
             {%- endif -%}
           </span>
           <span class="buy-bar__note">
-            <span class="buy-bar__part" data-buy-bar-amount>{{ current_variant.price | money }}</span>
-            {%- if section.settings.price_note != blank -%}
-              <span class="buy-bar__part">{{ section.settings.price_note }}</span>
+            <span class="buy-bar__part" data-buy-bar-amount>{{ current_amount }}</span>
+            {%- if price_note != blank -%}
+              <span class="buy-bar__part">{{ price_note }}</span>
             {%- endif -%}
           </span>
         {%- endif -%}
@@ -429,7 +485,7 @@
           <select class="buy-bar__select" aria-label="Choose {{ product.options.first | downcase | escape }}" data-buy-bar-select>
             {%- for value in product.options_with_values.first.values -%}
               <option value="{{ value | escape }}" {% if value.variant.id == current_variant.id %}selected{% endif %}>
-                {{- value | escape }} – {% if value.available == false %}sold out{% else %}{{ value.variant.price | money }}{% endif -%}
+                {{- value | escape }} – {% if value.available == false %}sold out{% elsif trade %}{% render 'fs-vat-amount', price: value.variant.price, part: 'ex' %}{% else %}{{ value.variant.price | money }}{% endif -%}
               </option>
             {%- endfor -%}
           </select>

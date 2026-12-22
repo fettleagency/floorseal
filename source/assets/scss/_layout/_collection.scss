@@ -388,6 +388,29 @@
     }
   }
 
+  // Trade view: the price without VAT ("ex VAT" as written, not in capitals) over the price
+  // with VAT in smaller grey type
+  &__price--trade {
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__vat {
+    text-transform: none;
+  }
+
+  &__trade-inc {
+    color: $text-dark;
+    font-size: 12px;
+    line-height: 16px;
+    text-transform: none;
+
+    @include media-breakpoint-up(lg) {
+      font-size: 14px;
+      line-height: 20px;
+    }
+  }
+
   // Yellow square with an arrow: 40px with a 10px arrow on mobile, 56px with 14px on desktop
   &__arrow {
     display: flex;

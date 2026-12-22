@@ -460,6 +460,40 @@ $product-border-desktop: #C2C2C2;
     text-transform: uppercase;
   }
 
+  // Trade view (Floorseal's email, 22 Dec 2026; no design): the price without VAT with
+  // "ex VAT" beside it, then the price with VAT under it in smaller type. The labels are
+  // written as set ("ex VAT", lowercase "ex"), not in capitals.
+  &__price--trade product-price {
+    display: block;
+  }
+
+  &__trade-price {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  &__trade-ex {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: 8px;
+  }
+
+  &__vat--trade {
+    color: $brand-navy;
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 24px;
+    text-transform: none;
+  }
+
+  &__trade-inc {
+    color: $text-dark;
+    font-size: 14px;
+    line-height: 20px;
+  }
+
   // Quantity and Add to basket, 16px apart
   &__actions {
     display: flex;
