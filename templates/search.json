@@ -1,6 +1,6 @@
 /*
  * Search results, on the Floorseal layout (Figma "Search page – desktop 1440").
- * The "Help choosing" panel shows only when there are no results, or nothing was searched for.
+ * The "Help choosing" panel ("Not sure which product you need?") shows under the results too.
  */
 {
   "layout": "floorseal",

@@ -1,8 +1,9 @@
 {%- comment -%}
   "Not sure which cleaner you need?": heading, copy and two buttons beside a photo.
   The photo comes first on mobile and sits on the right on desktop.
-  Used on the collection, surface and All surfaces pages, and on the search page, where it shows only when
-  there are no results or nothing has been searched for (the no-results design).
+  Used on the collection, surface and All surfaces pages, and on the search page, under the
+  results as well as when there are none (Floorseal, Figma comment on the search page, 21
+  December 2026: "Can we drop in the 'dont know which surface' block at the bottom?").
   Markup and classes are from source/assets/static/collection.html ("Help choosing");
   styles are _help-choosing.scss.
 
@@ -18,9 +19,6 @@
 
 {%- liquid
   assign show = true
-  if template.name == 'search' and search.performed and search.results_count > 0
-    assign show = false
-  endif
   # Indoor surfaces (collection metafield custom.indoor, "Indoor surface") use the indoor photo,
   # heading and text where they are filled in (Floorseal, tracker nos. 64 and 65).
   assign indoor = false
