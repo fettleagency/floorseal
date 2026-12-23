@@ -1,9 +1,9 @@
 {%- comment -%}
   Trade bar: a strip at the very top of the page, above the utility bar, that only signed-in
-  trade customers see (snippets/fs-is-trade.liquid). One line of text, centred, naming the
-  trade account they are shopping as (Charlie, 22 Dec 2026, after the trade bar on AO's site):
-  "You're shopping as [company] · Trade prices shown ex VAT". On phones it may wrap to two
-  lines. Everyone else sees nothing. There is no design for it; styles are in _header.scss.
+  trade customers see (snippets/fs-is-trade.liquid). One line of text, centred:
+  "15% OFF TRADE DISCOUNT APPLIED" (Floorseal, 23 Dec 2026; until then it named the company,
+  "You're shopping as [company] · Trade prices shown ex VAT"). The 15% is only text: change it
+  here if the discount in the trade catalog changes. On phones it may wrap to two lines. Everyone else sees nothing. There is no design for it; styles are in _header.scss.
 
   The text is edited in the theme editor ("Trade bar" section). In it:
     [company]  is replaced by the trade customer's company name (customer.current_company)
@@ -42,7 +42,7 @@
       "type": "inline_richtext",
       "id": "text",
       "label": "Text",
-      "default": "You're shopping as [company] · Trade prices shown ex VAT"
+      "default": "15% OFF TRADE DISCOUNT APPLIED"
     }
   ]
 }

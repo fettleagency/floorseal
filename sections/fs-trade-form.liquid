@@ -15,18 +15,23 @@
     Upload a photo's (navy text, yellow button, left-aligned). .page-form--app lines its first
     field up as on that page (_theme.scss).
   - Until a form is added, a line asks people to email the address on the card instead.
+  - js/custom/app-form.js changes what the app has no setting for: the names of the address
+    lines, the address's own phone number (hidden) and the "Line under the document upload"
+    setting below (Floorseal, 23 Dec 2026).
   - The section has the id "trade-apply", which the button in "Trade: benefits" goes to.
   - "Already a trade customer?" is its own section at the top of the page
     (sections/fs-trade-sign-in.liquid), as Floorseal asked.
+  - The card shows the email address with the telephone number under it (Floorseal, 23 Dec 2026).
   Not designed: the mobile layout (the card goes under the form below lg).
 {%- endcomment -%}
 
 {%- liquid
   assign email = section.settings.email | strip
+  assign phone = section.settings.phone | strip
   assign app_blocks = section.blocks | where: 'type', '@app'
 -%}
 
-<section class="page-form page-form--app page-form--spaced page-form--trade" id="trade-apply">
+<section class="page-form page-form--app page-form--spaced page-form--trade" id="trade-apply"{% if section.settings.upload_note != blank %} data-upload-note="{{ section.settings.upload_note | escape }}"{% endif %}>
   <div class="container-fluid">
     <div class="row page-form__row">
       <div class="col-lg-8">
@@ -49,12 +54,17 @@
           <p class="page-form__note">{{ section.settings.note }}</p>
         {%- endif -%}
       </div>
-      {%- if email != blank -%}
+      {%- if email != blank or phone != blank -%}
         <div class="col-lg-4">
           <aside class="contact-cards" aria-label="Trade enquiries">
             <div class="contact-card">
               <h2 class="contact-card__title"><svg class="icon contact-card__icon" aria-hidden="true"><use href="#icon-mail"></use></svg> {{ section.settings.email_heading }}</h2>
-              <a class="contact-card__email" href="mailto:{{ email }}">{{ email }}</a>
+              {%- if email != blank -%}
+                <a class="contact-card__email" href="mailto:{{ email }}">{{ email }}</a>
+              {%- endif -%}
+              {%- if phone != blank -%}
+                <a class="contact-card__email" href="tel:{{ phone | remove: ' ' }}">{{ phone }}</a>
+              {%- endif -%}
             </div>
           </aside>
         </div>
@@ -98,6 +108,13 @@
       "default": "We review every application before opening a trade account."
     },
     {
+      "type": "text",
+      "id": "upload_note",
+      "label": "Line under the document upload",
+      "info": "Words only: which files are accepted is decided by the Shopify Forms app.",
+      "default": "Formats accepted (jpeg, pdf)"
+    },
+    {
       "type": "header",
       "content": "Trade enquiries card"
     },
@@ -111,8 +128,14 @@
       "type": "text",
       "id": "email",
       "label": "Email address",
-      "info": "Leave empty for no card.",
+      "info": "Leave this and the telephone number empty for no card.",
       "default": "info@floorseal.co.uk"
+    },
+    {
+      "type": "text",
+      "id": "phone",
+      "label": "Telephone number",
+      "default": "01484 861461"
     }
   ],
   "presets": [

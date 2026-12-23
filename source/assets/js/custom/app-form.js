@@ -16,6 +16,11 @@
  * - the button as .btn-yellow: navy capitals (Medium 14/20), 56px tall, navy with white text on
  *   hover; full width on mobile, as wide as its text from md;
  * - the form fills its column (the app caps it at 450px).
+ * - the company address (the trade form only; Floorseal, 23 Dec 2026): the app gives no way to
+ *   change the names of its lines or leave one out, so here "Address" reads "Address line 1",
+ *   "Apartment, suite, etc" "Address line 2" and "City" "Town / City", and its phone number is
+ *   hidden, as the form already asks for one. The app does not require that number;
+ * - a line under the file field, when the section has one (data-upload-note).
  * The fields themselves (which, their names, the success message) are set in the Shopify Forms
  * app.
  */
@@ -83,6 +88,9 @@
     '[class*="_formFileInputField_"] { box-sizing: border-box; width: 100%; border-color: ' + LINE + ' !important; border-radius: 4px !important; }',
     '[class*="_formFileInputButton_"] { font: 500 14px/20px Rubik, sans-serif; text-transform: uppercase; color: ' + NAVY + '; }',
 
+    // The company address's own phone number: hidden, the form has one already
+    '[class*="_formPhoneInputContainer_"]:has([name="billing_address_phone"]), div:has(> div > [class*="_formPhoneInputContainer_"] [name="billing_address_phone"]) { display: none !important; }',
+
     // The consent checkbox and the privacy line: Body S
     '[class*="_checkboxField_"] [class*="_textBody_"] { color: ' + DARK + '; font: 400 14px/20px Rubik, sans-serif; }',
     'form[data-testid="form"] ~ p, form[data-testid="form"] p:not([class]) { color: ' + MUTED + ' !important; font: 400 14px/20px Rubik, sans-serif !important; }',
@@ -102,17 +110,47 @@
     '@media (min-width: 768px) { button[type="submit"] { justify-self: start; width: auto; } }'
   ].join('\n');
 
+  // The app's names for the address lines, and ours
+  var ADDRESS_LABELS = {
+    'Address': 'Address line 1',
+    'Apartment, suite, etc': 'Address line 2',
+    'City': 'Town / City'
+  };
+
+  function renameAddress(root) {
+    root.querySelectorAll('label[for^="billing_address_"]').forEach(function (label) {
+      var name = ADDRESS_LABELS[label.textContent.trim()];
+      var text = label.firstChild;
+      // Change the text the app made, not the element, so the app can still update it
+      if (name && text && text.nodeType === Node.TEXT_NODE) text.data = name;
+    });
+  }
+
+  // The line under the file field, from the section's setting
+  function uploadNoteCss(host) {
+    var section = host.closest('[data-upload-note]');
+    if (!section) return '';
+    return '\n[class*="_formFileInput_"]:not([class*="_formFileInputField_"])::after {' +
+      ' content: ' + JSON.stringify(section.dataset.uploadNote) + ';' +
+      ' color: ' + MUTED + '; font: 400 14px/20px Rubik, sans-serif; }';
+  }
+
   function style(host) {
     var root = host.shadowRoot;
     if (!root || root.__fsStyled) return !!(root && root.__fsStyled);
     root.__fsStyled = true;
+    // The app draws the fields later, and again when the country changes
+    renameAddress(root);
+    new MutationObserver(function () { renameAddress(root); })
+      .observe(root, { subtree: true, childList: true, characterData: true });
+    var sheetCss = css + uploadNoteCss(host);
     try {
       var sheet = new CSSStyleSheet();
-      sheet.replaceSync(css);
+      sheet.replaceSync(sheetCss);
       root.adoptedStyleSheets = root.adoptedStyleSheets.concat(sheet);
     } catch (error) {
       var tag = document.createElement('style');
-      tag.textContent = css;
+      tag.textContent = sheetCss;
       root.appendChild(tag);
     }
     return true;

@@ -25,6 +25,11 @@
     settings (Floorseal > Trade pricing). Everyone else sees the price with VAT and the
     "Note beside the price" setting, as before.
 
+  - Total: the price above the button is the total for the quantity chosen, with and without the
+    trade view (Floorseal, 23 Dec 2026). Shopify prints the price of one; js/custom/buy-total.js
+    works out the total from the data-unit-price, data-times and data-over printed on it. The
+    size buttons keep the price of one.
+
   How the buying part works (Horizon's scripts on Floorseal markup)
   - <variant-picker> (assets/variant-picker.js): when a size is chosen it fetches the page for
     that variant and swaps in the new size options, price and button from it.
@@ -90,6 +95,18 @@
   else
     assign current_amount = current_variant.price | money
     assign price_note = section.settings.price_note
+  endif
+
+  # For the total (js/custom/buy-total.js): price of one x quantity x times / over. The same sums
+  # as snippets/fs-vat-amount.liquid, done on the whole line, as VAT is in the basket.
+  assign vat_factor = settings.fs_vat_rate | default: 20 | plus: 100
+  assign amount_times = 100
+  assign amount_over = 100
+  assign inc_times = 100
+  if trade and cart.taxes_included
+    assign amount_over = vat_factor
+  elsif trade
+    assign inc_times = vat_factor
   endif
 
   assign add_text = 'Add to basket'
@@ -337,13 +354,13 @@
                 <product-price data-block-id="{{ section.id }}" data-product-id="{{ product.id }}">
                   <span class="product-form__trade-price" ref="priceContainer">
                     <span class="product-form__trade-ex">
-                      <span class="product-form__amount">{{ current_amount }}</span>
+                      <span class="product-form__amount" data-unit-price="{{ current_variant.price }}" data-times="{{ amount_times }}" data-over="{{ amount_over }}" data-currency="{{ cart.currency.iso_code }}">{{ current_amount }}</span>
                       {%- if settings.fs_trade_ex_label != blank -%}
                         <span class="product-form__vat product-form__vat--trade">{{ settings.fs_trade_ex_label }}</span>
                       {%- endif -%}
                     </span>
                     <span class="product-form__trade-inc">
-                      {{- current_inc_amount -}}
+                      <span data-unit-price="{{ current_variant.price }}" data-times="{{ inc_times }}" data-over="100" data-currency="{{ cart.currency.iso_code }}">{{ current_inc_amount }}</span>
                       {%- if settings.fs_trade_inc_label != blank %} {{ settings.fs_trade_inc_label }}{% endif -%}
                     </span>
                   </span>
@@ -352,7 +369,7 @@
             {%- else -%}
               <p class="product-form__price">
                 <product-price data-block-id="{{ section.id }}" data-product-id="{{ product.id }}">
-                  <span class="product-form__amount" ref="priceContainer">{{ current_variant.price | money }}</span>
+                  <span class="product-form__amount" ref="priceContainer" data-unit-price="{{ current_variant.price }}" data-times="100" data-over="100" data-currency="{{ cart.currency.iso_code }}">{{ current_variant.price | money }}</span>
                 </product-price>
                 {%- if section.settings.price_note != blank -%}
                   <span class="product-form__vat">{{ section.settings.price_note }}</span>

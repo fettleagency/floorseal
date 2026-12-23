@@ -6,8 +6,9 @@
   - Rating: Shopify's standard review metafield (reviews.rating), when a reviews app fills it in.
   - Price: starts at the smallest full-size container, so any size with "Sample" in its name is
     left out. It says "From" when the remaining sizes differ in price.
-  - Trade view (signed-in trade customers, snippets/fs-is-trade.liquid): the price without VAT
-    with "ex VAT", and the price with VAT under it ("inc VAT"). See snippets/fs-vat-amount.liquid.
+  - Trade view (signed-in trade customers, snippets/fs-is-trade.liquid): the price without VAT,
+    and the price with VAT under it ("inc VAT"). The "ex VAT" label is left off the cards to keep
+    them short (Floorseal, 23 Dec 2026); it is still there for screen readers. See snippets/fs-vat-amount.liquid.
 
   @param {product} product - The product to show
   @param {string} [heading_tag] - The tag for the product name: h2 (default), h3 or h4
@@ -66,7 +67,7 @@
           <span class="product-card__trade-ex">
             {%- if price_max > price_min %}From {% endif -%}
             {%- render 'fs-vat-amount', price: price_min, part: 'ex' -%}
-            {%- if settings.fs_trade_ex_label != blank %} <span class="product-card__vat">{{ settings.fs_trade_ex_label }}</span>{% endif -%}
+            {%- if settings.fs_trade_ex_label != blank %} <span class="visually-hidden">{{ settings.fs_trade_ex_label }}</span>{% endif -%}
           </span>
           <span class="product-card__trade-inc">
             {%- render 'fs-vat-amount', price: price_min, part: 'inc' -%}
