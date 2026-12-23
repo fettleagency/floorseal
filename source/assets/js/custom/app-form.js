@@ -20,7 +20,11 @@
  *   change the names of its lines or leave one out, so here "Address" reads "Address line 1",
  *   "Apartment, suite, etc" "Address line 2" and "City" "Town / City", and its phone number is
  *   hidden, as the form already asks for one. The app does not require that number;
- * - a line under the file field, when the section has one (data-upload-note).
+ * - a line under the file field, when the section has one (data-upload-note);
+ * - the trade form's document: only pictures and PDFs can be added (Floorseal, 23 Dec 2026: no
+ *   zip, exe and so on). Shopify's own setting, on the company field "Business document", has
+ *   only "Any file type" or "Media files only", which would refuse PDFs. This is a check in the
+ *   browser, before the app sees the file; it does not replace the app's own checks.
  * The fields themselves (which, their names, the success message) are set in the Shopify Forms
  * app.
  */
@@ -132,7 +136,49 @@
     if (!section) return '';
     return '\n[class*="_formFileInput_"]:not([class*="_formFileInputField_"])::after {' +
       ' content: ' + JSON.stringify(section.dataset.uploadNote) + ';' +
-      ' color: ' + MUTED + '; font: 400 14px/20px Rubik, sans-serif; }';
+      ' color: ' + MUTED + '; font: 400 14px/20px Rubik, sans-serif; }' +
+      '\n:host([data-file-refused]) [class*="_formFileInput_"]:not([class*="_formFileInputField_"])::after {' +
+      ' content: ' + JSON.stringify(DOCUMENT_ERROR) + '; color: var(--form-error-color, #E02229); }';
+  }
+
+  // The trade form's document: pictures and PDFs only, whether picked or dropped
+  var DOCUMENT_NAME = /\.(jpe?g|png|gif|webp|heic|heif|pdf)$/i;
+  var DOCUMENT_ACCEPT = 'image/jpeg,image/png,image/gif,image/webp,image/heic,image/heif,application/pdf,.pdf';
+  var DOCUMENT_ERROR = 'That file type isn’t accepted. Please upload a jpeg or pdf.';
+
+  function limitDocument(host, root) {
+    var section = host.closest('.page-form--trade');
+    if (!section) return;
+
+    var message = document.createElement('p');
+    message.className = 'visually-hidden';
+    message.setAttribute('role', 'alert');
+    section.appendChild(message);
+
+    function check(event) {
+      var input = event.type === 'change' ? event.target : null;
+      if (input && input.type !== 'file') return;
+      var files = input ? input.files : event.dataTransfer && event.dataTransfer.files;
+      if (!files || !files.length) return;
+      var refused = Array.prototype.some.call(files, function (file) { return !DOCUMENT_NAME.test(file.name); });
+
+      host.toggleAttribute('data-file-refused', refused);
+      message.textContent = refused ? DOCUMENT_ERROR : '';
+      if (refused) {
+        // Caught on the way down, so the app never gets the file
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        if (input) input.value = '';
+      }
+    }
+
+    root.addEventListener('change', check, true);
+    root.addEventListener('drop', check, true);
+  }
+
+  function setAccept(host, root) {
+    var input = host.closest('.page-form--trade') && root.querySelector('input[type="file"]');
+    if (input && input.accept !== DOCUMENT_ACCEPT) input.accept = DOCUMENT_ACCEPT;
   }
 
   function style(host) {
@@ -141,7 +187,9 @@
     root.__fsStyled = true;
     // The app draws the fields later, and again when the country changes
     renameAddress(root);
-    new MutationObserver(function () { renameAddress(root); })
+    setAccept(host, root);
+    limitDocument(host, root);
+    new MutationObserver(function () { renameAddress(root); setAccept(host, root); })
       .observe(root, { subtree: true, childList: true, characterData: true });
     var sheetCss = css + uploadNoteCss(host);
     try {
